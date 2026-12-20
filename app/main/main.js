@@ -140,6 +140,7 @@ app.whenReady().then(() => {
   packs = loadPacks(PACKS_DIR, (m) => console.warn(m));
   module.exports.ctx = { store, packs, packData, broadcast, act, hooks, state, applyHotkeys, refreshTray, overlays, ovOf, openWizard, openMain };
   registerIpc();
+  require('./setup').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();
   refreshTray();

@@ -1,0 +1,58 @@
+{
+  "graphics": {
+    "automaticRenderScale": false,
+    "forceWindowClientSizeResolution": {
+      "x": 3440,
+      "y": 1440
+    },
+    "hdr": false,
+    "nvidiaReflex": "On",
+    "render": {
+      "antiAliasing": "Dlss",
+      "contactShadows": "Enabled",
+      "decoObjects": "High",
+      "detailScattering": "High",
+      "distantObjects": "High",
+      "dlss": "Performance",
+      "dynamicGi": "Ultra",
+      "fog": "Ultra",
+      "fsr2": "Performance",
+      "fsr3": "Quality",
+      "pointLightShadows": "Ultra",
+      "preset": "Custom",
+      "reflections": "Ultra",
+      "shadows": "Ultra",
+      "ssao": "High",
+      "tessellation": "High",
+      "textures": "Ultra",
+      "voxelMeshQuality": "High",
+      "water": "Ultra",
+      "xess": "Quality"
+    },
+    "renderPreferences": {
+      "bloomStrength": "0",
+      "brightness": "0",
+      "sharpness": "0"
+    },
+    "renderScale": "1",
+    "useDefaultRenderSettings": false,
+    "vsync": false,
+    "windowMode": "Fullscreen",
+    "windowPosition": {
+      "x": 0,
+      "y": 0
+    },
+    "windowSize": {
+      "x": 0,
+      "y": 0
+    }
+  },
+  "sound": {
+    "muteInBackground": true,
+    "voiceChat": {
+      "activationMode": "MuteMic",
+      "microphoneVolume": "1"
+    }
+  },
+  "version": 11
+}

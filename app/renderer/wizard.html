@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Club 33 Overlays — Setup</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .wz { max-width: 760px; margin: 0 auto; padding: 24px 28px; display: flex; flex-direction: column; min-height: 100vh; }
+    .wz header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .dots { display: flex; gap: 6px; margin-left: auto; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+    .dots span.on { background: var(--ember); } .dots span.past { background: var(--ember2); opacity: .5; }
+    .step { flex: 1; line-height: 1.55; }
+    .step p { margin: 0 0 10px; }
+    .step ol, .step ul { margin: 0 0 12px 20px; padding: 0; }
+    .step label.block { display: block; margin: 10px 0 4px; font-weight: 600; }
+    .step input[type=text] { width: 320px; }
+    .status { margin: 10px 0; padding: 8px 10px; border-radius: 6px; background: var(--panel); }
+    .status.ok { border-left: 3px solid var(--good); } .status.bad { border-left: 3px solid var(--bad); } .status.unknown { border-left: 3px solid var(--warn); }
+    .hk { display: grid; grid-template-columns: 1fr 200px; gap: 6px 12px; align-items: center; max-width: 520px; }
+    .hk input { text-align: center; }
+    .hk-errors { color: var(--bad); margin-top: 8px; }
+    .practice li { list-style: none; margin: 4px 0; } .practice li::before { content: '☐ '; } .practice li.done::before { content: '✅ '; }
+    footer { display: flex; gap: 10px; justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--line); }
+    code { background: var(--panel2); padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wz">
+    <header><div class="brand"><b>CLUB 33</b> OVERLAYS</div><div class="dim">Setup</div><div class="dots" id="dots"></div></header>
+    <div id="step-root"></div>
+    <footer><button class="back">Back</button><button class="skip" style="display:none">Skip practice</button><button class="next primary">Next</button></footer>
+  </div>
+  <script src="ui.js"></script>
+  <script src="wizard.js"></script>
+</body>
+</html>
