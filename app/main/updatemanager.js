@@ -70,7 +70,7 @@ function createUpdateManager(d) {
       const r = U.onStart(state, { version: d.version, now: now() });
       state = r.state; save();
       log(`start ${d.version}: ${r.action}`);
-      if (r.action === 'rollback') return rollback(r.target);
+      if (r.action === 'rollback') { await rollback(r.target); return 'rollback'; }
       if (r.action === 'verify') api.needsCheck = true;
       if (r.action === 'install-failed') send({ status: 'failed', failure: state.failure });
       if (state.failure) send({ status: 'failed', failure: state.failure });
@@ -87,7 +87,7 @@ function createUpdateManager(d) {
       log(`${d.version} crashed while starting:`, err);
       const r = U.crash(state, { version: d.version, error: (err && (err.stack || err.message)) || String(err), now: now() });
       state = r.state; save();
-      if (r.action === 'rollback') return rollback(r.target);
+      if (r.action === 'rollback') { await rollback(r.target); return 'rollback'; }
       return r.action;
     },
     isHealthy: () => healthy,

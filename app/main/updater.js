@@ -45,7 +45,7 @@ function makeManager({ updater, broadcast }) {
       const q = (x) => `'${String(x).replace(/'/g, "''")}'`;
       const script = [
         `Start-Sleep -Milliseconds 500`,
-        `Get-Process | Where-Object { $_.Path -and $_.Path -ieq ${q(process.execPath)} } | Stop-Process -Force -ErrorAction SilentlyContinue`,
+        `Stop-Process -Name ${q(path.basename(process.execPath, '.exe'))} -Force -ErrorAction SilentlyContinue`,
         `Start-Sleep -Seconds 2`,
         `Start-Process -FilePath ${q(file)} -ArgumentList ${args.map(q).join(',')} -Wait`,
       ].join('; ');
@@ -121,6 +121,7 @@ function startupCrash(err) {
   app.whenReady().then(async () => {
     const action = await m.crashed(err);
     if (action !== 'rollback') {
+      // Nothing to go back to: tell the player (a rollback must never show this: the box blocks the exit).
       dialog.showErrorBox('Club 33 Overlays could not start', String((err && (err.stack || err.message)) || err));
       app.exit(1);
     }
