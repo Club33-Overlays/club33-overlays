@@ -30,8 +30,8 @@ describe('server progress on the pages', () => {
     expect(card.textContent).toMatch(/no upload key set/);
     const key = card.querySelector('input.host-key');
     expect(key.type).toBe('password');
-    key.value = 'github_pat_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345'; card.querySelector('button.save-key').click(); await tick();
-    expect(c33.calls).toContainEqual(['setup', 'server-key', 'github_pat_ABCDEFGHIJKLMNOPQRSTUVWXYZ012345']);
+    key.value = 'github_pat_TEST_NOT_A_REAL_KEY_0000'; card.querySelector('button.save-key').click(); await tick();
+    expect(c33.calls).toContainEqual(['setup', 'server-key', 'github_pat_TEST_NOT_A_REAL_KEY_0000']);
     expect(document.querySelector('.server-card input.host-key').value).toBe('');
     expect(document.querySelector('.server-card').textContent).not.toContain('github_pat_');
     window.close();
