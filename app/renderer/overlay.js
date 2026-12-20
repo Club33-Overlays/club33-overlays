@@ -22,12 +22,19 @@ function render() {
   });
 }
 
+let upProg = null;
+async function startUpdate() {
+  upProg = { status: 'downloading', pct: 0 }; renderUpdate();
+  const r = await window.c33.setup('download-update');
+  if (!r || r.mode !== 'auto') { upProg = null; renderUpdate(); window.c33.openMain('update'); }   // can't self-update: show the manual steps
+}
 function renderUpdate() {
-  const { h, clear } = window.C33;
+  const { h, clear, updateStatusText } = window.C33;
   const slot = clear($('update-slot'));
   if (!update) return;
-  slot.append(h('div', { class: 'update-banner' }, `⬆ Update ${update.version} is out`, h('span', { class: 'spacer' }),
-    h('button', { onclick: () => { window.c33.setup('download-update'); window.c33.openMain('update'); } }, 'Download')));
+  const busy = upProg && upProg.status !== 'error';
+  slot.append(h('div', { class: 'update-banner' }, upProg ? updateStatusText(upProg, update.version) : `⬆ Update ${update.version} is out`, h('span', { class: 'spacer' }),
+    busy ? null : h('button', { onclick: startUpdate }, upProg ? 'Try again' : 'Update now')));
 }
 
 function applyOverlayState(s) {
@@ -76,6 +83,7 @@ window.c33.onEvent((ev) => {
   if (ev.type === 'pad') { pad.press(ev.button); return; }
   if (ev.type === 'game' && ev.packId === PACK) { game = Object.assign(game, ev.state); render(); }
   else if (ev.type === 'update' && ev.status === 'available') { update = ev.update; renderUpdate(); }
+  else if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { if (ev.update) update = ev.update; upProg = ev; renderUpdate(); }
   else if (['progress-changed', 'profile-changed', 'settings-changed'].includes(ev.type)) refresh();
 });
 setInterval(() => { if (game.sessionStart) render(); }, 1000);

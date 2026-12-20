@@ -56,11 +56,28 @@ function about(root) {
 
 function renderUpdate() {
   const slot = clear(document.getElementById('update-slot'));
-  if (update) slot.append(h('button', { class: 'update-btn', onclick: () => { window.c33.setup('download-update'); current = 'update'; render(); } }, `⬆ Update to ${update.version}`));
+  if (update) slot.append(h('button', { class: 'update-btn', onclick: startUpdate }, upProg && upProg.status !== 'error' ? window.C33.updateStatusText(upProg, update.version) : `⬆ Update to ${update.version}`));
+}
+let upProg = null, updateMode = null;
+async function startUpdate() {
+  upProg = { status: 'downloading', pct: 0 }; updateMode = 'auto'; current = 'update'; render(); renderUpdate();
+  const r = await window.c33.setup('download-update');
+  if (!r || r.mode !== 'auto') { updateMode = 'manual'; upProg = null; }
+  render(); renderUpdate();
 }
 
 function updatePage(root) {
   const v = update ? update.version : 'the new version';
+  if (updateMode === 'auto') {
+    const failed = upProg && upProg.status === 'error';
+    clear(root).append(h('div', { class: 'card' }, h('h3', {}, `Updating to ${v}`),
+      update && update.notes ? h('p', {}, 'What\'s new: ', update.notes) : null,
+      h('p', { class: failed ? 'error' : '' }, window.C33.updateStatusText(upProg, v) || 'Starting…'),
+      failed ? h('div', { class: 'row' }, h('button', { class: 'primary', onclick: startUpdate }, 'Try again'),
+        h('a', { href: '#', class: 'link', onclick: (e) => { e.preventDefault(); updateMode = 'manual'; window.c33.openExternal(update.url); render(); } }, ' Download it myself instead'))
+        : h('p', { class: 'small dim' }, 'Nothing to do: the app closes and opens again on its own. Your progress is kept.')));
+    return;
+  }
   clear(root).append(h('div', { class: 'card' }, h('h3', {}, `Updating to ${v}`),
     update && update.notes ? h('p', {}, 'What\'s new: ', update.notes) : null,
     h('p', {}, 'The new zip is downloading in your web browser. Then:'),
@@ -118,6 +135,7 @@ window.c33.onEvent((ev) => {
   if (ev.type === 'pad-mode') { setPad(ev.on); return; }
   if (ev.type === 'pad') { if (ev.button === 'RB') stepTab(1); else if (ev.button === 'LB') stepTab(-1); else pad.press(ev.button); return; }
   if (ev.type === 'update' && ev.status === 'available') { update = ev.update; renderUpdate(); return; }
+  if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { if (ev.update) update = ev.update; upProg = ev; updateMode = 'auto'; renderUpdate(); if (current === 'update') render(); return; }
   if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }
   else if (ev.type === 'profile-changed' || ev.type === 'settings-changed') refresh();
   else if (ev.type === 'progress-changed') window.c33.getProgress(PACK).then((p) => { progress = p; if (!document.activeElement || document.activeElement === document.body) render(); });

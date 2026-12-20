@@ -40,7 +40,46 @@ describe('main window page (real data)', () => {
   });
 });
 
-describe('update button (alpha manual updates)', () => {
+describe('one-click update', () => {
+  const update = { version: '0.1.2', url: 'https://github.com/x/y/releases/download/v0.1.2/a-win-x64.zip', page: 'https://github.com/x/y/releases/tag/v0.1.2', notes: 'Fixes', zip: true, sha256: 'a'.repeat(64) };
+  const tick = () => new Promise((r) => setTimeout(r, 30));
+  it('overlay: Update now starts it and shows progress, installing and restarting', async () => {
+    const c33 = makeBridge({ update, setup: { 'download-update': () => ({ mode: 'auto' }) } });
+    const { document, window, errors } = await openPage('overlay.html', c33, '?pack=enshrouded');
+    const btn = document.querySelector('.update-banner button');
+    expect(btn.textContent).toBe('Update now');
+    btn.click(); await tick();
+    expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
+    expect(c33.calls.some((c) => c[0] === 'openMain')).toBe(false);   // nothing else for the player to do
+    c33.emit({ type: 'update', status: 'downloading', pct: 42, update }); await tick();
+    expect(document.querySelector('.update-banner').textContent).toContain('42%');
+    c33.emit({ type: 'update', status: 'restarting', update }); await tick();
+    expect(document.querySelector('.update-banner').textContent).toMatch(/Restarting/);
+    expect(errors).toEqual([]);
+    window.close();
+  });
+  it('overlay: a failed update says so and offers to try again', async () => {
+    const c33 = makeBridge({ update, setup: { 'download-update': () => ({ mode: 'auto' }) } });
+    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
+    document.querySelector('.update-banner button').click(); await tick();
+    c33.emit({ type: 'update', status: 'error', message: 'download checksum does not match; not installing', update }); await tick();
+    expect(document.querySelector('.update-banner').textContent).toMatch(/checksum/);
+    expect(document.querySelector('.update-banner button').textContent).toMatch(/Try again/);
+    window.close();
+  });
+  it('main window: one-click mode shows progress instead of manual steps', async () => {
+    const c33 = makeBridge({ update, setup: { 'download-update': () => ({ mode: 'auto' }) } });
+    const { document, window } = await openPage('main.html', c33);
+    document.querySelector('button.update-btn').click(); await tick();
+    c33.emit({ type: 'update', status: 'installing', update }); await tick();
+    const t = document.getElementById('content').textContent;
+    expect(t).toMatch(/Installing/);
+    expect(t).not.toContain('Extract');
+    window.close();
+  });
+});
+
+describe('update button (manual fallback)', () => {
   const update = { version: '0.1.1', url: 'https://github.com/x/y/releases/download/v0.1.1/a.zip', page: 'https://github.com/x/y/releases/tag/v0.1.1', notes: 'Fixes' };
   it('overlay shows an Update button when a newer version is out, and it opens the download', async () => {
     const c33 = makeBridge({ update });

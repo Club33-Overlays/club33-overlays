@@ -1,10 +1,14 @@
 'use strict';
 // Updates. Installer builds (NSIS) update themselves via electron-updater. Zip (alpha) builds check the
-// downloads repo on GitHub and show an "Update available" button that downloads the new zip.
+// downloads repo on GitHub; the Update button downloads, checks and installs the new version, then restarts.
 const fs = require('fs');
 const path = require('path');
 const { app, net, shell } = require('electron');
+const { spawn } = require('child_process');
 const { shouldNotify } = require('./updatecheck');
+const { canSelfUpdate } = require('../core/selfupdate');
+const { runSelfUpdate } = require('./selfinstall');
+const { setQuitting } = require('./closepolicy');
 const { pickUpdate, RELEASES_API } = require('../core/releases');
 const SIX_HOURS = 6 * 60 * 60 * 1000, THIRTY_MIN = 30 * 60 * 1000;
 
@@ -23,8 +27,29 @@ function attachManual(ctx) {
     } catch (e) { console.warn('update check failed:', e.message); if (manual) ctx.broadcast({ type: 'update', status: 'error', message: e.message }); }
   };
   ctx.hooks.checkUpdates = () => check(true);
-  ctx.hooks.installUpdate = () => { if (ctx.state.update) shell.openExternal(ctx.state.update.url); };
-  require('electron').ipcMain.handle('setup:download-update', () => { if (ctx.state.update) shell.openExternal(ctx.state.update.url); return ctx.state.update; });
+  let busy = false;
+  const install = () => {
+    const upd = ctx.state.update;
+    if (!upd) return null;
+    const can = canSelfUpdate({ isPackaged: app.isPackaged, execPath: process.execPath, platform: process.platform });
+    if (!can.ok || !upd.zip || !upd.sha256) {
+      console.warn('one-click update not possible:', can.reason || 'release has no zip/checksum');
+      shell.openExternal(upd.url);
+      return { mode: 'manual', reason: can.reason || 'this release needs a manual download' };
+    }
+    if (busy) return { mode: 'auto', busy: true };
+    busy = true;
+    runSelfUpdate(upd, {
+      fetch: (u) => net.fetch(u, { headers: { 'User-Agent': 'club33-overlays' } }),
+      dataDir: app.getPath('userData'), installDir: can.installDir,
+      onProgress: (e) => { ctx.state.updateProgress = e; ctx.broadcast({ type: 'update', ...e, update: upd }); if (e.status !== 'downloading') console.warn('update:', e.status, e.message || ''); },
+      spawnScript: (file) => spawn('cmd.exe', ['/d', '/c', file], { detached: true, stdio: 'ignore', windowsHide: true }).unref(),
+      quit: () => { setQuitting(true); setTimeout(() => app.quit(), 300); },
+    }).finally(() => { busy = false; });
+    return { mode: 'auto' };
+  };
+  ctx.hooks.installUpdate = install;
+  require('electron').ipcMain.handle('setup:download-update', () => install());
   require('electron').ipcMain.handle('setup:check-update', () => check(true));
   ctx.hooks.afterReady.push(() => { setTimeout(() => check(false), 10000); setInterval(() => check(false), THIRTY_MIN); });
 }

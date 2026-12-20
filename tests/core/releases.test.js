@@ -5,7 +5,7 @@ const rel = (over = {}) => ({ tag_name: 'v0.1.1', html_url: 'https://github.com/
 
 describe('pickUpdate', () => {
   it('returns the newer release with its zip download link', () => {
-    expect(pickUpdate('0.1.0', rel())).toEqual({ version: '0.1.1', url: 'https://github.com/x/y/releases/download/v0.1.1/Club-33-Overlays-0.1.1-alpha-win-x64.zip',
+    expect(pickUpdate('0.1.0', rel())).toMatchObject({ version: '0.1.1', url: 'https://github.com/x/y/releases/download/v0.1.1/Club-33-Overlays-0.1.1-alpha-win-x64.zip',
       page: 'https://github.com/Batch-Digital-Studio/club33-overlays-releases/releases/tag/v0.1.1', notes: 'Fixed stuff' });
   });
   it('nothing when not newer, a draft, or junk', () => {

@@ -38,7 +38,17 @@ function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return
 function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); const h2 = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60; return (h2 ? `${h2}:${String(m).padStart(2, '0')}` : `${m}`) + `:${String(r).padStart(2, '0')}`; }
 const uid = () => Math.random().toString(36).slice(2, 10);
 
-const api = { h, badge, sourcesText, deepMerge, clear, fmtTime, uid };
+function updateStatusText(p, version) {
+  if (!p) return '';
+  if (p.status === 'downloading') return `Downloading ${version || ''}… ${p.pct || 0}%`;
+  if (p.status === 'installing') return 'Installing…';
+  if (p.status === 'restarting') return 'Restarting with the new version…';
+  if (p.status === 'error') return `Update failed: ${p.message || 'unknown error'}`;
+  return '';
+}
+const UPDATE_STATES = ['downloading', 'installing', 'restarting', 'error'];
+
+const api = { h, badge, sourcesText, deepMerge, clear, fmtTime, uid, updateStatusText, UPDATE_STATES };
 globalThis.C33 = Object.assign(globalThis.C33 || {}, api);
 if (typeof module === 'object' && module.exports) module.exports = api;
 })();
