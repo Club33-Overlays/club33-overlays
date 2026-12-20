@@ -84,7 +84,7 @@ document.getElementById('add-profile').addEventListener('click', () => {
   document.getElementById('add-profile').before(box); box.focus();
 });
 window.c33.onEvent((ev) => {
-  if (ev.type === 'open-tab') { current = ev.tab; toolOpts = null; render(); }
+  if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }
   else if (ev.type === 'profile-changed' || ev.type === 'settings-changed') refresh();
   else if (ev.type === 'progress-changed') window.c33.getProgress(PACK).then((p) => { progress = p; if (!document.activeElement || document.activeElement === document.body) render(); });
 });

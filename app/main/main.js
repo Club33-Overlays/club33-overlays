@@ -49,12 +49,11 @@ function syncOverlays() {
   }
 }
 
-function openMain(tab) {
-  if (mainWin && !mainWin.isDestroyed()) {
-    if (tab) mainWin.webContents.send('c33-event', { type: 'open-tab', tab });
-    mainWin.show(); mainWin.focus(); return mainWin;
-  }
+function openMain(tab, opts) {
+  const send = () => { if (tab) mainWin.webContents.send('c33-event', { type: 'open-tab', tab, opts: opts || null }); };
+  if (mainWin && !mainWin.isDestroyed()) { send(); mainWin.show(); mainWin.focus(); return mainWin; }
   mainWin = createMainWindow(tab);
+  mainWin.webContents.once('did-finish-load', () => setTimeout(send, 300));
   mainWin.on('closed', () => { mainWin = null; });
   return mainWin;
 }
@@ -100,7 +99,7 @@ function registerIpc() {
   ipcMain.handle('state', () => ({
     settings: store.get(), profile: store.activeProfile(), profiles: store.profiles(), hotkeys: hotkeyResult,
     packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })),
-    overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(),
+    overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(), game: state.game || {},
   }));
   ipcMain.handle('settings:set', (_e, patch) => {
     const before = store.get();
@@ -121,7 +120,14 @@ function registerIpc() {
   ipcMain.handle('pack:data', (_e, id, name) => packData(id, name));
   ipcMain.handle('pack:list', () => packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })));
   ipcMain.on('overlay', (_e, a) => act(a));
-  ipcMain.on('open-main', (_e, tab) => openMain(tab));
+  ipcMain.on('open-main', (_e, tab, opts) => openMain(tab, opts));
+  ipcMain.handle('setup:resize-overlay', (_e, a) => {
+    const ov = overlays[a && a.packId];
+    if (!ov) return;
+    if (a.done) { store.set({ overlay: { [a.packId]: { bounds: ov.win.getBounds() } } }); broadcast({ type: 'overlay-resized', packId: a.packId }); return; }
+    const b = ov.win.getBounds();
+    ov.win.setBounds({ ...b, width: Math.max(260, Math.round(a.width)), height: Math.max(140, Math.round(a.height)) });
+  });
   ipcMain.on('open-external', (_e, url) => { if (/^https:\/\//.test(String(url))) shell.openExternal(url); });
 }
 

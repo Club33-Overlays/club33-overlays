@@ -1,0 +1,50 @@
+// @vitest-environment jsdom
+import { describe, it, expect, beforeEach } from 'vitest';
+require('../../app/renderer/ui.js');
+const lib = require('../../packs/enshrouded/logic/index.js');
+const { renderPanels } = require('../../packs/enshrouded/ui/panels.js');
+
+const data = {
+  quests: [{ id: 'q1', name: 'First Steps', steps: ['Light the Flame', 'Find the Blacksmith'], main: true }],
+  recipes: [{ id: 'r1', name: 'Iron Sword', ingredients: [{ name: 'Iron Bars', qty: 10 }] }],
+  flames: [], altars: [], items: [], unlocks: [], locations: [], skills: [],
+};
+let root, opened;
+const base = (over) => ({ data, lib, progress: {}, panels: ['chasing', 'nextQuest', 'search'], events: {}, openMain: (tab, opts) => opened.push([tab, opts]), ...over });
+beforeEach(() => { document.body.innerHTML = '<div id="r"></div>'; root = document.getElementById('r'); opened = []; });
+
+describe('renderPanels', () => {
+  it('renders only enabled panels, in settings order', () => {
+    renderPanels(root, base({ panels: ['search', 'nextQuest'] }));
+    expect([...root.querySelectorAll('[data-panel]')].map((e) => e.dataset.panel)).toEqual(['search', 'nextQuest']);
+  });
+  it('chasing shows have/need for missing materials with a farm link', () => {
+    renderPanels(root, base({ progress: { recipes: { pinned: [{ id: 'r1', crafts: 1 }] }, have: { 'Iron Bars': 6 } } }));
+    const t = root.querySelector('[data-panel="chasing"]').textContent;
+    expect(t).toContain('6/10 Iron Bars');
+    root.querySelector('[data-panel="chasing"] a.farm').click();
+    expect(opened[0]).toEqual(['farming', { material: 'Iron Bars' }]);
+  });
+  it('chasing shows an empty-state hint when nothing is pinned', () => {
+    renderPanels(root, base());
+    expect(root.querySelector('[data-panel="chasing"]').textContent).toContain('Pin a recipe or upgrade in the main window');
+  });
+  it('next quest picks the first main quest that is not done', () => {
+    renderPanels(root, base({ progress: { quests: { q1: { steps: [true, false] } } } }));
+    expect(root.querySelector('[data-panel="nextQuest"]').textContent).toContain('Find the Blacksmith');
+  });
+  it('search lists hits and Enter opens the first one in the main window', () => {
+    renderPanels(root, base());
+    const box = root.querySelector('[data-panel="search"] input');
+    box.value = 'iron'; box.dispatchEvent(new window.Event('input'));
+    expect(root.querySelector('[data-panel="search"] .hits').textContent).toContain('Iron Sword');
+    box.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter' }));
+    expect(opened[0][0]).toBe('recipes');
+  });
+  it('session panel shows a running timer only during a session', () => {
+    renderPanels(root, base({ panels: ['session'], events: { sessionStart: null } }));
+    expect(root.querySelector('[data-panel="session"]').textContent).toContain('Not in a world');
+    renderPanels(root, base({ panels: ['session'], events: { sessionStart: Date.now() - 65000 }, now: Date.now() }));
+    expect(root.querySelector('[data-panel="session"]').textContent).toContain('1:05');
+  });
+});

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Club 33 Overlay</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <div class="ov" id="ov">
+    <div class="bar" id="bar">
+      <span class="grip" title="Drag to move">⋮⋮</span>
+      <span class="name">ENSHROUDED</span>
+      <button class="ib prof" id="prof" title="Switch character"></button>
+      <span class="spacer"></span>
+      <button class="ib" id="pin" title="Always on top">📌</button>
+      <button class="ib" id="lock" title="Lock (clicks pass through)">🔓</button>
+      <button class="ib" id="hide" title="Hide">✕</button>
+    </div>
+    <div class="locked-hint" id="locked-hint"></div>
+    <div class="body" id="body"></div>
+    <div class="resize" id="resize" title="Drag to resize"></div>
+  </div>
+  <script src="ui.js"></script>
+  <script src="../../packs/enshrouded/logic/recipes.js"></script>
+  <script src="../../packs/enshrouded/logic/upgrades.js"></script>
+  <script src="../../packs/enshrouded/logic/compare.js"></script>
+  <script src="../../packs/enshrouded/logic/builds.js"></script>
+  <script src="../../packs/enshrouded/logic/search.js"></script>
+  <script src="../../packs/enshrouded/logic/needs.js"></script>
+  <script src="../../packs/enshrouded/ui/quests.js"></script>
+  <script src="../../packs/enshrouded/ui/gear.js"></script>
+  <script src="../../packs/enshrouded/ui/builds.js"></script>
+  <script src="../../packs/enshrouded/ui/panels.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>
