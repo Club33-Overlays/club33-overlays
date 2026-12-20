@@ -27,12 +27,39 @@ function attach(ctx) {
     await step('pin off', () => ctx.act('pin'));
     await step('pin on', () => ctx.act('pin'));
     await step('reset', () => ctx.act('reset'));
-    for (const tab of ['quests', 'recipes', 'farming', 'gear', 'builds', 'cheatsheet', 'about']) await step(`main tab ${tab}`, () => ctx.openMain(tab));
+    for (const tab of ['quests', 'recipes', 'farming', 'gear', 'builds', 'import', 'cheatsheet', 'about']) await step(`main tab ${tab}`, () => ctx.openMain(tab));
     await step('shots', async () => {
       if (!process.env.C33_SHOTS) return;
       ctx.openMain('recipes'); await wait(800);
       let i = 0;
       for (const w of BrowserWindow.getAllWindows()) { const img = await w.webContents.capturePage(); fs.writeFileSync(`${process.env.C33_SHOTS}/shot-${i++}-${w.getTitle().replace(/[^A-Za-z0-9]+/g, '_')}.png`, img.toPNG()); }
+    });
+    await step('controller mode on/nav/off', async () => {
+      if (!ctx.padMode) throw new Error('no padMode');
+      ctx.padMode.toggle(); await wait(400);
+      if (!ctx.padMode.active) throw new Error('did not enter');
+      ctx.padMode.nav('DPAD_DOWN'); ctx.padMode.nav('DPAD_DOWN'); await wait(300);
+      const ov = ctx.overlays.enshrouded;
+      const on = await ov.win.webContents.executeJavaScript("[document.getElementById('ov').classList.contains('pad-mode'), (document.querySelector('.pad-focus')||{}).id]");
+      report.padMode = on;
+      ctx.padMode.nav('B'); await wait(300);
+      if (ctx.padMode.active) throw new Error('B did not leave');
+    });
+    await step('import character save', async () => {
+      if (!process.env.C33_SMOKE_STEAM) return;
+      const list = ctx.charImport.list();
+      const r = ctx.charImport.apply(list[0].path);
+      if (!r.ok) throw new Error(r.error);
+      report.imported = { list: list.map((x) => `${x.name} L${x.level}`), summary: r.summary, character: ctx.store.progress('enshrouded').character };
+      ctx.openMain('builds'); await wait(800);
+      if (process.env.C33_SHOTS) {
+        const w = ctx.openMain('import'); await wait(1500);
+        await w.webContents.executeJavaScript("document.querySelector('[data-save] button.preview') && document.querySelector('[data-save] button.preview').click()"); await wait(800);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/import.png`, (await w.webContents.capturePage()).toPNG());
+        ctx.padMode.toggle(); ctx.padMode.nav('DPAD_DOWN'); await wait(400);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/padmode.png`, (await ctx.overlays.enshrouded.win.webContents.capturePage()).toPNG());
+        ctx.padMode.toggle();
+      }
     });
     await step('add profile + switch', () => { const p = ctx.store.addProfile('Smoke'); ctx.act('profile', p.id); });
     await wait(1500);

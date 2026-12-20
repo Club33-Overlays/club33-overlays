@@ -9,7 +9,7 @@ let data = null, progress = {}, state = null;
 let current = new URLSearchParams(location.search).get('tab') || 'quests';
 let toolOpts = null;
 
-const EXTRA_TABS = [{ id: 'cheatsheet', name: 'Hotkeys' }, { id: 'about', name: 'About' }];
+const EXTRA_TABS = [{ id: 'import', name: 'Import' }, { id: 'cheatsheet', name: 'Hotkeys' }, { id: 'about', name: 'About' }];
 let update = null;
 
 async function loadData() {
@@ -42,12 +42,16 @@ function cheatsheet(root) {
 function about(root) {
   const m = data.meta || {};
   clear(root).append(h('div', { class: 'card' }, h('h3', {}, 'About Club 33 Overlays'),
-    h('p', {}, `Version ${state.version}. Club 33 Overlays never reads or changes game files or memory. It only reads Enshrouded's own text log and its display setting.`),
+    h('p', {}, `Version ${state.version}. Club 33 Overlays never changes game files and never touches game memory. It reads Enshrouded's own text log, its display setting, and — only when you press Import — a temporary copy of your character save.`),
     h('h3', {}, 'Enshrouded data'),
     h('p', {}, `From the Embervale Codex ${m.version || ''} (${m.date || ''}), plus public community sources. Entries marked `, h('span', { class: 'unverified' }, 'unverified'), ' are not confirmed for the current game version.'),
     h('details', {}, h('summary', {}, `Sources (${Object.keys(m.sources || {}).length})`),
       h('ul', { class: 'small' }, Object.values(m.sources || {}).map((s) => h('li', {}, s.title || s.id, s.url ? [' — ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); window.c33.openExternal(s.url); } }, s.url)] : null)))),
-    (m.credits || []).length ? h('div', { class: 'small' }, h('h3', {}, 'Credits'), m.credits.map((c) => h('div', {}, c))) : null));
+    (m.credits || []).length ? h('div', { class: 'small' }, h('h3', {}, 'Credits'), m.credits.map((c) => h('div', {}, c))) : null,
+    h('div', { class: 'small' }, h('h3', {}, 'Character import'),
+      h('div', {}, 'Save container reading: shroud-reader by ClairLibre (MIT).'),
+      h('div', {}, 'Item and skill-tree ids: Kimikozi\'s Enshrouded Save Editor reference data (MIT). Game names belong to Keen Games.'),
+      h('div', {}, 'Mapping save ids to this app\'s items and skills is ', h('span', { class: 'unverified' }, 'unverified'), ' after game patches.'))));
 }
 
 function renderUpdate() {
@@ -83,6 +87,7 @@ function render() {
   if (current === 'cheatsheet') return cheatsheet(content);
   if (current === 'about') return about(content);
   if (current === 'update') return updatePage(content);
+  if (current === 'import') return window.C33Import.render(content, { ...ctx(), profileName: state.profile.name, profileId: state.profile.id });
   const tool = window.C33Tools[current] || window.C33Tools.quests;
   tool.render(content, ctx(), toolOpts);
 }

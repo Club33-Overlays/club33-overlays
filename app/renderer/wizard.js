@@ -16,7 +16,7 @@ const STEPS = [
   { title: 'Welcome to Club 33 Overlays', render: () => [
     h('p', {}, 'Club 33 Overlays puts a small, movable window on top of your game with the things you care about: what you\'re crafting, what you still need, your next quest and quick search.'),
     h('p', {}, 'This setup takes about two minutes. You can run it again any time from the tray icon (bottom-right of your taskbar) → ', h('b', {}, 'Run setup again'), '.'),
-    h('div', { class: 'card' }, h('b', {}, 'Safe for your account: '), 'the app never reads or changes game files or game memory. The only things it looks at are Enshrouded\'s own text log (to know when you open a menu) and its display setting.'),
+    h('div', { class: 'card' }, h('b', {}, 'Safe for your account: '), 'the app never changes game files and never touches game memory. It looks at Enshrouded\'s own text log (to know when you open a menu), its display setting, and — only when you press Import — a temporary copy of your character save.'),
   ] },
   { title: 'Your name and character', valid: () => answers.name.trim().length > 0, render: () => [
     h('p', {}, 'Your progress (quests, recipes, builds) is saved per character, so you can track more than one.'),

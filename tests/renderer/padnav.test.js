@@ -54,6 +54,8 @@ describe('pad navigation on the real pages', () => {
     const first = document.querySelector('.pad-focus');
     expect(first.id).toBe('prof');
     c33.emit({ type: 'pad', button: 'DPAD_DOWN' });
+    expect(document.querySelector('.pad-focus').id).toBe('import');
+    c33.emit({ type: 'pad', button: 'DPAD_DOWN' });
     expect(document.querySelector('.pad-focus').id).toBe('pin');
     c33.emit({ type: 'pad', button: 'A' });
     expect(c33.calls).toContainEqual(['overlay', 'pin']);

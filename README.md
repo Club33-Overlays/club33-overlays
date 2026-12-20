@@ -8,7 +8,8 @@ Game overlays for Jason's friend group, by Batch Digital Studio. One app ("the m
 
 ## Hard rules
 
-- Never read or write game memory, inject, capture packets, automate input, or read saves (`*.ksd`) or game archives (`*.dat`, `*.kfc`). The only game files touched: the game's text log (read) and its display-settings JSON (read).
+- Never read or write game memory, inject, capture packets, automate input, or write any game file. Never read game archives (`*.dat`, `*.kfc`). Game files read: the text log, the display-settings JSON, and — only when the player presses Import — a temporary **copy** of a character save (`character*.ksd`).
+- Controller access only reads button state (XInput); it never sends input.
 - No tokens or secrets in this repo or the app.
 - Every data entry carries a `source` and a `verified` flag; unverified data is marked in the UI.
 

@@ -1,0 +1,37 @@
+# Third-party components
+
+## shroud-reader (MIT)
+- Source: https://github.com/dbt4u/shroud-reader 0.4.0, (c) 2026 ClairLibre.
+- Used: the save-container reader (`src/shroud-reader.js` lines 1-233), converted to CommonJS, in `app/vendor/shroud-reader/ksd.js`. License: `app/vendor/shroud-reader/LICENSE`.
+
+## Kimikozi, Enshrouded Save Editor reference data (MIT)
+- Source: https://codeberg.org/Kimikozi/enshrouded-save-editor (`data/itemdb2.json`, `data/progress.json`).
+- Used: item ids → names and skill-tree node ids → names, trimmed into `packs/enshrouded/data/gameids.json` by `tools/build_gameids.js`. Game data (names, tree) belongs to Keen Games; the MIT license covers the compilation.
+
+```
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## koffi (MIT)
+- Source: https://koffi.dev, used to call Windows `xinput1_4.dll` (read controller buttons).
+
+## Format notes
+The `player_character` layout (level, XP, skills, equipped gear, inventory) follows public research notes; the parser in `packs/enshrouded/logic/savechar.js` is our own code.

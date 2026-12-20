@@ -21,7 +21,7 @@ describe('main window page (real data)', () => {
     const { document, errors, window } = await openPage('main.html', c33);
     expect(errors).toEqual([]);
     const tabs = [...document.querySelectorAll('#tabs button')].map((b) => b.textContent);
-    expect(tabs).toEqual(['Quests', 'Recipes', 'Farming', 'Gear', 'Builds', 'Hotkeys', 'About']);
+    expect(tabs).toEqual(['Quests', 'Recipes', 'Farming', 'Gear', 'Builds', 'Import', 'Hotkeys', 'About']);
     for (const b of document.querySelectorAll('#tabs button')) {
       const label = b.textContent;
       [...document.querySelectorAll('#tabs button')].find((x) => x.textContent === label).click();

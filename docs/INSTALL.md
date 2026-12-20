@@ -24,7 +24,7 @@ Pick a folder (or keep the default) and finish. A **Club 33 Overlays** shortcut 
 
 ## 4. First launch: setup
 
-Setup walks you through 9 short steps:
+Setup walks you through 10 short steps:
 
 1. What the app does (and that it doesn't touch the game).
 2. Your name and character.
@@ -33,8 +33,9 @@ Setup walks you through 9 short steps:
 5. Find the game log (found automatically, or press Browse and pick `enshrouded.log` in the Enshrouded install folder). You can turn this off.
 6. Which panels the overlay shows.
 7. Hotkeys.
-8. Try it out: hide/show, move, resize and lock the overlay.
-9. Cheat sheet.
+8. Controller: turn controller access on/off and pick the combo to hold.
+9. Try it out: hide/show, move, resize and lock the overlay.
+10. Cheat sheet.
 
 Run setup again any time: **tray icon** (bottom-right of the taskbar, the orange "33") → **Run setup again**.
 
@@ -50,9 +51,32 @@ Run setup again any time: **tray icon** (bottom-right of the taskbar, the orange
 - Move the overlay by dragging its top bar. Resize from any edge or the orange corner.
 - Lost it off-screen? Tray icon → **Reset overlay position**.
 
+## Playing on a controller
+
+Hold **both sticks in (L3 + R3) for 1 second**: the overlay pops up, ready for your controller.
+
+| Button | Does |
+|---|---|
+| D-pad | Move the yellow highlight |
+| A | Press the highlighted thing |
+| Y | Open the full app (LB / RB switch tabs there) |
+| B | Back; on the overlay it closes controller mode and returns you to the game |
+
+Hold L3 + R3 again to close it. You can pick another combo in setup (View + Menu, or LB + RB + View).
+Not working (for example a PlayStation pad)? In Steam, open Enshrouded's controller settings and map a button chord to **Ctrl+Alt+E** (show/hide the overlay).
+
+## Import your character
+
+Press **⬇** on the overlay, or open the **Import** tab in the main window. Pick your character, check the summary, press **Apply**. It fills in:
+- your level, and your learned skills as a build named "From game" (Builds tab);
+- the gear you're wearing;
+- the items in your bags, so "Still needed" knows what you already have.
+
+It reads a copy of your save; the game's file is never changed. Quest progress and chest contents aren't in the character save, so those stay manual. Import again whenever you like.
+
 ## Updates
 
-The app checks for updates on its own and downloads them quietly. When one is ready, the tray menu says **Update ready — restart to install**. It never restarts by itself.
+When a new version is out, the app shows **⬆ Update** in the main window and on the overlay. Press it, then follow the steps it shows (quit, replace the folder, start again). Your progress is kept.
 
 ## Your progress
 

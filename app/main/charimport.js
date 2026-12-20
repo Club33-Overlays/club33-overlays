@@ -75,7 +75,7 @@ function attach(ctx) {
   const steam = require('../core/steam');
   const os = require('os');
   const ci = createCharImport({
-    steamRoot: () => steam.steamRoot(),
+    steamRoot: () => process.env.C33_SMOKE_STEAM || steam.steamRoot(),
     extraDirs: () => [path.join(os.homedir(), 'Saved Games', 'Enshrouded')],
     tmpDir: () => app.getPath('temp'),
     packData: (n) => ctx.packData(PACK, n),
@@ -83,6 +83,7 @@ function attach(ctx) {
     setProgress: (patch) => ctx.store.setProgress(PACK, patch),
     broadcast: ctx.broadcast,
   });
+  ctx.charImport = ci;
   ipcMain.handle('setup:char-list', () => ci.list());
   ipcMain.handle('setup:char-preview', (_e, a) => ci.preview(a && a.path));
   ipcMain.handle('setup:char-apply', (_e, a) => { const r = ci.apply(a && a.path); ctx.refreshTray(); return r; });
