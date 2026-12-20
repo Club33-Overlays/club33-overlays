@@ -32,7 +32,9 @@ function render(root, ctx) {
   const parseIngs = (text) => String(text).split(/[,\n]/).map((part) => /^\s*([^:=]+?)\s*[:=]\s*(\d+)\s*$/.exec(part)).filter(Boolean).map((m) => ({ name: m[1].trim(), qty: +m[2] }));
   const nu = { itemId: tracks[0].id, from: 1, to: 2 };
 
+  const cs = globalThis.C33Tools && globalThis.C33Tools.charscreen;
   clear(root).append(
+    cs ? cs.render(ctx) : null,
     h('div', { class: 'split' },
       h('div', { class: 'col' },
         h('div', { class: 'card' }, h('h3', {}, 'Compare'),

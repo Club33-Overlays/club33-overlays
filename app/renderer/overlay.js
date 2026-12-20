@@ -49,6 +49,7 @@ async function refresh() {
   st = await window.c33.getState();
   progress = await window.c33.getProgress(PACK);
   game = Object.assign({ sessionStart: null, screen: null }, (st.game || {})[PACK] || {});
+  $('app-version').textContent = `v${st.version}`;
   $('prof').textContent = `👤 ${st.profile.name}${progress.character && progress.character.level ? ` · Lv ${progress.character.level}` : ''}`;
   applyOverlayState(st.overlays[PACK] || {});
   update = st.update || null; renderUpdate();

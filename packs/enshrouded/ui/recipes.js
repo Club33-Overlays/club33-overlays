@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 // Recipe tracker: mark unlocked, pin recipes with a craft count, and see what you still need.
-const state = { q: '', station: '', unlockedOnly: false };
+const state = { q: '', station: '', unlockedOnly: false, view: 'recipes' };
 
 function needsBlock(ctx, rerender) {
   const { h } = globalThis.C33;
@@ -20,15 +20,25 @@ function needsBlock(ctx, rerender) {
 function render(root, ctx) {
   const { h, badge, clear } = globalThis.C33;
   const rr = () => render(root, ctx);
+  const views = h('div', { class: 'view-switch' }, [['recipes', 'Recipes'], ['blocks', 'Building blocks']].map(([id, label]) =>
+    h('button', { class: state.view === id ? 'active' : '', onclick: () => { state.view = id; rr(); } }, label)));
+  if (state.view === 'blocks' && globalThis.C33Tools && globalThis.C33Tools.blocks) {
+    const box = h('div', {});
+    clear(root).append(views, box);
+    globalThis.C33Tools.blocks.render(box, { ...ctx, setProgress: (p) => ctx.setProgress(p).then((x) => { rr(); return x; }) });
+    return;
+  }
+  const game = ctx.progress.gameRecipes || {};
   const rp = ctx.progress.recipes || {};
   const unlocked = rp.unlocked || {}, pinned = rp.pinned || [];
   const all = ctx.data.recipes || [];
   const stations = [...new Set(all.map((r) => r.station).filter(Boolean))].sort();
-  const list = all.filter((r) => (!state.station || r.station === state.station) && (!state.unlockedOnly || unlocked[r.id])
+  const list = all.filter((r) => (!state.station || r.station === state.station) && (!state.unlockedOnly || unlocked[r.id] || game[r.id])
     && (!state.q || r.name.toLowerCase().includes(state.q.toLowerCase()) || r.ingredients.some((i) => i.name.toLowerCase().includes(state.q.toLowerCase()))));
   const setPins = (next) => ctx.setProgress({ recipes: { pinned: next } }).then(rr);
 
   clear(root).append(
+    views,
     h('div', { class: 'split' },
       h('div', { class: 'col' },
         h('div', { class: 'toolbar' },
@@ -42,6 +52,8 @@ function render(root, ctx) {
               h('label', { class: 'title' }, h('input', { type: 'checkbox', class: 'unlock', title: 'I have this recipe', checked: !!unlocked[r.id],
                 onchange: (e) => ctx.setProgress({ recipes: { unlocked: { [r.id]: e.target.checked } } }).then(rr) }), ' ', r.name),
               badge(r), h('span', { class: 'dim' }, `${r.station}${r.yield > 1 ? ` · makes ${r.yield}` : ''}`),
+              game[r.id] === 'crafted' ? h('span', { class: 'small ok', title: 'Your save says you have crafted this' }, '✓ crafted')
+                : game[r.id] === 'known' ? h('span', { class: 'small unverified', title: 'Your save says you picked one up; that probably means the recipe is unlocked' }, 'picked up') : null,
               pin
                 ? h('span', { class: 'pinned' }, '× ', h('input', { type: 'number', min: '1', class: 'crafts', value: String(pin.crafts),
                   onchange: (e) => setPins(pinned.map((p) => (p.id === r.id ? { id: r.id, crafts: Math.max(1, Math.floor(+e.target.value || 1)) } : p))) }),
