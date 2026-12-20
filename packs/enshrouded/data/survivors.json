@@ -1,0 +1,600 @@
+[
+  {
+    "id": "npc-alden-crowley",
+    "name": "Alden Crowley",
+    "role": "Collector",
+    "region": "Springlands",
+    "where": "End of Springlands Hollow Halls",
+    "why": "Hollow Halls recipes and follow-up quests.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-anton-godwin",
+    "name": "Anton Godwin",
+    "role": "Villager",
+    "region": "Albaneve Summits",
+    "where": "Drifa",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-athalan-skree",
+    "name": "Athalan Skree",
+    "role": "Hunter",
+    "region": "Springlands",
+    "where": "Hunter Ancient Vault",
+    "why": "Textiles, leather and ranged/dagger equipment.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation",
+      "change-11",
+      "change-16"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-aunt-braelyn",
+    "name": "Aunt Braelyn",
+    "role": "Assistant",
+    "region": "Revelwood",
+    "where": "Hidden Temple",
+    "why": "Settlement assistant.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-balthazar",
+    "name": "Balthazar",
+    "role": "Alchemist",
+    "region": "Springlands",
+    "where": "Alchemist Ancient Vault",
+    "why": "Magic, potions and chemical production.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation",
+      "change-11",
+      "change-16"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-cade-hawthorn",
+    "name": "Cade Hawthorn",
+    "role": "Carpenter",
+    "region": "Springlands",
+    "where": "Carpenter Ancient Vault",
+    "why": "Woodworking, construction and traversal upgrades.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-captain-melville-fontane",
+    "name": "Captain Melville Fontane",
+    "role": "Fisher",
+    "region": "Veilwater Basin",
+    "where": "Ol' Captain's Rest",
+    "why": "Fishing and Veilwater quest progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation",
+      "change-26",
+      "p10-seafood-grill"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-chester-loft",
+    "name": "Chester Loft",
+    "role": "Assistant",
+    "region": "Veilwater Basin",
+    "where": "Cromville",
+    "why": "Settlement assistant.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-elio-ricci",
+    "name": "Elio Ricci",
+    "role": "Barber",
+    "region": "Revelwood",
+    "where": "Elder's Night Sanctum",
+    "why": "Appearance and related recipes/quests.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation",
+      "p10-appearance"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-emily-fray",
+    "name": "Emily Fray",
+    "role": "Farmer",
+    "region": "Springlands",
+    "where": "Farmer Ancient Vault",
+    "why": "Food, crops and settlement production.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-fenrig-mills-jr",
+    "name": "Fenrig Mills, Jr.",
+    "role": "Assistant",
+    "region": "Springlands",
+    "where": "Wolf Cave",
+    "why": "Farmer assistant.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-gabrielle-fairburn",
+    "name": "Gabrielle Fairburn",
+    "role": "Villager",
+    "region": "Nomad Highlands",
+    "where": "Surat's Rest",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-galen-yager",
+    "name": "Galen Yager",
+    "role": "Assistant",
+    "region": "Kindlewastes",
+    "where": "Draconian Vulture Nest",
+    "why": "Settlement assistant.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-gunther-galeforth",
+    "name": "Gunther Galeforth",
+    "role": "Villager",
+    "region": "Albaneve Summits",
+    "where": "Windward",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-hannah-reed",
+    "name": "Hannah Reed",
+    "role": "Villager",
+    "region": "Springlands",
+    "where": "Fort Kelvin",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-hugo-vanderhall",
+    "name": "Hugo Vanderhall",
+    "role": "Villager",
+    "region": "Kindlewastes",
+    "where": "Sun Temple",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-kaori-conway",
+    "name": "Kaori Conway",
+    "role": "Villager",
+    "region": "Kindlewastes",
+    "where": "East Lapis",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-lady-leclair",
+    "name": "Lady Leclair",
+    "role": "Assistant",
+    "region": "Revelwood",
+    "where": "Glenwood's End",
+    "why": "Settlement assistant.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-loraine-crim",
+    "name": "Loraine Crim",
+    "role": "Ancient Researcher",
+    "region": "Cinder's Cradle",
+    "where": "Cinder's Ascent",
+    "why": "Ancient recipes, the beacon chain and late-game stations.",
+    "sources": [
+      "researcher"
+    ],
+    "status": "data10",
+    "spoiler": true,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "researcher"
+    ],
+    "verified": false
+  },
+  {
+    "id": "npc-marianne-reed",
+    "name": "Marianne Reed",
+    "role": "Villager",
+    "region": "Springlands",
+    "where": "Vukah Ceremony Hill",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-mei-yin-chen",
+    "name": "Mei-Yin Chen",
+    "role": "Lunar New Year Trader",
+    "region": "Springlands",
+    "where": "Ringing In The New Year quest",
+    "why": "Vanity and seasonal-style crafting services.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation",
+      "p10-cosmetic-coins"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-oscar-godwin",
+    "name": "Oscar Godwin",
+    "role": "Villager",
+    "region": "Albaneve Summits",
+    "where": "Rothstep",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-oswald-anders",
+    "name": "Oswald Anders",
+    "role": "Blacksmith",
+    "region": "Springlands",
+    "where": "Blacksmith Ancient Vault",
+    "why": "Metalworking, equipment and core progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation",
+      "change-11",
+      "change-16"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-ramone-jones",
+    "name": "Ramone Jones",
+    "role": "Villager",
+    "region": "Revelwood",
+    "where": "Shanty Shacks",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-robert-gibson",
+    "name": "Robert Gibson",
+    "role": "Villager",
+    "region": "Nomad Highlands",
+    "where": "Lupa's Lair",
+    "why": "Residential progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-rochelle-anders",
+    "name": "Rochelle Anders",
+    "role": "Assistant",
+    "region": "Nomad Highlands",
+    "where": "Fanning Ranch",
+    "why": "Settlement assistant.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-the-nameless-one",
+    "name": "The Nameless One",
+    "role": "Assistant",
+    "region": "Veilwater Basin",
+    "where": "Drak'Dal Temple",
+    "why": "Settlement assistant.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  },
+  {
+    "id": "npc-valory",
+    "name": "Valory",
+    "role": "Bard",
+    "region": "Blackmire",
+    "where": "Sunken Ancient City",
+    "why": "Music, instruments and related progression.",
+    "sources": [
+      "survivors"
+    ],
+    "status": "baseline",
+    "spoiler": false,
+    "patchRefs": [
+      "p10-survivor-roam",
+      "p10-survivor-navigation"
+    ],
+    "source": [
+      "survivors"
+    ],
+    "verified": true
+  }
+]

@@ -1,0 +1,418 @@
+[
+  {
+    "level": 2,
+    "altars": 4,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 1
+      },
+      {
+        "name": "Resin",
+        "qty": 5
+      },
+      {
+        "name": "Penny Bun",
+        "qty": 5
+      },
+      {
+        "name": "Bones",
+        "qty": 5
+      },
+      {
+        "name": "Shroud Liquid",
+        "qty": 5
+      },
+      {
+        "name": "Animal Fur",
+        "qty": 5
+      }
+    ],
+    "note": "1.0 community-reported quantities; matches old tier data",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 3,
+    "altars": 6,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 5
+      },
+      {
+        "name": "Wax",
+        "qty": 10
+      },
+      {
+        "name": "Salt",
+        "qty": 10
+      },
+      {
+        "name": "Shroud Wood",
+        "qty": 10
+      },
+      {
+        "name": "Flintstone",
+        "qty": 10
+      },
+      {
+        "name": "Mycelium",
+        "qty": 25
+      },
+      {
+        "name": "Scavenger Matron Helmet",
+        "qty": 1
+      }
+    ],
+    "note": "1.0 community-reported quantities; matches old tier data",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 4,
+    "altars": 8,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 10
+      },
+      {
+        "name": "Goo",
+        "qty": 15
+      },
+      {
+        "name": "Corrupted Boar Tusk",
+        "qty": 15
+      },
+      {
+        "name": "Indigo Plant",
+        "qty": 15
+      },
+      {
+        "name": "Amber",
+        "qty": 15
+      },
+      {
+        "name": "Copper Ore",
+        "qty": 15
+      },
+      {
+        "name": "Fell Wispwyvern Head",
+        "qty": 1
+      }
+    ],
+    "note": "1.0 community-reported quantities; matches old tier data",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 5,
+    "altars": 10,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 20
+      },
+      {
+        "name": "Mint Mushroom Meat",
+        "qty": 20
+      },
+      {
+        "name": "Fossilized Bone",
+        "qty": 20
+      },
+      {
+        "name": "Ammonia Gland",
+        "qty": 20
+      },
+      {
+        "name": "Tin Ore",
+        "qty": 20
+      },
+      {
+        "name": "Rooibos",
+        "qty": 20
+      },
+      {
+        "name": "Fell Monstrosity Head",
+        "qty": 1
+      }
+    ],
+    "note": "1.0 community-reported quantities; matches old tier data",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 6,
+    "altars": 11,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 30
+      },
+      {
+        "name": "Enshrouded Vulture Talon",
+        "qty": 30
+      },
+      {
+        "name": "Saffron",
+        "qty": 30
+      },
+      {
+        "name": "Iron Ore",
+        "qty": 30
+      },
+      {
+        "name": "Lapislazuli",
+        "qty": 30
+      },
+      {
+        "name": "Brittle Shroud Flakes",
+        "qty": 30
+      },
+      {
+        "name": "Fell Sicklescythe Head",
+        "qty": 1
+      }
+    ],
+    "note": "1.0 community-reported rebalance; check the live offering screen",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 7,
+    "altars": 12,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 30
+      },
+      {
+        "name": "Wool",
+        "qty": 30
+      },
+      {
+        "name": "Gentian",
+        "qty": 30
+      },
+      {
+        "name": "Ice",
+        "qty": 30
+      },
+      {
+        "name": "Granite",
+        "qty": 30
+      },
+      {
+        "name": "Flammable Goo",
+        "qty": 30
+      },
+      {
+        "name": "Fell Cyclops Head",
+        "qty": 1
+      }
+    ],
+    "note": "1.0 community-reported rebalance; check the live offering screen",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 8,
+    "altars": 13,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 40
+      },
+      {
+        "name": "Obsidian",
+        "qty": 40
+      },
+      {
+        "name": "Silver Bars",
+        "qty": 40
+      },
+      {
+        "name": "Mauveine",
+        "qty": 40
+      },
+      {
+        "name": "Wolfsbane",
+        "qty": 40
+      },
+      {
+        "name": "Amethyst",
+        "qty": 40
+      },
+      {
+        "name": "Fell Dragon Youngling Head",
+        "qty": 1
+      }
+    ],
+    "note": "1.0 community-reported rebalance; check the live offering screen",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 9,
+    "altars": 14,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 50
+      },
+      {
+        "name": "Gold Ore",
+        "qty": 50
+      },
+      {
+        "name": "Green Vitriol Dust",
+        "qty": 30
+      },
+      {
+        "name": "Passionflower",
+        "qty": 30
+      },
+      {
+        "name": "Aquamarine",
+        "qty": 50
+      },
+      {
+        "name": "Pearl",
+        "qty": 30
+      },
+      {
+        "name": "Hydrak'Dal Head",
+        "qty": 1
+      }
+    ],
+    "note": "1.0 community-reported rebalance; check the live offering screen",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 10,
+    "altars": 15,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 60
+      },
+      {
+        "name": "Broken Guard Of The North Crown",
+        "qty": 1
+      },
+      {
+        "name": "Gleam Root Dust",
+        "qty": 15
+      },
+      {
+        "name": "Piscine Ivory Dust",
+        "qty": 10
+      },
+      {
+        "name": "Drak Blood",
+        "qty": 30
+      },
+      {
+        "name": "Shroud Sludge",
+        "qty": 10
+      },
+      {
+        "name": "Daylily",
+        "qty": 30
+      }
+    ],
+    "note": "Community-reported by two post-launch guides; not Keen-published. Check the live altar.",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  },
+  {
+    "level": 11,
+    "altars": 16,
+    "ingredients": [
+      {
+        "name": "Spark",
+        "qty": 20
+      },
+      {
+        "name": "Celestium Bars",
+        "qty": 10
+      },
+      {
+        "name": "Moonstone",
+        "qty": 15
+      },
+      {
+        "name": "Diamond Dust",
+        "qty": 20
+      },
+      {
+        "name": "Ember Carapace",
+        "qty": 15
+      },
+      {
+        "name": "Vorgoth's Bound Essence",
+        "qty": 1
+      },
+      {
+        "name": "Vorgoth's Eye",
+        "qty": 1
+      }
+    ],
+    "note": "Community-reported by two post-launch guides; not Keen-published. Check the live altar.",
+    "source": [
+      "launch",
+      "flame-1-0-guide",
+      "flame-1-0-alt",
+      "pindrop-base"
+    ],
+    "verified": false
+  }
+]

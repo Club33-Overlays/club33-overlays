@@ -1,0 +1,169 @@
+[
+  {
+    "id": "boss-cyclops",
+    "name": "Fell Cyclops",
+    "region": "Albaneve Summits",
+    "why": "Coldest Elixir Well and Flame 7 gate.",
+    "plan": [
+      "Prepare warm food and clothing before the expedition.",
+      "Follow the main snowy Well marker and kill the named Fell Cyclops.",
+      "Keep the correct head; finish the Flame upgrade after returning."
+    ],
+    "warning": "Hollow Cyclops and other similarly named encounters are not interchangeable offerings.",
+    "sources": [
+      "q-ignite-the-coldest-elixir-well",
+      "wiki-flame"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-15",
+      "p10-resistances"
+    ],
+    "source": [
+      "q-ignite-the-coldest-elixir-well",
+      "wiki-flame"
+    ],
+    "verified": false
+  },
+  {
+    "id": "boss-dragon",
+    "name": "Fell Dragon Youngling",
+    "region": "Albaneve Summits",
+    "why": "Howling Peak and Flame 8 gate.",
+    "plan": [
+      "Prepare food, healing, repaired gear and a usable stun plan. The 1.0 encounter is not the old high-health arrow-only recommendation.",
+      "Use the revised arena: more walkable ground and grapple anchors provide recovery routes, and the Shroud lies below the walking area.",
+      "Build the stun opportunity with returned projectiles, stun arrows or shock damage; the latter two work better than previously.",
+      "Attack in the new grounded exhausted phase. Melee has a deliberate opening, and the back weak point now works for all weapons.",
+      "After an air push, use the increased upward displacement to deploy the glider and return. Distant positions are not a guaranteed projectile-safe cheese spot.",
+      "Arena vultures can supply resources for stun arrows and lightning spells. Recover supplies only during a safe opening.",
+      "If the party wipes, a timely return may interrupt gradual regeneration. Do not count on either a permanently saved health bar or a fixed respawn timer."
+    ],
+    "warning": "Health is substantially reduced, but the notes give no final HP or exact phase timings. This is a patch-aligned tactical plan, not a frame-tested script. Check your world difficulty and protect the return route.",
+    "sources": [
+      "launch",
+      "q-slaying-the-corrupted-beast",
+      "wiki-flame"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-14",
+      "change-15",
+      "p10-vulture-resupply"
+    ],
+    "source": [
+      "launch",
+      "q-slaying-the-corrupted-beast",
+      "wiki-flame"
+    ],
+    "verified": false
+  },
+  {
+    "id": "boss-thunderbrute",
+    "name": "Fell Thunderbrute",
+    "region": "Springlands",
+    "why": "First major Elixir Well encounter.",
+    "plan": [
+      "Enter with food, healing, a repaired weapon and room to retreat.",
+      "Learn the opening safely rather than committing the entire resource bar.",
+      "After winning, cut the Shroud Root and return before the timer expires."
+    ],
+    "warning": "Do not assume its head is the current Flame 3 offering; the recovered table lists a Scavenger Matron Helmet.",
+    "sources": [
+      "q-clear-the-elixir-well",
+      "wiki-flame"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-15",
+      "p10-resistances"
+    ],
+    "source": [
+      "q-clear-the-elixir-well",
+      "wiki-flame"
+    ],
+    "verified": false
+  },
+  {
+    "id": "boss-wispwyvern",
+    "name": "Fell Wispwyvern",
+    "region": "Revelwood",
+    "why": "Capital progression and the Flame 4 head.",
+    "plan": [
+      "Prepare for the route through Pikemead as well as the fight itself.",
+      "Carry a reliable ranged option and a full healing/food setup.",
+      "Observe attack openings and preserve the return route; keep the dropped head for the altar."
+    ],
+    "warning": "Exact 1.0 animation timings are not cached here. This is preparation and progression guidance, not a frame-accurate boss script.",
+    "sources": [
+      "q-reach-the-capital-pikemeads-reach",
+      "wiki-flame"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-15",
+      "p10-resistances"
+    ],
+    "source": [
+      "q-reach-the-capital-pikemeads-reach",
+      "wiki-flame"
+    ],
+    "verified": false
+  },
+  {
+    "id": "boss-finale",
+    "name": "Final story encounter",
+    "region": "Cinder's Cradle",
+    "why": "Cinders of the End.",
+    "plan": [
+      "Power the platform by completing the six beacons.",
+      "Follow the floating-island route to the Ancient Capital and citadel.",
+      "The recovered quest names Lord Vorgoth as the final opponent.",
+      "Complete the Mother Flame objective after the fight, not only the loot step.",
+      "Fire is his only weakness: 120% damage taken. Cutting, piercing, blunt, poison, ice and shock deal normal damage.",
+      "Shroud damage does nothing (0%), so Shroud staves and Shroud-based necromancy builds should switch elements.",
+      "Phase 1 (humanoid) has about 15x normal health and can be backstabbed. Phase 2 (Monstrosity) has about 25x and cannot.",
+      "Damage dealt to the surrounding cysts, eyes, flowers and tentacles passes through to him, and they share his fire weakness.",
+      "Each extra co-op player adds 70% to his health and 5% to his damage."
+    ],
+    "warning": "Damage multipliers and health scaling come from a game-file database (PinDrop, 18 Oct, refreshed 24 Oct). An attack-by-attack solution is not provided.",
+    "sources": [
+      "q-cinders-of-the-end",
+      "pd-vorgoth"
+    ],
+    "spoiler": true,
+    "patchRefs": [
+      "change-15",
+      "p10-resistances"
+    ],
+    "source": [
+      "q-cinders-of-the-end",
+      "pd-vorgoth"
+    ],
+    "verified": false
+  },
+  {
+    "id": "boss-hydrak",
+    "name": "Hydrak Dal",
+    "region": "Veilwater Basin",
+    "why": "Named head required for Flame 9.",
+    "plan": [
+      "Finish the regional preparation and follow the relevant live objectives.",
+      "Take the survival tools appropriate to the region and keep space for the offering.",
+      "After the encounter, compare the exact head name with the Flame ledger."
+    ],
+    "warning": "No unverified arena coordinates, phases or attack timings are supplied.",
+    "sources": [
+      "wiki-flame"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-15",
+      "p10-resistances"
+    ],
+    "source": [
+      "wiki-flame"
+    ],
+    "verified": false
+  }
+]

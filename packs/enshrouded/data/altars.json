@@ -1,0 +1,70 @@
+[
+  {
+    "level": 1,
+    "size": 40,
+    "flame": 1,
+    "label": "Craft + claim",
+    "ingredients": [
+      {
+        "name": "Stone (any stone type)",
+        "qty": 5
+      },
+      {
+        "name": "Shroud Core",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "altar-1-0"
+    ],
+    "verified": false
+  },
+  {
+    "level": 2,
+    "size": 80,
+    "flame": 1,
+    "label": "Altar 1 → 2",
+    "ingredients": [
+      {
+        "name": "Shroud Core",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "altar-1-0"
+    ],
+    "verified": false
+  },
+  {
+    "level": 3,
+    "size": 120,
+    "flame": 2,
+    "label": "Altar 2 → 3",
+    "ingredients": [
+      {
+        "name": "Shroud Core",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "altar-1-0"
+    ],
+    "verified": false
+  },
+  {
+    "level": 4,
+    "size": 160,
+    "flame": 3,
+    "label": "Altar 3 → 4",
+    "ingredients": [
+      {
+        "name": "Shroud Nexus",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "altar-1-0"
+    ],
+    "verified": false
+  }
+]

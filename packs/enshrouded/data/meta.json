@@ -1,0 +1,842 @@
+{
+  "title": "The Embervale Codex",
+  "edition": "1.0 shine edition",
+  "version": "1.0.0-guide.7",
+  "date": "2026-10-24",
+  "gameRelease": "2026-10-15",
+  "gameVersion": "1.0.0.3",
+  "patchPublished": "2026-10-14",
+  "releaseConfirmed": "2026-10-15",
+  "baselineDate": "2026-10-14",
+  "reviewScope": "Official launch changelog, including its extended change list; release announcement; launch FAQ; final-note reconciliation against combat and Sparkworks previews. Added 63 crop profiles, 9 farm livestock + 6 named pets, traceable partial unlock records. Sources disagree on yield timers; interactive planner offers both models. Hotfixes 1.0.0.1-1.0.0.3 and post-launch Flame tables reviewed 24 October 2026.",
+  "hotfixNote": "Dated offline snapshot. Reviewed against the 1.0.0.0 changelog (14 Oct) and hotfixes 1.0.0.1 (15 Oct), 1.0.0.2 (16 Oct) and 1.0.0.3 (21 Oct), checked 24 October 2026. It is not a live hotfix monitor.",
+  "extractedAt": "2026-12-20T17:34:02.801Z",
+  "sources": {
+    "launch": {
+      "id": "launch",
+      "title": "Keen Games - complete 1.0 changelog",
+      "url": "https://enshrouded.com/en-US/news/release-trailer-changelog-everything-you-need-to-wait-for-tomorrow",
+      "kind": "Official 1.0",
+      "note": "Official full version 1.0.0.0 changelog, published 14 October; reviewed 15 October 2026, including the extended change list after the main sections. Primary authority for this patch review. It does not publish every new recipe amount, skill cost or summon cap."
+    },
+    "faq": {
+      "id": "faq",
+      "title": "Keen Games - launch FAQ",
+      "url": "https://enshrouded.com/en-US/news/enshrouded-launch-faq-early-access-reward-world",
+      "kind": "Official 1.0",
+      "note": "Published 13 October 2026. Save compatibility, ownership and cross-play."
+    },
+    "combat": {
+      "id": "combat",
+      "title": "Keen Games - combat preview",
+      "url": "https://enshrouded.com/en-US/news/10-combat-changes-and-additions",
+      "kind": "Official preview",
+      "note": "Official 23 September preview, re-read 15 October. Spell and skill names are reconciled with the final patch. Preview-only numerical tuning stays explicitly labeled, especially Blast and Cast."
+    },
+    "sparkworks": {
+      "id": "sparkworks",
+      "title": "Keen Games - Sparkworks",
+      "url": "https://enshrouded.com/en-US/news/turn-your-build-into-an-adventure-with-sparkworks",
+      "kind": "Official 1.0",
+      "note": "Published 8 October 2026."
+    },
+    "battlemage": {
+      "id": "battlemage",
+      "title": "Hack The Minotaur - 1.0 Battlemage",
+      "url": "https://hacktheminotaur.com/enshrouded/ultimate-enshrouded-battlemage-build/",
+      "kind": "Creator 1.0",
+      "note": "Updated 14 October 2026. Creator-reported build, not our own benchmark. Some numerical gear bonuses conflict within the article; those are deliberately not reproduced."
+    },
+    "quest-index": {
+      "id": "quest-index",
+      "title": "Enshrouded.tools - Quest catalogue",
+      "url": "https://www.enshrouded.tools/quests",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "craft-index": {
+      "id": "craft-index",
+      "title": "Enshrouded.tools - Crafting stations and recipes",
+      "url": "https://www.enshrouded.tools/crafting",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "regions": {
+      "id": "regions",
+      "title": "Enshrouded.tools - Regional progression",
+      "url": "https://www.enshrouded.tools/regions",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "survivors": {
+      "id": "survivors",
+      "title": "Enshrouded.tools - Survivors and rescue sites",
+      "url": "https://www.enshrouded.tools/survivors",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "flame": {
+      "id": "flame",
+      "title": "Enshrouded.tools - Flame Altar requirements",
+      "url": "https://www.enshrouded.tools/tools/flame-altar",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "comfort": {
+      "id": "comfort",
+      "title": "Enshrouded.tools - Comfort and Rested",
+      "url": "https://www.enshrouded.tools/comfort",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "farming": {
+      "id": "farming",
+      "title": "Enshrouded.tools - Farming and seedlings",
+      "url": "https://www.enshrouded.tools/farming",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "fishing": {
+      "id": "fishing",
+      "title": "Enshrouded.tools - Fishing",
+      "url": "https://www.enshrouded.tools/fishing",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "locations": {
+      "id": "locations",
+      "title": "Enshrouded.tools - Location directory",
+      "url": "https://www.enshrouded.tools/locations",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "mechanics": {
+      "id": "mechanics",
+      "title": "Enshrouded.tools - Game mechanics",
+      "url": "https://www.enshrouded.tools/mechanics",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "gear": {
+      "id": "gear",
+      "title": "Enshrouded.tools - Items and equipment",
+      "url": "https://www.enshrouded.tools/items",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-find-the-sleeping-survivor": {
+      "id": "q-find-the-sleeping-survivor",
+      "title": "Find the Sleeping Survivor",
+      "url": "https://www.enshrouded.tools/quests/find-the-sleeping-survivor",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-clear-the-elixir-well": {
+      "id": "q-clear-the-elixir-well",
+      "title": "Clear The Elixir Well",
+      "url": "https://www.enshrouded.tools/quests/clear-the-elixir-well",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-hunter-becomes-the-hunted": {
+      "id": "q-hunter-becomes-the-hunted",
+      "title": "Hunter Becomes The Hunted",
+      "url": "https://www.enshrouded.tools/quests/hunter-becomes-the-hunted",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-powerful-alchemy": {
+      "id": "q-powerful-alchemy",
+      "title": "Powerful Alchemy",
+      "url": "https://www.enshrouded.tools/quests/powerful-alchemy",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-carpentry-assistance": {
+      "id": "q-carpentry-assistance",
+      "title": "Carpentry Assistance",
+      "url": "https://www.enshrouded.tools/quests/carpentry-assistance",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-growing-stronger-together": {
+      "id": "q-growing-stronger-together",
+      "title": "Growing Stronger Together",
+      "url": "https://www.enshrouded.tools/quests/growing-stronger-together",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-the-alchemists-mortar": {
+      "id": "q-the-alchemists-mortar",
+      "title": "The Alchemist's Mortar",
+      "url": "https://www.enshrouded.tools/quests/the-alchemists-mortar",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-crucible-needed-for-a-smelter": {
+      "id": "q-crucible-needed-for-a-smelter",
+      "title": "Crucible Needed For A Smelter",
+      "url": "https://www.enshrouded.tools/quests/crucible-needed-for-a-smelter",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-the-hunters-hand-spindle": {
+      "id": "q-the-hunters-hand-spindle",
+      "title": "The Hunter's Hand Spindle",
+      "url": "https://www.enshrouded.tools/quests/the-hunters-hand-spindle",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-table-saw-for-the-carpenter": {
+      "id": "q-table-saw-for-the-carpenter",
+      "title": "Table Saw For The Carpenter",
+      "url": "https://www.enshrouded.tools/quests/table-saw-for-the-carpenter",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-cooking-equipment-for-the-farmer": {
+      "id": "q-cooking-equipment-for-the-farmer",
+      "title": "Cooking Equipment For The Farmer",
+      "url": "https://www.enshrouded.tools/quests/cooking-equipment-for-the-farmer",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-reach-the-capital-pikemeads-reach": {
+      "id": "q-reach-the-capital-pikemeads-reach",
+      "title": "Reach The Capital, Pikemead's Reach",
+      "url": "https://www.enshrouded.tools/quests/reach-the-capital-pikemeads-reach",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-follow-the-melody": {
+      "id": "q-follow-the-melody",
+      "title": "Follow The Melody",
+      "url": "https://www.enshrouded.tools/quests/follow-the-melody",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-emerald-shores-and-sanguine-seas": {
+      "id": "q-emerald-shores-and-sanguine-seas",
+      "title": "Emerald Shores And Sanguine Seas",
+      "url": "https://www.enshrouded.tools/quests/emerald-shores-and-sanguine-seas",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-a-glimpse-of-eternity": {
+      "id": "q-a-glimpse-of-eternity",
+      "title": "A Glimpse Of Eternity",
+      "url": "https://www.enshrouded.tools/quests/a-glimpse-of-eternity",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-charcoal-kiln": {
+      "id": "station-charcoal-kiln",
+      "title": "Enshrouded.tools - Charcoal Kiln recipes",
+      "url": "https://www.enshrouded.tools/crafting/charcoal-kiln",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-smelter": {
+      "id": "station-smelter",
+      "title": "Enshrouded.tools - Smelter recipes",
+      "url": "https://www.enshrouded.tools/crafting/smelter",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-drying-rack": {
+      "id": "station-drying-rack",
+      "title": "Enshrouded.tools - Drying Rack recipes",
+      "url": "https://www.enshrouded.tools/crafting/drying-rack",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-spinning-machine": {
+      "id": "station-spinning-machine",
+      "title": "Enshrouded.tools - Spinning Machine recipes",
+      "url": "https://www.enshrouded.tools/crafting/spinning-machine",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-ectoplasm-press": {
+      "id": "station-ectoplasm-press",
+      "title": "Enshrouded.tools - Ectoplasm Press recipes",
+      "url": "https://www.enshrouded.tools/crafting/ectoplasm-press",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-mill": {
+      "id": "station-mill",
+      "title": "Enshrouded.tools - Mill recipes",
+      "url": "https://www.enshrouded.tools/crafting/mill",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-alchemy-station": {
+      "id": "station-alchemy-station",
+      "title": "Enshrouded.tools - Alchemy Station recipes",
+      "url": "https://www.enshrouded.tools/crafting/alchemy-station",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-seedbed": {
+      "id": "station-seedbed",
+      "title": "Enshrouded.tools - Seedbed recipes",
+      "url": "https://www.enshrouded.tools/crafting/seedbed",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "wiki-quests": {
+      "id": "wiki-quests",
+      "title": "Enshrouded.wiki - 1.0 quest index",
+      "url": "https://www.enshrouded.wiki/quests/",
+      "kind": "1.0 data snapshot",
+      "note": "Unofficial recovered-game-data site, build 1226065. Quest objectives are evidence, not proof that every hidden prerequisite is decoded."
+    },
+    "wiki-flame": {
+      "id": "wiki-flame",
+      "title": "Enshrouded.wiki - Flame progression",
+      "url": "https://www.enshrouded.wiki/flame-altar/",
+      "kind": "1.0 data snapshot",
+      "note": "Contains conflicting late-tier quantity notes and altar counts. Exact Flame 10/11 quantities are quarantined; Keen's official altar counts take precedence."
+    },
+    "researcher": {
+      "id": "researcher",
+      "title": "Enshrouded.wiki - Ancient Researcher",
+      "url": "https://www.enshrouded.wiki/npcs/ancient-researcher/",
+      "kind": "1.0 data snapshot",
+      "note": "Names Loraine Crim, Cinder's Ascent, and Ancient crafting services."
+    },
+    "summoner": {
+      "id": "summoner",
+      "title": "Hack The Minotaur - Summoner launch plan",
+      "url": "https://hacktheminotaur.com/enshrouded/ultimate-enshrouded-summoner-build/",
+      "kind": "Creator preview",
+      "note": "Updated 7 October 2026. Explicitly says exact summon caps, costs and complete level-by-level allocation are not yet confirmed. Treat as a plan, not a tested final build."
+    },
+    "q-slaying-the-corrupted-beast": {
+      "id": "q-slaying-the-corrupted-beast",
+      "title": "Slaying The Corrupted Beast",
+      "url": "https://www.enshrouded.tools/quests/slaying-the-corrupted-beast",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-ignite-the-snowy-mountaintops": {
+      "id": "q-ignite-the-snowy-mountaintops",
+      "title": "Ignite The Snowy Mountaintops",
+      "url": "https://www.enshrouded.tools/quests/ignite-the-snowy-mountaintops",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-a-story-of-fire": {
+      "id": "q-a-story-of-fire",
+      "title": "A Story Of Fire",
+      "url": "https://www.enshrouded.tools/quests/a-story-of-fire",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-a-story-of-rot": {
+      "id": "q-a-story-of-rot",
+      "title": "A Story Of Rot",
+      "url": "https://www.enshrouded.tools/quests/a-story-of-rot",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-a-lighthouse-in-sunless-seas": {
+      "id": "q-a-lighthouse-in-sunless-seas",
+      "title": "A Lighthouse In Sunless Seas",
+      "url": "https://www.enshrouded.tools/quests/a-lighthouse-in-sunless-seas",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-bring-back-the-pure-souls": {
+      "id": "q-bring-back-the-pure-souls",
+      "title": "Bring Back The Pure Souls",
+      "url": "https://www.enshrouded.tools/quests/bring-back-the-pure-souls",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-ignite-the-coldest-elixir-well": {
+      "id": "q-ignite-the-coldest-elixir-well",
+      "title": "Enshrouded.wiki - Ignite The Coldest Elixir Well",
+      "url": "https://www.enshrouded.wiki/quests/ignite-the-coldest-elixir-well/",
+      "kind": "1.0 data snapshot",
+      "note": "Journal objectives from recovered game data. Not a personally playtested puzzle solution."
+    },
+    "q-crown-of-sorrow": {
+      "id": "q-crown-of-sorrow",
+      "title": "Enshrouded.wiki - Crown Of Sorrow",
+      "url": "https://www.enshrouded.wiki/quests/crown-of-sorrow/",
+      "kind": "1.0 data snapshot",
+      "note": "Journal objectives from recovered game data. Not a personally playtested puzzle solution."
+    },
+    "q-land-of-the-sky-islands": {
+      "id": "q-land-of-the-sky-islands",
+      "title": "Enshrouded.wiki - Land Of The Sky Islands",
+      "url": "https://www.enshrouded.wiki/quests/land-of-the-sky-islands/",
+      "kind": "1.0 data snapshot",
+      "note": "Journal objectives from recovered game data. Not a personally playtested puzzle solution."
+    },
+    "q-activating-the-gate-to-the-stars": {
+      "id": "q-activating-the-gate-to-the-stars",
+      "title": "Enshrouded.wiki - Activating The Gate To The Stars",
+      "url": "https://www.enshrouded.wiki/quests/activating-the-gate-to-the-stars/",
+      "kind": "1.0 data snapshot",
+      "note": "Journal objectives from recovered game data. Not a personally playtested puzzle solution."
+    },
+    "q-cinders-of-the-end": {
+      "id": "q-cinders-of-the-end",
+      "title": "Enshrouded.wiki - Cinders Of The End",
+      "url": "https://www.enshrouded.wiki/quests/cinders-of-the-end/",
+      "kind": "1.0 data snapshot",
+      "note": "Journal objectives from recovered game data. Not a personally playtested puzzle solution."
+    },
+    "q-crafting-an-infusion-altar": {
+      "id": "q-crafting-an-infusion-altar",
+      "title": "Enshrouded.wiki - Crafting An Infusion Altar",
+      "url": "https://www.enshrouded.wiki/quests/crafting-an-infusion-altar/",
+      "kind": "1.0 data snapshot",
+      "note": "Journal objectives from recovered game data. Not a personally playtested puzzle solution."
+    },
+    "q-a-gem-forge-of-our-own": {
+      "id": "q-a-gem-forge-of-our-own",
+      "title": "Enshrouded.wiki - A Gem Forge Of Our Own",
+      "url": "https://www.enshrouded.wiki/quests/a-gem-forge-of-our-own/",
+      "kind": "1.0 data snapshot",
+      "note": "Journal objectives from recovered game data. Not a personally playtested puzzle solution."
+    },
+    "station-blast-furnace": {
+      "id": "station-blast-furnace",
+      "title": "Enshrouded.tools - Blast Furnace recipes",
+      "url": "https://www.enshrouded.tools/crafting/blast-furnace",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-grinding-stones": {
+      "id": "station-grinding-stones",
+      "title": "Enshrouded.tools - Grinding Stones recipes",
+      "url": "https://www.enshrouded.tools/crafting/grinding-stones",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-tanning-station": {
+      "id": "station-tanning-station",
+      "title": "Enshrouded.tools - Tanning Station recipes",
+      "url": "https://www.enshrouded.tools/crafting/tanning-station",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-loom": {
+      "id": "station-loom",
+      "title": "Enshrouded.tools - Loom recipes",
+      "url": "https://www.enshrouded.tools/crafting/loom",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-spinning-wheel": {
+      "id": "station-spinning-wheel",
+      "title": "Enshrouded.tools - Spinning Wheel recipes",
+      "url": "https://www.enshrouded.tools/crafting/spinning-wheel",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-hand-spindle": {
+      "id": "station-hand-spindle",
+      "title": "Enshrouded.tools - Hand Spindle recipes",
+      "url": "https://www.enshrouded.tools/crafting/hand-spindle",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-table-saw": {
+      "id": "station-table-saw",
+      "title": "Enshrouded.tools - Table Saw recipes",
+      "url": "https://www.enshrouded.tools/crafting/table-saw",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-oven": {
+      "id": "station-oven",
+      "title": "Enshrouded.tools - Oven recipes",
+      "url": "https://www.enshrouded.tools/crafting/oven",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-beehive": {
+      "id": "station-beehive",
+      "title": "Enshrouded.tools - Beehive recipes",
+      "url": "https://www.enshrouded.tools/crafting/beehive",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-laboratory": {
+      "id": "station-laboratory",
+      "title": "Enshrouded.tools - Laboratory recipes",
+      "url": "https://www.enshrouded.tools/crafting/laboratory",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "wiki-workshops": {
+      "id": "wiki-workshops",
+      "title": "Enshrouded.wiki - 1.0 workshop construction",
+      "url": "https://www.enshrouded.wiki/workshops/",
+      "kind": "1.0 data snapshot",
+      "note": "Construction recipes, not proof of initial unlock. Quest-recovered tools can have later replacement recipes."
+    },
+    "station-blacksmith": {
+      "id": "station-blacksmith",
+      "title": "Enshrouded.tools - Blacksmith recipes",
+      "url": "https://www.enshrouded.tools/crafting/blacksmith",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-alchemist": {
+      "id": "station-alchemist",
+      "title": "Enshrouded.tools - Alchemist recipes",
+      "url": "https://www.enshrouded.tools/crafting/alchemist",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-carpenter": {
+      "id": "station-carpenter",
+      "title": "Enshrouded.tools - Carpenter recipes",
+      "url": "https://www.enshrouded.tools/crafting/carpenter",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-hunter": {
+      "id": "station-hunter",
+      "title": "Enshrouded.tools - Hunter recipes",
+      "url": "https://www.enshrouded.tools/crafting/hunter",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-farmer": {
+      "id": "station-farmer",
+      "title": "Enshrouded.tools - Farmer recipes",
+      "url": "https://www.enshrouded.tools/crafting/farmer",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-a-black-cauldron-for-the-alchemist": {
+      "id": "q-a-black-cauldron-for-the-alchemist",
+      "title": "A Black Cauldron For The Alchemist",
+      "url": "https://www.enshrouded.tools/quests/a-black-cauldron-for-the-alchemist",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-scientific-instruments-for-a-laboratory": {
+      "id": "q-scientific-instruments-for-a-laboratory",
+      "title": "Scientific Instruments For A Laboratory",
+      "url": "https://www.enshrouded.tools/quests/scientific-instruments-for-a-laboratory",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-in-need-of-a-tanning-station": {
+      "id": "q-in-need-of-a-tanning-station",
+      "title": "In Need Of A Tanning Station",
+      "url": "https://www.enshrouded.tools/quests/in-need-of-a-tanning-station",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-loom-for-the-hunter": {
+      "id": "q-loom-for-the-hunter",
+      "title": "Loom For The Hunter",
+      "url": "https://www.enshrouded.tools/quests/loom-for-the-hunter",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-finding-masonry-tools": {
+      "id": "q-finding-masonry-tools",
+      "title": "Finding Masonry Tools",
+      "url": "https://www.enshrouded.tools/quests/finding-masonry-tools",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "q-explore-the-hollow-halls": {
+      "id": "q-explore-the-hollow-halls",
+      "title": "Explore The Hollow Halls",
+      "url": "https://www.enshrouded.tools/quests/explore-the-hollow-halls",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "wiki-home": {
+      "id": "wiki-home",
+      "title": "Enshrouded.wiki - coverage and build number",
+      "url": "https://www.enshrouded.wiki/",
+      "kind": "1.0 data snapshot",
+      "note": "Reports 3,225 items, 2,536 recipes and 159 quests for build 1226065. These are EXTERNAL catalogue counts, not the number of records embedded in this guide."
+    },
+    "wiki-map": {
+      "id": "wiki-map",
+      "title": "Enshrouded.wiki - Interactive world map",
+      "url": "https://www.enshrouded.wiki/map/",
+      "kind": "1.0 data snapshot",
+      "note": "External reference. Requires internet; not mirrored wholesale in this HTML."
+    },
+    "wiki-spells": {
+      "id": "wiki-spells",
+      "title": "Enshrouded.wiki - Spell catalogue",
+      "url": "https://www.enshrouded.wiki/spells/",
+      "kind": "1.0 data snapshot",
+      "note": "External reference. Requires internet; not mirrored wholesale in this HTML."
+    },
+    "wiki-backpacks": {
+      "id": "wiki-backpacks",
+      "title": "Enshrouded.wiki - Backpacks",
+      "url": "https://www.enshrouded.wiki/backpacks/",
+      "kind": "1.0 data snapshot",
+      "note": "External reference. Requires internet; not mirrored wholesale in this HTML."
+    },
+    "wiki-gliders": {
+      "id": "wiki-gliders",
+      "title": "Enshrouded.wiki - Gliders",
+      "url": "https://www.enshrouded.wiki/gliders/",
+      "kind": "1.0 data snapshot",
+      "note": "External reference. Requires internet; not mirrored wholesale in this HTML."
+    },
+    "station-workbench": {
+      "id": "station-workbench",
+      "title": "Enshrouded.tools - Workbench recipes",
+      "url": "https://www.enshrouded.tools/crafting/workbench",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-basic-crafting": {
+      "id": "station-basic-crafting",
+      "title": "Enshrouded.tools - Basic Crafting recipes",
+      "url": "https://www.enshrouded.tools/crafting/basic-crafting",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-bard": {
+      "id": "station-bard",
+      "title": "Enshrouded.tools - Bard recipes",
+      "url": "https://www.enshrouded.tools/crafting/bard",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "station-cooking-station": {
+      "id": "station-cooking-station",
+      "title": "Enshrouded.tools - Cooking Station recipes",
+      "url": "https://www.enshrouded.tools/crafting/cooking-station",
+      "kind": "Database baseline",
+      "note": "Read 14 October 2026; not independently verified against the released 1.0 client."
+    },
+    "release-live": {
+      "id": "release-live",
+      "title": "Keen Games - 1.0 is live",
+      "url": "https://enshrouded.com/en-US/news/enshrouded-10-is-live-check-out-our-highlights-video",
+      "kind": "Official 1.0",
+      "note": "15 October 2026 launch confirmation. Links back to the changelog published the previous day."
+    },
+    "official-news": {
+      "id": "official-news",
+      "title": "Keen Games - news and update feed",
+      "url": "https://enshrouded.com/en-US/news",
+      "kind": "Official feed",
+      "note": "Checked 15 October 2026. A link to the live website, not a live feed embedded in this offline file."
+    },
+    "official-hotfixes": {
+      "id": "official-hotfixes",
+      "title": "Keen Games - official hotfix index",
+      "url": "https://enshrouded.com/en-US/news/category/hot-fixes",
+      "kind": "Official feed",
+      "note": "Checked 24 October 2026. Lists hotfixes 1.0.0.1 (15 Oct), 1.0.0.2 (16 Oct) and 1.0.0.3 (21 Oct). Future updates are not covered automatically."
+    },
+    "altar-1-0": {
+      "id": "altar-1-0",
+      "title": "gaming.tools - 1.0 Flame Altar (craft, claim and local tiers)",
+      "url": "https://enshrouded.gaming.tools/structures/ebb93c94",
+      "kind": "1.0 extracted database",
+      "note": "October 14 2026 1.0 source. Separately lists altar-item crafting (5 Stone), the plot-claim cost, and expansion requirements."
+    },
+    "flame-1-0-guide": {
+      "id": "flame-1-0-guide",
+      "title": "AllThings.How - Flame requirements 1-11 (updated 21 Oct 2026)",
+      "url": "https://allthings.how/enshrouded-1-0-every-flame-altar-upgrade-requirement-flame-levels-1-11/",
+      "kind": "Community launch-day report",
+      "note": "Updated 21 October 2026. Flame 2-11 ingredients, survivor counts and max-altar counts. Community-reported, not a Keen-published table."
+    },
+    "flame-1-0-alt": {
+      "id": "flame-1-0-alt",
+      "title": "enshrouded.wiki - Flame progression data (build 1226065)",
+      "url": "https://www.enshrouded.wiki/flame-altar/",
+      "kind": "Extracted game-data reference",
+      "note": "Flame 10 quantities and ingredients differ from launch-day community guide; treat as disputed. Flame 10–11 exact numbers not independently in-game verified."
+    },
+    "farm-wiki-structure": {
+      "id": "farm-wiki-structure",
+      "title": "Enshrouded fan extract — 63 seedlings",
+      "url": "https://www.enshrouded.wiki/farming/",
+      "kind": "Community extraction",
+      "note": "Enumerates all 63 seedlings and cultivation timings. Build 1226065; may not match the live 1.0 client. Individual official 1.0 item pages override where available."
+    },
+    "husbandry-extract": {
+      "id": "husbandry-extract",
+      "title": "Enshrouded fan extraction — animal husbandry",
+      "url": "https://www.enshrouded.wiki/animal-husbandry/",
+      "kind": "Community extraction",
+      "note": "Lists 9 farm animals, six pets, food and bait materials and entity-derived production model: 10m per yield and capacity 8/10. 1.0 wiki reports 20min/cap4 for common goats; treat as disputed, not universal fact."
+    },
+    "husbandry-officialwiki": {
+      "id": "husbandry-officialwiki",
+      "title": "Official Enshrouded Wiki — Animal Husbandry",
+      "url": "https://enshrouded.wiki.gg/wiki/Animal_Husbandry",
+      "kind": "Community wiki",
+      "note": "Taming steps, breeding (a nightly chance with a spare bed; babies stay babies until you interact to grow them) and the 128-animal base cap. Last edited 2 May 2026, before 1.0: treat as unverified for 1.0."
+    },
+    "seedbed-wiki": {
+      "id": "seedbed-wiki",
+      "title": "Official Enshrouded Wiki — Seedbed",
+      "url": "https://enshrouded.wiki.gg/wiki/Seedbed",
+      "kind": "Community wiki",
+      "note": "Seedbed unlock after Farmer rescue and initial recipe; verify exact cost live in 1.0."
+    },
+    "farming-1-0": {
+      "id": "farming-1-0",
+      "title": "1.0 extracted Flax Seedling",
+      "url": "https://enshrouded.gaming.tools/items/020e3c6a",
+      "kind": "1.0 extracted database",
+      "note": "Flax Seedling: recruit Farmer, obtain Flax, seedbed x10; costs one Flax, one Farm Soil, one water charge."
+    },
+    "unlock-1-0-index": {
+      "id": "unlock-1-0-index",
+      "title": "1.0 crafting planner — 2,463 selectable craftable items",
+      "url": "https://enshrouded.gaming.tools/tools/crafting",
+      "kind": "1.0 extracted database",
+      "note": "Extensive online recipe/unlock dependency planner. Our offline guide covers a subset; external resource is useful for missing item-specific dependencies."
+    },
+    "animal-quest-1-0": {
+      "id": "animal-quest-1-0",
+      "title": "Animal Farming quest — extracted 1.0",
+      "url": "https://enshrouded.gaming.tools/quests/a4ec3e87",
+      "kind": "1.0 extracted database",
+      "note": "Farmer tutorial: bait three times, tame goat, place, build feeder and pillow; 150 XP."
+    },
+    "pindrop-base": {
+      "id": "pindrop-base",
+      "title": "Pindrop - Enshrouded 1.0 base building (altar caps by Flame level)",
+      "url": "https://pindrop.gg/enshrouded/guides/base-building",
+      "kind": "Community 1.0 guide",
+      "note": "Published 18 October 2026, refreshed 24 October. Max-altar counts per Flame level and altar build-area costs. Agrees with AllThings.How."
+    },
+    "neonsect-flame": {
+      "id": "neonsect-flame",
+      "title": "Neonsect - Flame Altar level 11 (1.0)",
+      "url": "https://neonsect.com/enshrouded/enshrouded-flame-altar-level-11/",
+      "kind": "Community 1.0 guide",
+      "note": "Published 18 October 2026. Flame 10 and 11 offerings described as community-tested on 1.0.0.0. Matches AllThings.How; Keen has not published these lists."
+    },
+    "hotfix-1001": {
+      "id": "hotfix-1001",
+      "title": "Patchbot - Hotfix 1.0.0.1 to 1.0.0.3 changelogs",
+      "url": "https://patchbot.io/games/enshrouded",
+      "kind": "Official changelog mirror",
+      "note": "Mirror of Keen hotfix posts (builds 1267041, 1269579, 1273043). Excerpts may be truncated; the official hotfix index is the authority."
+    },
+    "gw-tier": {
+      "id": "gw-tier",
+      "title": "GameWith - Class tier list (1.0, 22 Oct)",
+      "url": "https://gamewith.ai/enshrouded/en/tier-list/classes",
+      "kind": "Community tier list",
+      "note": "S/A/B/C ranking with named skills and weapons. Reviewed 22 October 2026."
+    },
+    "tew-tier": {
+      "id": "tew-tier",
+      "title": "The Enshrouded Wiki (fan site) - Build tier list (20 Oct)",
+      "url": "https://the-enshrouded.wiki/builds/build-tier-list/",
+      "kind": "Community tier list",
+      "note": "Archetype-level S/A/B ranking, no gear. Updated 20 October 2026."
+    },
+    "aoeah-tier": {
+      "id": "aoeah-tier",
+      "title": "AOEAH - 1.0 best builds tier list, solo and duo (19 Oct)",
+      "url": "https://www.aoeah.com/news/4895--enshrouded-10-best-builds-tier-list-solo--duo",
+      "kind": "Community tier list",
+      "note": "Eleven builds with solo, duo, leveling and endgame ratings. Several gear names could not be matched to the 1.0 item database."
+    },
+    "kg-builds": {
+      "id": "kg-builds",
+      "title": "KeenGamer - 1.0 best builds (17 Oct)",
+      "url": "https://www.keengamer.com/articles/guides/enshrouded-1-0-best-builds-weapons-armor-skills/",
+      "kind": "Community build list",
+      "note": "Nine builds with weapons, armor and skills. KeenGamer is an independent site, not Keen Games."
+    },
+    "eb-builds": {
+      "id": "eb-builds",
+      "title": "EnshroudedBuilds.org - 1.0 builds (20 Oct)",
+      "url": "https://enshroudedbuilds.org/enshrouded-1-0-builds/",
+      "kind": "Community tier list",
+      "note": "S/A/B ratings and key skills; no armor named."
+    },
+    "g2a-builds": {
+      "id": "g2a-builds",
+      "title": "G2A News - Best builds for 1.0 (15 Oct)",
+      "url": "https://www.g2a.com/news/features/guide/best-enshrouded-builds-for-1-0-mage-ranger-warrior-and-more/",
+      "kind": "Community ranking",
+      "note": "Launch-day ranking that describes itself as research-based, not damage-tested."
+    },
+    "mx-tier": {
+      "id": "mx-tier",
+      "title": "MMOEXP - 1.0 best builds tier list",
+      "url": "https://www.mmoexp.com/News/enshrouded-1-0-best-builds-tier-list-top-7-builds-ranked.html",
+      "kind": "Community ranking",
+      "note": "Seven archetypes ranked; only the ranking order was readable."
+    },
+    "pd-builds": {
+      "id": "pd-builds",
+      "title": "PinDrop - 18 builds on the 1.0 tree (22 Oct)",
+      "url": "https://pindrop.gg/enshrouded/builds",
+      "kind": "Game-file database",
+      "note": "Skill costs and gear matched to the 1.0 game files. Deliberately publishes no power tier because nothing in the files measures one."
+    },
+    "pd-endgame": {
+      "id": "pd-endgame",
+      "title": "PinDrop - Endgame build for level 50 (22 Oct)",
+      "url": "https://pindrop.gg/enshrouded/builds/endgame-meta-184",
+      "kind": "Game-file database",
+      "note": "Full 212-point allocation and node buy order for a two-handed, shock-wand and healing hybrid."
+    },
+    "pd-vorgoth": {
+      "id": "pd-vorgoth",
+      "title": "PinDrop - Lord Vorgoth guide and build (18 Oct, refreshed 24 Oct)",
+      "url": "https://pindrop.gg/enshrouded/guides/best-build-vs-final-boss",
+      "kind": "Game-file database",
+      "note": "Damage multipliers, health scaling, phases and co-op scaling read from the game files."
+    },
+    "pd-db": {
+      "id": "pd-db",
+      "title": "PinDrop - 1.0 weapon and armor database",
+      "url": "https://pindrop.gg/enshrouded/weapons",
+      "kind": "Game-file database",
+      "note": "Used to verify which named weapons and armor sets exist in the 1.0 files."
+    },
+    "wiki-skills": {
+      "id": "wiki-skills",
+      "title": "Enshrouded Wiki (wiki.gg) - Skills (edited 22 Oct 2026)",
+      "url": "https://enshrouded.wiki.gg/wiki/Skills",
+      "kind": "Community wiki",
+      "note": "Skill costs and effects. Edited after launch, but some values may still be pre-1.0."
+    },
+    "trefoil-changes": {
+      "id": "trefoil-changes",
+      "title": "Trefoil Guides - 1.0 build changes (18 Oct)",
+      "url": "https://trefoilguides.com/games/enshrouded-1-0-build-changes/",
+      "kind": "Changelog summary",
+      "note": "Build-relevant summary of the official 1.0 changelog and press release."
+    },
+    "lowms-10": {
+      "id": "lowms-10",
+      "title": "LOW.MS - 1.0 skill tree reset and new spells",
+      "url": "https://low.ms/blog/enshrouded-1-0-release-skill-tree-reset-new-spells",
+      "kind": "Changelog summary",
+      "note": "Summary of Keen's 1.0 changelog, launch FAQ and 23 September combat post."
+    },
+    "nodecraft-combat": {
+      "id": "nodecraft-combat",
+      "title": "Nodecraft - 1.0 combat changes (27 Sep)",
+      "url": "https://nodecraft.com/blog/game-news-tips/enshrouded-1-0-combat-changes-new-spells-skills-level-cap-and-more",
+      "kind": "Changelog summary",
+      "note": "Summary of Keen's 23 September combat preview."
+    }
+  }
+}

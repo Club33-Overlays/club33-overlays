@@ -1,0 +1,589 @@
+[
+  {
+    "id": "loc-albaneve-hollow-halls",
+    "name": "Albaneve Hollow Halls",
+    "region": "Albaneve Summits",
+    "kind": "1.0 dungeon",
+    "where": "Use the Collector quest and live map.",
+    "why": "Newly accessible 1.0 dungeon.",
+    "procedure": "Build a sustained dungeon loadout; detailed room solutions are not cached here.",
+    "sources": [
+      "launch",
+      "wiki-quests"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-7",
+      "p10-hollow-ectoplasm"
+    ],
+    "source": [
+      "launch",
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-alchemist-ancient-vault",
+    "name": "Alchemist Ancient Vault",
+    "region": "Springlands",
+    "kind": "Survivor",
+    "where": "West of Egerton Salt Mines.",
+    "why": "Balthazar.",
+    "procedure": "Rescue the Alchemist and revisit his dialogue after new material discoveries.",
+    "sources": [
+      "q-powerful-alchemy"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-powerful-alchemy"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-ancient-capital-citadel",
+    "name": "Ancient Capital / citadel",
+    "region": "Cinder's Cradle",
+    "kind": "1.0 finale",
+    "where": "Floating-island route beyond the powered platform.",
+    "why": "Final story objectives and personal Gem Forge recipe.",
+    "procedure": "Follow the final journal, finish the post-battle objective and search the citadel for the forge recipe.",
+    "sources": [
+      "q-cinders-of-the-end",
+      "q-a-gem-forge-of-our-own"
+    ],
+    "spoiler": true,
+    "source": [
+      "q-cinders-of-the-end",
+      "q-a-gem-forge-of-our-own"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-balefire-garrison-silkfrost",
+    "name": "Balefire Garrison Silkfrost",
+    "region": "Albaneve Summits",
+    "kind": "Quest route",
+    "where": "Southwest of Fletcher Marble Quarry.",
+    "why": "First of eight Balefires.",
+    "procedure": "Light the tower signal and look for the next one; not every step is a journal pin.",
+    "sources": [
+      "q-slaying-the-corrupted-beast"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-slaying-the-corrupted-beast"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-blacksmith-ancient-vault",
+    "name": "Blacksmith Ancient Vault",
+    "region": "Springlands",
+    "kind": "Survivor",
+    "where": "North of Rookmore.",
+    "why": "Oswald Anders.",
+    "procedure": "Awaken him, return and summon him.",
+    "sources": [
+      "q-find-the-sleeping-survivor"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-find-the-sleeping-survivor"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-carpenter-ancient-vault",
+    "name": "Carpenter Ancient Vault",
+    "region": "Springlands",
+    "kind": "Survivor",
+    "where": "East of Carpentry Camp.",
+    "why": "Cade Hawthorn.",
+    "procedure": "Follow the Alchemist quest marker through the vault.",
+    "sources": [
+      "q-carpentry-assistance"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-carpentry-assistance"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-cinders-ascent",
+    "name": "Cinder's Ascent",
+    "region": "Cinder's Cradle",
+    "kind": "1.0 story hub",
+    "where": "The central platform reached through Heart of Cinders.",
+    "why": "Ancient Researcher and later teleport access.",
+    "procedure": "Find Loraine, complete her beacon tasks, then return to the platform.",
+    "sources": [
+      "researcher",
+      "q-land-of-the-sky-islands"
+    ],
+    "spoiler": true,
+    "source": [
+      "researcher",
+      "q-land-of-the-sky-islands"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-cradle-of-dusk",
+    "name": "Cradle of Dusk",
+    "region": "Nomad Highlands",
+    "kind": "Quest / boss",
+    "where": "North along the statue trail from Rattlebleak.",
+    "why": "Ikora and the Cauldron.",
+    "procedure": "Follow the clue trail, defeat the encounter and recover the component.",
+    "sources": [
+      "q-a-black-cauldron-for-the-alchemist"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-a-black-cauldron-for-the-alchemist"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-east-lapis",
+    "name": "East Lapis",
+    "region": "Kindlewastes",
+    "kind": "Quest / survivor",
+    "where": "North of the Ocean's Heart camp.",
+    "why": "Loom and a resident.",
+    "procedure": "Find the banner-marked Weaver cottage.",
+    "sources": [
+      "q-loom-for-the-hunter",
+      "survivors"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-loom-for-the-hunter",
+      "survivors"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-eldermere-dam-excavation-camp",
+    "name": "Eldermere Dam Excavation Camp",
+    "region": "Kindlewastes",
+    "kind": "Quest component",
+    "where": "Northeast of Ternion Mine.",
+    "why": "Scientific Instruments.",
+    "procedure": "Recover the instruments, then combine with an Athanor for the Laboratory.",
+    "sources": [
+      "q-scientific-instruments-for-a-laboratory"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-scientific-instruments-for-a-laboratory"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-endflame-outpost",
+    "name": "Endflame Outpost",
+    "region": "Veilwater Basin",
+    "kind": "Gear target",
+    "where": "Use the named location in the external map.",
+    "why": "Flaming Gauntlets in the cited Battlemage setup.",
+    "procedure": "Creator reports a chest here. Treat as a target, not a claimed drop probability.",
+    "sources": [
+      "battlemage"
+    ],
+    "spoiler": false,
+    "source": [
+      "battlemage"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-everfrore-keep",
+    "name": "Everfrore Keep",
+    "region": "Albaneve Summits",
+    "kind": "Quest route",
+    "where": "High on the mountain; last Balefire.",
+    "why": "Approach to the dragon.",
+    "procedure": "Finish the eight-fire chain, then pass through toward Howling Peak.",
+    "sources": [
+      "q-slaying-the-corrupted-beast"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-slaying-the-corrupted-beast"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-farmer-ancient-vault",
+    "name": "Farmer Ancient Vault",
+    "region": "Springlands",
+    "kind": "Survivor",
+    "where": "Northeast of Wescott, near Withered Encampment.",
+    "why": "Emily Fray.",
+    "procedure": "Rescue, summon and provide a practical food-production area.",
+    "sources": [
+      "q-growing-stronger-together"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-growing-stronger-together"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-fawnsong-frontier",
+    "name": "Fawnsong Frontier",
+    "region": "Revelwood",
+    "kind": "Quest component",
+    "where": "North of Thornhold.",
+    "why": "Circular Sawblades.",
+    "procedure": "Clear a safe route into the scavenger camp and return with the part.",
+    "sources": [
+      "q-table-saw-for-the-carpenter"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-table-saw-for-the-carpenter"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-first-elixir-well",
+    "name": "First Elixir Well",
+    "region": "Springlands",
+    "kind": "Root / boss",
+    "where": "Northeast of Longkeep.",
+    "why": "The first major Shroud expedition and root lesson.",
+    "procedure": "Defeat the Thunderbrute, cut the root, loot and return.",
+    "sources": [
+      "q-clear-the-elixir-well"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-clear-the-elixir-well"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-hand-spindle-cave",
+    "name": "Hand Spindle cave",
+    "region": "Revelwood",
+    "kind": "Quest component",
+    "where": "West of the abandoned hunter camp; northeast of Blue Goblet Tavern.",
+    "why": "Early linen production.",
+    "procedure": "Follow the Wescott clue chain, recover the spindle, place it.",
+    "sources": [
+      "q-the-hunters-hand-spindle"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-the-hunters-hand-spindle"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-howling-peak",
+    "name": "Howling Peak",
+    "region": "Albaneve Summits",
+    "kind": "Boss",
+    "where": "Beyond Everfrore Keep.",
+    "why": "Fell Dragon Youngling and Flame 8 gate.",
+    "procedure": "Use the updated arena and exhaustion windows.",
+    "sources": [
+      "q-slaying-the-corrupted-beast",
+      "launch"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-14",
+      "p10-vulture-resupply"
+    ],
+    "source": [
+      "q-slaying-the-corrupted-beast",
+      "launch"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-hunter-ancient-vault",
+    "name": "Hunter Ancient Vault",
+    "region": "Springlands",
+    "kind": "Survivor",
+    "where": "Northeast of Southern Caravan Camp.",
+    "why": "Athalan Skree.",
+    "procedure": "Complete the vault and summon the Hunter at home.",
+    "sources": [
+      "q-hunter-becomes-the-hunted"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-hunter-becomes-the-hunted"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-lone-thistle",
+    "name": "Lone Thistle",
+    "region": "Springlands",
+    "kind": "Quest component",
+    "where": "North of Mistbury Catacombs.",
+    "why": "The Alchemist Mortar.",
+    "procedure": "Find the upstairs button, then retrieve the tool in the unlocked basement.",
+    "sources": [
+      "q-the-alchemists-mortar"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-the-alchemists-mortar"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-longkeep-and-the-first-base",
+    "name": "Longkeep and the first base",
+    "region": "Springlands",
+    "kind": "Base staging",
+    "where": "The guided opening area.",
+    "why": "A low-friction first workshop.",
+    "procedure": "Choose the guided safe site, then prioritize shelter, repair and storage over a giant permanent castle.",
+    "sources": [
+      "quest-index"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "p10-first-levels",
+      "p10-terrain"
+    ],
+    "source": [
+      "quest-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-lupas-lair",
+    "name": "Lupa's Lair",
+    "region": "Nomad Highlands",
+    "kind": "Quest / survivor",
+    "where": "West of Ruined Bridge and north of Vukah Cave Passage.",
+    "why": "Tanning Station and resident rescue opportunities.",
+    "procedure": "Bring spare inventory space; place the recovered station at base.",
+    "sources": [
+      "q-in-need-of-a-tanning-station",
+      "survivors"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-in-need-of-a-tanning-station",
+      "survivors"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-mark-of-sameth",
+    "name": "Mark of Sameth",
+    "region": "Revelwood",
+    "kind": "Quest / mine",
+    "where": "West of Blue Goblet Tavern.",
+    "why": "Crucible and a metalworking expedition.",
+    "procedure": "Recover the Crucible first; gather resources on the safe return route. In 1.0, inspect the suspicious rubble for an added silver chest; this is a patch-noted landmark, not a claimed exact coordinate.",
+    "sources": [
+      "q-crucible-needed-for-a-smelter"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "p10-more-chests"
+    ],
+    "source": [
+      "q-crucible-needed-for-a-smelter"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-obelisk-excavation-camp",
+    "name": "Obelisk Excavation Camp",
+    "region": "Kindlewastes",
+    "kind": "Quest clue",
+    "where": "Southwest of Brittlebush.",
+    "why": "Laboratory clue chain.",
+    "procedure": "Read the clue before continuing toward the dam excavation.",
+    "sources": [
+      "q-scientific-instruments-for-a-laboratory"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-scientific-instruments-for-a-laboratory"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-ol-captains-rest",
+    "name": "Ol' Captain's Rest",
+    "region": "Veilwater Basin",
+    "kind": "Survivor",
+    "where": "Southwest of Ol' Salt 'N Pepper; east of Gateway Outpost Darkwater.",
+    "why": "Captain Melville Fontane.",
+    "procedure": "Follow the Driftwood Wake tavern clues, recover his soul and summon the Fisher.",
+    "sources": [
+      "q-emerald-shores-and-sanguine-seas"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-emerald-shores-and-sanguine-seas"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-pikemeads-reach-the-pike",
+    "name": "Pikemead's Reach / The Pike",
+    "region": "Revelwood",
+    "kind": "Capital / boss",
+    "where": "Northern city route marked by the Blacksmith.",
+    "why": "Wispwyvern and the Farmer kettle expedition.",
+    "procedure": "Plan both quests; do not ignore your Shroud timer while searching buildings.",
+    "sources": [
+      "q-reach-the-capital-pikemeads-reach",
+      "q-cooking-equipment-for-the-farmer"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-reach-the-capital-pikemeads-reach",
+      "q-cooking-equipment-for-the-farmer"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-pillars-excavation-research-camp",
+    "name": "Pillars excavation Research Camp",
+    "region": "Nomad Highlands",
+    "kind": "Quest component",
+    "where": "South of Fish Farm, north of Vukah Arena.",
+    "why": "Masonry Tools.",
+    "procedure": "Approach through the Pillars of Creation route and retrieve the tools.",
+    "sources": [
+      "q-finding-masonry-tools"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-finding-masonry-tools"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-six-beacon-dungeons",
+    "name": "Six beacon dungeons",
+    "region": "Cinder's Cradle",
+    "kind": "1.0 dungeon route",
+    "where": "Entrances in Cinder's Cradle; follow the researcher markers.",
+    "why": "Power for the late-game teleport.",
+    "procedure": "Complete the first Springlands-themed dungeon, then the remaining five in a chosen order.",
+    "sources": [
+      "q-activating-the-gate-to-the-stars"
+    ],
+    "spoiler": true,
+    "source": [
+      "q-activating-the-gate-to-the-stars"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-springlands-hollow-halls",
+    "name": "Springlands Hollow Halls",
+    "region": "Springlands",
+    "kind": "Dungeon",
+    "where": "Southwest of Peaceful Acres.",
+    "why": "Collector rescue and dungeon materials.",
+    "procedure": "Enter with a full dungeon loadout and complete the rescue at the end.",
+    "sources": [
+      "q-explore-the-hollow-halls"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-7",
+      "p10-hollow-ectoplasm"
+    ],
+    "source": [
+      "q-explore-the-hollow-halls"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-sunken-ancient-city",
+    "name": "Sunken Ancient City",
+    "region": "Blackmire",
+    "kind": "Survivor",
+    "where": "Northwest of Hidden Temple.",
+    "why": "Valory the Bard.",
+    "procedure": "Find the crypt in the central structure after unlocking regional fast travel.",
+    "sources": [
+      "q-follow-the-melody"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-follow-the-melody"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-veilwater-ancient-spire",
+    "name": "Veilwater Ancient Spire",
+    "region": "Veilwater Basin",
+    "kind": "Fast travel",
+    "where": "Northeast of Drak'Dal Ruin and southeast of Queen Jezmina's Camp.",
+    "why": "Regional access and planning.",
+    "procedure": "Climb, activate, then plan diving and resource trips from the new network.",
+    "sources": [
+      "q-a-lighthouse-in-sunless-seas"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "p10-air-streams",
+      "p10-veilwater-eternal"
+    ],
+    "source": [
+      "q-a-lighthouse-in-sunless-seas"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-veilwater-hollow-halls",
+    "name": "Veilwater Hollow Halls",
+    "region": "Veilwater Basin",
+    "kind": "1.0 dungeon",
+    "where": "Use the Collector quest and live map.",
+    "why": "Newly accessible 1.0 dungeon.",
+    "procedure": "Read the current quest rather than copying an Early Access placeholder route.",
+    "sources": [
+      "launch",
+      "wiki-quests"
+    ],
+    "spoiler": false,
+    "patchRefs": [
+      "change-7",
+      "p10-hollow-ectoplasm"
+    ],
+    "source": [
+      "launch",
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loc-wolf-cave",
+    "name": "Wolf Cave",
+    "region": "Springlands",
+    "kind": "Survivor",
+    "where": "South of Fenrig's Farm, north of Egerton Salt Mines.",
+    "why": "Fenrig Mills, Jr.",
+    "procedure": "Follow the farm clue; use the Assistants category when placing him.",
+    "sources": [
+      "q-bring-back-the-pure-souls"
+    ],
+    "spoiler": false,
+    "source": [
+      "q-bring-back-the-pure-souls"
+    ],
+    "verified": false
+  }
+]

@@ -1,0 +1,3767 @@
+[
+  {
+    "id": "r-140",
+    "name": "Advanced Glider",
+    "station": "Carpenter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Traversal",
+    "note": "Recipe availability can depend on the glider quest; cost alone does not unlock it.",
+    "ingredients": [
+      {
+        "name": "Shroud Wood",
+        "qty": 6
+      },
+      {
+        "name": "Linen",
+        "qty": 4
+      },
+      {
+        "name": "String",
+        "qty": 4
+      },
+      {
+        "name": "Shroud Sack",
+        "qty": 8
+      }
+    ],
+    "source": [
+      "wiki-gliders"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-31",
+    "name": "Alchemical Base",
+    "station": "Alchemy Station",
+    "yield": 1,
+    "seconds": 75,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Shroud Mushroom",
+        "qty": 5
+      },
+      {
+        "name": "Acidic Mycelium",
+        "qty": 5
+      },
+      {
+        "name": "Shroud Particles",
+        "qty": 1
+      },
+      {
+        "name": "Corrosive Blood",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-115",
+    "name": "Alchemy Station",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Fired Brick",
+        "qty": 20
+      },
+      {
+        "name": "Wood Planks",
+        "qty": 6
+      },
+      {
+        "name": "Nails",
+        "qty": 10
+      },
+      {
+        "name": "Wood Logs",
+        "qty": 3
+      },
+      {
+        "name": "Copper Bars",
+        "qty": 5
+      },
+      {
+        "name": "Cauldron",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-125",
+    "name": "Almanac of Plants and Seedlings",
+    "station": "Farmer",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Paper",
+        "qty": 25
+      },
+      {
+        "name": "String",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-32",
+    "name": "Antiseptic",
+    "station": "Alchemy Station",
+    "yield": 1,
+    "seconds": 120,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Wood Acid",
+        "qty": 1
+      },
+      {
+        "name": "Sage Leaves",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-22",
+    "name": "Aquamarine Dust",
+    "station": "Mill",
+    "yield": 1,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Aquamarine",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-95",
+    "name": "Athanor",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Station parts",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Glass",
+        "qty": 10
+      },
+      {
+        "name": "Bronze Bars",
+        "qty": 10
+      },
+      {
+        "name": "Lump of Clay",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-39",
+    "name": "Banana Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Banana",
+        "qty": 1
+      },
+      {
+        "name": "Fertilised Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-41",
+    "name": "Beet Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Forest Beet",
+        "qty": 1
+      },
+      {
+        "name": "Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-33",
+    "name": "Berry Bush Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Purple Berries",
+        "qty": 1
+      },
+      {
+        "name": "Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-85",
+    "name": "Black Powder",
+    "station": "Laboratory",
+    "yield": 1,
+    "seconds": 10,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Nitrate",
+        "qty": 7
+      },
+      {
+        "name": "Sulfur",
+        "qty": 1
+      },
+      {
+        "name": "Coal Powder",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-113",
+    "name": "Blast Furnace",
+    "station": "Blacksmith",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Fired Brick",
+        "qty": 20
+      },
+      {
+        "name": "Bellows",
+        "qty": 1
+      },
+      {
+        "name": "Lump of Clay",
+        "qty": 10
+      },
+      {
+        "name": "Iron Bars",
+        "qty": 10
+      },
+      {
+        "name": "Any sand",
+        "qty": 30
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-72",
+    "name": "Blue Fabric",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 1
+      },
+      {
+        "name": "Indigo Plant",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-loom"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-152",
+    "name": "Boiled Eggs",
+    "station": "Cooking Station",
+    "yield": 5,
+    "seconds": 180,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Eggs",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-56",
+    "name": "Bonemeal",
+    "station": "Grinding Stones",
+    "yield": 3,
+    "seconds": 60,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Bones",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-grinding-stones"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-4",
+    "name": "Bronze Bars",
+    "station": "Smelter",
+    "yield": 10,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Copper Bars",
+        "qty": 7
+      },
+      {
+        "name": "Tin Bars",
+        "qty": 3
+      },
+      {
+        "name": "Charcoal",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-smelter"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-46",
+    "name": "Bronze Bars",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Copper Bars",
+        "qty": 10
+      },
+      {
+        "name": "Tin Bars",
+        "qty": 4
+      },
+      {
+        "name": "Coal",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-153",
+    "name": "Chamomile Tea",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 180,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Chamomile",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-2",
+    "name": "Charcoal",
+    "station": "Charcoal Kiln",
+    "yield": 15,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Any wood",
+        "qty": 17
+      },
+      {
+        "name": "Any dirt",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-charcoal-kiln"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-109",
+    "name": "Charcoal Kiln",
+    "station": "Blacksmith",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Stone",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-51",
+    "name": "Chitin Powder",
+    "station": "Grinding Stones",
+    "yield": 3,
+    "seconds": 180,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Critter Carapace",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-grinding-stones"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-53",
+    "name": "Coal Powder",
+    "station": "Grinding Stones",
+    "yield": 3,
+    "seconds": 90,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Charcoal",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-grinding-stones"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-150",
+    "name": "Coconut Milk",
+    "station": "Cooking Station",
+    "yield": 5,
+    "seconds": 240,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Coconut",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-37",
+    "name": "Coconut Palm Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Coconut",
+        "qty": 1
+      },
+      {
+        "name": "Fertilised Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-151",
+    "name": "Cooked Rice",
+    "station": "Cooking Station",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Raw Rice",
+        "qty": 4
+      },
+      {
+        "name": "Salt",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-6",
+    "name": "Copper Bars",
+    "station": "Smelter",
+    "yield": 10,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Copper Ore",
+        "qty": 10
+      },
+      {
+        "name": "Charcoal",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-smelter"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-50",
+    "name": "Copper Bars",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Copper Ore",
+        "qty": 20
+      },
+      {
+        "name": "Coal",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-130",
+    "name": "Crude Mattress",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Building",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "String",
+        "qty": 3
+      },
+      {
+        "name": "Torn Cloth",
+        "qty": 4
+      },
+      {
+        "name": "Plant Fiber OR Paper Reed",
+        "qty": 4
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-131",
+    "name": "Crude Wooden Bed",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Building",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Animal Fur",
+        "qty": 4
+      },
+      {
+        "name": "String",
+        "qty": 4
+      },
+      {
+        "name": "Wood Logs",
+        "qty": 4
+      },
+      {
+        "name": "Crude Mattress",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-119",
+    "name": "Decoration Workbench",
+    "station": "Carpenter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Nails",
+        "qty": 2
+      },
+      {
+        "name": "Wood Logs",
+        "qty": 10
+      },
+      {
+        "name": "Metal Scraps",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-12",
+    "name": "Dried Banana Chips",
+    "station": "Drying Rack",
+    "yield": 1,
+    "seconds": 360,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Banana",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-drying-rack"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-9",
+    "name": "Dried Fur",
+    "station": "Drying Rack",
+    "yield": 1,
+    "seconds": 60,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Animal Fur",
+        "qty": 1
+      },
+      {
+        "name": "Salt",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-drying-rack"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-13",
+    "name": "Dried Purple Berry",
+    "station": "Drying Rack",
+    "yield": 1,
+    "seconds": 300,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Purple Berries",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-drying-rack"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-120",
+    "name": "Drying Rack",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Wood Logs",
+        "qty": 10
+      },
+      {
+        "name": "String",
+        "qty": 6
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-18",
+    "name": "Ectoplasm",
+    "station": "Ectoplasm Press",
+    "yield": 10,
+    "seconds": 180,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Ectoplasm Fragment",
+        "qty": 10
+      },
+      {
+        "name": "Torn Cloth",
+        "qty": 5
+      },
+      {
+        "name": "Charcoal",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-ectoplasm-press"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-106",
+    "name": "Ectoplasm Soup",
+    "station": "Collector",
+    "yield": 5,
+    "seconds": 0,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Ectoplasm",
+        "qty": 5
+      },
+      {
+        "name": "Honey",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-ectoplasm-press"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-93",
+    "name": "Enshrouded Oil",
+    "station": "Laboratory",
+    "yield": 5,
+    "seconds": 120,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Shroud Particles",
+        "qty": 5
+      },
+      {
+        "name": "Coal Powder",
+        "qty": 5
+      },
+      {
+        "name": "Brittle Shroud Flakes",
+        "qty": 5
+      },
+      {
+        "name": "Sulfur",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-96",
+    "name": "Eternal Fireball I",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Spells",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Charcoal",
+        "qty": 25
+      },
+      {
+        "name": "Bronze Bars",
+        "qty": 3
+      },
+      {
+        "name": "Amber",
+        "qty": 25
+      },
+      {
+        "name": "Petrified Shroud Stalker Shell",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-97",
+    "name": "Eternal Fireball II",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Spells",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Charcoal",
+        "qty": 25
+      },
+      {
+        "name": "Gold Bars",
+        "qty": 3
+      },
+      {
+        "name": "Green Vitriol Dust",
+        "qty": 10
+      },
+      {
+        "name": "Corrupted Boar Tusk",
+        "qty": 15
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-98",
+    "name": "Eternal Ice Bolt II",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Spells",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fossilized Bone Dust",
+        "qty": 30
+      },
+      {
+        "name": "Ammonia Gland",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-99",
+    "name": "Eternal Ice Bolt III",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Spells",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Chitin Powder",
+        "qty": 30
+      },
+      {
+        "name": "Cursed Shroud Sack",
+        "qty": 20
+      },
+      {
+        "name": "Toxic Sack",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-20",
+    "name": "Excellent Ectoplasm",
+    "station": "Ectoplasm Press",
+    "yield": 10,
+    "seconds": 480,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Ectoplasm Crystal",
+        "qty": 10
+      },
+      {
+        "name": "Torn Cloth",
+        "qty": 10
+      },
+      {
+        "name": "Fabric",
+        "qty": 1
+      },
+      {
+        "name": "Coal Powder",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-ectoplasm-press"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-108",
+    "name": "Excellent Ectoplasm Soup",
+    "station": "Collector",
+    "yield": 5,
+    "seconds": 0,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Excellent Ectoplasm",
+        "qty": 5
+      },
+      {
+        "name": "Yucca Fruit",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-ectoplasm-press"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-141",
+    "name": "Extraordinary Glider",
+    "station": "Carpenter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Traversal",
+    "note": "Recipe availability can depend on the glider quest; cost alone does not unlock it.",
+    "ingredients": [
+      {
+        "name": "Shroud Wood",
+        "qty": 4
+      },
+      {
+        "name": "Leather",
+        "qty": 2
+      },
+      {
+        "name": "Linen",
+        "qty": 2
+      },
+      {
+        "name": "Shroud Adhesive",
+        "qty": 15
+      }
+    ],
+    "source": [
+      "wiki-gliders"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-59",
+    "name": "Fabric",
+    "station": "Loom",
+    "yield": 1,
+    "seconds": 120,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Linen",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-loom"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-132",
+    "name": "Fireplace",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Building",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Stone",
+        "qty": 6
+      },
+      {
+        "name": "Wood Logs",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-90",
+    "name": "Flammable Goo",
+    "station": "Laboratory",
+    "yield": 5,
+    "seconds": 600,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Tar",
+        "qty": 5
+      },
+      {
+        "name": "Shroud Vapor",
+        "qty": 1
+      },
+      {
+        "name": "Coal",
+        "qty": 1
+      },
+      {
+        "name": "Goo",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-75",
+    "name": "Flat Bread",
+    "station": "Oven",
+    "yield": 5,
+    "seconds": 180,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Salt",
+        "qty": 2
+      },
+      {
+        "name": "Flour",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-34",
+    "name": "Flax Seedling",
+    "station": "Seedbed",
+    "yield": 10,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Flax",
+        "qty": 1
+      },
+      {
+        "name": "Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-52",
+    "name": "Flour",
+    "station": "Grinding Stones",
+    "yield": 3,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Wheat Grains",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-grinding-stones"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-110",
+    "name": "Forge",
+    "station": "Blacksmith",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Stone",
+        "qty": 30
+      },
+      {
+        "name": "Metal Scraps",
+        "qty": 10
+      },
+      {
+        "name": "Charcoal",
+        "qty": 10
+      },
+      {
+        "name": "Wood Logs",
+        "qty": 12
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-23",
+    "name": "Fossilized Bone Dust",
+    "station": "Mill",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fossilized Bone",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-57",
+    "name": "Fossilized Bone Dust",
+    "station": "Grinding Stones",
+    "yield": 3,
+    "seconds": 600,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fossilized Bone",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-grinding-stones"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-142",
+    "name": "Ghost Glider",
+    "station": "Carpenter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Traversal",
+    "note": "Recipe availability can depend on the glider quest; cost alone does not unlock it.",
+    "ingredients": [
+      {
+        "name": "Shroud Wood",
+        "qty": 3
+      },
+      {
+        "name": "Fabric",
+        "qty": 2
+      },
+      {
+        "name": "Enshrouded Oil",
+        "qty": 4
+      },
+      {
+        "name": "Sulfur",
+        "qty": 1
+      },
+      {
+        "name": "String",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "wiki-gliders"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-36",
+    "name": "Ginger Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Ginger",
+        "qty": 1
+      },
+      {
+        "name": "Fertilised Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-7",
+    "name": "Glass",
+    "station": "Smelter",
+    "yield": 10,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Any sand",
+        "qty": 30
+      },
+      {
+        "name": "Charcoal",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-smelter"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-44",
+    "name": "Glass",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Coal",
+        "qty": 15
+      },
+      {
+        "name": "Any sand",
+        "qty": 40
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-21",
+    "name": "Gleam Root Dust",
+    "station": "Mill",
+    "yield": 1,
+    "seconds": 180,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Gleam Root",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-126",
+    "name": "Glider",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Traversal",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Shroud Wood",
+        "qty": 8
+      },
+      {
+        "name": "Animal Fur",
+        "qty": 2
+      },
+      {
+        "name": "String",
+        "qty": 2
+      },
+      {
+        "name": "Shroud Spores",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-48",
+    "name": "Gold Bars",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 960,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Gold Ore",
+        "qty": 20
+      },
+      {
+        "name": "Coal",
+        "qty": 40
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-27",
+    "name": "Gold Dust",
+    "station": "Mill",
+    "yield": 1,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Gold Bars",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-127",
+    "name": "Grappling Hook",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Traversal",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Metal Scraps",
+        "qty": 4
+      },
+      {
+        "name": "String",
+        "qty": 7
+      },
+      {
+        "name": "Shroud Spores",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-17",
+    "name": "Greater Ectoplasm",
+    "station": "Ectoplasm Press",
+    "yield": 10,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Ectoplasm Shard",
+        "qty": 10
+      },
+      {
+        "name": "Torn Cloth",
+        "qty": 10
+      },
+      {
+        "name": "Charcoal",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-ectoplasm-press"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-107",
+    "name": "Greater Ectoplasm Soup",
+    "station": "Collector",
+    "yield": 5,
+    "seconds": 0,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Greater Ectoplasm",
+        "qty": 5
+      },
+      {
+        "name": "Sugar",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-ectoplasm-press"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-94",
+    "name": "Greater Mana Potion",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Consumables",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Azure Russula",
+        "qty": 4
+      },
+      {
+        "name": "Alchemical Base",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-70",
+    "name": "Green Fabric",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 1
+      },
+      {
+        "name": "Mint Mushroom Meat",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-loom"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-86",
+    "name": "Green Vitriol Dust",
+    "station": "Laboratory",
+    "yield": 5,
+    "seconds": 180,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Iron Dust",
+        "qty": 2
+      },
+      {
+        "name": "Sulfur",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-147",
+    "name": "Grilled Bird Meat",
+    "station": "Cooking Station",
+    "yield": 1,
+    "seconds": 240,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Raw Bird Meat",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-146",
+    "name": "Grilled Dune Armadillo",
+    "station": "Cooking Station",
+    "yield": 1,
+    "seconds": 240,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Raw Dune Armadillo Meat",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-144",
+    "name": "Grilled Lean Meat",
+    "station": "Cooking Station",
+    "yield": 1,
+    "seconds": 120,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Raw Lean Meat",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-143",
+    "name": "Grilled Penny Bun",
+    "station": "Cooking Station",
+    "yield": 1,
+    "seconds": 60,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Penny Bun",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-145",
+    "name": "Grilled Wolf Meat",
+    "station": "Cooking Station",
+    "yield": 1,
+    "seconds": 180,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Raw Wolf Meat",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-114",
+    "name": "Grinding Stones",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Flintstone",
+        "qty": 10
+      },
+      {
+        "name": "Stone",
+        "qty": 15
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-30",
+    "name": "Ground Coffee Beans",
+    "station": "Mill",
+    "yield": 5,
+    "seconds": 120,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Roasted Coffee Beans",
+        "qty": 5
+      },
+      {
+        "name": "Veilwater Basin Sand",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-66",
+    "name": "Hardened Leather",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Leather",
+        "qty": 1
+      },
+      {
+        "name": "Wax",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-tanning-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-154",
+    "name": "Herbal Mountain Tea",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 360,
+    "category": "Food",
+    "note": "Herbal Mountain Tea and Rooibos Tea also require the Almanac of Plants and Seedlings.",
+    "ingredients": [
+      {
+        "name": "Gentian",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-84",
+    "name": "Honey",
+    "station": "Beehive",
+    "yield": 5,
+    "seconds": 180,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Sugar",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-beehive"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-101",
+    "name": "Improved Millstone",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Station parts",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Shell Limestone",
+        "qty": 30
+      },
+      {
+        "name": "Flintstone",
+        "qty": 15
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-40",
+    "name": "Indigo Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Indigo Plant",
+        "qty": 1
+      },
+      {
+        "name": "Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-8",
+    "name": "Iron Bars",
+    "station": "Smelter",
+    "yield": 10,
+    "seconds": 600,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Iron Ore",
+        "qty": 10
+      },
+      {
+        "name": "Charcoal",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-smelter"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-43",
+    "name": "Iron Bars",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 540,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Iron Ore",
+        "qty": 20
+      },
+      {
+        "name": "Coal",
+        "qty": 40
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-25",
+    "name": "Iron Dust",
+    "station": "Mill",
+    "yield": 1,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Iron Bars",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-124",
+    "name": "Kitchen",
+    "station": "Farmer",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Copper Bars",
+        "qty": 2
+      },
+      {
+        "name": "Wood Logs",
+        "qty": 10
+      },
+      {
+        "name": "Metal Scraps",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-116",
+    "name": "Laboratory",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Scientific Instruments",
+        "qty": 1
+      },
+      {
+        "name": "Athanor",
+        "qty": 1
+      },
+      {
+        "name": "Fired Brick",
+        "qty": 40
+      },
+      {
+        "name": "Copper Bars",
+        "qty": 10
+      },
+      {
+        "name": "Glass",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-139",
+    "name": "Large Backpack",
+    "station": "Bard",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Storage",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Leather",
+        "qty": 5
+      },
+      {
+        "name": "Linen",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "wiki-backpacks"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-58",
+    "name": "Leather",
+    "station": "Tanning Station",
+    "yield": 10,
+    "seconds": 900,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Dried Fur",
+        "qty": 10
+      },
+      {
+        "name": "Salt",
+        "qty": 20
+      },
+      {
+        "name": "Ammonia Gland",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-tanning-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-15",
+    "name": "Linen",
+    "station": "Spinning Machine",
+    "yield": 15,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Flax",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-spinning-machine"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-60",
+    "name": "Linen",
+    "station": "Spinning Wheel",
+    "yield": 1,
+    "seconds": 30,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Flax",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-spinning-wheel"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-62",
+    "name": "Linen",
+    "station": "Hand Spindle",
+    "yield": 1,
+    "seconds": 10,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Flax",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-hand-spindle"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-89",
+    "name": "Mauveine",
+    "station": "Laboratory",
+    "yield": 5,
+    "seconds": 600,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Tar",
+        "qty": 5
+      },
+      {
+        "name": "Shroud Vapor",
+        "qty": 1
+      },
+      {
+        "name": "Nitrate",
+        "qty": 1
+      },
+      {
+        "name": "Sulfur",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-79",
+    "name": "Meat Wrap",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Penny Bun",
+        "qty": 5
+      },
+      {
+        "name": "Raw Dune Armadillo Meat",
+        "qty": 3
+      },
+      {
+        "name": "Flat Bread",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-138",
+    "name": "Medium Backpack",
+    "station": "Bard",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Storage",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Reptile Leather",
+        "qty": 6
+      },
+      {
+        "name": "Linen",
+        "qty": 6
+      }
+    ],
+    "source": [
+      "wiki-backpacks"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-117",
+    "name": "Mill",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Wood Planks",
+        "qty": 30
+      },
+      {
+        "name": "Shell Limestone",
+        "qty": 20
+      },
+      {
+        "name": "Lump of Clay",
+        "qty": 10
+      },
+      {
+        "name": "Iron Bars",
+        "qty": 10
+      },
+      {
+        "name": "Improved Millstone",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-29",
+    "name": "Mother-Of-Pearl",
+    "station": "Mill",
+    "yield": 5,
+    "seconds": 60,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Pearl",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-82",
+    "name": "Mushroom Omelette",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 180,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Penny Bun",
+        "qty": 10
+      },
+      {
+        "name": "Eggs",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-91",
+    "name": "Nitrate",
+    "station": "Laboratory",
+    "yield": 5,
+    "seconds": 180,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Shroud Sand",
+        "qty": 5
+      },
+      {
+        "name": "Wood Acid",
+        "qty": 1
+      },
+      {
+        "name": "Salt",
+        "qty": 1
+      },
+      {
+        "name": "Any sand",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-28",
+    "name": "Obsidian Dust",
+    "station": "Mill",
+    "yield": 1,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Obsidian",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-55",
+    "name": "Obsidian Dust",
+    "station": "Grinding Stones",
+    "yield": 1,
+    "seconds": 480,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Obsidian",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-grinding-stones"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-78",
+    "name": "Open Sandwich",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Saffron",
+        "qty": 5
+      },
+      {
+        "name": "Grilled Wolf Meat",
+        "qty": 5
+      },
+      {
+        "name": "Flat Bread",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-71",
+    "name": "Orange Fabric",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 1
+      },
+      {
+        "name": "Daylily",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-loom"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-123",
+    "name": "Oven",
+    "station": "Farmer",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Fired Brick",
+        "qty": 20
+      },
+      {
+        "name": "Lump of Clay",
+        "qty": 5
+      },
+      {
+        "name": "Metal Sheets",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-67",
+    "name": "Padding",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 3
+      },
+      {
+        "name": "Leather",
+        "qty": 1
+      },
+      {
+        "name": "Resin",
+        "qty": 2
+      },
+      {
+        "name": "Linen",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-tanning-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-88",
+    "name": "Paper",
+    "station": "Laboratory",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Ammonia Gland",
+        "qty": 1
+      },
+      {
+        "name": "Any wood",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-26",
+    "name": "Piscine Ivory Dust",
+    "station": "Mill",
+    "yield": 1,
+    "seconds": 180,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fish Teeth OR Fish Bones",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-19",
+    "name": "Purified Slime",
+    "station": "Ectoplasm Press",
+    "yield": 10,
+    "seconds": 10,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Charcoal",
+        "qty": 3
+      },
+      {
+        "name": "Salt",
+        "qty": 10
+      },
+      {
+        "name": "Toxic Slime",
+        "qty": 3
+      },
+      {
+        "name": "Wood Acid",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-ectoplasm-press"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-81",
+    "name": "Purple Berry Cake",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 360,
+    "category": "Food",
+    "note": "The two cakes also require the Almanac of Plants and Seedlings.",
+    "ingredients": [
+      {
+        "name": "Shortcrust Pastry Base",
+        "qty": 5
+      },
+      {
+        "name": "Dried Purple Berry",
+        "qty": 10
+      },
+      {
+        "name": "Gloomberry",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-135",
+    "name": "Rake",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Tools",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Wood Logs",
+        "qty": 6
+      },
+      {
+        "name": "String",
+        "qty": 2
+      },
+      {
+        "name": "Stone",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-68",
+    "name": "Red Fabric",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 1
+      },
+      {
+        "name": "Sulfur",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-loom"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-11",
+    "name": "Reptile Leather",
+    "station": "Drying Rack",
+    "yield": 3,
+    "seconds": 60,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Reptile Hide",
+        "qty": 1
+      },
+      {
+        "name": "Salt",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-drying-rack"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-103",
+    "name": "Revitalizing Health Potion",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Consumables",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Honey",
+        "qty": 1
+      },
+      {
+        "name": "Aloe",
+        "qty": 1
+      },
+      {
+        "name": "Chamomile",
+        "qty": 1
+      },
+      {
+        "name": "Alchemical Base",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-38",
+    "name": "Rice Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Raw Rice",
+        "qty": 1
+      },
+      {
+        "name": "Fertilised Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-148",
+    "name": "Roasted Azure Russula",
+    "station": "Cooking Station",
+    "yield": 1,
+    "seconds": 120,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Azure Russula",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-155",
+    "name": "Rooibos Tea",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Food",
+    "note": "Herbal Mountain Tea and Rooibos Tea also require the Almanac of Plants and Seedlings.",
+    "ingredients": [
+      {
+        "name": "Rooibos",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-133",
+    "name": "Rough Stone Block",
+    "station": "Workbench",
+    "yield": 100,
+    "seconds": 0,
+    "category": "Building",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Stone",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-134",
+    "name": "Rough Wood Block",
+    "station": "Workbench",
+    "yield": 100,
+    "seconds": 0,
+    "category": "Building",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Wood Logs",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-100",
+    "name": "Scientific Instruments",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Station parts",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Glass",
+        "qty": 10
+      },
+      {
+        "name": "Bronze Bars",
+        "qty": 10
+      },
+      {
+        "name": "Iron Bars",
+        "qty": 5
+      },
+      {
+        "name": "Charcoal",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-alchemy-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-122",
+    "name": "Seedbed",
+    "station": "Farmer",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Wood Logs",
+        "qty": 10
+      },
+      {
+        "name": "Metal Scraps",
+        "qty": 2
+      },
+      {
+        "name": "Farm Soil",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-76",
+    "name": "Shadowbloom Wrap",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Yucca Fruit",
+        "qty": 2
+      },
+      {
+        "name": "Shadowbloom",
+        "qty": 3
+      },
+      {
+        "name": "Flat Bread",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-74",
+    "name": "Shortcrust Pastry Base",
+    "station": "Oven",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Sugar",
+        "qty": 4
+      },
+      {
+        "name": "Butter",
+        "qty": 3
+      },
+      {
+        "name": "Flour",
+        "qty": 5
+      },
+      {
+        "name": "Eggs",
+        "qty": 3
+      },
+      {
+        "name": "Salt",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-92",
+    "name": "Shroud Vapor",
+    "station": "Laboratory",
+    "yield": 5,
+    "seconds": 120,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Enshrouded Ice",
+        "qty": 10
+      },
+      {
+        "name": "Active Mycelium",
+        "qty": 15
+      },
+      {
+        "name": "Salt",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-45",
+    "name": "Silver Bars",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 720,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Silver Ore",
+        "qty": 20
+      },
+      {
+        "name": "Coal",
+        "qty": 40
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-24",
+    "name": "Silver Dust",
+    "station": "Mill",
+    "yield": 1,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Silver Bars",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-mill"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-54",
+    "name": "Silver Dust",
+    "station": "Grinding Stones",
+    "yield": 1,
+    "seconds": 480,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Silver Bars",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-grinding-stones"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-137",
+    "name": "Small Backpack",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Storage",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Torn Cloth",
+        "qty": 1
+      },
+      {
+        "name": "Dried Fur",
+        "qty": 4
+      },
+      {
+        "name": "String",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "wiki-backpacks"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-128",
+    "name": "Small Chest",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Storage",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Nails",
+        "qty": 6
+      },
+      {
+        "name": "Any wood",
+        "qty": 6
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-129",
+    "name": "Small Magic Chest",
+    "station": "Workbench",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Storage",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Small Chest",
+        "qty": 1
+      },
+      {
+        "name": "Shroud Spores",
+        "qty": 15
+      },
+      {
+        "name": "Active Mycelium",
+        "qty": 15
+      }
+    ],
+    "source": [
+      "station-workbench"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-111",
+    "name": "Smelter",
+    "station": "Blacksmith",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Fired Brick",
+        "qty": 50
+      },
+      {
+        "name": "Crucible",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-112",
+    "name": "Smithing Tools",
+    "station": "Blacksmith",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Wood Logs",
+        "qty": 5
+      },
+      {
+        "name": "Iron Bars",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-87",
+    "name": "Spice",
+    "station": "Laboratory",
+    "yield": 10,
+    "seconds": 360,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Saffron",
+        "qty": 1
+      },
+      {
+        "name": "Shroud Sand",
+        "qty": 15
+      },
+      {
+        "name": "Chamomile",
+        "qty": 1
+      },
+      {
+        "name": "Rooibos",
+        "qty": 1
+      },
+      {
+        "name": "Kindlewastes Flower",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-49",
+    "name": "Steel Bars",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 840,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Iron Ore",
+        "qty": 20
+      },
+      {
+        "name": "Coal",
+        "qty": 40
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-80",
+    "name": "Stir-Fried Vegetables",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 480,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Corncob",
+        "qty": 5
+      },
+      {
+        "name": "Forest Beet",
+        "qty": 5
+      },
+      {
+        "name": "Tomato",
+        "qty": 5
+      },
+      {
+        "name": "Bell Pepper",
+        "qty": 5
+      },
+      {
+        "name": "Spice",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-77",
+    "name": "Strawberry Cake",
+    "station": "Kitchen",
+    "yield": 5,
+    "seconds": 360,
+    "category": "Food",
+    "note": "The two cakes also require the Almanac of Plants and Seedlings.",
+    "ingredients": [
+      {
+        "name": "Shortcrust Pastry Base",
+        "qty": 5
+      },
+      {
+        "name": "Strawberry",
+        "qty": 10
+      },
+      {
+        "name": "Saffron",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "station-oven"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-16",
+    "name": "String",
+    "station": "Spinning Machine",
+    "yield": 10,
+    "seconds": 90,
+    "category": "Materials",
+    "note": "An ingredient alternative, not ten of both. Choose one eligible input.",
+    "ingredients": [
+      {
+        "name": "Plant Fiber OR Paper Reed",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-spinning-machine"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-61",
+    "name": "String",
+    "station": "Spinning Wheel",
+    "yield": 1,
+    "seconds": 20,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Plant Fiber OR Paper Reed",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-spinning-wheel"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-149",
+    "name": "Sugar",
+    "station": "Cooking Station",
+    "yield": 5,
+    "seconds": 360,
+    "category": "Food",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Sugar Cane",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "station-cooking-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-35",
+    "name": "Sugar Cane Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Sugar Cane",
+        "qty": 1
+      },
+      {
+        "name": "Farm Soil",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-102",
+    "name": "Superior Mana Potion",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Consumables",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Gentian",
+        "qty": 4
+      },
+      {
+        "name": "Shroud Vapor",
+        "qty": 1
+      },
+      {
+        "name": "Moss",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-118",
+    "name": "Table Saw",
+    "station": "Carpenter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Wood Logs",
+        "qty": 8
+      },
+      {
+        "name": "Nails",
+        "qty": 10
+      },
+      {
+        "name": "Circular Sawblades",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-121",
+    "name": "Tanning Station",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Stations",
+    "note": "Initial availability can require a survivor quest, a recovered component and/or a Flame tier. Construction costs alone do not bypass the unlock.",
+    "ingredients": [
+      {
+        "name": "Wood Planks",
+        "qty": 10
+      },
+      {
+        "name": "Nails",
+        "qty": 4
+      },
+      {
+        "name": "Lump of Clay",
+        "qty": 10
+      },
+      {
+        "name": "Tar",
+        "qty": 10
+      }
+    ],
+    "source": [
+      "wiki-workshops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-3",
+    "name": "Tar",
+    "station": "Charcoal Kiln",
+    "yield": 20,
+    "seconds": 360,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Any wood",
+        "qty": 30
+      },
+      {
+        "name": "Any dirt",
+        "qty": 6
+      }
+    ],
+    "source": [
+      "station-charcoal-kiln"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-5",
+    "name": "Tin Bars",
+    "station": "Smelter",
+    "yield": 10,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Tin Ore",
+        "qty": 10
+      },
+      {
+        "name": "Charcoal",
+        "qty": 10
+      },
+      {
+        "name": "Wood Acid",
+        "qty": 2
+      }
+    ],
+    "source": [
+      "station-smelter"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-47",
+    "name": "Tin Bars",
+    "station": "Blast Furnace",
+    "yield": 20,
+    "seconds": 240,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Tin Ore",
+        "qty": 20
+      },
+      {
+        "name": "Coal",
+        "qty": 20
+      },
+      {
+        "name": "Wood Acid",
+        "qty": 4
+      }
+    ],
+    "source": [
+      "station-blast-furnace"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-136",
+    "name": "Tiny Backpack",
+    "station": "Basic Crafting",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Storage",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Torn Cloth",
+        "qty": 3
+      },
+      {
+        "name": "String",
+        "qty": 5
+      }
+    ],
+    "source": [
+      "wiki-backpacks"
+    ],
+    "verified": false
+  },
+  {
+    "id": "r-64",
+    "name": "Twigs",
+    "station": "Table Saw",
+    "yield": 5,
+    "seconds": 60,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Any wood",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-table-saw"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-104",
+    "name": "Ultimate Health Potion",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Consumables",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Honey",
+        "qty": 1
+      },
+      {
+        "name": "Ginger",
+        "qty": 1
+      },
+      {
+        "name": "Chamomile",
+        "qty": 1
+      },
+      {
+        "name": "Shroud Sludge",
+        "qty": 1
+      },
+      {
+        "name": "Aquamarine Dust",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-105",
+    "name": "Ultimate Mana Potion",
+    "station": "Alchemist",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Consumables",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Ginger",
+        "qty": 4
+      },
+      {
+        "name": "Shroud Sludge",
+        "qty": 1
+      },
+      {
+        "name": "Green Vitriol Dust",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-laboratory"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-73",
+    "name": "Violet Fabric",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 1
+      },
+      {
+        "name": "Mauveine",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-loom"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-65",
+    "name": "Warm Padding",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 3
+      },
+      {
+        "name": "Leather",
+        "qty": 1
+      },
+      {
+        "name": "Resin",
+        "qty": 2
+      },
+      {
+        "name": "Wool",
+        "qty": 4
+      }
+    ],
+    "source": [
+      "station-tanning-station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-10",
+    "name": "Water Reptile Leather",
+    "station": "Drying Rack",
+    "yield": 3,
+    "seconds": 60,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Water Reptile Hide",
+        "qty": 1
+      },
+      {
+        "name": "Salt",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-drying-rack"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-83",
+    "name": "Wax",
+    "station": "Beehive",
+    "yield": 1,
+    "seconds": 120,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Plant Fiber OR Paper Reed",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-beehive"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-42",
+    "name": "Wheat Seedling",
+    "station": "Seedbed",
+    "yield": 5,
+    "seconds": 300,
+    "category": "Farming",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Wheat Grains",
+        "qty": 1
+      },
+      {
+        "name": "Fossilized Bone Dust",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-seedbed"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-1",
+    "name": "Wood Acid",
+    "station": "Charcoal Kiln",
+    "yield": 10,
+    "seconds": 420,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Any wood",
+        "qty": 15
+      },
+      {
+        "name": "Any dirt",
+        "qty": 3
+      }
+    ],
+    "source": [
+      "station-charcoal-kiln"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-63",
+    "name": "Wood Planks",
+    "station": "Table Saw",
+    "yield": 2,
+    "seconds": 60,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Any wood",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-table-saw"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-14",
+    "name": "Wool",
+    "station": "Spinning Machine",
+    "yield": 15,
+    "seconds": 180,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Raw Wool",
+        "qty": 20
+      }
+    ],
+    "source": [
+      "station-spinning-machine"
+    ],
+    "verified": true
+  },
+  {
+    "id": "r-69",
+    "name": "Yellow Fabric",
+    "station": "Hunter",
+    "yield": 1,
+    "seconds": 0,
+    "category": "Materials",
+    "note": "",
+    "ingredients": [
+      {
+        "name": "Fabric",
+        "qty": 1
+      },
+      {
+        "name": "Saffron",
+        "qty": 1
+      }
+    ],
+    "source": [
+      "station-loom"
+    ],
+    "verified": true
+  }
+]

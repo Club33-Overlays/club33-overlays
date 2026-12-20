@@ -1,0 +1,2687 @@
+[
+  {
+    "id": "a-beehive-smoker",
+    "name": "A Beehive Smoker",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-beehive-smoker/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-black-cauldron-for-the-alchemist",
+    "name": "A Black Cauldron For The Alchemist",
+    "giver": "Alchemist",
+    "region": "Nomad Highlands",
+    "main": true,
+    "steps": [
+      "Follow the Farmer clue to Rattlebleak, northwest of Northern Caravan Camp.",
+      "Follow the statues north toward Cradle of Dusk and defeat Ikora.",
+      "Collect the Cauldron; return to the Alchemist, craft and place the Alchemy Station."
+    ],
+    "reward": "Alchemy Station and the next potion/spell tier.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/a-black-cauldron-for-the-alchemist",
+    "note": "Check your current journal if a clue is already credited; the cauldron is a quest component, not an ingredient you make from metal bars.",
+    "source": [
+      "q-a-black-cauldron-for-the-alchemist"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-blast-furnace-for-the-blacksmith",
+    "name": "A Blast Furnace For The Blacksmith",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-blast-furnace-for-the-blacksmith/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-crucial-investigation",
+    "name": "A Crucial Investigation",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-crucial-investigation/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-cure-for-hemotoxin",
+    "name": "A Cure For Hemotoxin",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-cure-for-hemotoxin/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-cure-for-the-fell-curse",
+    "name": "A Cure For The Fell Curse",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-cure-for-the-fell-curse/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-cursed-catch",
+    "name": "A Cursed Catch",
+    "giver": "Nomad Highlands",
+    "region": "Nomad Highlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-cursed-catch/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-destroyed-roof",
+    "name": "A Destroyed Roof",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-destroyed-roof/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-fellow-shepherd",
+    "name": "A Fellow Shepherd",
+    "giver": "Collector",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-fellow-shepherd/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-gem-forge-of-our-own",
+    "name": "A Gem Forge Of Our Own",
+    "giver": "Ancient Researcher",
+    "region": "Cinder's Cradle",
+    "main": true,
+    "steps": [
+      "Get Loraine's quest and search the Ancient citadel for the placeable Gem Forge recipe.",
+      "Return home, craft the forge and place it."
+    ],
+    "reward": "A personal late-game Gem Forge.",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-gem-forge-of-our-own/",
+    "note": "This is distinct from discovering a world Gem Forge earlier in the campaign.",
+    "source": [
+      "q-a-gem-forge-of-our-own"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-glimpse-of-eternity",
+    "name": "A Glimpse Of Eternity",
+    "giver": "Alchemist",
+    "region": "Veilwater Basin",
+    "main": false,
+    "steps": [
+      "Begin the Alchemist's Veilwater eternal-spell quest; check every current journal objective.",
+      "The researched route includes a tomb northeast of Winter's Brew Farm, then the route across Gateway Outpost Darkwater.",
+      "Further tombs lie near the tower by Goldrock Saddle, the Mining Rift toward Blackmire, and the Stillwater Bay foothills.",
+      "Return to the Alchemist after the required tombs. Compare the live journal carefully: 1.0 adds spells to this quest."
+    ],
+    "reward": "Veilwater eternal-spell progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/a-glimpse-of-eternity",
+    "note": "Historical route, not a verified complete 1.0 tomb-by-tomb solution. Do not stop just because an older walkthrough lists five objectives.",
+    "source": [
+      "q-a-glimpse-of-eternity"
+    ],
+    "verified": true
+  },
+  {
+    "id": "a-graceful-flight",
+    "name": "A Graceful Flight",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-graceful-flight/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-lantern-for-mei",
+    "name": "A Lantern For Mei",
+    "giver": "Lunar New Year Trader",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-lantern-for-mei/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-lighthouse-in-sunless-seas",
+    "name": "A Lighthouse In Sunless Seas",
+    "giver": "The Flame",
+    "region": "Veilwater Basin",
+    "main": true,
+    "steps": [
+      "Reach the Veilwater Ancient Spire northeast of Drak'Dal Ruin and southeast of Queen Jezmina's Camp.",
+      "Complete the climb and activate the summit."
+    ],
+    "reward": "Fast travel and revealed regional points of interest.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/a-lighthouse-in-sunless-seas",
+    "note": "",
+    "source": [
+      "q-a-lighthouse-in-sunless-seas"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-rising-tide",
+    "name": "A Rising Tide",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-rising-tide/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-spinning-machine-for-the-hunter",
+    "name": "A Spinning Machine For The Hunter",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-spinning-machine-for-the-hunter/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-story-of-fire",
+    "name": "A Story Of Fire",
+    "giver": "The Flame",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Find the marked Ancient Obelisk southwest of Woodgard and northwest of Peaceful Acres.",
+      "Interact with it to read the Flame-related record."
+    ],
+    "reward": "Lore and quest completion.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/a-story-of-fire",
+    "note": "",
+    "source": [
+      "q-a-story-of-fire"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-story-of-rot",
+    "name": "A Story Of Rot",
+    "giver": "The Flame",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Find the Shroud obelisk north of Netherton and west of Hillock.",
+      "Interact with the obelisk rather than simply visiting its map marker."
+    ],
+    "reward": "Lore and quest completion.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/a-story-of-rot",
+    "note": "",
+    "source": [
+      "q-a-story-of-rot"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-test-of-skill",
+    "name": "A Test Of Skill",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-test-of-skill/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-time-for-harvest",
+    "name": "A Time For Harvest",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-time-for-harvest/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "a-tool-for-underwater-mining",
+    "name": "A Tool For Underwater Mining",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/a-tool-for-underwater-mining/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "activating-the-gate-to-the-stars",
+    "name": "Activating The Gate To The Stars",
+    "giver": "Ancient Researcher",
+    "region": "Cinder's Cradle",
+    "main": true,
+    "steps": [
+      "Accept Loraine's task and enter the marked Springlands-themed beacon dungeon.",
+      "Reach its museum-like end and activate the beacon.",
+      "Complete all six beacon dungeons. The remaining entrances are marked within Cinder's Cradle and can be tackled in your chosen order.",
+      "Return to Loraine after all beacons are lit."
+    ],
+    "reward": "Power for the Cinder's Ascent teleport platform.",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/activating-the-gate-to-the-stars/",
+    "note": "The six themes are not six invented mandatory trips to the original biomes: the recovered journal places their entrances in Cinder's Cradle. Exact room-by-room puzzles are not yet validated here.",
+    "source": [
+      "q-activating-the-gate-to-the-stars"
+    ],
+    "verified": false
+  },
+  {
+    "id": "alchemic-wisdom",
+    "name": "Alchemic Wisdom",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/alchemic-wisdom/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "almanac-of-plants-and-seedlings-for-the-farmer",
+    "name": "Almanac of Plants and Seedlings For The Farmer",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/almanac-of-plants-and-seedlings-for-the-farmer/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "among-the-bluejays",
+    "name": "Among The Bluejays",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/among-the-bluejays/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "an-eternal-spell",
+    "name": "An Eternal Spell",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/an-eternal-spell/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "animal-farming",
+    "name": "Animal Farming",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/animal-farming/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "beds-and-shelter",
+    "name": "Beds And Shelter",
+    "giver": "Other",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/beds-and-shelter/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "born-swimmer",
+    "name": "Born Swimmer",
+    "giver": "Fisher",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/born-swimmer/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bridge-construction-report",
+    "name": "Bridge Construction Report",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/bridge-construction-report/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "bring-back-the-pure-souls",
+    "name": "Bring Back The Pure Souls",
+    "giver": "The Flame",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Investigate Fenrig's Farm north of Egerton Salt Mines.",
+      "Follow the clue to Wolf Cave just south of the farm and recover Fenrig's soul.",
+      "At home, use the Assistants category of the Summoning Staff, place Fenrig Mills, Jr. and speak to him."
+    ],
+    "reward": "Farmer assistant Fenrig Mills, Jr.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/bring-back-the-pure-souls",
+    "note": "",
+    "source": [
+      "q-bring-back-the-pure-souls"
+    ],
+    "verified": false
+  },
+  {
+    "id": "captured-by-lupa",
+    "name": "Captured By Lupa",
+    "giver": "Nomad Highlands",
+    "region": "Nomad Highlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/captured-by-lupa/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "capybara-search-and-rescue",
+    "name": "Capybara Search And Rescue",
+    "giver": "Veilwater Basin",
+    "region": "Veilwater Basin",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/capybara-search-and-rescue/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "carpentry-assistance",
+    "name": "Carpentry Assistance",
+    "giver": "Alchemist",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Take the Alchemist quest and travel to the Carpenter Ancient Vault east of the Carpentry Camp.",
+      "Work through the vault to rescue Cade Hawthorn.",
+      "Summon him at a sheltered base; review storage, furniture and traversal recipes."
+    ],
+    "reward": "Carpenter services and building progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/carpentry-assistance",
+    "note": "",
+    "source": [
+      "q-carpentry-assistance"
+    ],
+    "verified": true
+  },
+  {
+    "id": "cat-search",
+    "name": "Cat Search",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/cat-search/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cavern-curiosities",
+    "name": "Cavern Curiosities",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/cavern-curiosities/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cinders-of-the-end",
+    "name": "Cinders Of The End",
+    "giver": "Ancient Researcher",
+    "region": "Cinder's Cradle",
+    "main": true,
+    "steps": [
+      "After powering the platform, use Cinder's Ascent to reach the floating islands.",
+      "Follow the route upward to the Ancient Capital and its citadel.",
+      "Defeat Lord Vorgoth at the culmination of the quest.",
+      "Finish the Mother Flame objective after the battle; do not stop at the boss loot."
+    ],
+    "reward": "Final story resolution; journal lists Vorgoth's Soulbound Crown and Gloves.",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/cinders-of-the-end/",
+    "note": "Finale spoilers. The identity and objectives come from recovered game data; detailed boss attack timing and puzzle solutions are not independently verified.",
+    "source": [
+      "q-cinders-of-the-end"
+    ],
+    "verified": false
+  },
+  {
+    "id": "claim-a-spot-for-your-base",
+    "name": "Claim A Spot For Your Base",
+    "giver": "The Flame",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/claim-a-spot-for-your-base/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "clear-the-elixir-well",
+    "name": "Clear The Elixir Well",
+    "giver": "Blacksmith",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Prepare cooked food, healing, a repaired weapon and a felling axe. Refresh Rested at home.",
+      "Go to the Elixir Well northeast of Longkeep, descend and defeat the Fell Thunderbrute.",
+      "Cut the Shroud Root with your felling axe. Killing the boss without removing the root is not the whole objective.",
+      "Loot the area and return before the Shroud timer runs out."
+    ],
+    "reward": "Root completion, skill-point progression and boss materials.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/clear-the-elixir-well",
+    "note": "Do not use an old guide to assume the Thunderbrute head is still the next Flame offering. Check the altar itself.",
+    "source": [
+      "q-clear-the-elixir-well"
+    ],
+    "verified": true
+  },
+  {
+    "id": "climbing-the-kindlewastes-spire",
+    "name": "Climbing The Kindlewastes Spire",
+    "giver": "Kindlewastes",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/climbing-the-kindlewastes-spire/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "coffee-the-greatest-good",
+    "name": "Coffee, The Greatest Good",
+    "giver": "Barber",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/coffee-the-greatest-good/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "colorful-lights",
+    "name": "Colorful Lights",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/colorful-lights/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "contraptions-and-mechanisms",
+    "name": "Contraptions And Mechanisms",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/contraptions-and-mechanisms/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "cooking-equipment-for-the-farmer",
+    "name": "Cooking Equipment For The Farmer",
+    "giver": "Farmer",
+    "region": "Revelwood",
+    "main": true,
+    "steps": [
+      "Search Pikemead's Reach for the kettle clue and the Flame Sanctum within the city.",
+      "Retrieve the Kettle; return to the Farmer and craft the Cooking Station.",
+      "Place it and check the Kitchen recipe and subsequent food unlocks."
+    ],
+    "reward": "The Cooking Station and expanded kitchen progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/cooking-equipment-for-the-farmer",
+    "note": "Plan this alongside your capital expedition rather than making a separate underprepared trip.",
+    "source": [
+      "q-cooking-equipment-for-the-farmer"
+    ],
+    "verified": true
+  },
+  {
+    "id": "cooking-warm-food",
+    "name": "Cooking Warm Food",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/cooking-warm-food/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "craft-the-improved-grappling-hook",
+    "name": "Craft The Improved Grappling Hook",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/craft-the-improved-grappling-hook/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "crafting-an-infusion-altar",
+    "name": "Crafting An Infusion Altar",
+    "giver": "Ancient Researcher",
+    "region": "Cinder's Cradle",
+    "main": true,
+    "steps": [
+      "Discover Diamond and speak to the Ancient Researcher when her quest becomes available.",
+      "Craft an Infusion Altar and place it at your base."
+    ],
+    "reward": "Archaic infusions used in Ancient equipment and decor.",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/crafting-an-infusion-altar/",
+    "note": "Possessing the crafted station is not the same as placing it.",
+    "source": [
+      "q-crafting-an-infusion-altar"
+    ],
+    "verified": false
+  },
+  {
+    "id": "crops-of-cinders-cradle",
+    "name": "Crops Of Cinder's Cradle",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/crops-of-cinders-cradle/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "crown-of-sorrow",
+    "name": "Crown Of Sorrow",
+    "giver": "The Flame",
+    "region": "Veilwater Basin",
+    "main": true,
+    "steps": [
+      "After Flame level 9, check the Flame's new dialogue and follow the throne-room marker.",
+      "Find and collect the required crown inside the marked throne room.",
+      "Return to the Flame Altar and strengthen the Flame to level 10 using the crown and the other displayed offerings."
+    ],
+    "reward": "Access toward Cinder's Cradle.",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/crown-of-sorrow/",
+    "note": "The data names Broken Guard Of The North Crown as the tier-10 offering. Late-tier quantities conflict within the reference, so use the live altar rather than a guessed shopping list.",
+    "source": [
+      "q-crown-of-sorrow"
+    ],
+    "verified": false
+  },
+  {
+    "id": "crucible-needed-for-a-smelter",
+    "name": "Crucible Needed For A Smelter",
+    "giver": "Blacksmith",
+    "region": "Revelwood",
+    "main": true,
+    "steps": [
+      "Enter the scavenger mine at the Mark of Sameth west of Blue Goblet Tavern.",
+      "Clear a safe route and recover the Crucible.",
+      "Return to the Blacksmith, craft the Smelter and physically place it in the settlement."
+    ],
+    "reward": "Smelting progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/crucible-needed-for-a-smelter",
+    "note": "Crafting an unlock station and leaving it in your backpack does not activate nearby crafting services.",
+    "source": [
+      "q-crucible-needed-for-a-smelter"
+    ],
+    "verified": true
+  },
+  {
+    "id": "daggers-for-the-bard",
+    "name": "Daggers For The Bard",
+    "giver": "Bard",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/daggers-for-the-bard/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dark-rites",
+    "name": "Dark Rites",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/dark-rites/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "diving-gear",
+    "name": "Diving Gear",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/diving-gear/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "dog-search",
+    "name": "Dog Search",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/dog-search/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ectoplasm-press-for-the-collector",
+    "name": "Ectoplasm Press For The Collector",
+    "giver": "Collector",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/ectoplasm-press-for-the-collector/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "emerald-shores-and-sanguine-seas",
+    "name": "Emerald Shores And Sanguine Seas",
+    "giver": "The Flame",
+    "region": "Veilwater Basin",
+    "main": true,
+    "steps": [
+      "Follow the Flame quest through the Veilwater passage and its outlook.",
+      "Investigate Driftwood Wake and the Ol' Salt 'N Pepper tavern.",
+      "Find Ol' Captain's Rest southwest of the tavern, east of Gateway Outpost Darkwater.",
+      "Rescue Captain Melville Fontane's soul, place him at home and talk to him."
+    ],
+    "reward": "Fisher progression and the Veilwater story chain.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/emerald-shores-and-sanguine-seas",
+    "note": "",
+    "source": [
+      "q-emerald-shores-and-sanguine-seas"
+    ],
+    "verified": true
+  },
+  {
+    "id": "enveloping-blood",
+    "name": "Enveloping Blood",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/enveloping-blood/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "escaping-from-the-quarry",
+    "name": "Escaping From The Quarry",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/escaping-from-the-quarry/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "eternally-piercing",
+    "name": "Eternally Piercing",
+    "giver": "Bard",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/eternally-piercing/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "explore-the-hollow-halls",
+    "name": "Explore The Hollow Halls",
+    "giver": "Alchemist",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Prepare a long dungeon loadout with food, healing and repaired spare weapons.",
+      "Enter the Springlands Hollow Halls southwest of Peaceful Acres.",
+      "Complete the dungeon objectives and rescue Alden Crowley at its end.",
+      "Summon the Collector at home and inspect his press and follow-up dungeon quests."
+    ],
+    "reward": "Collector and the Hollow Halls crafting loop.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/explore-the-hollow-halls",
+    "note": "Entering the dungeon alone does not unlock the Collector. Allow room for dungeon materials and an exit plan.",
+    "source": [
+      "q-explore-the-hollow-halls"
+    ],
+    "verified": false
+  },
+  {
+    "id": "farmers-advice",
+    "name": "Farmer's Advice",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/farmers-advice/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "find-the-sleeping-survivor",
+    "name": "Find the Sleeping Survivor",
+    "giver": "The Flame",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Follow the Flame marker to the Blacksmith Ancient Vault north of Rookmore. Cross the Shroud with a planned return route rather than wandering through it.",
+      "Wake Oswald Anders at the vessel inside the vault.",
+      "Craft the Summoning Staff, return to your claimed base and place the Blacksmith. A rescued person still needs to be summoned."
+    ],
+    "reward": "Blacksmith services and the early crafting quest chain.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/find-the-sleeping-survivor",
+    "note": "The current journal is the authority if the 1.0 opening sequence points you to an altar before the rescue.",
+    "source": [
+      "q-find-the-sleeping-survivor"
+    ],
+    "verified": true
+  },
+  {
+    "id": "finding-a-bard-assistant",
+    "name": "Finding A Bard Assistant",
+    "giver": "Bard",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/finding-a-bard-assistant/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "finding-a-garden-gnome",
+    "name": "Finding A Garden Gnome",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/finding-a-garden-gnome/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "finding-and-using-a-gem-forge",
+    "name": "Finding And Using A Gem Forge",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/finding-and-using-a-gem-forge/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "finding-gold-coins",
+    "name": "Finding Gold Coins",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/finding-gold-coins/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "finding-masonry-tools",
+    "name": "Finding Masonry Tools",
+    "giver": "Carpenter",
+    "region": "Nomad Highlands",
+    "main": true,
+    "steps": [
+      "Go through the Gate at the Pillars of Creation, southeast of Glimmer Rock Mine and east of Elder's Night Sanctum.",
+      "Investigate the excavation Research Camp south of Fish Farm and north of Vukah Arena.",
+      "Recover the Masonry Tools, return and place them for the Carpenter."
+    ],
+    "reward": "Advanced building and decoration recipes.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/finding-masonry-tools",
+    "note": "",
+    "source": [
+      "q-finding-masonry-tools"
+    ],
+    "verified": false
+  },
+  {
+    "id": "flame-altar-and-base-improvements",
+    "name": "Flame Altar And Base Improvements",
+    "giver": "The Flame",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/flame-altar-and-base-improvements/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "follow-the-melody",
+    "name": "Follow The Melody",
+    "giver": "The Flame",
+    "region": "Blackmire",
+    "main": true,
+    "steps": [
+      "Enter Blackmire through the passage west of Glenwood's End.",
+      "Activate the Blackmire Ancient Spire to make repeat journeys easier.",
+      "Explore the Sunken Ancient City, northwest of Hidden Temple; find the crypt in the central structure.",
+      "Rescue Valory and summon the Bard at home."
+    ],
+    "reward": "Bard, music and related quests.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/follow-the-melody",
+    "note": "",
+    "source": [
+      "q-follow-the-melody"
+    ],
+    "verified": true
+  },
+  {
+    "id": "forever-waiting",
+    "name": "Forever Waiting",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/forever-waiting/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "forge-weaponry-or-armor",
+    "name": "Forge Weaponry or Armor",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/forge-weaponry-or-armor/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "fortified",
+    "name": "Fortified",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/fortified/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gathering-capybara-bristles",
+    "name": "Gathering Capybara Bristles",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/gathering-capybara-bristles/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gathering-celestium",
+    "name": "Gathering Celestium",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/gathering-celestium/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gathering-wool-in-the-albaneve-summits",
+    "name": "Gathering Wool In The Albaneve Summits",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/gathering-wool-in-the-albaneve-summits/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "glider",
+    "name": "Glider",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/glider/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "gormanders-imperial-gardens",
+    "name": "Gormander's Imperial Gardens",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/gormanders-imperial-gardens/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "grappling-hook",
+    "name": "Grappling Hook",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/grappling-hook/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "growing-stronger-together",
+    "name": "Growing Stronger Together",
+    "giver": "Hunter",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Take the Hunter quest. Head northeast of Wescott to the Farmer Ancient Vault near Withered Encampment.",
+      "Rescue Emily Fray and return to base.",
+      "Place her, provide shelter and open her dialogue for food and farming follow-ups."
+    ],
+    "reward": "Farmer services: sustainable food and crop production.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/growing-stronger-together",
+    "note": "",
+    "source": [
+      "q-growing-stronger-together"
+    ],
+    "verified": true
+  },
+  {
+    "id": "hand-drum-for-the-bard",
+    "name": "Hand Drum For The Bard",
+    "giver": "Bard",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hand-drum-for-the-bard/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hannah-reed-needs-help",
+    "name": "Hannah Reed Needs Help",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hannah-reed-needs-help/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hearing-voices",
+    "name": "Hearing Voices",
+    "giver": "Cinder's Cradle",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hearing-voices/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hearts-of-iron",
+    "name": "Hearts Of Iron",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hearts-of-iron/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "helping-hands",
+    "name": "Helping Hands",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/helping-hands/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hidden-crafting-recipes-blackmire",
+    "name": "Hidden Crafting Recipes - Blackmire",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hidden-crafting-recipes-blackmire/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hidden-crafting-recipes-hollow-halls",
+    "name": "Hidden Crafting Recipes - Hollow Halls",
+    "giver": "Other",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hidden-crafting-recipes-hollow-halls/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hidden-flame-shrine",
+    "name": "Hidden Flame Shrine",
+    "giver": "Kindlewastes",
+    "region": "Kindlewastes",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hidden-flame-shrine/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hollows-eve-decor",
+    "name": "Hollow's Eve Decor",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/hollows-eve-decor/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "hunter-becomes-the-hunted",
+    "name": "Hunter Becomes The Hunted",
+    "giver": "The Flame",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Follow the Hunter Ancient Vault marker northeast of Southern Caravan Camp.",
+      "Complete the vault traversal and awaken Athalan Skree.",
+      "Return to base and place the Hunter using the Summoning Staff. Provide a roof and bed."
+    ],
+    "reward": "Hunter crafting, storage and textile progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/hunter-becomes-the-hunted",
+    "note": "",
+    "source": [
+      "q-hunter-becomes-the-hunted"
+    ],
+    "verified": true
+  },
+  {
+    "id": "ignite-the-coldest-elixir-well",
+    "name": "Ignite The Coldest Elixir Well",
+    "giver": "The Flame",
+    "region": "Albaneve Summits",
+    "main": true,
+    "steps": [
+      "Prepare warm food and warm clothing; the recovered start conditions reference Warm Padding and a warm dish.",
+      "Follow the Flame marker to the main snowy Elixir Well and defeat the Fell Cyclops inside.",
+      "Collect the head and complete the Flame upgrade to level 7."
+    ],
+    "reward": "Fell Cyclops Head and deeper mountain progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/ignite-the-coldest-elixir-well/",
+    "note": "Do not confuse the regular cave Cyclops, the Hollow Cyclops and the Fell Cyclops. Only the named offering satisfies this gate.",
+    "source": [
+      "q-ignite-the-coldest-elixir-well"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ignite-the-snowy-mountaintops",
+    "name": "Ignite The Snowy Mountaintops",
+    "giver": "The Flame",
+    "region": "Albaneve Summits",
+    "main": true,
+    "steps": [
+      "Follow the mountain passage marker near Vukah Canyon and The Pit.",
+      "Cross the cave into the snowy region, then head toward the Albaneve Ancient Spire east of Fairfield Goat Farm.",
+      "Finish the spire and speak to the Flame at the top."
+    ],
+    "reward": "Albaneve fast travel and the next regional objectives.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/ignite-the-snowy-mountaintops",
+    "note": "",
+    "source": [
+      "q-ignite-the-snowy-mountaintops"
+    ],
+    "verified": false
+  },
+  {
+    "id": "illuminate-the-night",
+    "name": "Illuminate The Night",
+    "giver": "The Flame",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/illuminate-the-night/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "in-need-of-a-tanning-station",
+    "name": "In Need Of A Tanning Station",
+    "giver": "Hunter",
+    "region": "Nomad Highlands",
+    "main": true,
+    "steps": [
+      "Ask the Carpenter for the Hunter's next clue and investigate Raven's Keep.",
+      "Follow the trail to Lupa's Lair, west of Ruined Bridge and north of Vukah Cave Passage.",
+      "Retrieve the Tanning Station and place it at home."
+    ],
+    "reward": "Bulk leather and padding progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/in-need-of-a-tanning-station",
+    "note": "",
+    "source": [
+      "q-in-need-of-a-tanning-station"
+    ],
+    "verified": false
+  },
+  {
+    "id": "increasing-your-follower-amount-and-flame-level",
+    "name": "Increasing Your Follower Amount And Flame Level",
+    "giver": "The Flame",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/increasing-your-follower-amount-and-flame-level/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "know-your-crops",
+    "name": "Know Your Crops",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/know-your-crops/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "land-of-the-sky-islands",
+    "name": "Land Of The Sky Islands",
+    "giver": "The Flame",
+    "region": "Cinder's Cradle",
+    "main": true,
+    "steps": [
+      "With the next Flame tier unlocked, follow the Ancient Gate marker beyond Veilwater.",
+      "Continue toward the Heart of Cinders and the central platform at Cinder's Ascent.",
+      "Search the inactive platform area for the lost soul of Loraine Crim.",
+      "Summon the Ancient Researcher at home and speak to her."
+    ],
+    "reward": "Loraine Crim and Ancient crafting progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/land-of-the-sky-islands/",
+    "note": "The recovered conditions include additional undecoded flags. This is the recorded objective route, not a guarantee that Flame level alone starts the quest.",
+    "source": [
+      "q-land-of-the-sky-islands"
+    ],
+    "verified": false
+  },
+  {
+    "id": "logistics-management",
+    "name": "Logistics Management",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/logistics-management/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "loom-for-the-hunter",
+    "name": "Loom For The Hunter",
+    "giver": "Hunter",
+    "region": "Kindlewastes",
+    "main": true,
+    "steps": [
+      "Go to East Lapis north of the Ocean's Heart camp.",
+      "Look for the Weaver's Cottage with banners; recover the Loom inside.",
+      "Place it near the Hunter and begin converting linen into fabric."
+    ],
+    "reward": "Fabric and colored-fabric progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/loom-for-the-hunter",
+    "note": "",
+    "source": [
+      "q-loom-for-the-hunter"
+    ],
+    "verified": false
+  },
+  {
+    "id": "lord-vorgoths-throne-room",
+    "name": "Lord Vorgoth's Throne Room",
+    "giver": "Veilwater Basin",
+    "region": "Veilwater Basin",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/lord-vorgoths-throne-room/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "lucky-catch",
+    "name": "Lucky Catch",
+    "giver": "Fisher",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/lucky-catch/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "lunar-new-year-plants",
+    "name": "Lunar New Year Plants",
+    "giver": "Lunar New Year Trader",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/lunar-new-year-plants/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "magically-empowered-equipment",
+    "name": "Magically Empowered Equipment",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/magically-empowered-equipment/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "missing-socks",
+    "name": "Missing Socks",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/missing-socks/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nice-day-for-fishing",
+    "name": "Nice Day For Fishing",
+    "giver": "Fisher",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/nice-day-for-fishing/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "not-so-scary-after-all",
+    "name": "Not So Scary After All",
+    "giver": "Barber",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/not-so-scary-after-all/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "nursery-supplies",
+    "name": "Nursery Supplies",
+    "giver": "Nomad Highlands",
+    "region": "Nomad Highlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/nursery-supplies/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "obelisk-research",
+    "name": "Obelisk Research",
+    "giver": "Other",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/obelisk-research/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "obtaining-a-mill",
+    "name": "Obtaining A Mill",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/obtaining-a-mill/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "oscar-godwins-cousin",
+    "name": "Oscar Godwin's Cousin",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/oscar-godwins-cousin/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "oswald-anders-chest",
+    "name": "Oswald Anders' Chest",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/oswald-anders-chest/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "pit-fights",
+    "name": "Pit Fights",
+    "giver": "Nomad Highlands",
+    "region": "Nomad Highlands",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/pit-fights/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "playing-pranks",
+    "name": "Playing Pranks",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/playing-pranks/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "powerful-alchemy",
+    "name": "Powerful Alchemy",
+    "giver": "The Flame",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Approach the Alchemist Ancient Vault west of Egerton Salt Mines.",
+      "Find and awaken Balthazar.",
+      "Place the Alchemist at base and check his dialogue and available recipes."
+    ],
+    "reward": "Potions, magic equipment and the Alchemist station chain.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/powerful-alchemy",
+    "note": "",
+    "source": [
+      "q-powerful-alchemy"
+    ],
+    "verified": true
+  },
+  {
+    "id": "ramones-writing",
+    "name": "Ramone's Writing",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/ramones-writing/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "reach-the-capital-pikemeads-reach",
+    "name": "Reach The Capital, Pikemead's Reach",
+    "giver": "Blacksmith",
+    "region": "Revelwood",
+    "main": true,
+    "steps": [
+      "Reach Pikemead's Reach prepared for an extended Shroud expedition. Establish a safe departure point outside dangerous terrain.",
+      "Work north through the city toward The Pike and the Fell Wispwyvern encounter.",
+      "Defeat the boss, loot the head and revisit the Flame Altar requirements."
+    ],
+    "reward": "Fell Wispwyvern Head and regional progression.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/reach-the-capital-pikemeads-reach",
+    "note": "This is a survival and mechanics check, not a reason to repeatedly throw away underprepared runs.",
+    "source": [
+      "q-reach-the-capital-pikemeads-reach"
+    ],
+    "verified": true
+  },
+  {
+    "id": "reclaim-the-wilderness",
+    "name": "Reclaim The Wilderness",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/reclaim-the-wilderness/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "red-marble-decoration",
+    "name": "Red Marble Decoration",
+    "giver": "Veilwater Basin",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/red-marble-decoration/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "ringing-in-the-new-year",
+    "name": "Ringing In The New Year",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/ringing-in-the-new-year/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "robert-gibson-needs-help",
+    "name": "Robert Gibson Needs Help",
+    "giver": "Kindlewastes",
+    "region": "Kindlewastes",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/robert-gibson-needs-help/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "salt-mine-location",
+    "name": "Salt Mine Location",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/salt-mine-location/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "salvage-and-enhance",
+    "name": "Salvage And Enhance",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/salvage-and-enhance/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "scientific-instruments-for-a-laboratory",
+    "name": "Scientific Instruments For A Laboratory",
+    "giver": "Alchemist",
+    "region": "Kindlewastes",
+    "main": true,
+    "steps": [
+      "Search the Obelisk Excavation Camp southwest of Brittlebush.",
+      "Follow the clue to Eldermere Dam Excavation Camp northeast of Ternion Mine.",
+      "Recover the Scientific Instruments; obtain an Athanor from the Alchemist.",
+      "Craft and place the Laboratory, then inspect newly unlocked spells and potions."
+    ],
+    "reward": "Laboratory tier.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/scientific-instruments-for-a-laboratory",
+    "note": "",
+    "source": [
+      "q-scientific-instruments-for-a-laboratory"
+    ],
+    "verified": false
+  },
+  {
+    "id": "scouting-mission-to-the-obelisk",
+    "name": "Scouting Mission To The Obelisk",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/scouting-mission-to-the-obelisk/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "seafood-grill-for-the-farmer",
+    "name": "Seafood Grill For The Farmer",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/seafood-grill-for-the-farmer/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "secret-brewery",
+    "name": "Secret Brewery",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/secret-brewery/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "seed-of-suspicion",
+    "name": "Seed Of Suspicion",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/seed-of-suspicion/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "slaying-the-corrupted-beast",
+    "name": "Slaying The Corrupted Beast",
+    "giver": "The Flame",
+    "region": "Albaneve Summits",
+    "main": true,
+    "steps": [
+      "Begin at Balefire Garrison Silkfrost, southwest of Fletcher Marble Quarry.",
+      "Climb the tower and ignite its signal fire. Look from the tower to identify the next garrison.",
+      "Light all eight Balefires. The last is high on the mountain at Everfrore Keep; the other fires are not all supplied as quest markers.",
+      "Pass through Everfrore Keep toward Howling Peak, fight the Fell Dragon Youngling and keep its head for the Flame upgrade."
+    ],
+    "reward": "Fell Dragon Youngling Head.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/slaying-the-corrupted-beast",
+    "note": "1.0 reworks the fight. Old advice that pure melee has no damage window or that hundreds of arrows are mandatory is no longer a safe assumption.",
+    "source": [
+      "q-slaying-the-corrupted-beast"
+    ],
+    "verified": false
+  },
+  {
+    "id": "star-signs",
+    "name": "Star Signs",
+    "giver": "Barber",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/star-signs/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "staves-and-spells",
+    "name": "Staves And Spells",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/staves-and-spells/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "sun-temple-stories",
+    "name": "Sun Temple Stories",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/sun-temple-stories/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "table-saw-for-the-carpenter",
+    "name": "Table Saw For The Carpenter",
+    "giver": "Carpenter",
+    "region": "Revelwood",
+    "main": true,
+    "steps": [
+      "Investigate Thornhold, then follow the trail north toward Fawnsong Frontier.",
+      "Recover the Circular Sawblades in the scavenger camp.",
+      "Craft and place the Table Saw at home; use it for your plank supply."
+    ],
+    "reward": "Wood Planks and further construction recipes.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/table-saw-for-the-carpenter",
+    "note": "",
+    "source": [
+      "q-table-saw-for-the-carpenter"
+    ],
+    "verified": true
+  },
+  {
+    "id": "the-albaneve-summits-hollow-halls",
+    "name": "The Albaneve Summits Hollow Halls",
+    "giver": "Collector",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-albaneve-summits-hollow-halls/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-alchemists-mortar",
+    "name": "The Alchemist's Mortar",
+    "giver": "Alchemist",
+    "region": "Springlands",
+    "main": true,
+    "steps": [
+      "Go to the tower at Lone Thistle, north of Mistbury Catacombs.",
+      "Find the button upstairs that opens the locked basement. Do not spend the entire run trying to break through the closed lower entrance.",
+      "Retrieve the Mortar, return home and place it by your Alchemist."
+    ],
+    "reward": "Mortar-dependent alchemy recipes.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/the-alchemists-mortar",
+    "note": "",
+    "source": [
+      "q-the-alchemists-mortar"
+    ],
+    "verified": true
+  },
+  {
+    "id": "the-alchemists-rumors",
+    "name": "The Alchemist's Rumors",
+    "giver": "Alchemist",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-alchemists-rumors/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-alchemy-of-bean-and-water",
+    "name": "The Alchemy Of Bean And Water",
+    "giver": "Veilwater Basin",
+    "region": "Veilwater Basin",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-alchemy-of-bean-and-water/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-ancient-spires",
+    "name": "The Ancient Spires",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-ancient-spires/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-blacksmith-needs-a-shop",
+    "name": "The Blacksmith Needs A Shop",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-blacksmith-needs-a-shop/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-blacksmiths-family",
+    "name": "The Blacksmith's Family",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-blacksmiths-family/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-blacksmiths-request",
+    "name": "The Blacksmith's Request",
+    "giver": "Blacksmith",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-blacksmiths-request/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-dragons-last-breath",
+    "name": "The Dragons' Last Breath",
+    "giver": "Albaneve Summits",
+    "region": "Albaneve Summits",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-dragons-last-breath/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-good-old-days",
+    "name": "The Good Old Days",
+    "giver": "Fisher",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-good-old-days/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-greatest-game",
+    "name": "The Greatest Game",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-greatest-game/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-hunters-hand-spindle",
+    "name": "The Hunter's Hand Spindle",
+    "giver": "Hunter",
+    "region": "Revelwood",
+    "main": true,
+    "steps": [
+      "Follow the clue trail from Wescott to the abandoned hunter camp north of it.",
+      "Search the cave west of that camp, northeast of Blue Goblet Tavern.",
+      "Recover the Hand Spindle and place it at home."
+    ],
+    "reward": "The early linen production chain.",
+    "prereq": "",
+    "url": "https://www.enshrouded.tools/quests/the-hunters-hand-spindle",
+    "note": "",
+    "source": [
+      "q-the-hunters-hand-spindle"
+    ],
+    "verified": true
+  },
+  {
+    "id": "the-kindlewastes-hollow-halls",
+    "name": "The Kindlewastes Hollow Halls",
+    "giver": "Collector",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-kindlewastes-hollow-halls/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-nomad-highlands-hollow-halls",
+    "name": "The Nomad Highlands Hollow Halls",
+    "giver": "Collector",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-nomad-highlands-hollow-halls/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-oasis",
+    "name": "The Oasis",
+    "giver": "Kindlewastes",
+    "region": "Kindlewastes",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-oasis/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-spiral",
+    "name": "The Spiral",
+    "giver": "Revelwood",
+    "region": "Revelwood",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-spiral/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "the-veilwater-basin-hollow-halls",
+    "name": "The Veilwater Basin Hollow Halls",
+    "giver": "Collector",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/the-veilwater-basin-hollow-halls/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "time-for-a-new-look",
+    "name": "Time For A New Look",
+    "giver": "Barber",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/time-for-a-new-look/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "tracing-the-footsteps",
+    "name": "Tracing The Footsteps",
+    "giver": "Kindlewastes",
+    "region": "Kindlewastes",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/tracing-the-footsteps/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "treacherous-waters",
+    "name": "Treacherous Waters",
+    "giver": "Farmer",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/treacherous-waters/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unknown-waters",
+    "name": "Unknown Waters",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/unknown-waters/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "using-the-spinning-wheel",
+    "name": "Using The Spinning Wheel",
+    "giver": "Hunter",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/using-the-spinning-wheel/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "veilwater-basin-flame-upgrade",
+    "name": "Veilwater Basin Flame Upgrade",
+    "giver": "The Flame",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/veilwater-basin-flame-upgrade/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "vengeance",
+    "name": "Vengeance",
+    "giver": "Fisher",
+    "region": "Various / see journal",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/vengeance/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "vorgoths-ruminations",
+    "name": "Vorgoth's Ruminations",
+    "giver": "Cinder's Cradle",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/vorgoths-ruminations/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "vukah-ceremony",
+    "name": "Vukah Ceremony",
+    "giver": "Carpenter",
+    "region": "Various / see journal",
+    "main": false,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/vukah-ceremony/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "vukah-rituals-uncovered",
+    "name": "Vukah Rituals Uncovered",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/vukah-rituals-uncovered/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  },
+  {
+    "id": "we-the-only-ones",
+    "name": "We, The Only Ones",
+    "giver": "Springlands",
+    "region": "Springlands",
+    "main": true,
+    "steps": [],
+    "reward": "",
+    "prereq": "",
+    "url": "https://www.enshrouded.wiki/quests/we-the-only-ones/",
+    "note": "Quest name and main/side classification are indexed from recovered 1.0 data. Detailed directions are available through the linked journal page, not cached here.",
+    "source": [
+      "wiki-quests"
+    ],
+    "verified": false
+  }
+]

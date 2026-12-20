@@ -1,0 +1,2901 @@
+[
+  {
+    "id": "unlock-recipe-r-140",
+    "name": "Advanced Glider",
+    "category": "Traversal",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Carpenter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-31",
+    "name": "Alchemical Base",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemy Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-115",
+    "name": "Alchemy Station",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-algae",
+    "name": "Algae Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Algae. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-125",
+    "name": "Almanac of Plants and Seedlings",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Farmer. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-aloe",
+    "name": "Aloe Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Aloe. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-32",
+    "name": "Antiseptic",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemy Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-22",
+    "name": "Aquamarine Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-95",
+    "name": "Athanor",
+    "category": "Station parts",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-aureolin-flower",
+    "name": "Aureolin Flower Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Aureolin Flower. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-aurora-bean",
+    "name": "Aurora Bean Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Aurora Beans. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-azure-russula",
+    "name": "Azure Russula Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Azure Russula. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-bamboo",
+    "name": "Bamboo Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Bamboo Logs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-banana",
+    "name": "Banana Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Banana. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-basswood-tree",
+    "name": "Basswood Tree Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-beet",
+    "name": "Beet Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Forest Beet. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-bell-pepper",
+    "name": "Bell Pepper Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Bell Pepper. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-berry-bush",
+    "name": "Berry Bush Seedling",
+    "category": "Seedlings",
+    "method": "Recruit + discover",
+    "unlock": "All of: Recruit Emily Fray (Farmer) + obtain Purple Berries. Make at Seedbed.",
+    "confidence": "1.0 extracted item page",
+    "url": "https://enshrouded.gaming.tools/items/4604958b",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-85",
+    "name": "Black Powder",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-113",
+    "name": "Blast Furnace",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blacksmith. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-bloomheart-fruit",
+    "name": "Bloomheart Fruit Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Bloomheart Fruit. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-72",
+    "name": "Blue Fabric",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-152",
+    "name": "Boiled Eggs",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-56",
+    "name": "Bonemeal",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Grinding Stones. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-4",
+    "name": "Bronze Bars",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Smelter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-butterfly-bloom",
+    "name": "Butterfly Bloom Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-cactus",
+    "name": "Cactus Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-pet-captain-whiskers",
+    "name": "Captain Whiskers",
+    "category": "Pets",
+    "method": "Tame / rescue",
+    "unlock": "Tame or rescue this specific named pet; provide a pet pillow and matching food bowl. Pets do not breed or yield crafting materials.",
+    "confidence": "Care mechanics documented; individual unlock not confirmed",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-capybara",
+    "name": "Capybara",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-cattail",
+    "name": "Cattail Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Paper Reed. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-chamomile",
+    "name": "Chamomile Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Chamomile. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-153",
+    "name": "Chamomile Tea",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-chanterelle",
+    "name": "Chanterelle Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Chanterelle. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-2",
+    "name": "Charcoal",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Charcoal Kiln. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-109",
+    "name": "Charcoal Kiln",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blacksmith. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-51",
+    "name": "Chitin Powder",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Grinding Stones. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-53",
+    "name": "Coal Powder",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Grinding Stones. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-150",
+    "name": "Coconut Milk",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-coconut-palm",
+    "name": "Coconut Palm Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Coconut. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-coffee",
+    "name": "Coffee Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Coffee Beans. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-common-goat",
+    "name": "Common Goat",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-conifer-tree",
+    "name": "Conifer Tree Seedling",
+    "category": "Seedlings",
+    "method": "Recruit + discover",
+    "unlock": "All of: Recruit Emily Fray (Farmer) + obtain Conifer Logs. Make at Seedbed.",
+    "confidence": "1.0 extracted item page",
+    "url": "https://enshrouded.gaming.tools/items/e37a0ff0",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-151",
+    "name": "Cooked Rice",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-6",
+    "name": "Copper Bars",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Smelter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-corn",
+    "name": "Corn Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Corncob. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-130",
+    "name": "Crude Mattress",
+    "category": "Building",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-131",
+    "name": "Crude Wooden Bed",
+    "category": "Building",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-date-palm",
+    "name": "Date Palm Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Date. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-daylily",
+    "name": "Daylily Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Daylily. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-119",
+    "name": "Decoration Workbench",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Carpenter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-12",
+    "name": "Dried Banana Chips",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Drying Rack. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-9",
+    "name": "Dried Fur",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Drying Rack. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-13",
+    "name": "Dried Purple Berry",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Drying Rack. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-120",
+    "name": "Drying Rack",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-dune-armadillo",
+    "name": "Dune Armadillo",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-18",
+    "name": "Ectoplasm",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Ectoplasm Press. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-106",
+    "name": "Ectoplasm Soup",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Collector. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-93",
+    "name": "Enshrouded Oil",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-96",
+    "name": "Eternal Fireball I",
+    "category": "Spells",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-97",
+    "name": "Eternal Fireball II",
+    "category": "Spells",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-eternal-frost-arrow-i",
+    "name": "Eternal Frost Arrow I",
+    "category": "Ammunition",
+    "method": "Location discovery",
+    "unlock": "Discover Hidden Crafting Recipes — Blackmire at its marked location.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/tools/crafting?item=items%2F17b40657",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-recipe-r-98",
+    "name": "Eternal Ice Bolt II",
+    "category": "Spells",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-99",
+    "name": "Eternal Ice Bolt III",
+    "category": "Spells",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-evergreen-tree",
+    "name": "Evergreen Tree Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-20",
+    "name": "Excellent Ectoplasm",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Ectoplasm Press. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-108",
+    "name": "Excellent Ectoplasm Soup",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Collector. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-141",
+    "name": "Extraordinary Glider",
+    "category": "Traversal",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Carpenter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-59",
+    "name": "Fabric",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Loom. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-fae-deer",
+    "name": "Fae Deer",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-farm-animal-pillow",
+    "name": "Farm Animal Pillow",
+    "category": "Animal station",
+    "method": "Farmer quest",
+    "unlock": "Part of Animal Farming care objective; Farmer crafting interface.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/quests/a4ec3e87",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-farm-soil",
+    "name": "Farm Soil",
+    "category": "Material",
+    "method": "Rescue",
+    "unlock": "Recruit Farmer Emily Fray; craft at Farmer from Springlands Dirt and Bonemeal; quantity depends on current recipe.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/tools/crafting?item=items%2Fb800132c",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-fertilised-farm-soil",
+    "name": "Fertilised Farm Soil",
+    "category": "Material",
+    "method": "Discovery",
+    "unlock": "Obtain Sand to reveal recipe at Farmer. Older reference: 2 Fossilized Bone Dust, 3 Nitrate, 10 Sand, 10 Farm Soil for 10. Verify 1.0 quantities.",
+    "confidence": "specific documented rule; 1.0 amounts may differ",
+    "url": "https://enshrouded.wiki.gg/wiki/Fertilised_Farm_Soil",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-132",
+    "name": "Fireplace",
+    "category": "Building",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-flame-altar",
+    "name": "Flame Altar",
+    "category": "Structure",
+    "method": "Quest",
+    "unlock": "Accept Claim a Spot for Your Base; craft altar from 5 accepted Stone; claim plot using 1 Shroud Core (1.0 extracted data).",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/structures/ebb93c94",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-recipe-r-90",
+    "name": "Flammable Goo",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-75",
+    "name": "Flat Bread",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Oven. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-flax",
+    "name": "Flax Seedling",
+    "category": "Seedlings",
+    "method": "Recruit + discover",
+    "unlock": "All of: Recruit Emily Fray (Farmer) + obtain Flax. Make at Seedbed.",
+    "confidence": "1.0 extracted item page",
+    "url": "https://enshrouded.gaming.tools/items/020e3c6a",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-flightless-redtail",
+    "name": "Flightless Redtail",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-52",
+    "name": "Flour",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Grinding Stones. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-110",
+    "name": "Forge",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blacksmith. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-23",
+    "name": "Fossilized Bone Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-frizzy-goat",
+    "name": "Frizzy Goat",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-gentian",
+    "name": "Gentian Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Gentian. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-142",
+    "name": "Ghost Glider",
+    "category": "Traversal",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Carpenter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-ginger",
+    "name": "Ginger Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Ginger. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-7",
+    "name": "Glass",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Smelter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-21",
+    "name": "Gleam Root Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-126",
+    "name": "Glider",
+    "category": "Traversal",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-goat-feeder",
+    "name": "Goat Feeder",
+    "category": "Animal station",
+    "method": "Farmer quest",
+    "unlock": "Animal Farming tutorial requires a Common Goat feeder and Farm Animal Pillow after placing the tamed goat.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/quests/a4ec3e87",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-goat-food-bait",
+    "name": "Goat Food Bait",
+    "category": "Bait",
+    "method": "Farmer quest",
+    "unlock": "After Farmer Needs Shelter, begin Animal Farming and craft goat baits with the Farmer.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/quests/a4ec3e87",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-recipe-r-48",
+    "name": "Gold Bars",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blast Furnace. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-27",
+    "name": "Gold Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-grandleaf-cabbage",
+    "name": "Grandleaf Cabbage Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Grandleaf Cabbage. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-grapple-plant",
+    "name": "Grapple Plant Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Grapple Plant. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-127",
+    "name": "Grappling Hook",
+    "category": "Traversal",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-17",
+    "name": "Greater Ectoplasm",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Ectoplasm Press. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-107",
+    "name": "Greater Ectoplasm Soup",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Collector. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-94",
+    "name": "Greater Mana Potion",
+    "category": "Consumables",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-70",
+    "name": "Green Fabric",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-86",
+    "name": "Green Vitriol Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-147",
+    "name": "Grilled Bird Meat",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-146",
+    "name": "Grilled Dune Armadillo",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-144",
+    "name": "Grilled Lean Meat",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-143",
+    "name": "Grilled Penny Bun",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-145",
+    "name": "Grilled Wolf Meat",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-114",
+    "name": "Grinding Stones",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-30",
+    "name": "Ground Coffee Beans",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-66",
+    "name": "Hardened Leather",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-hardwood-ash-tree",
+    "name": "Hardwood Ash Tree Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Hardwood. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-hazelnut-bush",
+    "name": "Hazelnut Bush Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Hazelnut. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-154",
+    "name": "Herbal Mountain Tea",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-84",
+    "name": "Honey",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Beehive. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-hophare",
+    "name": "Hophare",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-pet-ikko",
+    "name": "Ikko",
+    "category": "Pets",
+    "method": "Tame / rescue",
+    "unlock": "Tame or rescue this specific named pet; provide a pet pillow and matching food bowl. Pets do not breed or yield crafting materials.",
+    "confidence": "Care mechanics documented; individual unlock not confirmed",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-101",
+    "name": "Improved Millstone",
+    "category": "Station parts",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-indigo",
+    "name": "Indigo Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Indigo Plant. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-8",
+    "name": "Iron Bars",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Smelter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-25",
+    "name": "Iron Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-kindlewastes-flower",
+    "name": "Kindlewastes Flower Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Kindlewastes Flower. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-124",
+    "name": "Kitchen",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Farmer. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-116",
+    "name": "Laboratory",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-139",
+    "name": "Large Backpack",
+    "category": "Storage",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Bard. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-laurel-tree",
+    "name": "Laurel Tree Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-58",
+    "name": "Leather",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Tanning Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-licuala",
+    "name": "Licuala Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Palm Wood Logs + Palm Leaves. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-15",
+    "name": "Linen",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Spinning Machine. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-mangrove",
+    "name": "Mangrove Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Tropical Wood. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-89",
+    "name": "Mauveine",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-79",
+    "name": "Meat Wrap",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-138",
+    "name": "Medium Backpack",
+    "category": "Storage",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Bard. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-117",
+    "name": "Mill",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-29",
+    "name": "Mother-Of-Pearl",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-82",
+    "name": "Mushroom Omelette",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-nettle",
+    "name": "Nettle Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Stinging Nettle. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-91",
+    "name": "Nitrate",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-nomad-highlands-broad-tree",
+    "name": "Nomad Highlands Broad Tree Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-nomad-highlands-slender-tree",
+    "name": "Nomad Highlands Slender Tree Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-oak-tree",
+    "name": "Oak Tree Seedling",
+    "category": "Seedlings",
+    "method": "Recruit + discover",
+    "unlock": "All of: Recruit Emily Fray (Farmer) + obtain Twigs. Make at Seedbed.",
+    "confidence": "1.0 extracted item page",
+    "url": "https://enshrouded.gaming.tools/items/0b6fc5e0",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-28",
+    "name": "Obsidian Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-omen-chest",
+    "name": "Omen Chest",
+    "category": "Armor",
+    "method": "Flame requirement",
+    "unlock": "Flame level at least 4 (extracted 1.0 crafting planner); requires Alchemist and listed ingredients.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/tools/crafting?item=items%2F5cf7c376",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-recipe-r-78",
+    "name": "Open Sandwich",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-71",
+    "name": "Orange Fabric",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-123",
+    "name": "Oven",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Farmer. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-67",
+    "name": "Padding",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-88",
+    "name": "Paper",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-papyrus",
+    "name": "Papyrus Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Paper Reed. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-penny-bun",
+    "name": "Penny Bun Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Penny Bun. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-26",
+    "name": "Piscine Ivory Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-pet-pompom-jr",
+    "name": "Pompom Jr.",
+    "category": "Pets",
+    "method": "Tame / rescue",
+    "unlock": "Tame or rescue this specific named pet; provide a pet pillow and matching food bowl. Pets do not breed or yield crafting materials.",
+    "confidence": "Care mechanics documented; individual unlock not confirmed",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-prickle-pearl",
+    "name": "Prickle Pearl Seedling",
+    "category": "Seedlings",
+    "method": "Recruit + discover",
+    "unlock": "All of: Recruit Emily Fray (Farmer) + obtain Prickle Pearl. Make at Seedbed.",
+    "confidence": "1.0 extracted item page",
+    "url": "https://enshrouded.gaming.tools/items/bcba8cce",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-pumpkin",
+    "name": "Pumpkin Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Pumpkin. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-19",
+    "name": "Purified Slime",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Ectoplasm Press. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-81",
+    "name": "Purple Berry Cake",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-135",
+    "name": "Rake",
+    "category": "Tools",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-68",
+    "name": "Red Fabric",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-red-marble-columns-and-arcs",
+    "name": "Red Marble Columns and Arcs",
+    "category": "Building",
+    "method": "Material discovery",
+    "unlock": "Discover Marble; 1.0 official patch explicitly changes red-marble pillar and arch recipe unlock.",
+    "confidence": "specific documented rule; 1.0 amounts may differ",
+    "url": "https://enshrouded.com/en-US/news/release-trailer-changelog-everything-you-need-to-wait-for-tomorrow",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-reed",
+    "name": "Reed Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Paper Reed. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-11",
+    "name": "Reptile Leather",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Drying Rack. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-revelwood-green-leaf",
+    "name": "Revelwood Green Leaf Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-revelwood-red-leaf",
+    "name": "Revelwood Red Leaf Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-103",
+    "name": "Revitalizing Health Potion",
+    "category": "Consumables",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-rice",
+    "name": "Rice Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Raw Rice. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-148",
+    "name": "Roasted Azure Russula",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-rooibos",
+    "name": "Rooibos Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Rooibos. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-155",
+    "name": "Rooibos Tea",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-133",
+    "name": "Rough Stone Block",
+    "category": "Building",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-134",
+    "name": "Rough Wood Block",
+    "category": "Building",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-round-billed-sailer",
+    "name": "Round-Billed Sailer",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-pet-ruffles",
+    "name": "Ruffles",
+    "category": "Pets",
+    "method": "Tame / rescue",
+    "unlock": "Tame or rescue this specific named pet; provide a pet pillow and matching food bowl. Pets do not breed or yield crafting materials.",
+    "confidence": "Care mechanics documented; individual unlock not confirmed",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-saffron",
+    "name": "Saffron Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Saffron. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-sage",
+    "name": "Sage Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Sage Leaves. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-pet-sapphire",
+    "name": "Sapphire",
+    "category": "Pets",
+    "method": "Tame / rescue",
+    "unlock": "Tame or rescue this specific named pet; provide a pet pillow and matching food bowl. Pets do not breed or yield crafting materials.",
+    "confidence": "Care mechanics documented; individual unlock not confirmed",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-100",
+    "name": "Scientific Instruments",
+    "category": "Station parts",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-seedbed",
+    "name": "Seedbed",
+    "category": "Station",
+    "method": "Rescue",
+    "unlock": "Rescue Farmer Emily Fray during Growing Stronger Together; craft 10 Wood Logs + 2 Metal Scraps + 10 Farm Soil.",
+    "confidence": "specific documented rule; 1.0 amounts may differ",
+    "url": "https://enshrouded.wiki.gg/wiki/Seedbed",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-serpent-warrior-gloves",
+    "name": "Serpent Warrior Gloves",
+    "category": "Armor",
+    "method": "Rescue",
+    "unlock": "Recruit Mei-Yin Chen, Lunar New Year Trader, at marked location.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/tools/crafting?item=items%2Fb9c15fba",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-recipe-r-76",
+    "name": "Shadowbloom Wrap",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-shiitake",
+    "name": "Shiitake Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Shiitake Mushroom. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-74",
+    "name": "Shortcrust Pastry Base",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Oven. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-shroud-flayer",
+    "name": "Shroud Flayer Seedling",
+    "category": "Seedlings",
+    "method": "Recruit + discover",
+    "unlock": "All of: Recruit Emily Fray (Farmer) + obtain Critter Carapace. Make at Seedbed.",
+    "confidence": "1.0 extracted item page",
+    "url": "https://enshrouded.gaming.tools/items/538598e6",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-92",
+    "name": "Shroud Vapor",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-shrub",
+    "name": "Shrub Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Plant Fiber. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-45",
+    "name": "Silver Bars",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blast Furnace. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-24",
+    "name": "Silver Dust",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Mill. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-137",
+    "name": "Small Backpack",
+    "category": "Storage",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-128",
+    "name": "Small Chest",
+    "category": "Storage",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-129",
+    "name": "Small Magic Chest",
+    "category": "Storage",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Workbench. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-111",
+    "name": "Smelter",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blacksmith. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-112",
+    "name": "Smithing Tools",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blacksmith. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-87",
+    "name": "Spice",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Laboratory. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-49",
+    "name": "Steel Bars",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Blast Furnace. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-80",
+    "name": "Stir-Fried Vegetables",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-77",
+    "name": "Strawberry Cake",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Kitchen. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-strawberry",
+    "name": "Strawberry Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Strawberry. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-16",
+    "name": "String",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Spinning Machine. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-149",
+    "name": "Sugar",
+    "category": "Food",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Cooking Station. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-sugar-cane",
+    "name": "Sugar Cane Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Sugar Cane. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-102",
+    "name": "Superior Mana Potion",
+    "category": "Consumables",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-118",
+    "name": "Table Saw",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Carpenter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-121",
+    "name": "Tanning Station",
+    "category": "Stations",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-3",
+    "name": "Tar",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Charcoal Kiln. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-taro",
+    "name": "Taro Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Raw Taro. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-thyme",
+    "name": "Thyme Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Thyme. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-5",
+    "name": "Tin Bars",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Smelter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-tiny-backpack",
+    "name": "Tiny Backpack",
+    "category": "Equipment",
+    "method": "Discovery",
+    "unlock": "Obtain Torn Cloth; hand-craft 3 Torn Cloth + 5 String in the current 1.0 extracted planner.",
+    "confidence": "verified 1.0 extract",
+    "url": "https://enshrouded.gaming.tools/tools/crafting?item=items%2F1fa74ed7",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": true
+  },
+  {
+    "id": "unlock-crop-tomato",
+    "name": "Tomato Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Tomato. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-64",
+    "name": "Twigs",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Table Saw. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-pet-tyger",
+    "name": "Tyger",
+    "category": "Pets",
+    "method": "Tame / rescue",
+    "unlock": "Tame or rescue this specific named pet; provide a pet pillow and matching food bowl. Pets do not breed or yield crafting materials.",
+    "confidence": "Care mechanics documented; individual unlock not confirmed",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-104",
+    "name": "Ultimate Health Potion",
+    "category": "Consumables",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-105",
+    "name": "Ultimate Mana Potion",
+    "category": "Consumables",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Alchemist. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-73",
+    "name": "Violet Fabric",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-65",
+    "name": "Warm Padding",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-10",
+    "name": "Water Reptile Leather",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Drying Rack. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-83",
+    "name": "Wax",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Beehive. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-wheat",
+    "name": "Wheat Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Wheat Grains. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-willow-tree",
+    "name": "Willow Tree Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Twigs. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-wolfsbane",
+    "name": "Wolfsbane Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Wolfsbane. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-1",
+    "name": "Wood Acid",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Charcoal Kiln. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-63",
+    "name": "Wood Planks",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Table Saw. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-14",
+    "name": "Wool",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Spinning Machine. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-animal-yak",
+    "name": "Yak",
+    "category": "Livestock",
+    "method": "Tame / rescue",
+    "unlock": "Complete Farmer’s Animal Farming tutorial to learn taming; further species require access to their region, its bait ingredients and the Farmer.",
+    "confidence": "Husbandry system documented; species bait recipe unlock must be checked",
+    "url": "https://www.enshrouded.wiki/animal-husbandry/",
+    "source": [
+      "husbandry-extract"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-yak-food",
+    "name": "Yak Food",
+    "category": "Animal food",
+    "method": "Quest",
+    "unlock": "Accept Gathering Wool In The Albaneve Summits to unlock Yak Food recipe at Farmer.",
+    "confidence": "specific documented rule; 1.0 amounts may differ",
+    "url": "https://enshrouded.wiki.gg/wiki/Yak_Food",
+    "source": [
+      "unlock-1-0-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-recipe-r-69",
+    "name": "Yellow Fabric",
+    "category": "Materials",
+    "method": "Exact unlock unverified",
+    "unlock": "Crafting interface indexed: Hunter. Acquisition of the station does not prove the item’s quest/discovery unlock. Check live 1.0, or open the linked live item index.",
+    "confidence": "Historical recipe snapshot; NOT a verified 1.0 unlock",
+    "url": "https://enshrouded.gaming.tools/tools/crafting",
+    "source": [
+      "craft-index"
+    ],
+    "verified": false
+  },
+  {
+    "id": "unlock-crop-yucca-palm",
+    "name": "Yucca Palm Seedling",
+    "category": "Seedlings",
+    "method": "Provisional pattern",
+    "unlock": "Recruit Emily Fray (Farmer), build a Seedbed, then obtain/discover the relevant source material: Yucca Fruit. Exact trigger for this seedling is not individually verified.",
+    "confidence": "community extraction; check 1.0 live recipe",
+    "url": "https://www.enshrouded.wiki/farming/",
+    "source": [
+      "farm-wiki-structure"
+    ],
+    "verified": false
+  }
+]

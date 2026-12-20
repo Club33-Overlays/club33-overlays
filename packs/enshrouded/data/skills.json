@@ -1,0 +1,837 @@
+[
+  {
+    "id": "skill-advanced-necromancy",
+    "name": "Advanced Necromancy",
+    "role": "Skeleton support",
+    "detail": "Supports a larger active skeleton count. The final notes do not give an exact cap or point cost.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "official",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "skill-aerial-wand",
+    "name": "Aerial Wand Attack",
+    "role": "Wand aerial attack",
+    "detail": "New skill confirmed by the final patch. The official preview describes an airborne area attack.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "official",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "skill-airborne-architect",
+    "name": "Airborne Architect",
+    "role": "Free-flight construction",
+    "detail": "New central-tree building skill. It is not evidence of unrestricted flight during combat or exploration.",
+    "sources": [
+      "launch"
+    ],
+    "status": "official",
+    "source": [
+      "launch"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "node-arcane-proliferation",
+    "name": "Arcane Proliferation",
+    "cost": null,
+    "detail": "In the Battlemage tree; named by three lists. Its wiki page has no effect text yet.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-arsonist-thunder-iceman",
+    "name": "Arsonist / Thunder / Iceman",
+    "cost": null,
+    "detail": "Elemental damage nodes; pick the element you use most.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "lowms-10",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-backstab-mastery-dagger-specialization-sneak-attack",
+    "name": "Backstab Mastery / Dagger Specialization / Sneak Attack",
+    "cost": null,
+    "detail": "Core dagger nodes, named by most lists.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "trefoil-changes",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "skill-barrage",
+    "name": "Barrage",
+    "role": "Bow durability support",
+    "detail": "The preview describes a chance on bow damage to restore 1 durability; the chance is not specified. The final patch confirms the skill, not a numeric proc rate.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "official",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "node-battle-heal-soul-leech",
+    "name": "Battle Heal / Soul Leech",
+    "cost": null,
+    "detail": "Sustain nodes used by AOEAH and the PinDrop level-50 plan.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-battle-heal-vigorous-deflection-the-warrior-s-path",
+    "name": "Battle Heal / Vigorous Deflection / The Warrior's Path",
+    "cost": null,
+    "detail": "Sustain and parry-support nodes named by most lists.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "skill-blast-and-cast",
+    "name": "Blast and Cast",
+    "role": "Wand-to-staff combo",
+    "detail": "Final patch confirms the skill. Preview tuning: a wand critical sets up +50% base damage for the next staff attack within 10 seconds. Read the live tooltip before treating those values as final.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "preview",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": false,
+    "bonuses": {}
+  },
+  {
+    "id": "node-blink",
+    "name": "Blink",
+    "cost": null,
+    "detail": "Replaces the dodge roll with a short teleport. Named by four lists.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-blood-rage",
+    "name": "Blood Rage",
+    "cost": 2,
+    "detail": "After a melee kill within 10 m, +20% melee damage for 10 seconds.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-chain-hit",
+    "name": "Chain Hit",
+    "cost": 3,
+    "detail": "Critical magic hits also strike a second enemy within 15 m for 5 Shock damage per Intelligence.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-crash-down-attack",
+    "name": "Crash Down Attack",
+    "cost": 3,
+    "detail": "Jump attack during descent: 50% more damage in a small blast, 35-60 stamina.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-crash-down-force",
+    "name": "Crash Down: Force",
+    "cost": 3,
+    "detail": "Double-jump attacks deal 20% more weapon damage.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-double-jump",
+    "name": "Double Jump",
+    "cost": null,
+    "detail": "Required to set up Crash Down: Force.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-eternal-spark",
+    "name": "Eternal Spark",
+    "cost": 1,
+    "detail": "25% chance for wand projectiles not to use durability.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-healer-water-aura-waters-of-life",
+    "name": "Healer / Water Aura / Waters of Life",
+    "cost": null,
+    "detail": "Core healing line, named by every list that includes the build.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-heavy-hitter",
+    "name": "Heavy Hitter",
+    "cost": null,
+    "detail": "In the Barbarian tree and named by three lists; its wiki page has no effect text yet.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-heavy-plates-shiny-plates-earth-aura",
+    "name": "Heavy Plates / Shiny Plates / Earth Aura",
+    "cost": null,
+    "detail": "Armor nodes; PinDrop's endgame plan takes both Plates.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "kg-builds",
+      "g2a-builds",
+      "eb-builds",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-life-burst-healing-revive",
+    "name": "Life Burst / Healing Revive",
+    "cost": null,
+    "detail": "Burst healing and faster revives; named by KeenGamer and G2A.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-mage-apprentice-wizard-quick-charge",
+    "name": "Mage Apprentice / Wizard / Quick Charge",
+    "cost": null,
+    "detail": "Core caster nodes named by most lists.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "lowms-10",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-marksman",
+    "name": "Marksman",
+    "cost": null,
+    "detail": "Core ranger damage node, named by four lists.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "g2a-builds",
+      "mx-tier",
+      "tew-tier",
+      "eb-builds",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-mass-destruction",
+    "name": "Mass Destruction",
+    "cost": 3,
+    "detail": "Critical magic hits strike all enemies within 20 m for 2 Shock damage per Intelligence.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-merciless-attack",
+    "name": "Merciless Attack",
+    "cost": 2,
+    "detail": "Huge damage to a stunned enemy once its stun bar is full.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-multi-shot",
+    "name": "Multi Shot",
+    "cost": 4,
+    "detail": "Regular arrows have a 20% chance to fire an extra spread.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "g2a-builds",
+      "mx-tier",
+      "tew-tier",
+      "eb-builds",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-necromancer",
+    "name": "Necromancer",
+    "cost": null,
+    "detail": "Core summon node named by four lists.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-nemesis-arch-nemesis-tower-warden",
+    "name": "Nemesis / Arch Nemesis / Tower / Warden",
+    "cost": null,
+    "detail": "Aggro and damage-reduction nodes named by GameWith, KeenGamer and G2A.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "kg-builds",
+      "g2a-builds",
+      "eb-builds",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-power-parry",
+    "name": "Power Parry",
+    "cost": 1,
+    "detail": "Parries add 30% more to the enemy stun bar.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "skill-puncture",
+    "name": "Puncture",
+    "role": "Ranged piercing support",
+    "detail": "The preview describes increased ranged piercing damage with an unspecified percentage. The final changelog does not fill in that value.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "official",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "node-quick-charge-mana-currents",
+    "name": "Quick Charge / Mana Currents",
+    "cost": null,
+    "detail": "Casting speed and mana sustain; named by AOEAH and KeenGamer.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-shell-shock",
+    "name": "Shell Shock",
+    "cost": 3,
+    "detail": "Ranged explosives stun for up to 1 second; costs 5 mana per stunned enemy.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "g2a-builds",
+      "mx-tier",
+      "tew-tier",
+      "eb-builds",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-shrapnel-blast-echoing-explosives",
+    "name": "Shrapnel Blast / Echoing Explosives",
+    "cost": null,
+    "detail": "Named by GameWith and AOEAH as explosive-arrow amplifiers. Not found on the wiki skill list; confirm in game.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "g2a-builds",
+      "mx-tier",
+      "tew-tier",
+      "eb-builds",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "skill-survival-instinct",
+    "name": "Survival Instinct",
+    "role": "Shroud-time support",
+    "detail": "The preview describes time restored by bow/dagger kills of Shroud-infested enemies. The seconds restored are unspecified.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "official",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "node-terror",
+    "name": "Terror",
+    "cost": null,
+    "detail": "Crowd-control node named by GameWith and AOEAH.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "lowms-10",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "skill-totem-mastery",
+    "name": "Totem Mastery",
+    "role": "Totem support",
+    "detail": "Supports a larger totem count. Do not assume it modifies all other summon sources or has the same cap as skeletons.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "official",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "node-two-handed-specialization-barbarian-s-path",
+    "name": "Two-Handed Specialization / Barbarian's Path",
+    "cost": null,
+    "detail": "Core two-handed damage nodes, named by most lists.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-unity",
+    "name": "Unity",
+    "cost": 1,
+    "detail": "Wand damage has a 24% chance to restore 4% mana.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-veteran-one-handed-specialization",
+    "name": "Veteran / One-Handed Specialization",
+    "cost": null,
+    "detail": "Moved and retuned in 1.0 (official); core one-hand nodes.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": true
+  },
+  {
+    "id": "skill-evasion-wand",
+    "name": "Wand Evasion Attack",
+    "role": "Wand mobility attack",
+    "detail": "New skill confirmed by the final patch. The preview describes wider, piercing projectiles.",
+    "sources": [
+      "launch",
+      "combat"
+    ],
+    "status": "official",
+    "source": [
+      "launch",
+      "combat"
+    ],
+    "verified": true,
+    "bonuses": {}
+  },
+  {
+    "id": "node-wand-master",
+    "name": "Wand Master",
+    "cost": 3,
+    "detail": "30% chance for an extra wand projectile at 50% damage. Several guides misspell it as \"Wand Mastery\".",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "node-whirlwind-crescendo",
+    "name": "Whirlwind Crescendo",
+    "cost": 3,
+    "detail": "Two-handed combos end in a whirl; costs 75 stamina.",
+    "bonuses": {},
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  }
+]

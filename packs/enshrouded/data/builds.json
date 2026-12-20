@@ -1,0 +1,1436 @@
+[
+  {
+    "id": "build-battlemage",
+    "name": "Aerial Battlemage",
+    "archetype": "Wand + staff mage",
+    "tier": "S",
+    "votes": 7,
+    "matrix": {
+      "gw-tier": "S",
+      "tew-tier": "S",
+      "aoeah-tier": "S · #1",
+      "kg-builds": "#1",
+      "eb-builds": "S",
+      "g2a-builds": "#1",
+      "mx-tier": "#1"
+    },
+    "tag": "Meta king · top tier in all 7 lists",
+    "difficulty": "Easy to medium",
+    "fit": "The clearest consensus pick of 1.0. Wands got the biggest rework of the release: a piercing heavy attack, interrupt-proof specials and a new mid-air attack. Eternal spells also removed the old ammo grind.",
+    "why": [
+      "Every one of the seven ranked lists puts it in its top tier, and five rank it first overall.",
+      "Wand specials can no longer be interrupted by enemy hits (official), and the heavy attack pierces and interrupts weaker enemies (official).",
+      "Eternal tier-7 spells cost no charges, so the staff half of the kit no longer needs crafting upkeep (official)."
+    ],
+    "weak": [
+      "Several lists note lower burst against high-health bosses than the slam or explosive builds.",
+      "Tight interiors limit the jump-and-fire play pattern.",
+      "Mana and weapon-swap timing still need managing."
+    ],
+    "vorgoth": "Good if you carry a fire wand or fire staff spell; Vorgoth takes 120% Fire. Avoid leaning on Shroud damage there.",
+    "loadout": [
+      [
+        "Main hand",
+        "Wand for steady pressure. Swap element to the target; carry a fire wand for Cinder's Cradle."
+      ],
+      [
+        "Swap",
+        "Staff with Eternal Fireball, Blizzard or Ball Lightning for packs, plus a heal."
+      ],
+      [
+        "Attributes",
+        "Intelligence first, Spirit when mana runs dry, Constitution if burst damage kills you."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Eternal Spark",
+        "cost": "1",
+        "fx": "25% chance for wand projectiles not to use durability.",
+        "v": "wiki"
+      },
+      {
+        "n": "Unity",
+        "cost": "1",
+        "fx": "Wand damage has a 24% chance to restore 4% mana.",
+        "v": "wiki"
+      },
+      {
+        "n": "Wand Master",
+        "cost": "3",
+        "fx": "30% chance for an extra wand projectile at 50% damage. Several guides misspell it as \"Wand Mastery\".",
+        "v": "wiki"
+      },
+      {
+        "n": "Aerial Wand Attack",
+        "cost": "-",
+        "fx": "New in 1.0: a mid-air area wand attack. Keen has not published its numbers.",
+        "v": "official"
+      },
+      {
+        "n": "Wand Evasion Attack",
+        "cost": "-",
+        "fx": "New in 1.0: a wider, piercing projectile while evading.",
+        "v": "official"
+      },
+      {
+        "n": "Blast and Cast",
+        "cost": "-",
+        "fx": "New in 1.0: a wand critical hit raises the base damage of your next staff attack within 10 seconds.",
+        "v": "official"
+      },
+      {
+        "n": "Chain Hit",
+        "cost": "3",
+        "fx": "Critical magic hits also strike a second enemy within 15 m for 5 Shock damage per Intelligence.",
+        "v": "wiki"
+      },
+      {
+        "n": "Mass Destruction",
+        "cost": "3",
+        "fx": "Critical magic hits strike all enemies within 20 m for 2 Shock damage per Intelligence.",
+        "v": "wiki"
+      },
+      {
+        "n": "Blink",
+        "cost": "-",
+        "fx": "Replaces the dodge roll with a short teleport. Named by four lists.",
+        "v": "named"
+      },
+      {
+        "n": "Arcane Proliferation",
+        "cost": "-",
+        "fx": "In the Battlemage tree; named by three lists. Its wiki page has no effect text yet.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Spend the first points on Eternal Spark and Unity. They are cheap, and they keep the wand firing and your mana topped up.",
+      "Take Blink and Double Jump before the deep damage nodes. The build lives on staying airborne and out of reach.",
+      "Add Wand Master, then Aerial Wand Attack and Wand Evasion Attack as your points reach them.",
+      "Pick up Blast and Cast once you carry a staff, then the critical chain nodes (Chain Hit, Mass Destruction) for packs.",
+      "Last, add healing (Healer, Water Aura) or Spirit nodes, depending on whether health or mana runs out first."
+    ],
+    "stages": [
+      [
+        "Levels 1-15",
+        "Any wand you find, the cheap Battlemage nodes and an eternal heal as soon as you can make one."
+      ],
+      [
+        "Levels 15-35",
+        "Hailcaster pieces from the Alchemist (+wand damage on chest and gloves), Blink, Wand Master."
+      ],
+      [
+        "Levels 35-50",
+        "Tidecaller or Waveborne Ritualist (level 40 magic sets), Polymath's Wand (level 50) and the aerial and evasion attacks."
+      ]
+    ],
+    "rotation": [
+      "Open from range with wand fire and jump when enemies close in.",
+      "Use the aerial attack on clustered packs; Blink out of melee rather than tanking hits.",
+      "When a wand crit lands, follow with a staff spell while Blast and Cast is active.",
+      "Drop back to the staff heal between packs instead of mid-combo."
+    ],
+    "gear": [
+      {
+        "n": "Polymath's Wand",
+        "slot": "Wand",
+        "v": "files",
+        "note": "Level 50 wand in the 1.0 files. Named by KeenGamer and the earlier creator build."
+      },
+      {
+        "n": "Hailcaster set",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 30 magic set, crafted at the Alchemist. Chest +8% and gloves +15% wand damage (piece values may be pre-1.0)."
+      },
+      {
+        "n": "Tidecaller set",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 40 magic set. Used by the PinDrop level-50 loadout."
+      },
+      {
+        "n": "Waveborne Ritualist set",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 40 magic set; an alternative endgame body."
+      },
+      {
+        "n": "Vorgoth's Soulbound pieces",
+        "slot": "Armor",
+        "v": "guide",
+        "note": "Named by KeenGamer and AOEAH as endgame picks, and listed in one item database. Not confirmed in the 1.0 file database."
+      },
+      {
+        "n": "Ring of the Mother Flame",
+        "slot": "Ring",
+        "v": "guide",
+        "note": "Named by KeenGamer and the earlier creator build; drop source not confirmed."
+      }
+    ],
+    "limits": "Tier placement is a consensus of seven guide sites, not damage testing. Skill values marked \"Wiki value\" come from the wiki.gg page edited 22 Oct 2026; some may still carry pre-1.0 numbers.",
+    "sources": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "change-12",
+      "p10-wand-targeting",
+      "p10-gem-balance",
+      "p10-leech"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-archer",
+    "name": "Black Powder Ranger",
+    "archetype": "Bow",
+    "tier": "S",
+    "votes": 5,
+    "matrix": {
+      "gw-tier": "S (explosive) · A (sniper)",
+      "tew-tier": "A",
+      "aoeah-tier": "S · #2",
+      "kg-builds": "#3",
+      "eb-builds": "A",
+      "g2a-builds": "#3 (crit) · #9 (explosive)",
+      "mx-tier": "#2"
+    },
+    "tag": "Top tier in 5 of 7 lists · highest group damage",
+    "difficulty": "Medium",
+    "fit": "Explosive arrows for packs and bosses, with the new eternal Fire, Shock and Bone arrows covering everyday fights so the quiver no longer runs dry.",
+    "why": [
+      "GameWith rates its explosive variant the highest group damage in the game; AOEAH calls explosive arrows very strong against bosses.",
+      "Eternal arrows are now upgradeable and gained Fire, Shock and Bone versions (official).",
+      "Puncture and Barrage are new archer skills; Barrage can restore bow durability on hit (official)."
+    ],
+    "weak": [
+      "Explosive arrows cost Black Powder to craft, and long fights drain the stockpile.",
+      "Weaker in tight dungeons and against packs that reach you.",
+      "Marksman and Sharpshooter armor are now chest loot, not craftable (official)."
+    ],
+    "vorgoth": "Strong pick. Fire bows and Eternal Fire arrows hit his only weakness (120% Fire).",
+    "loadout": [
+      [
+        "Main hand",
+        "A fire bow. Eternal Fire arrows for routine fights, explosive arrows saved for packs and bosses."
+      ],
+      [
+        "Backup",
+        "A wand or melee weapon for enemies that reach you."
+      ],
+      [
+        "Attributes",
+        "Dexterity first, then Constitution or Stamina so you can keep moving."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Multi Shot",
+        "cost": "4",
+        "fx": "Regular arrows have a 20% chance to fire an extra spread.",
+        "v": "wiki"
+      },
+      {
+        "n": "Shell Shock",
+        "cost": "3",
+        "fx": "Ranged explosives stun for up to 1 second; costs 5 mana per stunned enemy.",
+        "v": "wiki"
+      },
+      {
+        "n": "Puncture",
+        "cost": "-",
+        "fx": "New in 1.0: more piercing damage. Values not published.",
+        "v": "official"
+      },
+      {
+        "n": "Barrage",
+        "cost": "-",
+        "fx": "New in 1.0: chance to restore bow durability when dealing damage.",
+        "v": "official"
+      },
+      {
+        "n": "Survival Instinct",
+        "cost": "-",
+        "fx": "New in 1.0: killing a Shroud enemy with a bow or dagger recovers Shroud time.",
+        "v": "official"
+      },
+      {
+        "n": "Marksman",
+        "cost": "-",
+        "fx": "Core ranger damage node, named by four lists.",
+        "v": "named"
+      },
+      {
+        "n": "Shrapnel Blast / Echoing Explosives",
+        "cost": "-",
+        "fx": "Named by GameWith and AOEAH as explosive-arrow amplifiers. Not found on the wiki skill list; confirm in game.",
+        "v": "guide"
+      }
+    ],
+    "priorities": [
+      "Get Marksman and the cheap ranger damage nodes, plus Double Jump for repositioning.",
+      "Take Multi Shot early; it works on your everyday arrows, not just explosives.",
+      "Add Puncture and Barrage once you rely on one bow. Barrage reduces repair trips.",
+      "Add Shell Shock when explosive arrows become your boss tool.",
+      "Survival Instinct is worth its points only if you spend a lot of time in the Shroud."
+    ],
+    "stages": [
+      [
+        "Levels 1-15",
+        "Any bow and crafted arrows; keep a melee backup."
+      ],
+      [
+        "Levels 15-35",
+        "Unlock eternal arrows, start stockpiling Black Powder, and use a level-30 ranged set (Eagle Eye, Frostbite Slasher or Trailblazer)."
+      ],
+      [
+        "Levels 35-50",
+        "Firefeather or Ignited Bow, Bloodfeather, Quetzal Hunter or Skull Stalker armor, and an explosive-arrow reserve for every boss."
+      ]
+    ],
+    "rotation": [
+      "Pull with an eternal arrow from maximum range.",
+      "Fire explosives into grouped enemies, or into a boss during a stagger window.",
+      "Double jump or dodge before melee closes in, then reset the distance.",
+      "Refill explosive arrows between outings, not mid-dungeon."
+    ],
+    "gear": [
+      {
+        "n": "Firefeather Bow",
+        "slot": "Bow",
+        "v": "files",
+        "note": "Legendary fire bow in the 1.0 files; named by AOEAH and GameWith."
+      },
+      {
+        "n": "Ignited Bow",
+        "slot": "Bow",
+        "v": "files",
+        "note": "Legendary fire bow in the 1.0 files; KeenGamer's pick and AOEAH's early-game pick."
+      },
+      {
+        "n": "Fell Sentinel Bow",
+        "slot": "Bow",
+        "v": "files",
+        "note": "In the 1.0 files; GameWith's explosive-bow pick."
+      },
+      {
+        "n": "Lunar Tides Bow",
+        "slot": "Bow",
+        "v": "files",
+        "note": "Legendary ice bow; GameWith's sniper-variant pick."
+      },
+      {
+        "n": "Eternal Fire / Shock / Bone arrows",
+        "slot": "Ammo",
+        "v": "official",
+        "note": "New in 1.0 and upgradeable."
+      },
+      {
+        "n": "Bloodfeather, Quetzal Hunter, Skull Stalker sets",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 40 ranged sets in the 1.0 files."
+      },
+      {
+        "n": "Ashwind Strider set",
+        "slot": "Armor",
+        "v": "guide",
+        "note": "Named by AOEAH and KeenGamer; not found in the 1.0 file database."
+      }
+    ],
+    "variant": "Eternal Arrow Sniper: skip explosives and stack the single-target nodes (Sniper, Eagle Eye, Skill Shot, Marksman) with Lunar Tides or Firefeather. GameWith rates it A; G2A rates the crit-bow version #3. It needs less crafting but has no area damage.",
+    "limits": "Explosive-arrow specific node names (Shrapnel Blast, Echoing Explosives) appear only in guide sites. Tiering is consensus, not testing.",
+    "sources": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "g2a-builds",
+      "mx-tier",
+      "tew-tier",
+      "eb-builds",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "change-11",
+      "p10-new-skills",
+      "p10-weapon-perks",
+      "p10-controller-aim"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "g2a-builds",
+      "mx-tier",
+      "tew-tier",
+      "eb-builds",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-tank",
+    "name": "Bulwark Tank",
+    "archetype": "Tank",
+    "tier": "B",
+    "votes": 0,
+    "matrix": {
+      "gw-tier": "B",
+      "tew-tier": "B",
+      "aoeah-tier": "-",
+      "kg-builds": "#8 (co-op)",
+      "eb-builds": "A",
+      "g2a-builds": "#7",
+      "mx-tier": "-"
+    },
+    "tag": "Co-op anchor · weak solo",
+    "difficulty": "Easy",
+    "fit": "Draw aggro and reduce the damage your allies take. In a group it is great; solo, it is slow.",
+    "why": [
+      "Rated B by the lists that include it, with consistent praise as a co-op anchor."
+    ],
+    "weak": [
+      "Slow solo kills."
+    ],
+    "vorgoth": "Bring any fire weapon; you are there to hold attention.",
+    "loadout": [
+      [
+        "Main hand",
+        "One-handed club or sword with a shield."
+      ],
+      [
+        "Attributes",
+        "Constitution and Strength."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Nemesis / Arch Nemesis / Tower / Warden",
+        "cost": "-",
+        "fx": "Aggro and damage-reduction nodes named by GameWith, KeenGamer and G2A.",
+        "v": "named"
+      },
+      {
+        "n": "Heavy Plates / Shiny Plates / Earth Aura",
+        "cost": "-",
+        "fx": "Armor nodes; PinDrop's endgame plan takes both Plates.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Armor and health first, then the aggro tools once you are in a group."
+    ],
+    "stages": [
+      [
+        "Levels 35-50",
+        "Golden Bulwark (level 40 melee) or another heavy set."
+      ]
+    ],
+    "rotation": [
+      "Pull attention, block, and position the boss away from your casters."
+    ],
+    "gear": [
+      {
+        "n": "Golden Bulwark set",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 40 melee set in the 1.0 files."
+      }
+    ],
+    "limits": "Co-op value is hard to rank and few lists try.",
+    "sources": [
+      "gw-tier",
+      "tew-tier",
+      "kg-builds",
+      "g2a-builds",
+      "eb-builds",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "kg-builds",
+      "g2a-builds",
+      "eb-builds",
+      "pd-endgame",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-twohand",
+    "name": "Crash Down Barbarian",
+    "archetype": "Two-handed melee",
+    "tier": "S",
+    "votes": 4,
+    "matrix": {
+      "gw-tier": "S · #1 melee",
+      "tew-tier": "-",
+      "aoeah-tier": "S · #3",
+      "kg-builds": "#6",
+      "eb-builds": "S",
+      "g2a-builds": "#6",
+      "mx-tier": "#3"
+    },
+    "tag": "Strongest melee · top tier in 4 of 7 lists",
+    "difficulty": "Medium",
+    "fit": "Double jump, then slam down with a two-handed hammer or axe. 1.0 made heavy attacks hit several enemies and greatly buffed the Reaping perk's stamina regeneration.",
+    "why": [
+      "GameWith ranks the Crash Down two-hander its strongest build overall; AOEAH and EnshroudedBuilds call two-handers the strongest melee.",
+      "Heavy melee attacks now hit multiple nearby enemies, and two-handed axe range was fixed (official).",
+      "The Reaping perk got a large stamina regeneration increase (official)."
+    ],
+    "weak": [
+      "Each slam costs stamina, and slow animations punish mistakes.",
+      "Flying enemies are a problem; carry a bow or wand.",
+      "Enemies recover from stagger sooner in 1.0 than before."
+    ],
+    "vorgoth": "Good with a fire two-hander such as the Golden War Hero Axe or Firebird's Claw; Vorgoth takes 120% Fire.",
+    "loadout": [
+      [
+        "Main hand",
+        "Two-handed hammer or axe. A fire weapon for the final region."
+      ],
+      [
+        "Backup",
+        "A bow or shock wand for flyers. PinDrop's endgame hybrid pairs a Reaper's Wand."
+      ],
+      [
+        "Attributes",
+        "Strength first, then Constitution; PinDrop's level-50 plan runs 9 Strength, 8 Intelligence, 7 Constitution, 7 Spirit."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Crash Down Attack",
+        "cost": "3",
+        "fx": "Jump attack during descent: 50% more damage in a small blast, 35-60 stamina.",
+        "v": "wiki"
+      },
+      {
+        "n": "Crash Down: Force",
+        "cost": "3",
+        "fx": "Double-jump attacks deal 20% more weapon damage.",
+        "v": "wiki"
+      },
+      {
+        "n": "Blood Rage",
+        "cost": "2",
+        "fx": "After a melee kill within 10 m, +20% melee damage for 10 seconds.",
+        "v": "wiki"
+      },
+      {
+        "n": "Whirlwind Crescendo",
+        "cost": "3",
+        "fx": "Two-handed combos end in a whirl; costs 75 stamina.",
+        "v": "wiki"
+      },
+      {
+        "n": "Double Jump",
+        "cost": "-",
+        "fx": "Required to set up Crash Down: Force.",
+        "v": "named"
+      },
+      {
+        "n": "Two-Handed Specialization / Barbarian's Path",
+        "cost": "-",
+        "fx": "Core two-handed damage nodes, named by most lists.",
+        "v": "named"
+      },
+      {
+        "n": "Heavy Hitter",
+        "cost": "-",
+        "fx": "In the Barbarian tree and named by three lists; its wiki page has no effect text yet.",
+        "v": "named"
+      },
+      {
+        "n": "Battle Heal / Soul Leech",
+        "cost": "-",
+        "fx": "Sustain nodes used by AOEAH and the PinDrop level-50 plan.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Get Barbarian's Path and Two-Handed Specialization for the base damage.",
+      "Take Double Jump and Crash Down Attack together; this is the core of the build.",
+      "Add Crash Down: Force and Blood Rage. Blood Rage keeps the damage up from pack to pack.",
+      "Add Battle Heal and leech before more damage once fights get longer.",
+      "Take Whirlwind Crescendo last, for packs that survive the slam."
+    ],
+    "stages": [
+      [
+        "Levels 1-15",
+        "Any two-hander, plus Double Jump as soon as possible."
+      ],
+      [
+        "Levels 15-35",
+        "Crash Down Attack and Force; a level-30 melee set (Brazen Bull, Mountain's Shadow or Wolf's Fang)."
+      ],
+      [
+        "Levels 35-50",
+        "Soothsayer, Golden War Hero Axe or a found legendary hammer; Sunpiercer or Golden Bulwark armor."
+      ]
+    ],
+    "rotation": [
+      "Double jump into a pack and slam on landing.",
+      "Finish stragglers with ground combos while Blood Rage is active.",
+      "Back off to recover stamina before the next jump rather than chaining slams dry.",
+      "Switch to the bow or wand for flyers."
+    ],
+    "gear": [
+      {
+        "n": "Soothsayer",
+        "slot": "Two-handed hammer",
+        "v": "files",
+        "note": "Level 40 legendary hammer with Health Leech and Renewal. Named by GameWith."
+      },
+      {
+        "n": "Golden War Hero Axe",
+        "slot": "Two-handed axe",
+        "v": "files",
+        "note": "Level 40 legendary fire axe with leech and Renewal. PinDrop endgame pick. No recipe in the files, so it must be found."
+      },
+      {
+        "n": "The Hennihilator",
+        "slot": "Two-handed hammer",
+        "v": "files",
+        "note": "Legendary hammer with critical perks; the files list no drop source."
+      },
+      {
+        "n": "Firebird's Claw",
+        "slot": "Two-handed axe",
+        "v": "files",
+        "note": "Legendary fire axe; the files list no drop source. AOEAH's pick."
+      },
+      {
+        "n": "Champion's Axe",
+        "slot": "Two-handed axe",
+        "v": "files",
+        "note": "Level 40, can drop legendary; KeenGamer's pick."
+      },
+      {
+        "n": "Sunpiercer / Golden Bulwark sets",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 40 melee sets in the 1.0 files."
+      },
+      {
+        "n": "Constantio's Constructeer",
+        "slot": "Two-handed hammer",
+        "v": "guide",
+        "note": "Named only by GameWith; not found in the 1.0 file database."
+      }
+    ],
+    "variant": "PinDrop's level-50 hybrid: the same two-hander core plus a shock wand, Blink, Radiant Aura and the full healing line, spending all 212 skill points. It is the widest kit rather than the fastest killer.",
+    "limits": "Not every list includes a two-hander build, and two rank it sixth. Wiki values may still be pre-1.0.",
+    "sources": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "p10-heavy-cleave",
+      "p10-reaping",
+      "p10-stagger"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "eb-builds",
+      "mx-tier",
+      "kg-builds",
+      "g2a-builds",
+      "pd-endgame",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-daggers",
+    "name": "Duskblade Assassin",
+    "archetype": "Daggers",
+    "tier": "C",
+    "votes": 0,
+    "matrix": {
+      "gw-tier": "B",
+      "tew-tier": "-",
+      "aoeah-tier": "C",
+      "kg-builds": "#7",
+      "eb-builds": "B",
+      "g2a-builds": "#8",
+      "mx-tier": "#6"
+    },
+    "tag": "Lost ground in 1.0 · best as a duo add-on",
+    "difficulty": "Hard",
+    "fit": "Backstabs and critical hits. 1.0 moved daggers into the Assassin tree and turned the dagger sets' sneak-attack damage into melee critical-hit chance.",
+    "why": [
+      "It still plays well in a duo, where a partner keeps enemies facing away.",
+      "Dagger skills now sit in the Assassin tree beside the bow, so dagger-and-bow hybrids are cheaper (official)."
+    ],
+    "weak": [
+      "Ranked at or near the bottom by every list.",
+      "Assassin, Frostbite Slasher and Bloodfeather sets swapped sneak-attack damage for melee crit chance (official), which weakened the old backstab loop.",
+      "No area damage; weak against flyers.",
+      "Vorgoth's second phase cannot be backstabbed."
+    ],
+    "vorgoth": "Weak here: phase 2 cannot be backstabbed. Solstice Daggers at least bring fire.",
+    "loadout": [
+      [
+        "Main hand",
+        "Daggers, with a bow for pulls."
+      ],
+      [
+        "Attributes",
+        "Dexterity."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Survival Instinct",
+        "cost": "-",
+        "fx": "New in 1.0: recovers Shroud time on bow or dagger kills of Shroud enemies.",
+        "v": "official"
+      },
+      {
+        "n": "Backstab Mastery / Dagger Specialization / Sneak Attack",
+        "cost": "-",
+        "fx": "Core dagger nodes, named by most lists.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Pair it with a bow, since both now sit in the same tree.",
+      "Do not build around sneak-attack damage from the old dagger sets."
+    ],
+    "stages": [
+      [
+        "Levels 1-30",
+        "Assassin (level 20) and Frostbite Slasher (level 30) sets."
+      ],
+      [
+        "Levels 35-50",
+        "Bloodfeather (level 40) and Adorned Drakling Daggers (level 45)."
+      ]
+    ],
+    "rotation": [
+      "Open from stealth, take the backstab, and leave before you are surrounded."
+    ],
+    "gear": [
+      {
+        "n": "Adorned Drakling Daggers",
+        "slot": "Daggers",
+        "v": "files",
+        "note": "Level 45, the highest daggers in the database."
+      },
+      {
+        "n": "Solstice Daggers",
+        "slot": "Daggers",
+        "v": "files",
+        "note": "Fire daggers; listed in the file-based Vorgoth guide."
+      },
+      {
+        "n": "Bloodfeather / Frostbite Slasher / Assassin sets",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Ranged sets at levels 40, 30 and 20."
+      },
+      {
+        "n": "Sky Specter set",
+        "slot": "Armor",
+        "v": "guide",
+        "note": "Named by AOEAH and KeenGamer; not found in the 1.0 file database."
+      }
+    ],
+    "limits": "Its low rank is consistent across lists.",
+    "sources": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "trefoil-changes",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "p10-skill-layout",
+      "change-20",
+      "p10-new-skills"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "trefoil-changes",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-staff",
+    "name": "Elemental Storm Wizard",
+    "archetype": "Staff caster",
+    "tier": "A",
+    "votes": 1,
+    "matrix": {
+      "gw-tier": "A",
+      "tew-tier": "-",
+      "aoeah-tier": "B · S in duo",
+      "kg-builds": "#5",
+      "eb-builds": "S",
+      "g2a-builds": "#5",
+      "mx-tier": "#5"
+    },
+    "tag": "Best area damage · glass cannon",
+    "difficulty": "Hard",
+    "fit": "Staff spells for crowd control and area damage. Soak enemies with water, then hit them with shock.",
+    "why": [
+      "Three new area spells in 1.0: Blizzard, Ball Lightning and Pillar of Flames (official).",
+      "EnshroudedBuilds rates it S as the strongest pure caster; AOEAH rates it S in duo play.",
+      "Eternal spells remove the charge grind once you reach tier 7 (official)."
+    ],
+    "weak": [
+      "Long casts and mana costs punish bad positioning. 1.0 made stronger spells cost more (official).",
+      "Fragile solo, especially early.",
+      "Tracking Soaked targets takes attention."
+    ],
+    "vorgoth": "Good with Pillar of Flames and Eternal Fireball; switch away from Shroud spells.",
+    "loadout": [
+      [
+        "Staff",
+        "One area spell, one control spell (Entangle or Blizzard) and Eternal Fireball."
+      ],
+      [
+        "Wand",
+        "For single targets and finishing."
+      ],
+      [
+        "Attributes",
+        "Intelligence and Spirit; some Constitution."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Chain Hit",
+        "cost": "3",
+        "fx": "Critical magic hits jump to a second enemy within 15 m.",
+        "v": "wiki"
+      },
+      {
+        "n": "Mass Destruction",
+        "cost": "3",
+        "fx": "Critical magic hits strike everything within 20 m.",
+        "v": "wiki"
+      },
+      {
+        "n": "Mage Apprentice / Wizard / Quick Charge",
+        "cost": "-",
+        "fx": "Core caster nodes named by most lists.",
+        "v": "named"
+      },
+      {
+        "n": "Arsonist / Thunder / Iceman",
+        "cost": "-",
+        "fx": "Elemental damage nodes; pick the element you use most.",
+        "v": "named"
+      },
+      {
+        "n": "Terror",
+        "cost": "-",
+        "fx": "Crowd-control node named by GameWith and AOEAH.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Get Mage Apprentice and Quick Charge first; cast speed matters more than raw damage early.",
+      "Take one elemental node matching your main spell.",
+      "Add Chain Hit and Mass Destruction once your critical chance is decent.",
+      "Keep Blink or another escape before the last damage nodes."
+    ],
+    "stages": [
+      [
+        "Levels 1-20",
+        "Wand first; staff spells once you can keep them charged."
+      ],
+      [
+        "Levels 20-40",
+        "Blizzard or Ball Lightning, plus the crit chain nodes."
+      ],
+      [
+        "Levels 40-50",
+        "Eternal versions of your two main spells and a level-40 magic set."
+      ]
+    ],
+    "rotation": [
+      "Control first (Entangle or Blizzard), then area damage onto the held group.",
+      "Soak, then shock, for the big hits.",
+      "Never start a long cast while something is already in melee range."
+    ],
+    "gear": [
+      {
+        "n": "Staff of the Moor",
+        "slot": "Staff",
+        "v": "files",
+        "note": "Level 45 staff in the 1.0 files."
+      },
+      {
+        "n": "Elder / Thaumaturge / Pearlfrost Mentor sets",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 30 magic sets."
+      },
+      {
+        "n": "Tidecaller / Waveborne Ritualist sets",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 40 magic sets."
+      },
+      {
+        "n": "Violet Storm / Dark Staff / Staff of Guidance",
+        "slot": "Staff",
+        "v": "guide",
+        "note": "Named by guide sites; not found in the 1.0 file database."
+      }
+    ],
+    "limits": "Rankings vary widely here, from S to B. Spell costs and damage are not published.",
+    "sources": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "lowms-10",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "change-10",
+      "change-11",
+      "p10-spell-ingredients",
+      "p10-spell-balance"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "lowms-10",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-summoner",
+    "name": "Hollow Host Summoner",
+    "archetype": "Necromancy + totems",
+    "tier": "A",
+    "votes": 3,
+    "matrix": {
+      "gw-tier": "A",
+      "tew-tier": "A",
+      "aoeah-tier": "A · #4 and #6",
+      "kg-builds": "#2",
+      "eb-builds": "S",
+      "g2a-builds": "#2",
+      "mx-tier": "#4"
+    },
+    "tag": "Biggest winner of 1.0 · A or better in every list",
+    "difficulty": "Medium",
+    "fit": "Skeletons and elemental totems hold enemies while you fight from behind. Everything here is new or reworked in 1.0.",
+    "why": [
+      "Every list rates it A or higher, and three put it in the top tier. The Enshrouded Wiki fan site calls it one of the biggest winners from 1.0.",
+      "Hollow Skeletons are now summoned actively and their attacks cannot be interrupted (official).",
+      "Advanced Necromancy and Totem Mastery raise how many skeletons and totems you can keep (official)."
+    ],
+    "weak": [
+      "Slow to set up and exposed to ambushes.",
+      "Summoning too many replaces the oldest; Necromancy companions lose health out of combat (official).",
+      "Damage against bosses is lower than the S-tier builds."
+    ],
+    "vorgoth": "Use Fire Totems and a fire wand. Shroud-damage staves do nothing to him (0% Shroud).",
+    "loadout": [
+      [
+        "Spells",
+        "Summon Hollow Skeleton, Fire, Ice or Shock Totem, and Entangle to hold targets in the totems."
+      ],
+      [
+        "Personal damage",
+        "A wand for anything the summons cannot reach."
+      ],
+      [
+        "Attributes",
+        "Intelligence, then Spirit for repeat casts."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Advanced Necromancy",
+        "cost": "-",
+        "fx": "New in 1.0: more active skeletons.",
+        "v": "official"
+      },
+      {
+        "n": "Totem Mastery",
+        "cost": "-",
+        "fx": "New in 1.0: more active totems.",
+        "v": "official"
+      },
+      {
+        "n": "Necromancer",
+        "cost": "-",
+        "fx": "Core summon node named by four lists.",
+        "v": "named"
+      },
+      {
+        "n": "Quick Charge / Mana Currents",
+        "cost": "-",
+        "fx": "Casting speed and mana sustain; named by AOEAH and KeenGamer.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Keep a working wand kit while you unlock the summon spells.",
+      "Take Advanced Necromancy and Totem Mastery as soon as the tree allows.",
+      "Add casting speed and mana nodes so you can recast between pulls.",
+      "Add Entangle to pin targets inside your totems."
+    ],
+    "stages": [
+      [
+        "Levels 1-20",
+        "A wand build first. Summons come online with the 1.0 spell unlocks."
+      ],
+      [
+        "Levels 20-40",
+        "Skeleton plus one elemental totem, then the Mastery nodes."
+      ],
+      [
+        "Levels 40-50",
+        "A full totem line and an endgame magic set (Tidecaller or Waveborne Ritualist)."
+      ]
+    ],
+    "rotation": [
+      "Summon before the pull, not during it.",
+      "Drop totems where the fight will be, then Entangle the biggest threat inside them.",
+      "Wand the targets your summons ignore; recast only when a summon is gone."
+    ],
+    "gear": [
+      {
+        "n": "Staff of the Moor",
+        "slot": "Staff",
+        "v": "files",
+        "note": "Level 45 staff in the 1.0 files; GameWith's pick."
+      },
+      {
+        "n": "Staff of Reeds",
+        "slot": "Staff",
+        "v": "pre10",
+        "note": "Level 40 legendary with Shroud magic and three leech perks, but only matched in pre-1.0 data. Shroud damage is useless against Vorgoth."
+      },
+      {
+        "n": "Tidecaller / Waveborne Ritualist sets",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 40 magic sets."
+      },
+      {
+        "n": "Candlelight Wand",
+        "slot": "Wand",
+        "v": "guide",
+        "note": "Named by GameWith and KeenGamer; not found in the 1.0 file database."
+      },
+      {
+        "n": "Flame Arcanist set",
+        "slot": "Armor",
+        "v": "guide",
+        "note": "Named by AOEAH and KeenGamer; not found in the 1.0 file database."
+      }
+    ],
+    "limits": "Summon caps and totem damage are not published. Skeleton health decay outside combat is official.",
+    "sources": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "change-8",
+      "change-9",
+      "p10-summon-gems",
+      "p10-summon-attacks",
+      "p10-leech"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "mx-tier",
+      "pd-vorgoth",
+      "nodecraft-combat",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-sword",
+    "name": "Parry Warden",
+    "archetype": "One-hander + shield",
+    "tier": "A",
+    "votes": 0,
+    "matrix": {
+      "gw-tier": "A",
+      "tew-tier": "A",
+      "aoeah-tier": "C",
+      "kg-builds": "#4",
+      "eb-builds": "A",
+      "g2a-builds": "#4",
+      "mx-tier": "#7"
+    },
+    "tag": "Best first character · strong against bosses",
+    "difficulty": "Easy, then timing-heavy",
+    "fit": "Parry to fill the enemy stun bar, then finish with Merciless Attack. 1.0 made blocking regenerate stamina and follow your camera.",
+    "why": [
+      "Rated A by four lists and called the easiest, most forgiving build by the Enshrouded Wiki fan site.",
+      "Stamina now regenerates while blocking, and blocks follow the camera direction (official).",
+      "Parry-to-Merciless is strong against single bosses."
+    ],
+    "weak": [
+      "AOEAH rates it C for solo endgame; it struggles against ranged and flying enemies.",
+      "Slow against groups.",
+      "Precise parry timing is required."
+    ],
+    "vorgoth": "Workable with a fire one-hander (Wailing Blade). Phase 1 can be backstabbed and blocks, phase 2 cannot be backstabbed.",
+    "loadout": [
+      [
+        "Main hand",
+        "One-handed sword, axe or club, plus a shield."
+      ],
+      [
+        "Backup",
+        "A bow or wand for flyers."
+      ],
+      [
+        "Attributes",
+        "Strength and Constitution."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Power Parry",
+        "cost": "1",
+        "fx": "Parries add 30% more to the enemy stun bar.",
+        "v": "wiki"
+      },
+      {
+        "n": "Merciless Attack",
+        "cost": "2",
+        "fx": "Huge damage to a stunned enemy once its stun bar is full.",
+        "v": "wiki"
+      },
+      {
+        "n": "Veteran / One-Handed Specialization",
+        "cost": "-",
+        "fx": "Moved and retuned in 1.0 (official); core one-hand nodes.",
+        "v": "official"
+      },
+      {
+        "n": "Battle Heal / Vigorous Deflection / The Warrior's Path",
+        "cost": "-",
+        "fx": "Sustain and parry-support nodes named by most lists.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Take Power Parry first; it costs 1 point and it is the core of the build.",
+      "Add Merciless Attack, then Veteran and One-Handed Specialization.",
+      "Add Battle Heal before any more damage nodes.",
+      "Practice the parry window on ordinary enemies before taking it to a boss."
+    ],
+    "stages": [
+      [
+        "Levels 1-15",
+        "Any one-hander and shield; learn parry timing."
+      ],
+      [
+        "Levels 15-35",
+        "Wolf's Fang or Brazen Bull armor (level 30 melee)."
+      ],
+      [
+        "Levels 35-50",
+        "Wailing Blade, Graven Idol Axe or Aurora Sword, plus Sunpiercer or Golden Bulwark armor."
+      ]
+    ],
+    "rotation": [
+      "Block or parry the telegraphed hit.",
+      "When the stun bar fills, use Merciless Attack.",
+      "Recover stamina behind the shield between openings."
+    ],
+    "gear": [
+      {
+        "n": "Wailing Blade",
+        "slot": "One-handed sword",
+        "v": "files",
+        "note": "Level 40 legendary with fire, cutting and Renewal; GameWith's pick."
+      },
+      {
+        "n": "Graven Idol Axe",
+        "slot": "One-handed axe",
+        "v": "files",
+        "note": "Level 50; GameWith's pick."
+      },
+      {
+        "n": "Vesztah's Mace",
+        "slot": "One-handed club",
+        "v": "files",
+        "note": "Level 45 with Health Leech and Shock; KeenGamer's pick."
+      },
+      {
+        "n": "Aurora Sword",
+        "slot": "One-handed sword",
+        "v": "files",
+        "note": "Level 50, the highest one-handed sword in the database."
+      },
+      {
+        "n": "Wolf's Fang set",
+        "slot": "Armor",
+        "v": "files",
+        "note": "Level 30 melee set; KeenGamer names its gloves."
+      },
+      {
+        "n": "Emerguard / Crestflame",
+        "slot": "Armor and shield",
+        "v": "guide",
+        "note": "Named by KeenGamer; not found in the 1.0 file database."
+      }
+    ],
+    "limits": "The lists disagree most here, from A to C.",
+    "sources": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "p10-block-regen",
+      "p10-heavy-cleave",
+      "p10-stagger"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "tew-tier",
+      "aoeah-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "pd-vorgoth",
+      "trefoil-changes",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  },
+  {
+    "id": "build-support",
+    "name": "Wellspring Healer",
+    "archetype": "Support caster",
+    "tier": "B",
+    "votes": 0,
+    "matrix": {
+      "gw-tier": "B",
+      "tew-tier": "-",
+      "aoeah-tier": "-",
+      "kg-builds": "#9 (co-op)",
+      "eb-builds": "A",
+      "g2a-builds": "#10",
+      "mx-tier": "-"
+    },
+    "tag": "Co-op role · slow solo",
+    "difficulty": "Medium",
+    "fit": "Healing auras and heal spells to keep a party going. It earns its place in a group, not solo.",
+    "why": [
+      "Every list that includes it frames it as the best co-op support.",
+      "Eternal healing spells remove the charge cost of keeping a party alive (official)."
+    ],
+    "weak": [
+      "Slow solo progression; weak against groups when alone."
+    ],
+    "vorgoth": "Bring a fire wand for your own damage. Remember each extra player adds 70% to his health.",
+    "loadout": [
+      [
+        "Staff",
+        "Eternal heal spells and Water Aura."
+      ],
+      [
+        "Wand",
+        "For personal damage and solo errands."
+      ],
+      [
+        "Attributes",
+        "Intelligence and Spirit."
+      ]
+    ],
+    "skills": [
+      {
+        "n": "Healer / Water Aura / Waters of Life",
+        "cost": "-",
+        "fx": "Core healing line, named by every list that includes the build.",
+        "v": "named"
+      },
+      {
+        "n": "Life Burst / Healing Revive",
+        "cost": "-",
+        "fx": "Burst healing and faster revives; named by KeenGamer and G2A.",
+        "v": "named"
+      }
+    ],
+    "priorities": [
+      "Keep a usable wand kit for solo play.",
+      "Take the Healer line and Water Aura.",
+      "Add revive and burst healing once your group needs it."
+    ],
+    "stages": [
+      [
+        "Any level",
+        "Healing nodes as the group needs them; personal damage otherwise."
+      ]
+    ],
+    "rotation": [
+      "Stand where allies benefit without sharing their danger; save the burst heal for real mistakes."
+    ],
+    "gear": [
+      {
+        "n": "Eternal Heal Cascade / Chain Heal",
+        "slot": "Spells",
+        "v": "guide",
+        "note": "Named by KeenGamer and the earlier creator build; tier names not confirmed."
+      }
+    ],
+    "limits": "Few lists rank it at all, because it is a co-op role.",
+    "sources": [
+      "gw-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "status": "guidance",
+    "patchRefs": [
+      "p10-server-party",
+      "p10-spell-balance",
+      "p10-summon-gems"
+    ],
+    "patchReviewed": "2026-10-24",
+    "source": [
+      "gw-tier",
+      "kg-builds",
+      "eb-builds",
+      "g2a-builds",
+      "trefoil-changes",
+      "wiki-skills",
+      "pd-db"
+    ],
+    "verified": false
+  }
+]
