@@ -19,7 +19,7 @@ Electron app (plain JS, no bundler) with one game pack so far: Enshrouded. Lives
 ## Releasing (see docs/RELEASING.md)
 1. Bump `version` in package.json (plain x.y.z), `npm test`, `npm run dist:zip`.
 2. New release on **Club33-Overlays/club33-overlays-releases**, tag `v<version>`, attach the zip, and end the notes with `sha256: <hex>` (from `sha256sum dist/*.zip`). Without that line the app won't self-install.
-3. Copies on 0.2.1+ update with one click; older copies need one manual install.
+3. Copies on 0.2.3+ update with one click: the app downloads + verifies + unpacks, then starts the NEW exe with `--c33-apply-update` (`app/main/updatehelper.js`), which waits for the old app to close (closes it after 20 s), copies itself over the app folder and restarts it. Log: `%APPDATA%\Club 33 Overlays\logs\update.log`. Older copies need one manual install.
 
 ## Shared server progress
 Host's app uploads to public **Club33-Overlays/club33-shared** (`enshrouded/<worldId>.json` every 5 min when changed, `.research.json` hourly). Quest decoding from the research snapshots is open work.

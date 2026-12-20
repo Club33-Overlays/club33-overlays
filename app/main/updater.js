@@ -43,7 +43,7 @@ function attachManual(ctx) {
       fetch: (u) => net.fetch(u, { headers: { 'User-Agent': 'club33-overlays' } }),
       dataDir: app.getPath('userData'), installDir: can.installDir,
       onProgress: (e) => { ctx.state.updateProgress = e; ctx.broadcast({ type: 'update', ...e, update: upd }); if (e.status !== 'downloading') console.warn('update:', e.status, e.message || ''); },
-      spawnScript: (file) => spawn('cmd.exe', ['/d', '/c', file], { detached: true, stdio: 'ignore', windowsHide: true }).unref(),
+      startHelper: (exe, args) => spawn(exe, args, { detached: true, stdio: 'ignore' }).unref(),
       quit: () => { setQuitting(true); setTimeout(() => app.quit(), 300); },
     }).finally(() => { busy = false; });
     return { mode: 'auto' };

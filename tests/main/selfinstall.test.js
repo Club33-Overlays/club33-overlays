@@ -22,21 +22,23 @@ async function run(buf, over = {}, deps = {}) {
   const r = await runSelfUpdate(upd, {
     fetch: async () => new Response(buf, { status: 200, headers: { 'content-length': String(buf.length) } }),
     dataDir, installDir, onProgress: (e) => events.push(e),
-    spawnScript: (file) => spawned.push(file), quit: () => quit++, ...deps,
+    startHelper: (exe, args) => spawned.push({ exe, args }), quit: () => quit++, pid: 4242, ...deps,
   });
   return { r, events, spawned, quit, dataDir };
 }
 
 describe('one-click update', () => {
-  it('downloads, checks, unpacks, writes the swap script, starts it, and quits', async () => {
+  it('downloads, checks, unpacks, starts the NEW exe as the update helper (no script, no command window), and quits', async () => {
     const buf = await zipBuf({ [EXE]: 'exe', 'resources/app.asar': 'asar' });
     const { r, events, spawned, quit, dataDir } = await run(buf);
     expect(r.ok).toBe(true);
     expect(events.map((e) => e.status)).toEqual(expect.arrayContaining(['downloading', 'installing']));
     expect(spawned).toHaveLength(1);
-    const script = fs.readFileSync(spawned[0], 'utf8');
-    expect(script).toContain(path.join(dataDir, 'updates', '0.1.2', 'app'));
-    expect(script).toContain('C:\\Games\\Club 33');
+    const appDir = path.join(dataDir, 'updates', '0.1.2', 'app');
+    expect(spawned[0].exe).toBe(path.join(appDir, EXE));
+    const { parseApplyArgs } = require('../../app/core/applyupdate.js');
+    expect(parseApplyArgs(['x', ...spawned[0].args])).toEqual({ source: appDir, target: 'C:\\Games\\Club 33', pid: 4242, log: path.join(dataDir, 'logs', 'update.log') });
+    expect(fs.readdirSync(path.join(dataDir, 'updates')).some((f) => f.endsWith('.cmd'))).toBe(false);
     expect(quit).toBe(1);
     expect(fs.existsSync(path.join(dataDir, 'updates', '0.1.2.zip'))).toBe(false);   // zip cleaned up after unpacking
   });
@@ -49,7 +51,7 @@ describe('one-click update', () => {
   });
   it('a failed download reports an error and changes nothing', async () => {
     const r = await runSelfUpdate({ version: '0.1.2', url: 'https://github.com/x', size: 1, sha256: 'a'.repeat(64) }, {
-      fetch: async () => new Response('nope', { status: 404 }), dataDir: tmp(), installDir: 'C:\\x', onProgress: () => {}, spawnScript: () => {}, quit: () => { throw new Error('should not quit'); },
+      fetch: async () => new Response('nope', { status: 404 }), dataDir: tmp(), installDir: 'C:\\x', onProgress: () => {}, startHelper: () => {}, quit: () => { throw new Error('should not quit'); },
     });
     expect(r.ok).toBe(false); expect(r.error).toMatch(/404/);
   });

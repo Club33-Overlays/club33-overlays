@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 const yazl = require('yazl');
-const { parseSha256, canSelfUpdate, buildSwapScript, verifyFile, extractUpdate, EXE } = require('../../app/core/selfupdate.js');
+const { parseSha256, canSelfUpdate, verifyFile, extractUpdate, EXE } = require('../../app/core/selfupdate.js');
 const { pickUpdate } = require('../../app/core/releases.js');
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'c33su-'));
@@ -59,21 +59,5 @@ describe('download check + unpack', () => {
     const out = await extractUpdate(good, path.join(d, 'out'));
     expect(fs.readFileSync(path.join(out, 'resources', 'app.asar'), 'utf8')).toBe('asar');
     await expect(extractUpdate(bad, path.join(d, 'out2'))).rejects.toThrow(/not a Club 33 Overlays/);
-  });
-});
-
-describe('swap script', () => {
-  it('waits for the app to close, copies without deleting anything, restarts it, and logs', () => {
-    const s = buildSwapScript({ sourceDir: 'C:\\Users\\zac\\AppData\\Roaming\\Club 33 Overlays\\updates\\0.1.2\\app', installDir: 'C:\\Games\\Club 33', logFile: 'C:\\t\\update.log' });
-    expect(s).toMatch(/tasklist \/FI "IMAGENAME eq Club 33 Overlays\.exe"/);
-    expect(s).toMatch(/robocopy "C:\\Users\\zac\\AppData\\Roaming\\Club 33 Overlays\\updates\\0\.1\.2\\app" "C:\\Games\\Club 33" \/E/);
-    expect(s).not.toMatch(/\/MIR|\/PURGE|\brd\b|\bdel\b.*Games/i);
-    expect(s).toMatch(/start "" "C:\\Games\\Club 33\\Club 33 Overlays\.exe"/);
-    expect(s).toMatch(/update\.log/);
-    expect(s.split('\r\n').length).toBeGreaterThan(5);   // Windows line endings
-  });
-  it('refuses paths that would break the script', () => {
-    expect(() => buildSwapScript({ sourceDir: 'C:\\a"&calc', installDir: 'C:\\b', logFile: 'C:\\l' })).toThrow();
-    expect(() => buildSwapScript({ sourceDir: 'C:\\a', installDir: 'C:\\b%PATH%', logFile: 'C:\\l' })).toThrow();
   });
 });

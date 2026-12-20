@@ -1,11 +1,13 @@
 'use strict';
-// Runs a one-click update: download → check size + checksum → unpack → swap script → quit.
+// Runs a one-click update: download → check size + checksum → unpack → start the new exe as the
+// update helper (it copies itself over the app folder once this app has closed) → quit.
 // Any failure before the last step leaves the installed app untouched.
 const fs = require('fs');
 const path = require('path');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
-const { verifyFile, extractUpdate: realExtract, buildSwapScript } = require('../core/selfupdate');
+const { verifyFile, extractUpdate: realExtract, EXE } = require('../core/selfupdate');
+const { helperArgs } = require('../core/applyupdate');
 
 // Inside Electron, fs treats *.asar files as folders, so writing the new resources/app.asar never
 // finishes. Turn that off while unpacking (Electron's process.noAsar) and put it back after.
@@ -19,7 +21,7 @@ function timeout(promise, ms, msg) {
   return Promise.race([promise, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t));
 }
 
-async function runSelfUpdate(upd, { fetch, dataDir, installDir, onProgress, spawnScript, quit, extractUpdate = realExtract, unpackTimeoutMs = 5 * 60 * 1000 }) {
+async function runSelfUpdate(upd, { fetch, dataDir, installDir, onProgress, startHelper, quit, pid = process.pid, extractUpdate = realExtract, unpackTimeoutMs = 5 * 60 * 1000 }) {
   const dir = path.join(dataDir, 'updates');
   const zip = path.join(dir, `${upd.version}.zip`);
   try {
@@ -43,10 +45,8 @@ async function runSelfUpdate(upd, { fetch, dataDir, installDir, onProgress, spaw
     onProgress({ status: 'installing', version: upd.version });
     const appDir = await withNoAsar(() => timeout(extractUpdate(zip, path.join(dir, upd.version, 'app')), unpackTimeoutMs, 'unpacking the update took too long; nothing was changed'));
     await withNoAsar(async () => fs.rmSync(zip, { force: true }));
-    const script = path.join(dir, `install-${upd.version}.cmd`);
-    fs.writeFileSync(script, buildSwapScript({ sourceDir: appDir, installDir, logFile: path.join(dataDir, 'logs', 'update.log') }));
     fs.mkdirSync(path.join(dataDir, 'logs'), { recursive: true });
-    spawnScript(script);
+    startHelper(path.join(appDir, EXE), helperArgs({ source: appDir, target: installDir, pid, log: path.join(dataDir, 'logs', 'update.log') }));
     onProgress({ status: 'restarting', version: upd.version });
     quit();
     return { ok: true };

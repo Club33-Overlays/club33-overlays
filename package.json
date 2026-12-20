@@ -1,7 +1,7 @@
 {
   "name": "club33-overlays",
   "productName": "Club 33 Overlays",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Club 33 Overlays: game overlays for friends. First pack: Enshrouded.",
   "main": "app/main/main.js",
   "private": true,
