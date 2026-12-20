@@ -32,3 +32,28 @@ describe('update address', () => {
     expect(RELEASES_API).toBe('https://api.github.com/repos/Club33-Overlays/club33-overlays-releases/releases/latest');
   });
 });
+
+describe('frequent update checks', () => {
+  const { createReleaseChecker } = require('../../app/core/releases.js');
+  const release = { tag_name: 'v0.2.5', html_url: 'https://github.com/x/y/releases/tag/v0.2.5', body: 'x', assets: [] };
+  it('asks GitHub "only if changed" after the first check, and reuses the last answer on 304', async () => {
+    const calls = [];
+    const fetch = async (url, opts) => {
+      calls.push(opts.headers['If-None-Match'] || null);
+      if (opts.headers['If-None-Match'] === '"abc"') return new Response(null, { status: 304 });
+      return new Response(JSON.stringify(release), { status: 200, headers: { ETag: '"abc"' } });
+    };
+    const check = createReleaseChecker({ fetch });
+    expect((await check()).release.tag_name).toBe('v0.2.5');
+    expect((await check()).release.tag_name).toBe('v0.2.5');
+    expect(calls).toEqual([null, '"abc"']);
+  });
+  it('no release yet (404) is not an error', async () => {
+    const check = createReleaseChecker({ fetch: async () => new Response('{}', { status: 404 }) });
+    expect(await check()).toEqual({ release: null });
+  });
+  it('GitHub errors are reported, not thrown away silently', async () => {
+    const check = createReleaseChecker({ fetch: async () => new Response('{}', { status: 500 }) });
+    await expect(check()).rejects.toThrow(/500/);
+  });
+});

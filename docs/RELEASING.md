@@ -1,16 +1,15 @@
-# Releasing a new alpha
+# Releasing
 
-Friends' apps check https://github.com/Club33-Overlays/club33-overlays-releases (latest release) every 30 minutes
-and show an orange "⬆ Update" button when the version there is newer than theirs.
+Releases are automatic. Don't build or upload them by hand.
 
-1. Bump `version` in `package.json` (e.g. 0.1.0 → 0.1.1). Use plain x.y.z; pre-release tags are ignored by the app.
-2. `npm test`
-3. `npm run dist:zip` → `dist/Club-33-Overlays-<version>-alpha-win-x64.zip`
-   (on Linux this builds fine; the NSIS installer needs Windows or a working Wine).
-4. On GitHub: club33-overlays-releases → Releases → Draft a new release
-   - Tag `v<version>` on `main`, title `Club 33 Overlays <version> (alpha)`, short notes (shown in the app's update page)
-   - **Last line of the notes: `sha256: <hex>`** (`sha256sum dist/*.zip`). Without it the app won't self-install and falls back to the manual download.
-   - Attach the zip (its name must end in `-win-x64.zip`), leave "Set as the latest release" checked, Publish.
-5. Within 30 minutes every running copy shows the Update button (tray → Check for updates forces it).
-   Pressing it downloads the zip, checks size + sha256, unpacks it into `%APPDATA%\Club 33 Overlays\updates`, then starts the new version's own exe in update-helper mode: it waits for the app to close (closes it after 20 s if needed), copies the new files over the app folder (nothing is deleted) and starts it again. No command window. Log: `%APPDATA%\Club 33 Overlays\logs\update.log`.
-   Copies older than 0.2.3 used a command-window script that could freeze; they need one manual update.
+1. In your pull request, raise `version` in `package.json` (plain x.y.z, higher than the latest release) and add a matching `## x.y.z` section to `CHANGELOG.md`. Those lines are the release notes players see.
+2. The **Checks** on the pull request verify the bump (newer than the latest release, notes present), run all tests, and build + test on a real Windows machine.
+3. Merge. The **Release** workflow (`.github/workflows/release.yml`) then:
+   - builds the zip on Windows and runs `tools/wincheck.js` on that exact build (the packaged app starts; the one-click update swap works, including when the old app won't close),
+   - publishes it to https://github.com/Club33-Overlays/club33-overlays-releases with notes ending in `sha256: <hex>`,
+   - tags the source commit `v<version>`.
+4. Every running copy notices within 5 minutes and shows **⬆ Update**. One click: download, verify size + sha256, unpack to `%APPDATA%\Club 33 Overlays\updates`, then the new exe waits for the app to close, copies itself over the app folder (nothing deleted) and restarts it. Log: `%APPDATA%\Club 33 Overlays\logs\update.log`.
+
+One-time setup: the source repo needs the Actions secret **RELEASES_TOKEN**, a fine-grained GitHub key (resource owner Club33-Overlays, repository club33-overlays-releases, Contents: read and write). Copies older than 0.2.3 used a command-window script that could freeze and need one manual update.
+
+Manual fallback (only if GitHub Actions is down): `npm run dist:zip`, create the release on the downloads repo with the zip attached and notes from `node tools/releasecheck.js notes dist/<zip> notes.md`.

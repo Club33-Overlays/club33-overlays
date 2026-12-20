@@ -15,4 +15,21 @@ function pickUpdate(currentVersion, release) {
   return { version, url: zip ? zip.browser_download_url : release.html_url, page: release.html_url, zip: !!zip,
     size: zip ? zip.size || null : null, sha256: parseSha256(body), notes: body.replace(/sha256:\s*[0-9a-f]{64}/i, '').trim().slice(0, 500) };
 }
-module.exports = { pickUpdate, RELEASES_API };
+// Latest-release lookup that asks GitHub "only if changed" (ETag): 304 answers don't count against
+// GitHub's hourly limit, so the app can check every few minutes.
+function createReleaseChecker({ fetch, url = RELEASES_API }) {
+  let etag = null, last = null;
+  return async function check() {
+    const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'club33-overlays' };
+    if (etag) headers['If-None-Match'] = etag;
+    const res = await fetch(url, { headers });
+    if (res.status === 304 && last) return { release: last };
+    if (res.status === 404) return { release: null };
+    if (!res.ok) throw new Error(`GitHub ${res.status}`);
+    last = await res.json();
+    etag = res.headers.get('ETag') || null;
+    return { release: last };
+  };
+}
+
+module.exports = { pickUpdate, RELEASES_API, createReleaseChecker };

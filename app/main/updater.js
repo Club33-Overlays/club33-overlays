@@ -9,16 +9,17 @@ const { shouldNotify } = require('./updatecheck');
 const { canSelfUpdate } = require('../core/selfupdate');
 const { runSelfUpdate } = require('./selfinstall');
 const { setQuitting } = require('./closepolicy');
-const { pickUpdate, RELEASES_API } = require('../core/releases');
-const SIX_HOURS = 6 * 60 * 60 * 1000, THIRTY_MIN = 30 * 60 * 1000;
+const { pickUpdate, createReleaseChecker } = require('../core/releases');
+const SIX_HOURS = 6 * 60 * 60 * 1000, FIVE_MIN = 5 * 60 * 1000;
 
 function attachManual(ctx) {
   ctx.state.update = null;
+  const latest = createReleaseChecker({ fetch: (u, o) => net.fetch(u, o) });
   const check = async (manual) => {
     try {
-      const res = await net.fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'club33-overlays' } });
-      if (res.status === 404) { if (manual) ctx.broadcast({ type: 'update', status: 'none' }); return; }
-      const upd = pickUpdate(app.getVersion(), await res.json());
+      const { release } = await latest();
+      if (!release) { if (manual) ctx.broadcast({ type: 'update', status: 'none' }); return; }
+      const upd = pickUpdate(app.getVersion(), release);
       if (upd) {
         const isNew = !ctx.state.update || ctx.state.update.version !== upd.version;
         ctx.state.update = upd; ctx.state.updateReady = true; ctx.refreshTray();
@@ -51,7 +52,15 @@ function attachManual(ctx) {
   ctx.hooks.installUpdate = install;
   require('electron').ipcMain.handle('setup:download-update', () => install());
   require('electron').ipcMain.handle('setup:check-update', () => check(true));
-  ctx.hooks.afterReady.push(() => { setTimeout(() => check(false), 10000); setInterval(() => check(false), THIRTY_MIN); });
+  // Always looking: at start, every 5 minutes, when the PC wakes up, and when the main window is opened.
+  ctx.hooks.afterReady.push(() => {
+    setTimeout(() => check(false), 10000);
+    setInterval(() => check(false), FIVE_MIN);
+    const { powerMonitor, app: a } = require('electron');
+    powerMonitor.on('resume', () => setTimeout(() => check(false), 15000));
+    let lastFocusCheck = 0;
+    a.on('browser-window-focus', () => { if (Date.now() - lastFocusCheck > 60000) { lastFocusCheck = Date.now(); check(false); } });
+  });
 }
 
 function attach(ctx) {
