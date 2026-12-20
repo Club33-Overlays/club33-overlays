@@ -5,6 +5,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 const { createCharImport } = require('../../app/main/charimport.js');
 const { deepMerge } = require('../../app/core/store.js');
+// Jason's save copies aren't in the public download's source folder; these tests skip there.
+const NO_SAVES = !require('node:fs').existsSync(require('node:path').join(__dirname, '..', 'fixtures', 'saves', 'avaline.json'));
 
 const D = path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data');
 const load = (n) => JSON.parse(fs.readFileSync(path.join(D, `${n}.json`), 'utf8'));
@@ -29,7 +31,7 @@ function setup() {
   return { ci, save, tmp, events, progress: () => progress };
 }
 
-describe('character import (main process)', () => {
+describe.skipIf(NO_SAVES)('character import (main process)', () => {
   it('lists saves with the character name and level', () => {
     const { ci, save } = setup();
     const list = ci.list();

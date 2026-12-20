@@ -27,14 +27,14 @@ describe('server world save', () => {
     expect(findWorldFiles(d).map((x) => x.file)).toEqual(['3ad85aea-2', '3ad85aea', '3ad85aea-1']);
     expect(findWorldFiles(d)[0].worldId).toBe('3ad85aea');
   });
-  it('reads a world save: saved time, the shared knowledge list, and the research blocks (no building data)', () => {
+  it.skipIf(!fs.existsSync(FIX))('reads a world save: saved time, the shared knowledge list, and the research blocks (no building data)', () => {
     const w = readWorldSave(fs.readFileSync(FIX), zstd);
     expect(Object.keys(w.knowledge)).toHaveLength(41);
     expect(w.savedAt).toMatch(/^20\d\d-/);
     expect(Object.keys(w.research).sort()).toEqual(expect.arrayContaining(['world_knowledge', 'logic', 'miscellaneous', 'world_metadata']));
     expect(Object.keys(w.research).some((k) => /^base/.test(k) || k === 'known_users' || k === 'custom_strings')).toBe(false);
   });
-  it('rejects a character save or garbage', () => {
+  it.skipIf(!fs.existsSync(FIX))('rejects a character save or garbage', () => {
     expect(() => readWorldSave(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'saves', 'character0.ksd')), zstd)).toThrow(WorldFormatError);
     expect(() => readWorldSave(Buffer.from('nope'), zstd)).toThrow(WorldFormatError);
   });

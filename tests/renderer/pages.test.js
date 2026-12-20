@@ -88,6 +88,7 @@ describe('update button (manual fallback)', () => {
     expect(document.querySelector('.update-banner').textContent).toContain('0.1.1');
     btn.click();
     expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
+    await new Promise((r) => setTimeout(r, 30));   // let the click finish before closing the page
     window.close();
   });
   it('main window shows the Update button and steps after clicking', async () => {

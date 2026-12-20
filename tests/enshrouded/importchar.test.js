@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 const { planImport } = require('../../packs/enshrouded/logic/importchar.js');
 const { parseCharacter } = require('../../packs/enshrouded/logic/savechar.js');
+// Jason's save copies aren't in the public download's source folder; these tests skip there.
+const NO_SAVES = !require('node:fs').existsSync(require('node:path').join(__dirname, '..', 'fixtures', 'saves', 'avaline.json'));
 
 const D = path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data');
 const load = (n) => JSON.parse(fs.readFileSync(path.join(D, `${n}.json`), 'utf8'));
@@ -12,8 +14,8 @@ const fix = (name) => { const j = JSON.parse(fs.readFileSync(path.join(__dirname
     playerKnowledge: j.playerKnowledge ? new Uint8Array(Buffer.from(j.playerKnowledge, 'base64')) : undefined }, load('gameids')); };
 const NOW = new Date('2026-12-20T12:00:00Z');
 
-describe('import plan', () => {
-  const ava = fix('avaline');
+describe.skipIf(NO_SAVES)('import plan', () => {
+  const ava = NO_SAVES ? null : fix('avaline');
   it('summarises before anything changes', () => {
     const { summary } = planImport(ava, data, {}, NOW);
     expect(summary).toMatchObject({ name: 'Avaline', level: 15, xp: 715 });

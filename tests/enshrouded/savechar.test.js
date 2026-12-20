@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 const { parseCharacter, readCharacterSave, SaveFormatError } = require('../../packs/enshrouded/logic/savechar.js');
+// Jason's save copies aren't in the public download's source folder; these tests skip there.
+const NO_SAVES = !require('node:fs').existsSync(require('node:path').join(__dirname, '..', 'fixtures', 'saves', 'avaline.json'));
 
 const FIX = path.join(__dirname, '..', 'fixtures', 'saves');
 const gameids = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data', 'gameids.json'), 'utf8'));
@@ -12,7 +14,7 @@ const blocks = (name) => {
     playerKnowledge: new Uint8Array(Buffer.from(j.playerKnowledge, 'base64')) };
 };
 
-describe('character save parser', () => {
+describe.skipIf(NO_SAVES)('character save parser', () => {
   it('reads Avaline: level, XP, learned skills with ranks', () => {
     const c = parseCharacter(blocks('avaline'), gameids);
     expect(c.name).toBe('Avaline');

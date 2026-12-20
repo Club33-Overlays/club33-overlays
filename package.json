@@ -1,7 +1,7 @@
 {
   "name": "club33-overlays",
   "productName": "Club 33 Overlays",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Club 33 Overlays: game overlays for friends. First pack: Enshrouded.",
   "main": "app/main/main.js",
   "private": true,
@@ -73,6 +73,31 @@
       {
         "from": "build/READ-ME-FIRST.txt",
         "to": "READ-ME-FIRST.txt"
+      },
+      {
+        "from": ".",
+        "to": "source",
+        "filter": [
+          "app/**/*",
+          "packs/**/*",
+          "tools/**/*",
+          "tests/**/*",
+          "docs/**/*",
+          "build/**/*",
+          "package.json",
+          "package-lock.json",
+          "README.md",
+          "CLAUDE.md",
+          "THIRD_PARTY.md",
+          "vitest.config.js",
+          ".gitignore",
+          "!tests/fixtures/saves/**",
+          "!**/node_modules/**",
+          "!dist/**",
+          "!.git/**",
+          "!tools/input/**",
+          "!.superpowers/**"
+        ]
       }
     ]
   }
