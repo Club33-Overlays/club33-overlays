@@ -73,7 +73,21 @@ function equippedBefore(pc, dv, from, invAt) {
   return found;
 }
 
-function parseCharacter({ characterData, playerCharacter }, gameids) {
+// player_knowledge: u32 version · u32 n · n × u32 id · n × u32 flags (bit 1 picked up/known, bit 2 crafted, bit 4 seen)
+function parseKnowledge(data) {
+  const out = {};
+  if (!data || data.length < 8) return out;
+  const dv = new DataView(data.buffer, data.byteOffset, data.byteLength);
+  const n = dv.getUint32(4, true);
+  if (8 + 8 * n > data.length) return out;
+  for (let i = 0; i < n; i++) {
+    const f = dv.getUint32(8 + 4 * n + 4 * i, true);
+    out[hex(dv.getUint32(8 + 4 * i, true))] = { known: !!(f & 1), crafted: !!(f & 2), seen: !!(f & 4) };
+  }
+  return out;
+}
+
+function parseCharacter({ characterData, playerCharacter, playerKnowledge }, gameids) {
   const pc = playerCharacter, cd = characterData;
   if (!pc || !cd || pc.length < 100 || cd.length < 10) throw new SaveFormatError('character blocks missing or too short');
   const dv = new DataView(pc.buffer, pc.byteOffset, pc.byteLength);
@@ -81,6 +95,8 @@ function parseCharacter({ characterData, playerCharacter }, gameids) {
   const items = (gameids && gameids.items) || {};
   const tree = (gameids && gameids.skills) || {};
   const itemName = (id) => (items[hex(id)] || [])[0] || null;
+  const rarities = (gameids && gameids.rarities) || [];
+  const rarity = (id) => { const r = (items[hex(id)] || [])[2]; return typeof r === 'number' ? rarities[r] || null : null; };
 
   const nameLen = cdv.getUint32(5, true);
   if (nameLen < 1 || nameLen > 64 || 9 + nameLen > cd.length) throw new SaveFormatError('character name not found');
@@ -108,7 +124,7 @@ function parseCharacter({ characterData, playerCharacter }, gameids) {
   const eqs = equippedBefore(pc, dv, afterSkills, inv.at);
   if (eqs.length !== 1) warnings.push(eqs.length ? 'equipped gear was ambiguous; skipped' : 'equipped gear not found; skipped');
   const equipped = eqs.length === 1
-    ? eqs[0].map((r) => ({ pos: r.pos, slot: SLOT_NAMES[r.pos], id: hex(r.id), name: itemName(r.id), ...(r.level ? { level: r.level } : {}) })).filter((e) => e.name)
+    ? eqs[0].map((r) => ({ pos: r.pos, slot: SLOT_NAMES[r.pos], id: hex(r.id), name: itemName(r.id), rarity: rarity(r.id), ...(r.level ? { level: r.level } : {}) })).filter((e) => e.name)
     : [];
 
   let unknownItems = 0;
@@ -119,7 +135,7 @@ function parseCharacter({ characterData, playerCharacter }, gameids) {
   };
   const carried = [...inv.bag.map(toItem('bag')), ...inv.extra.map(toItem('extra'))].filter(Boolean);
 
-  return { name, level, xp, skills, equipped, items: carried, unknownItems, warnings };
+  return { name, level, xp, skills, equipped, items: carried, unknownItems, warnings, knowledge: parseKnowledge(playerKnowledge) };
 }
 
 // bytes = the whole .ksd (already copied off the original); zstd = frame → Uint8Array
@@ -129,7 +145,7 @@ function readCharacterSave(bytes, gameids, zstd) {
   const get = (n) => { const b = ksd.blocks.find((x) => x.name === n); return b && b.data ? b.data : null; };
   const characterData = get('character_data'), playerCharacter = get('player_character');
   if (!characterData || !playerCharacter) throw new SaveFormatError('not a character save');
-  return parseCharacter({ characterData, playerCharacter }, gameids);
+  return parseCharacter({ characterData, playerCharacter, playerKnowledge: get('player_knowledge') }, gameids);
 }
 
-module.exports = { parseCharacter, readCharacterSave, SaveFormatError, SLOT_NAMES };
+module.exports = { parseCharacter, readCharacterSave, parseKnowledge, SaveFormatError, SLOT_NAMES };

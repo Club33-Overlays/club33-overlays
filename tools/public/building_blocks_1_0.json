@@ -1,0 +1,1710 @@
+{
+ "meta": {
+  "sets": [
+   {
+    "set": 1,
+    "region": "Springlands",
+    "xp": 50
+   },
+   {
+    "set": 2,
+    "region": "Revelwood",
+    "xp": 75
+   },
+   {
+    "set": 3,
+    "region": "Nomad Highlands",
+    "xp": 100
+   },
+   {
+    "set": 4,
+    "region": "Kindlewastes",
+    "xp": 125
+   },
+   {
+    "set": 5,
+    "region": "Albaneve Summits",
+    "xp": 150
+   },
+   {
+    "set": 6,
+    "region": "Veilwater Basin",
+    "xp": 175
+   },
+   {
+    "set": 7,
+    "region": "Cinder's Cradle",
+    "xp": 200
+   }
+  ],
+  "sources": {
+   "tools-blocks": {
+    "title": "enshrouded.tools \u2014 Building blocks (game build 25988036)",
+    "url": "https://www.enshrouded.tools/building-blocks"
+   },
+   "wiki-materials": {
+    "title": "Enshrouded Wiki \u2014 Building Materials (v1.0.0.0)",
+    "url": "https://enshrouded.wiki.gg/wiki/Building_Materials"
+   },
+   "pindrop-blocks": {
+    "title": "Pindrop \u2014 Building blocks, all pieces (set XP)",
+    "url": "https://pindrop.gg/enshrouded/guides/building-blocks-all-pieces"
+   }
+  },
+  "note": "Set XP from pindrop.gg; set = region tier from enshrouded.tools. Set membership for overgrowth and unlisted blocks is unverified."
+ },
+ "blocks": [
+  {
+   "name": "Blue Luminescent Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 5
+    },
+    {
+     "name": "Luminous Growth",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Luminous Growth"
+  },
+  {
+   "name": "Bone Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Bones",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Hidden Tomb (gold sarcophagus ~27 m from the entry)"
+  },
+  {
+   "name": "Hollow Halls Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 5
+    },
+    {
+     "name": "Tar",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Springlands Hollow Halls"
+  },
+  {
+   "name": "Ivy",
+   "type": "Overgrowth",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Farm Soil",
+     "qty": 4
+    },
+    {
+     "name": "Honey",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks"
+   ],
+   "unlock": "unknown"
+  },
+  {
+   "name": "Metal Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Metal Sheets",
+     "qty": 1
+    },
+    {
+     "name": "any wood",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Metal Sheets"
+  },
+  {
+   "name": "Mycelium Overgrown Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 2
+    },
+    {
+     "name": "Mycelium",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Mycelium"
+  },
+  {
+   "name": "Plant Fiber Roof Block",
+   "type": "Roof",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Plant Fiber",
+     "qty": 5
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Plant Fiber"
+  },
+  {
+   "name": "Rough Flintstone Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Flintstone",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Flintstone"
+  },
+  {
+   "name": "Rough Stone Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Stone"
+  },
+  {
+   "name": "Rough Wood Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Wood Logs",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Wood Logs"
+  },
+  {
+   "name": "Roughly Cut Stone Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 8
+    },
+    {
+     "name": "Rubble",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Netherton"
+  },
+  {
+   "name": "Shroud Wood Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Shroud Wood",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Shroud Wood"
+  },
+  {
+   "name": "Stone Shingle Roof Block",
+   "type": "Roof",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 5
+    },
+    {
+     "name": "Flintstone",
+     "qty": 5
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Flintstone"
+  },
+  {
+   "name": "Tarred Shingle Roof Block",
+   "type": "Roof",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Wood Logs",
+     "qty": 5
+    },
+    {
+     "name": "Tar",
+     "qty": 5
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Tar"
+  },
+  {
+   "name": "Tarred Wood Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Wood Logs",
+     "qty": 2
+    },
+    {
+     "name": "Tar",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Tar"
+  },
+  {
+   "name": "White Luminescent Block",
+   "type": "Block",
+   "set": 1,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 5
+    },
+    {
+     "name": "White Glowing Substance",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "White Glowing Substance"
+  },
+  {
+   "name": "Brick-Timbered Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Fired Bricks Block",
+     "qty": 1
+    },
+    {
+     "name": "Wood Logs",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Fort Kelvin"
+  },
+  {
+   "name": "Citywall Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Revelwood Stone",
+     "qty": 8
+    },
+    {
+     "name": "Revelwood Dirt",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Fawnsong Frontier"
+  },
+  {
+   "name": "Climbing Rose",
+   "type": "Overgrowth",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Revelwood Dirt",
+     "qty": 4
+    },
+    {
+     "name": "Flax",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks"
+   ],
+   "unlock": "unknown"
+  },
+  {
+   "name": "Copper Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Copper Bars",
+     "qty": 1
+    },
+    {
+     "name": "any wood",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Copper Bars"
+  },
+  {
+   "name": "Fired Bricks Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Fired Bricks",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Fired Bricks"
+  },
+  {
+   "name": "Green Luminescent Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 5
+    },
+    {
+     "name": "Purified Slime",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Purified Slime"
+  },
+  {
+   "name": "Half-Timbered Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Lump of Clay",
+     "qty": 5
+    },
+    {
+     "name": "Wood Logs",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Diadwyn"
+  },
+  {
+   "name": "Ornate Wood Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Wood Planks",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Glennwood's End"
+  },
+  {
+   "name": "Plaited Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Twigs",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Abandoned Vukah Village (Blackmire)"
+  },
+  {
+   "name": "Red Marble Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Red Marble Fragment",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Revelwood Hollow Halls"
+  },
+  {
+   "name": "Refined Wood Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Wood Planks",
+     "qty": 8
+    },
+    {
+     "name": "Wood Logs",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Wood Planks"
+  },
+  {
+   "name": "Roof Tiles Block",
+   "type": "Roof",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Fired Bricks",
+     "qty": 4
+    },
+    {
+     "name": "Lump of Clay",
+     "qty": 1
+    },
+    {
+     "name": "Plant Fiber",
+     "qty": 1
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Fired Bricks"
+  },
+  {
+   "name": "Temple Stones",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Blackmire Stone",
+     "qty": 8
+    },
+    {
+     "name": "Blackmire Dirt",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Vukah Treetop Settlement"
+  },
+  {
+   "name": "Weathered Stone Block",
+   "type": "Block",
+   "set": 2,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 5
+    },
+    {
+     "name": "Revelwood Stone",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Bramblespine Boneyard"
+  },
+  {
+   "name": "Bronze Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Bronze Bars",
+     "qty": 1
+    },
+    {
+     "name": "any wood",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Bronze Bars"
+  },
+  {
+   "name": "Castle Wall Stone Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 5
+    },
+    {
+     "name": "Nomad Highlands Dirt",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Mining Rift"
+  },
+  {
+   "name": "Ectoplasm Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Flintstone",
+     "qty": 5
+    },
+    {
+     "name": "Ectoplasm Shard",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Nomad Highlands Hollow Halls"
+  },
+  {
+   "name": "Fancy Stone Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Limestone",
+     "qty": 7
+    },
+    {
+     "name": "Wood Planks",
+     "qty": 3
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Raven's Keep"
+  },
+  {
+   "name": "Limestone Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Limestone",
+     "qty": 6
+    },
+    {
+     "name": "Springlands Dirt",
+     "qty": 4
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Surat's Rest"
+  },
+  {
+   "name": "Mixed Sandstone Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Sandstone",
+     "qty": 5
+    },
+    {
+     "name": "Limestone",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Scavenger Outpost"
+  },
+  {
+   "name": "Mycelium",
+   "type": "Overgrowth",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Fossilized Bone",
+     "qty": 2
+    },
+    {
+     "name": "Mycelium",
+     "qty": 3
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks"
+   ],
+   "unlock": "unknown"
+  },
+  {
+   "name": "Refined Stone Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Limestone",
+     "qty": 5
+    },
+    {
+     "name": "Flintstone",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Masonry Tools (Carpenter quest)"
+  },
+  {
+   "name": "Regular Stone Block",
+   "type": "Block",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Ruined Bridge"
+  },
+  {
+   "name": "Straw Roof Block",
+   "type": "Roof",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Straw",
+     "qty": 5
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Straw"
+  },
+  {
+   "name": "Tarred Straw Block",
+   "type": "Roof",
+   "set": 3,
+   "ingredients": [
+    {
+     "name": "Straw",
+     "qty": 4
+    },
+    {
+     "name": "Tar",
+     "qty": 1
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Straw"
+  },
+  {
+   "name": "Desert City Wall",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Sandstone",
+     "qty": 15
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "\"Far Away Fray\" Tavern"
+  },
+  {
+   "name": "Desert Shingle Roof Block",
+   "type": "Roof",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Lump of Clay",
+     "qty": 10
+    },
+    {
+     "name": "Bronze Bars",
+     "qty": 1
+    },
+    {
+     "name": "Lapislazuli",
+     "qty": 1
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Silver chest ~101 m from Sapphire Strand"
+  },
+  {
+   "name": "Desert Temple Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Sandstone",
+     "qty": 8
+    },
+    {
+     "name": "Indigo Plant",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "South-west Sun Temple"
+  },
+  {
+   "name": "Highly Polished Stone Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 15
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Looted from Scavenger Artificer (Ocean's Heart)"
+  },
+  {
+   "name": "Iron Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Iron Bars",
+     "qty": 1
+    },
+    {
+     "name": "any wood",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Iron Bars"
+  },
+  {
+   "name": "Palm Wood Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Palm Wood Logs",
+     "qty": 7
+    },
+    {
+     "name": "Wood Logs",
+     "qty": 3
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Palm Wood Logs"
+  },
+  {
+   "name": "Refined Sandstone Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Sandstone",
+     "qty": 5
+    },
+    {
+     "name": "Sand",
+     "qty": 2
+    },
+    {
+     "name": "Lump of Clay",
+     "qty": 2
+    },
+    {
+     "name": "Indigo Plant",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Sandstone"
+  },
+  {
+   "name": "Regular Sandstone Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Sandstone",
+     "qty": 8
+    },
+    {
+     "name": "Lump of Clay",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Sandstone"
+  },
+  {
+   "name": "Rough Sandstone Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Sandstone",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Sandstone"
+  },
+  {
+   "name": "Well Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Stone",
+     "qty": 8
+    },
+    {
+     "name": "Shroud Liquid",
+     "qty": 2
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Kindlewastes Elixir Well"
+  },
+  {
+   "name": "Yellow Luminescent Block",
+   "type": "Block",
+   "set": 4,
+   "ingredients": [
+    {
+     "name": "Glass",
+     "qty": 3
+    },
+    {
+     "name": "Saffron",
+     "qty": 3
+    },
+    {
+     "name": "Flintstone",
+     "qty": 4
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Saffron"
+  },
+  {
+   "name": "Conifer Wood Block",
+   "type": "Block",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Conifer Logs",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Conifer Logs"
+  },
+  {
+   "name": "Granite Block",
+   "type": "Block",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Granite",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Granite"
+  },
+  {
+   "name": "Granite Ornamented Roof Block",
+   "type": "Roof",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Granite",
+     "qty": 10
+    },
+    {
+     "name": "Silver Bars",
+     "qty": 1
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Granite"
+  },
+  {
+   "name": "Granite Shingle Roof Block",
+   "type": "Roof",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Granite",
+     "qty": 10
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Granite"
+  },
+  {
+   "name": "Midnight Tomb Block",
+   "type": "Block",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Red Marble Fragment",
+     "qty": 9
+    },
+    {
+     "name": "Bronze Bars",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Albaneve Summits Hollow Halls"
+  },
+  {
+   "name": "Obsidian Block",
+   "type": "Block",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Obsidian",
+     "qty": 9
+    },
+    {
+     "name": "Silver Bars",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Top of the Forge of Obsidia (gold chest)"
+  },
+  {
+   "name": "Polished Granite Block",
+   "type": "Block",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Granite",
+     "qty": 15
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Gateway Outpost \"Bora\""
+  },
+  {
+   "name": "Starlight Block",
+   "type": "Block",
+   "set": 5,
+   "ingredients": [
+    {
+     "name": "Granite",
+     "qty": 8
+    },
+    {
+     "name": "Bronze Bars",
+     "qty": 1
+    },
+    {
+     "name": "Lapislazuli",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Night Sanctum / silver chest ~40 m from Balefire Garrison \"Silkfrost\""
+  },
+  {
+   "name": "Bamboo Wood Block",
+   "type": "Block",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Bamboo Logs",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Bamboo Logs"
+  },
+  {
+   "name": "Castle Block",
+   "type": "Block",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Shell Limestone",
+     "qty": 5
+    },
+    {
+     "name": "Granite",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Shell Limestone"
+  },
+  {
+   "name": "Castle Roof Block",
+   "type": "Roof",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Shell Limestone",
+     "qty": 10
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Shell Limestone"
+  },
+  {
+   "name": "Drak Temple Block",
+   "type": "Block",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Shell Limestone",
+     "qty": 9
+    },
+    {
+     "name": "Gold Bars",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Drak'Dal Temple"
+  },
+  {
+   "name": "Drak Temple Roof Block",
+   "type": "Roof",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Shell Limestone",
+     "qty": 10
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Gold chest ~20 m from Drak'Dal Temple (also a Carpenter quest reward)"
+  },
+  {
+   "name": "Half-timbered Shell Limestone Block",
+   "type": "Block",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Tropical Wood",
+     "qty": 5
+    },
+    {
+     "name": "Shell Limestone",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Tropical Wood"
+  },
+  {
+   "name": "Palm Leaf Roof Block",
+   "type": "Roof",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Palm Leaves",
+     "qty": 5
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Palm Leaves"
+  },
+  {
+   "name": "Red Carpet Block",
+   "type": "Block",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Red Fabric",
+     "qty": 4
+    },
+    {
+     "name": "Paper Reed",
+     "qty": 1
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Stillwater Bay (silver chest ~182 m away)"
+  },
+  {
+   "name": "Shell Limestone Block",
+   "type": "Block",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Shell Limestone",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Shell Limestone"
+  },
+  {
+   "name": "Shell Limestone Shingles",
+   "type": "Roof",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Lump of Clay",
+     "qty": 5
+    },
+    {
+     "name": "Shell Limestone",
+     "qty": 5
+    }
+   ],
+   "yield": 50,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Wood chest ~25 m from Dewdrop Farm"
+  },
+  {
+   "name": "Wisteria",
+   "type": "Overgrowth",
+   "set": 6,
+   "ingredients": [
+    {
+     "name": "Veilwater Basin Dirt",
+     "qty": 2
+    },
+    {
+     "name": "Passionflower",
+     "qty": 3
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks"
+   ],
+   "unlock": "unknown"
+  },
+  {
+   "name": "Ancient Beacon Block",
+   "type": "Block",
+   "set": 7,
+   "ingredients": [
+    {
+     "name": "Celestium Ore",
+     "qty": 3
+    },
+    {
+     "name": "Magma Gel",
+     "qty": 3
+    },
+    {
+     "name": "Cinder Rock",
+     "qty": 4
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Island Ruin"
+  },
+  {
+   "name": "Ancient Circles Block",
+   "type": "Block",
+   "set": 7,
+   "ingredients": [
+    {
+     "name": "Basalt",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Celestium Mining Site"
+  },
+  {
+   "name": "Ancient Dungeon Block",
+   "type": "Block",
+   "set": 7,
+   "ingredients": [
+    {
+     "name": "Basalt",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Basalt"
+  },
+  {
+   "name": "Ancient Gold Block",
+   "type": "Block",
+   "set": 7,
+   "ingredients": [
+    {
+     "name": "Gold Bars",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "The Ancient Citadel (Cinder's Cradle) \u2014 silver chest"
+  },
+  {
+   "name": "Ancient Stone Block",
+   "type": "Block",
+   "set": 7,
+   "ingredients": [
+    {
+     "name": "Moonstone",
+     "qty": 10
+    },
+    {
+     "name": "Basalt",
+     "qty": 10
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Basalt"
+  },
+  {
+   "name": "Moonstone Block",
+   "type": "Block",
+   "set": 7,
+   "ingredients": [
+    {
+     "name": "Moonstone",
+     "qty": 10
+    },
+    {
+     "name": "Sparkling Dust",
+     "qty": 4
+    },
+    {
+     "name": "Basalt",
+     "qty": 3
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "material",
+   "where": "Moonstone"
+  },
+  {
+   "name": "Weathered Ancient Stone Block",
+   "type": "Block",
+   "set": 7,
+   "ingredients": [
+    {
+     "name": "Ancient Stone Block",
+     "qty": 100
+    },
+    {
+     "name": "Blackmire Stone",
+     "qty": 5
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks",
+    "wiki-materials"
+   ],
+   "unlock": "find",
+   "where": "Lost Ancient Temple"
+  },
+  {
+   "name": "Underwater Overgrowth",
+   "type": "Overgrowth",
+   "set": 0,
+   "ingredients": [
+    {
+     "name": "Underwater Mud",
+     "qty": 2
+    },
+    {
+     "name": "Paper Reed",
+     "qty": 3
+    }
+   ],
+   "yield": 100,
+   "source": [
+    "tools-blocks"
+   ],
+   "unlock": "unknown"
+  }
+ ]
+}

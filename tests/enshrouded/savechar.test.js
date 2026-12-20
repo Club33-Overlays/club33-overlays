@@ -8,7 +8,8 @@ const FIX = path.join(__dirname, '..', 'fixtures', 'saves');
 const gameids = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data', 'gameids.json'), 'utf8'));
 const blocks = (name) => {
   const j = JSON.parse(fs.readFileSync(path.join(FIX, `${name}.json`), 'utf8'));
-  return { characterData: new Uint8Array(Buffer.from(j.characterData, 'base64')), playerCharacter: new Uint8Array(Buffer.from(j.playerCharacter, 'base64')) };
+  return { characterData: new Uint8Array(Buffer.from(j.characterData, 'base64')), playerCharacter: new Uint8Array(Buffer.from(j.playerCharacter, 'base64')),
+    playerKnowledge: new Uint8Array(Buffer.from(j.playerKnowledge, 'base64')) };
 };
 
 describe('character save parser', () => {
@@ -50,5 +51,21 @@ describe('character save parser', () => {
     expect(() => parseCharacter({ ...b, playerCharacter: b.playerCharacter.subarray(0, 40) }, gameids)).toThrow(SaveFormatError);
     const broken = b.playerCharacter.slice(); broken.fill(0xff, 300);
     expect(() => parseCharacter({ ...b, playerCharacter: broken }, gameids)).toThrow(SaveFormatError);
+  });
+  it('reads the knowledge list: picked up / crafted / seen per save id', () => {
+    const c = parseCharacter(blocks('avaline'), gameids);
+    expect(Object.keys(c.knowledge)).toHaveLength(2117);
+    const bone = Object.entries(gameids.items).find(([, v]) => v[0] === 'Bone Block')[0];
+    expect(c.knowledge[bone]).toMatchObject({ known: true });
+    expect(Object.values(c.knowledge).filter((v) => v.crafted).length).toBe(24 + 113 + 73);   // flags with bit 2
+  });
+  it('gives equipped gear its rarity', () => {
+    const c = parseCharacter(blocks('avaline'), gameids);
+    expect(c.equipped.find((e) => e.name === 'Ghost Glider').rarity).toBe('Legendary');
+    expect(c.equipped.find((e) => e.name === 'Large Backpack').rarity).toBe('Common');
+  });
+  it('a character with no knowledge block still imports', () => {
+    const b = blocks('avaline'); delete b.playerKnowledge;
+    expect(parseCharacter(b, gameids).knowledge).toEqual({});
   });
 });

@@ -6,18 +6,68 @@
   "logFile": "enshrouded.log",
   "configFile": "enshrouded_local.json",
   "panels": [
-    { "id": "chasing", "name": "Chasing (pinned recipes and upgrades)", "default": true },
-    { "id": "nextQuest", "name": "Next quest step", "default": true },
-    { "id": "search", "name": "Quick search", "default": true },
-    { "id": "session", "name": "Session timer", "default": false },
-    { "id": "context", "name": "Auto-switch with game screens", "default": true }
+    {
+      "id": "chasing",
+      "name": "Chasing (pinned recipes and upgrades)",
+      "default": true
+    },
+    {
+      "id": "nextQuest",
+      "name": "Next quest step",
+      "default": true
+    },
+    {
+      "id": "search",
+      "name": "Quick search",
+      "default": true
+    },
+    {
+      "id": "session",
+      "name": "Session timer",
+      "default": false
+    },
+    {
+      "id": "context",
+      "name": "Auto-switch with game screens",
+      "default": true
+    }
   ],
   "tools": [
-    { "id": "quests", "name": "Quests" },
-    { "id": "recipes", "name": "Recipes" },
-    { "id": "farming", "name": "Farming" },
-    { "id": "gear", "name": "Gear" },
-    { "id": "builds", "name": "Builds" }
+    {
+      "id": "quests",
+      "name": "Quests"
+    },
+    {
+      "id": "recipes",
+      "name": "Recipes"
+    },
+    {
+      "id": "farming",
+      "name": "Farming"
+    },
+    {
+      "id": "gear",
+      "name": "Gear"
+    },
+    {
+      "id": "builds",
+      "name": "Builds"
+    }
   ],
-  "data": ["quests", "recipes", "unlocks", "flames", "altars", "locations", "survivors", "bosses", "skills", "builds", "items", "meta", "gameids"]
+  "data": [
+    "quests",
+    "recipes",
+    "unlocks",
+    "flames",
+    "altars",
+    "locations",
+    "survivors",
+    "bosses",
+    "skills",
+    "builds",
+    "items",
+    "meta",
+    "gameids",
+    "blocks"
+  ]
 }
