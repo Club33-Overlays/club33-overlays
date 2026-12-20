@@ -24,6 +24,7 @@ function buildTray(ctx) {
     { label: 'Hotkey cheat sheet', click: () => ctx.act('cheatsheet') },
     { label: 'Run setup again', click: () => ctx.act('wizard') },
     { label: 'Reset overlay position', click: () => ctx.act('reset') },
+    { label: 'Open logs folder (for bug reports)', click: () => ctx.act('logs') },
     { label: ctx.updateReady ? 'Update ready — restart to install' : 'Check for updates', click: () => ctx.act(ctx.updateReady ? 'install-update' : 'check-updates') },
     { type: 'separator' },
     { label: 'Quit Club 33 Overlays', click: () => ctx.act('quit') },

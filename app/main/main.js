@@ -10,7 +10,28 @@ const { createOverlay, createMainWindow, createWizardWindow } = require('./windo
 const { buildTray } = require('./tray');
 const { setQuitting } = require('./closepolicy');
 
+if (process.env.C33_SMOKE_DIR) app.setPath('userData', process.env.C33_SMOKE_DIR);
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
+
+// Alpha: keep a small log testers can send (tray → Open logs folder).
+const LOG_DIR = path.join(app.getPath('userData'), 'logs');
+function log(level, ...args) {
+  try {
+    fs.mkdirSync(LOG_DIR, { recursive: true });
+    const file = path.join(LOG_DIR, 'main.log');
+    if (fs.existsSync(file) && fs.statSync(file).size > 2 * 1024 * 1024) fs.renameSync(file, path.join(LOG_DIR, 'main.old.log'));
+    fs.appendFileSync(file, `${new Date().toISOString()} [${level}] ${args.map((a) => (a && a.stack) || String(a)).join(' ')}\n`);
+  } catch { /* never let logging break the app */ }
+}
+for (const lvl of ['warn', 'error']) { const orig = console[lvl]; console[lvl] = (...a) => { log(lvl, ...a); orig(...a); }; }
+process.on('uncaughtException', (e) => log('crash', e));
+process.on('unhandledRejection', (e) => log('rejection', e));
+app.on('web-contents-created', (_e, wc) => {
+  wc.setWindowOpenHandler(() => ({ action: 'deny' }));
+  wc.on('will-navigate', (ev) => ev.preventDefault());   // a dropped file or stray link must not replace the page
+  wc.on('console-message', (...a) => { const ev = a[0]; const lvl = ev && ev.level !== undefined ? ev.level : a[1]; const msg = ev && ev.message !== undefined ? ev.message : a[2]; if (lvl === 'error' || lvl === 3) log('page', wc.getURL().split('/').pop(), msg); });
+  wc.on('render-process-gone', (_x, d) => log('renderer-gone', d.reason));
+});
 app.setAppUserModelId('com.batchdigitalstudio.club33overlays');
 
 const PACKS_DIR = path.join(__dirname, '..', '..', 'packs');
@@ -83,6 +104,7 @@ function act(name, arg) {
     case 'profile': store.setActiveProfile(arg); hooks.onProfileChange.forEach((f) => f()); broadcast({ type: 'profile-changed' }); break;
     case 'check-updates': if (hooks.checkUpdates) hooks.checkUpdates(true); break;
     case 'install-update': if (hooks.installUpdate) hooks.installUpdate(); break;
+    case 'logs': shell.openPath(LOG_DIR); break;
     case 'quit': app.quit(); break;
     default: break;
   }
@@ -103,7 +125,10 @@ function registerIpc() {
     packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })),
     overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(), game: state.game || {},
   }));
-  ipcMain.handle('settings:set', (_e, patch) => {
+  ipcMain.handle('settings:set', (_e, patch) => applySettings(patch));
+}
+
+function applySettings(patch) {
     const before = store.get();
     const s = store.set(patch);
     if (patch.hotkeys) applyHotkeys();
@@ -112,7 +137,9 @@ function registerIpc() {
     if (patch.logFollower && hooks.onLogSettings) hooks.onLogSettings(before.logFollower, s.logFollower);
     broadcast({ type: 'settings-changed' }); refreshTray();
     return { settings: s, hotkeys: hotkeyResult };
-  });
+}
+
+function registerIpcRest() {
   ipcMain.handle('progress:get', (_e, id) => store.progress(id));
   ipcMain.handle('progress:set', (_e, id, patch) => { const p = store.setProgress(id, patch); broadcast({ type: 'progress-changed', packId: id }); return p; });
   ipcMain.handle('profiles:list', () => ({ profiles: store.profiles(), active: store.activeProfile() }));
@@ -139,13 +166,16 @@ app.on('before-quit', () => setQuitting(true));
 app.on('will-quit', () => globalShortcut.unregisterAll());
 
 app.whenReady().then(() => {
+  log('info', `start v${app.getVersion()}`);
   store = createStore(path.join(app.getPath('userData'), 'data'));
   packs = loadPacks(PACKS_DIR, (m) => console.warn(m));
-  module.exports.ctx = { store, packs, packData, broadcast, act, hooks, state, applyHotkeys, refreshTray, overlays, ovOf, openWizard, openMain };
+  module.exports.ctx = { store, packs, packData, broadcast, act, applySettings, hooks, state, applyHotkeys, refreshTray, overlays, ovOf, openWizard, openMain };
   registerIpc();
+  registerIpcRest();
   require('./setup').attach(module.exports.ctx);
   require('./logfollow').attach(module.exports.ctx);
   require('./updater').attach(module.exports.ctx);
+  if (process.env.C33_SMOKE) require('./smoke').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();
   refreshTray();
