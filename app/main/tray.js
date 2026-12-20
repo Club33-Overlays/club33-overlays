@@ -6,7 +6,7 @@ let tray = null;
 // ctx: { overlay(), settings(), profiles(), activeProfile(), act(name, arg) }
 function buildTray(ctx) {
   if (!tray) {
-    const icon = nativeImage.createFromPath(path.join(__dirname, '..', '..', 'assets', 'icon.png'));
+    const icon = nativeImage.createFromPath(path.join(__dirname, '..', 'assets', 'icon.png'));
     tray = new Tray(icon.isEmpty() ? nativeImage.createEmpty() : icon.resize({ width: 16, height: 16 }));
     tray.setToolTip('Club 33 Overlays');
     tray.on('double-click', () => ctx.act('toggle'));

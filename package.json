@@ -11,7 +11,8 @@
     "extract": "node tools/extract_codex.js",
     "dist": "electron-builder --win nsis",
     "release": "electron-builder --win nsis --publish always",
-    "data": "node tools/extract_codex.js tools/input/Embervale_Codex_1_0_BUILDS_EDITION.html packs/enshrouded/data && node tools/merge_public.js"
+    "data": "node tools/extract_codex.js tools/input/Embervale_Codex_1_0_BUILDS_EDITION.html packs/enshrouded/data && node tools/merge_public.js",
+    "dist:zip": "electron-builder --win zip --x64 --publish never"
   },
   "author": "Batch Digital Studio",
   "license": "UNLICENSED",
@@ -29,12 +30,11 @@
     "productName": "Club 33 Overlays",
     "directories": {
       "output": "dist",
-      "buildResources": "assets"
+      "buildResources": "build"
     },
     "files": [
       "app/**/*",
       "packs/**/*",
-      "assets/**/*",
       "package.json",
       "!**/*.test.js"
     ],
@@ -42,7 +42,9 @@
       "target": [
         "nsis"
       ],
-      "icon": "assets/icon.ico"
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "Club-33-Overlays-${version}-alpha-win-x64.${ext}"
     },
     "nsis": {
       "oneClick": false,
@@ -59,6 +61,12 @@
         "owner": "Batch-Digital-Studio",
         "repo": "club33-overlays-releases",
         "releaseType": "release"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "build/READ-ME-FIRST.txt",
+        "to": "READ-ME-FIRST.txt"
       }
     ]
   }

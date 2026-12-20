@@ -6,6 +6,7 @@ const { clampToDisplays, MIN_W, MIN_H } = require('../core/geometry');
 const { closeDecision, isQuitting } = require('./closepolicy');
 
 const RENDERER = path.join(__dirname, '..', 'renderer');
+const ICON = path.join(__dirname, '..', 'assets', 'icon.png');
 const webPreferences = { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: false };
 const workAreas = () => {
   const prim = screen.getPrimaryDisplay();
@@ -59,7 +60,7 @@ function createOverlay({ packId, getOv, setOv, onEvent }) {
 function createMainWindow(tab) {
   const win = new BrowserWindow({
     width: 1180, height: 800, minWidth: 820, minHeight: 560, show: false, backgroundColor: '#0d0d12',
-    title: 'Club 33 Overlays', autoHideMenuBar: true, webPreferences,
+    title: 'Club 33 Overlays', icon: ICON, autoHideMenuBar: true, webPreferences,
   });
   win.loadFile(path.join(RENDERER, 'main.html'), { query: tab ? { tab } : {} });
   win.once('ready-to-show', () => win.show());
@@ -69,7 +70,7 @@ function createMainWindow(tab) {
 function createWizardWindow() {
   const win = new BrowserWindow({
     width: 860, height: 680, minWidth: 720, minHeight: 600, show: false, backgroundColor: '#0d0d12',
-    title: 'Club 33 Overlays — Setup', autoHideMenuBar: true, webPreferences,
+    title: 'Club 33 Overlays — Setup', icon: ICON, autoHideMenuBar: true, webPreferences,
   });
   win.loadFile(path.join(RENDERER, 'wizard.html'));
   win.once('ready-to-show', () => win.show());

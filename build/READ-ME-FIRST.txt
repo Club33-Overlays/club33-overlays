@@ -1,0 +1,33 @@
+CLUB 33 OVERLAYS — ALPHA 0.1.0  (Enshrouded)
+=============================================
+
+Thanks for testing! This is an early build: things will break. Tell Jason what you find.
+
+HOW TO RUN
+1. Right-click the zip > Extract All... (pick a folder you'll keep, e.g. Documents\Club 33 Overlays).
+2. Open the folder and double-click "Club 33 Overlays.exe".
+3. If Windows says "Windows protected your PC": click "More info", then "Run anyway".
+   (The app isn't signed with a paid certificate yet.)
+4. Setup opens and walks you through 9 short steps.
+
+IMPORTANT
+- In Enshrouded, set Settings > Display > Window Mode to Borderless (or Windowed).
+  The overlay can't show over Fullscreen.
+- The app never reads or changes game files or memory. It only reads Enshrouded's own text log
+  (to know when you open a menu) and its display setting.
+
+HOTKEYS
+  Ctrl+Alt+E  show / hide the overlay
+  Ctrl+Alt+L  lock (clicks go through to the game) — press again to unlock
+  Ctrl+Alt+T  always on top on/off
+  Ctrl+Alt+M  open the main window
+The orange "33" icon in the taskbar tray (bottom-right, maybe under the ^ arrow) has everything too.
+
+REPORTING PROBLEMS
+- Tray icon > "Open logs folder (for bug reports)" and send main.log to Jason with what you were doing.
+- Screenshots help a lot.
+
+UPDATING (alpha)
+No auto-updates in this zip build. When Jason sends a new zip, quit the app (tray > Quit),
+delete the old folder, extract the new one. Your progress is kept separately in
+%APPDATA%\Club 33 Overlays and survives this.

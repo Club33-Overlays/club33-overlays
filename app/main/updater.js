@@ -5,7 +5,12 @@ const { shouldNotify } = require('./updatecheck');
 const SIX_HOURS = 6 * 60 * 60 * 1000;
 
 function attach(ctx) {
-  if (!app.isPackaged) { ctx.hooks.checkUpdates = () => ctx.broadcast({ type: 'update', status: 'dev-build' }); return; }
+  const fs = require('fs'); const path = require('path');
+  // Zip (alpha) builds have no installer, so there is nothing to auto-update: say so instead of failing every 6 h.
+  if (!app.isPackaged || !fs.existsSync(path.join(process.resourcesPath, 'app-update.yml'))) {
+    ctx.hooks.checkUpdates = () => ctx.broadcast({ type: 'update', status: app.isPackaged ? 'manual-build' : 'dev-build' });
+    return;
+  }
   const { autoUpdater } = require('electron-updater');
   autoUpdater.autoDownload = true;
   autoUpdater.autoInstallOnAppQuit = true;
