@@ -51,7 +51,9 @@ function about(root) {
     h('div', { class: 'small' }, h('h3', {}, 'Character import'),
       h('div', {}, 'Save container reading: shroud-reader by ClairLibre (MIT).'),
       h('div', {}, 'Item and skill-tree ids: Kimikozi\'s Enshrouded Save Editor reference data (MIT). Game names belong to Keen Games.'),
-      h('div', {}, 'Mapping save ids to this app\'s items and skills is ', h('span', { class: 'unverified' }, 'unverified'), ' after game patches.'))));
+      h('div', {}, 'Mapping save ids to this app\'s items and skills is ', h('span', { class: 'unverified' }, 'unverified'), ' after game patches.')),
+    h('div', { class: 'small' }, h('h3', {}, 'Building blocks'),
+      h('div', {}, 'Block list, tiers and recipes: enshrouded.tools (unofficial fan site, data read from the game). Where to find blocks: the Enshrouded Wiki (wiki.gg). Set XP: pindrop.gg.'))));
 }
 
 function renderUpdate() {

@@ -74,6 +74,19 @@ Press **⬇** on the overlay, or open the **Import** tab in the main window. Pic
 
 It reads a copy of your save; the game's file is never changed. Quest progress and chest contents aren't in the character save, so those stay manual. Import again whenever you like.
 
+## Building blocks
+
+Recipes tab → **Building blocks**: all 79 blocks in the 7 region sets, with "found / total" per set and the set's XP. 🔍 **Find** blocks unlock when you loot a sample in the world (it says where); ⛏ **Material** blocks unlock when you first get their material. Import ticks the ones you have; you can tick others by hand.
+
+## Server progress (shared)
+
+Whoever runs the dedicated server on their PC (Zac) turns on sharing once:
+1. Import tab → **Server progress** → tick **I host the server on this PC**.
+2. Paste the upload key Jason gives you → **Save key**. (It's stored encrypted on your PC and never shown again.)
+3. If it says it can't find the server, press **Pick folder…** and choose the server's `savegame` folder.
+
+From then on the app reads a copy of the server's world save every 5 minutes and shares what changed. Everyone else's app picks it up within 5 minutes, with no setup: blocks and recipes known on the server show **✓ on the server**. Quests from the server aren't decoded yet.
+
 ## Updates
 
 When a new version is out, the app shows **⬆ Update** in the main window and on the overlay. Press it, then follow the steps it shows (quit, replace the folder, start again). Your progress is kept.

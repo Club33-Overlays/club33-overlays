@@ -56,6 +56,11 @@ function attach(ctx) {
         const w = ctx.openMain('import'); await wait(1500);
         await w.webContents.executeJavaScript("document.querySelector('[data-save] button.preview') && document.querySelector('[data-save] button.preview').click()"); await wait(800);
         fs.writeFileSync(`${process.env.C33_SHOTS}/import.png`, (await w.webContents.capturePage()).toPNG());
+        ctx.openMain('gear'); await wait(1200);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/gear.png`, (await w.webContents.capturePage()).toPNG());
+        ctx.openMain('recipes'); await wait(1200);
+        await w.webContents.executeJavaScript("[...document.querySelectorAll('.view-switch button')].find(b=>b.textContent==='Building blocks').click()"); await wait(800);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/blocks.png`, (await w.webContents.capturePage()).toPNG());
         ctx.padMode.toggle(); ctx.padMode.nav('DPAD_DOWN'); await wait(400);
         fs.writeFileSync(`${process.env.C33_SHOTS}/padmode.png`, (await ctx.overlays.enshrouded.win.webContents.capturePage()).toPNG());
         ctx.padMode.toggle();
