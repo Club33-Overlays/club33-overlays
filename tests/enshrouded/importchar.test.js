@@ -1,0 +1,65 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+const { planImport } = require('../../packs/enshrouded/logic/importchar.js');
+const { parseCharacter } = require('../../packs/enshrouded/logic/savechar.js');
+
+const D = path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data');
+const load = (n) => JSON.parse(fs.readFileSync(path.join(D, `${n}.json`), 'utf8'));
+const data = { skills: load('skills'), items: load('items'), recipes: load('recipes') };
+const fix = (name) => { const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'saves', `${name}.json`), 'utf8'));
+  return parseCharacter({ characterData: new Uint8Array(Buffer.from(j.characterData, 'base64')), playerCharacter: new Uint8Array(Buffer.from(j.playerCharacter, 'base64')) }, load('gameids')); };
+const NOW = new Date('2026-12-20T12:00:00Z');
+
+describe('import plan', () => {
+  const ava = fix('avaline');
+  it('summarises before anything changes', () => {
+    const { summary } = planImport(ava, data, {}, NOW);
+    expect(summary).toMatchObject({ name: 'Avaline', level: 15, xp: 715 });
+    expect(summary.skillPoints).toBe(ava.skills.reduce((a, s) => a + s.rank, 0));
+    expect(summary.itemKinds).toBeGreaterThan(40);
+    expect(summary.gear).toBe(11);   // helmet..backpack; the 5 "look" slots are appearance only
+  });
+  it('makes a "From game" build: one node per rank, app skills where the name matches, tree nodes otherwise', () => {
+    const { patch } = planImport(ava, data, {}, NOW);
+    const b = patch.builds.find((x) => x.fromGame);
+    expect(b.name).toBe('From game (Avaline, Dec 20)');
+    expect(patch.activeBuildId).toBe(b.id);
+    const qc = data.skills.find((s) => s.name === 'Quick Charge');
+    if (qc) expect(b.nodes.filter((n) => n.id === qc.id)).toHaveLength(3);
+    const blink = b.nodes.filter((n) => (n.name || (data.skills.find((s) => s.id === n.id) || {}).name) === 'Blink');
+    expect(blink).toHaveLength(1);
+    expect(b.nodes).toHaveLength(ava.skills.reduce((a, s) => a + s.rank, 0));
+  });
+  it('gear: armor pieces map to the app\'s sets when one exists, others become your own items', () => {
+    const { patch } = planImport(ava, data, {}, NOW);
+    const b = patch.builds.find((x) => x.fromGame);
+    const all = [...data.items, ...patch.customItems];
+    const names = b.gear.map((g) => (all.find((i) => i.id === g.id) || {}).name);
+    expect(names).toContain('Hawk Boots');
+    expect(names.every(Boolean)).toBe(true);
+    expect(new Set(b.gear.map((g) => g.id)).size).toBe(b.gear.length);
+  });
+  it('carried items fill "have" counts, summed per name, including "A OR B" ingredients', () => {
+    const { patch } = planImport(ava, data, {}, NOW);
+    expect(patch.have.Runes).toBe(305);
+    expect(patch.have.Flax).toBe(16);
+    expect(patch.have['Plant Fiber OR Paper Reed']).toBe(8);   // 8 Plant Fiber carried, no Paper Reed
+    expect(patch.character).toEqual({ name: 'Avaline', level: 15, xp: 715, importedAt: NOW.toISOString() });
+  });
+  it('re-import replaces the old From-game build, zeroes items no longer carried, keeps hand-typed counts', () => {
+    const before = { builds: [{ id: 'mine', name: 'My plan', nodes: [], gear: [] }, { id: 'old', name: 'From game (old)', fromGame: true, nodes: [], gear: [] }],
+      have: { 'Gold Coins': 999, 'Iron Bars': 7, 'Dragon Egg': 2 }, importedHave: ['Gold Coins', 'Dragon Egg'] };
+    const { patch } = planImport(ava, data, before, NOW);
+    expect(patch.builds.map((b) => b.id)).toContain('mine');
+    expect(patch.builds.filter((b) => b.fromGame)).toHaveLength(1);
+    expect(patch.have['Gold Coins']).toBe(9);
+    expect(patch.have['Dragon Egg']).toBe(0);
+    expect(patch.have['Iron Bars']).toBeUndefined();   // not touched: deepMerge keeps 7
+  });
+  it('a fresh character imports level only', () => {
+    const { summary, patch } = planImport(fix('yomama'), data, {}, NOW);
+    expect(summary).toMatchObject({ level: 25, skillPoints: 0, gear: 0, itemKinds: 0 });
+    expect(patch.character.level).toBe(25);
+  });
+});
