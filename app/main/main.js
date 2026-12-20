@@ -1,0 +1,144 @@
+'use strict';
+// Club 33 Overlays — main process. Wires settings, packs, windows, tray, hotkeys and IPC together.
+const path = require('path');
+const fs = require('fs');
+const { app, ipcMain, globalShortcut, shell, BrowserWindow } = require('electron');
+const { createStore } = require('../core/store');
+const { loadPacks } = require('../core/packs');
+const { registerHotkeys } = require('./hotkeys');
+const { createOverlay, createMainWindow, createWizardWindow } = require('./windows');
+const { buildTray } = require('./tray');
+
+if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
+app.setAppUserModelId('com.batchdigitalstudio.club33overlays');
+
+const PACKS_DIR = path.join(__dirname, '..', '..', 'packs');
+let store, packs = [], overlays = {}, mainWin = null, wizardWin = null, hotkeyResult = { ok: [], failed: [] };
+const dataCache = {};
+const hooks = { afterReady: [], onProfileChange: [] };   // later modules (log follower, updater) attach here
+const state = { updateReady: false };
+
+const broadcast = (ev) => { for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('c33-event', ev); };
+const primaryPack = () => store.get().packs.enabled.find((id) => overlays[id]) || null;
+const ovOf = (id) => {
+  const pack = packs.find((p) => p.id === id);
+  const defPanels = (pack ? pack.panels : []).filter((p) => p.default).map((p) => p.id);
+  return { pinned: true, locked: false, visible: true, panels: defPanels, bounds: null, ...(store.get().overlay[id] || {}) };
+};
+
+function packData(id, name) {
+  const key = `${id}/${name}`;
+  if (dataCache[key]) return dataCache[key];
+  const pack = packs.find((p) => p.id === id);
+  if (!pack || !(pack.data || []).includes(name)) throw new Error(`unknown data ${key}`);
+  dataCache[key] = JSON.parse(fs.readFileSync(path.join(pack.dir, 'data', `${name}.json`), 'utf8'));
+  return dataCache[key];
+}
+
+function syncOverlays() {
+  const enabled = new Set(store.get().packs.enabled);
+  for (const id of Object.keys(overlays)) if (!enabled.has(id)) { overlays[id].destroy(); delete overlays[id]; }
+  for (const id of enabled) {
+    if (overlays[id] || !packs.some((p) => p.id === id)) continue;
+    overlays[id] = createOverlay({
+      packId: id,
+      getOv: () => ovOf(id),
+      setOv: (patch) => { store.set({ overlay: { [id]: patch } }); refreshTray(); },
+      onEvent: (type) => broadcast({ type, packId: id }),
+    });
+  }
+}
+
+function openMain(tab) {
+  if (mainWin && !mainWin.isDestroyed()) {
+    if (tab) mainWin.webContents.send('c33-event', { type: 'open-tab', tab });
+    mainWin.show(); mainWin.focus(); return mainWin;
+  }
+  mainWin = createMainWindow(tab);
+  mainWin.on('closed', () => { mainWin = null; });
+  return mainWin;
+}
+
+function openWizard() {
+  if (wizardWin && !wizardWin.isDestroyed()) { wizardWin.show(); wizardWin.focus(); return; }
+  wizardWin = createWizardWindow();
+  wizardWin.on('closed', () => { wizardWin = null; });
+}
+
+function applyHotkeys() {
+  hotkeyResult = registerHotkeys(globalShortcut, store.get().hotkeys, {
+    toggle: () => act('toggle'), lock: () => act('lock'), pin: () => act('pin'), main: () => act('main'),
+  });
+  return hotkeyResult;
+}
+
+function act(name, arg) {
+  const ov = overlays[primaryPack()];
+  switch (name) {
+    case 'toggle': case 'lock': case 'pin': case 'reset': case 'hide': case 'show': if (ov) ov[name](); break;
+    case 'main': openMain(); break;
+    case 'wizard': openWizard(); break;
+    case 'cheatsheet': openMain('cheatsheet'); break;
+    case 'profile': store.setActiveProfile(arg); hooks.onProfileChange.forEach((f) => f()); broadcast({ type: 'profile-changed' }); break;
+    case 'check-updates': if (hooks.checkUpdates) hooks.checkUpdates(true); break;
+    case 'install-update': if (hooks.installUpdate) hooks.installUpdate(); break;
+    case 'quit': app.quit(); break;
+    default: break;
+  }
+  refreshTray();
+}
+
+function refreshTray() {
+  if (!store) return;
+  buildTray({
+    overlay: () => ovOf(primaryPack()), settings: () => store.get(), profiles: () => store.profiles(),
+    activeProfile: () => store.activeProfile(), act, updateReady: state.updateReady,
+  });
+}
+
+function registerIpc() {
+  ipcMain.handle('state', () => ({
+    settings: store.get(), profile: store.activeProfile(), profiles: store.profiles(), hotkeys: hotkeyResult,
+    packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })),
+    overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(),
+  }));
+  ipcMain.handle('settings:set', (_e, patch) => {
+    const before = store.get();
+    const s = store.set(patch);
+    if (patch.hotkeys) applyHotkeys();
+    if (patch.packs) syncOverlays();
+    if (patch.overlay) for (const id of Object.keys(patch.overlay)) if (overlays[id]) overlays[id].apply();
+    if (patch.logFollower && hooks.onLogSettings) hooks.onLogSettings(before.logFollower, s.logFollower);
+    broadcast({ type: 'settings-changed' }); refreshTray();
+    return { settings: s, hotkeys: hotkeyResult };
+  });
+  ipcMain.handle('progress:get', (_e, id) => store.progress(id));
+  ipcMain.handle('progress:set', (_e, id, patch) => { const p = store.setProgress(id, patch); broadcast({ type: 'progress-changed', packId: id }); return p; });
+  ipcMain.handle('profiles:list', () => ({ profiles: store.profiles(), active: store.activeProfile() }));
+  ipcMain.handle('profiles:switch', (_e, id) => { act('profile', id); return store.activeProfile(); });
+  ipcMain.handle('profiles:add', (_e, name) => { const p = store.addProfile(name); refreshTray(); return p; });
+  ipcMain.handle('profiles:rename', (_e, id, name) => { store.renameProfile(id, name); refreshTray(); broadcast({ type: 'profile-changed' }); });
+  ipcMain.handle('pack:data', (_e, id, name) => packData(id, name));
+  ipcMain.handle('pack:list', () => packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })));
+  ipcMain.on('overlay', (_e, a) => act(a));
+  ipcMain.on('open-main', (_e, tab) => openMain(tab));
+  ipcMain.on('open-external', (_e, url) => { if (/^https:\/\//.test(String(url))) shell.openExternal(url); });
+}
+
+app.on('second-instance', () => openMain());
+app.on('window-all-closed', (e) => e.preventDefault());   // keep running in the tray
+app.on('will-quit', () => globalShortcut.unregisterAll());
+
+app.whenReady().then(() => {
+  store = createStore(path.join(app.getPath('userData'), 'data'));
+  packs = loadPacks(PACKS_DIR, (m) => console.warn(m));
+  module.exports.ctx = { store, packs, packData, broadcast, act, hooks, state, applyHotkeys, refreshTray, overlays, ovOf, openWizard, openMain };
+  registerIpc();
+  applyHotkeys();
+  syncOverlays();
+  refreshTray();
+  for (const f of hooks.afterReady) f();
+  if (!store.get().setupDone) openWizard();
+});
+
+module.exports = { hooks };
