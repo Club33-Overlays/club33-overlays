@@ -8,9 +8,17 @@ describe('clampToDisplays', () => {
     const b = clampToDisplays({ x: 5000, y: 300, width: 400, height: 300 }, [primary]);
     expect(b).toEqual({ x: 1920 - 400 - 24, y: 24, width: 400, height: 300 });
   });
-  it('leaves a window with at least 100x40 visible alone', () => {
-    const b = { x: 1800, y: 100, width: 400, height: 300 }; // 120px visible
+  it('leaves a window that is fully on screen alone', () => {
+    const b = { x: 1400, y: 100, width: 400, height: 300 };
     expect(clampToDisplays(b, [primary])).toEqual(b);
+  });
+  it('pulls a mostly-visible window fully back on its screen (finding 4)', () => {
+    expect(clampToDisplays({ x: 1800, y: 100, width: 400, height: 300 }, [primary])).toEqual({ x: 1520, y: 100, width: 400, height: 300 });
+    expect(clampToDisplays({ x: 100, y: -300, width: 360, height: 420 }, [primary])).toEqual({ x: 100, y: 0, width: 360, height: 420 });
+  });
+  it('a shrunk window is moved back inside the screen', () => {
+    const b = clampToDisplays({ x: 1000, y: 0, width: 5000, height: 300 }, [primary]);
+    expect(b.x + b.width).toBeLessThanOrEqual(1920);
   });
   it('rescues a window with only a sliver visible', () => {
     const b = clampToDisplays({ x: 1880, y: 100, width: 400, height: 300 }, [primary]);

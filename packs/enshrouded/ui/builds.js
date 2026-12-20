@@ -4,12 +4,21 @@
 const state = { error: '' };
 const gearLib = () => (typeof require === 'function' ? require('./gear.js') : globalThis.C33Tools.gear);
 
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+function numbersOnly(o) { const out = {}; if (isObj(o)) for (const [k, v] of Object.entries(o)) if (typeof v === 'number' && Number.isFinite(v)) out[String(k)] = v; return out; }
+// Codes come from other people: keep only well-formed entries.
+function sanitizeBuild(b) {
+  const nodes = (Array.isArray(b.nodes) ? b.nodes : []).filter((n) => isObj(n) && n.id !== undefined && n.id !== null).map((n) => ({ id: String(n.id), bonuses: numbersOnly(n.bonuses) }));
+  const gear = (Array.isArray(b.gear) ? b.gear : []).filter((g) => isObj(g) && g.id !== undefined && g.id !== null).map((g) => ({ id: String(g.id), ...(isObj(g.stats) ? { stats: numbersOnly(g.stats) } : {}) }));
+  return { name: String(b.name || 'Imported build').slice(0, 80), nodes, gear };
+}
+
 function resolve(ctx, build) {
   const skills = ctx.data.skills || [];
   const items = [...(ctx.data.items || []), ...(ctx.progress.customItems || [])];
   return {
-    nodes: (build.nodes || []).map((n) => { const s = skills.find((x) => x.id === n.id) || {}; return { ...s, ...n, bonuses: { ...(s.bonuses || {}), ...(n.bonuses || {}) } }; }),
-    gear: (build.gear || []).map((g) => { const it = items.find((x) => x.id === g.id) || {}; return { ...it, ...g, stats: { ...(it.stats || {}), ...(g.stats || {}) } }; }),
+    nodes: (build.nodes || []).filter(isObj).map((n) => { const s = skills.find((x) => x.id === n.id) || {}; return { ...s, ...n, bonuses: { ...(s.bonuses || {}), ...(n.bonuses || {}) } }; }),
+    gear: (build.gear || []).filter(isObj).map((g) => { const it = items.find((x) => x.id === g.id) || {}; return { ...it, ...g, stats: { ...(it.stats || {}), ...(g.stats || {}) } }; }),
   };
 }
 
@@ -38,7 +47,7 @@ function render(root, ctx) {
           h('div', { class: 'small dim' }, 'For multi-rank skills, add the node once per rank you take; bonuses are per rank.'),
           h('ul', {}, r.nodes.map((n, i) => h('li', {}, h('b', {}, n.name || n.id), ' ', badge(n), n.detail ? h('span', { class: 'small dim' }, ` ${n.detail}`) : null,
             h('div', { class: 'small' }, 'Bonuses: ', h('input', { class: 'bonus-edit', value: Object.entries(n.bonuses).map(([k, v]) => `${k}: ${v}`).join(', '), placeholder: 'e.g. mana: 10, wand damage: 8',
-              onchange: (e) => { const nodes = [...active.nodes]; nodes[i] = { ...nodes[i], bonuses: gearLib().parseStats(e.target.value) }; saveBuild({ ...active, nodes }); } }),
+              onchange: (e) => { const nodes = (active.nodes || []).filter(isObj); nodes[i] = { ...nodes[i], bonuses: gearLib().parseStats(e.target.value) }; saveBuild({ ...active, nodes }); } }),
               ' ', h('button', { class: 'small', onclick: () => saveBuild({ ...active, nodes: active.nodes.filter((_, j) => j !== i) }) }, '✕')))))),
         h('div', { class: 'card' }, h('h3', {}, 'Gear'),
           h('select', { class: 'add-gear', onchange: (e) => { if (e.target.value) saveBuild({ ...active, gear: [...(active.gear || []), { id: e.target.value }] }); } },
@@ -63,15 +72,15 @@ function render(root, ctx) {
       h('button', { class: 'import', onclick: () => {
         state.error = '';
         try {
-          const b = ctx.lib.decodeBuild(root.querySelector('textarea.paste').value);
-          const nb = { id: uid(), name: String(b.name || 'Imported build'), nodes: Array.isArray(b.nodes) ? b.nodes : [], gear: Array.isArray(b.gear) ? b.gear : [] };
+          const b = sanitizeBuild(ctx.lib.decodeBuild(root.querySelector('textarea.paste').value));
+          const nb = { id: uid(), ...b };
           ctx.setProgress({ builds: [...list, nb], activeBuildId: nb.id }).then(rr);
         } catch (e) { state.error = e.message; root.querySelector('.error').textContent = state.error; }
       } }, 'Import'),
       h('div', { class: 'error' }, state.error)));
 }
 
-const api = { render, resolve };
+const api = { render, resolve, sanitizeBuild };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else (globalThis.C33Tools = globalThis.C33Tools || {}).builds = api;
 })();

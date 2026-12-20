@@ -1,6 +1,7 @@
 [
   {
     "id": "a-beehive-smoker",
+    "order": 65,
     "name": "A Beehive Smoker",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -17,6 +18,7 @@
   },
   {
     "id": "a-black-cauldron-for-the-alchemist",
+    "order": 18,
     "name": "A Black Cauldron For The Alchemist",
     "giver": "Alchemist",
     "region": "Nomad Highlands",
@@ -37,6 +39,7 @@
   },
   {
     "id": "a-blast-furnace-for-the-blacksmith",
+    "order": 36,
     "name": "A Blast Furnace For The Blacksmith",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -53,6 +56,7 @@
   },
   {
     "id": "a-crucial-investigation",
+    "order": 110,
     "name": "A Crucial Investigation",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -69,6 +73,7 @@
   },
   {
     "id": "a-cure-for-hemotoxin",
+    "order": 19,
     "name": "A Cure For Hemotoxin",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -85,6 +90,7 @@
   },
   {
     "id": "a-cure-for-the-fell-curse",
+    "order": 20,
     "name": "A Cure For The Fell Curse",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -101,6 +107,7 @@
   },
   {
     "id": "a-cursed-catch",
+    "order": 117,
     "name": "A Cursed Catch",
     "giver": "Nomad Highlands",
     "region": "Nomad Highlands",
@@ -117,6 +124,7 @@
   },
   {
     "id": "a-destroyed-roof",
+    "order": 104,
     "name": "A Destroyed Roof",
     "giver": "Springlands",
     "region": "Springlands",
@@ -133,6 +141,7 @@
   },
   {
     "id": "a-fellow-shepherd",
+    "order": 96,
     "name": "A Fellow Shepherd",
     "giver": "Collector",
     "region": "Various / see journal",
@@ -149,6 +158,7 @@
   },
   {
     "id": "a-gem-forge-of-our-own",
+    "order": 151,
     "name": "A Gem Forge Of Our Own",
     "giver": "Ancient Researcher",
     "region": "Cinder's Cradle",
@@ -168,6 +178,7 @@
   },
   {
     "id": "a-glimpse-of-eternity",
+    "order": 31,
     "name": "A Glimpse Of Eternity",
     "giver": "Alchemist",
     "region": "Veilwater Basin",
@@ -189,6 +200,7 @@
   },
   {
     "id": "a-graceful-flight",
+    "order": 79,
     "name": "A Graceful Flight",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -205,6 +217,7 @@
   },
   {
     "id": "a-lantern-for-mei",
+    "order": 99,
     "name": "A Lantern For Mei",
     "giver": "Lunar New Year Trader",
     "region": "Various / see journal",
@@ -221,6 +234,7 @@
   },
   {
     "id": "a-lighthouse-in-sunless-seas",
+    "order": 5,
     "name": "A Lighthouse In Sunless Seas",
     "giver": "The Flame",
     "region": "Veilwater Basin",
@@ -240,6 +254,7 @@
   },
   {
     "id": "a-rising-tide",
+    "order": 111,
     "name": "A Rising Tide",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -256,6 +271,7 @@
   },
   {
     "id": "a-spinning-machine-for-the-hunter",
+    "order": 56,
     "name": "A Spinning Machine For The Hunter",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -272,6 +288,7 @@
   },
   {
     "id": "a-story-of-fire",
+    "order": 15,
     "name": "A Story Of Fire",
     "giver": "The Flame",
     "region": "Springlands",
@@ -291,6 +308,7 @@
   },
   {
     "id": "a-story-of-rot",
+    "order": 16,
     "name": "A Story Of Rot",
     "giver": "The Flame",
     "region": "Springlands",
@@ -310,6 +328,7 @@
   },
   {
     "id": "a-test-of-skill",
+    "order": 60,
     "name": "A Test Of Skill",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -326,6 +345,7 @@
   },
   {
     "id": "a-time-for-harvest",
+    "order": 73,
     "name": "A Time For Harvest",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -342,6 +362,7 @@
   },
   {
     "id": "a-tool-for-underwater-mining",
+    "order": 37,
     "name": "A Tool For Underwater Mining",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -358,6 +379,7 @@
   },
   {
     "id": "activating-the-gate-to-the-stars",
+    "order": 152,
     "name": "Activating The Gate To The Stars",
     "giver": "Ancient Researcher",
     "region": "Cinder's Cradle",
@@ -379,6 +401,7 @@
   },
   {
     "id": "alchemic-wisdom",
+    "order": 22,
     "name": "Alchemic Wisdom",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -395,6 +418,7 @@
   },
   {
     "id": "almanac-of-plants-and-seedlings-for-the-farmer",
+    "order": 64,
     "name": "Almanac of Plants and Seedlings For The Farmer",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -411,6 +435,7 @@
   },
   {
     "id": "among-the-bluejays",
+    "order": 30,
     "name": "Among The Bluejays",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -427,6 +452,7 @@
   },
   {
     "id": "an-eternal-spell",
+    "order": 32,
     "name": "An Eternal Spell",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -443,6 +469,7 @@
   },
   {
     "id": "animal-farming",
+    "order": 67,
     "name": "Animal Farming",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -459,6 +486,7 @@
   },
   {
     "id": "beds-and-shelter",
+    "order": 135,
     "name": "Beds And Shelter",
     "giver": "Other",
     "region": "Various / see journal",
@@ -475,6 +503,7 @@
   },
   {
     "id": "born-swimmer",
+    "order": 90,
     "name": "Born Swimmer",
     "giver": "Fisher",
     "region": "Various / see journal",
@@ -491,6 +520,7 @@
   },
   {
     "id": "bridge-construction-report",
+    "order": 82,
     "name": "Bridge Construction Report",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -507,6 +537,7 @@
   },
   {
     "id": "bring-back-the-pure-souls",
+    "order": 10,
     "name": "Bring Back The Pure Souls",
     "giver": "The Flame",
     "region": "Springlands",
@@ -527,6 +558,7 @@
   },
   {
     "id": "captured-by-lupa",
+    "order": 119,
     "name": "Captured By Lupa",
     "giver": "Nomad Highlands",
     "region": "Nomad Highlands",
@@ -543,6 +575,7 @@
   },
   {
     "id": "capybara-search-and-rescue",
+    "order": 132,
     "name": "Capybara Search And Rescue",
     "giver": "Veilwater Basin",
     "region": "Veilwater Basin",
@@ -559,6 +592,7 @@
   },
   {
     "id": "carpentry-assistance",
+    "order": 27,
     "name": "Carpentry Assistance",
     "giver": "Alchemist",
     "region": "Springlands",
@@ -579,6 +613,7 @@
   },
   {
     "id": "cat-search",
+    "order": 33,
     "name": "Cat Search",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -595,6 +630,7 @@
   },
   {
     "id": "cavern-curiosities",
+    "order": 112,
     "name": "Cavern Curiosities",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -611,6 +647,7 @@
   },
   {
     "id": "cinders-of-the-end",
+    "order": 153,
     "name": "Cinders Of The End",
     "giver": "Ancient Researcher",
     "region": "Cinder's Cradle",
@@ -632,6 +669,7 @@
   },
   {
     "id": "claim-a-spot-for-your-base",
+    "order": 0,
     "name": "Claim A Spot For Your Base",
     "giver": "The Flame",
     "region": "Various / see journal",
@@ -648,6 +686,7 @@
   },
   {
     "id": "clear-the-elixir-well",
+    "order": 39,
     "name": "Clear The Elixir Well",
     "giver": "Blacksmith",
     "region": "Springlands",
@@ -669,6 +708,7 @@
   },
   {
     "id": "climbing-the-kindlewastes-spire",
+    "order": 155,
     "name": "Climbing The Kindlewastes Spire",
     "giver": "Kindlewastes",
     "region": "Various / see journal",
@@ -685,6 +725,7 @@
   },
   {
     "id": "coffee-the-greatest-good",
+    "order": 87,
     "name": "Coffee, The Greatest Good",
     "giver": "Barber",
     "region": "Various / see journal",
@@ -701,6 +742,7 @@
   },
   {
     "id": "colorful-lights",
+    "order": 80,
     "name": "Colorful Lights",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -717,6 +759,7 @@
   },
   {
     "id": "contraptions-and-mechanisms",
+    "order": 144,
     "name": "Contraptions And Mechanisms",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -733,6 +776,7 @@
   },
   {
     "id": "cooking-equipment-for-the-farmer",
+    "order": 62,
     "name": "Cooking Equipment For The Farmer",
     "giver": "Farmer",
     "region": "Revelwood",
@@ -753,6 +797,7 @@
   },
   {
     "id": "cooking-warm-food",
+    "order": 70,
     "name": "Cooking Warm Food",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -769,6 +814,7 @@
   },
   {
     "id": "craft-the-improved-grappling-hook",
+    "order": 28,
     "name": "Craft The Improved Grappling Hook",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -785,6 +831,7 @@
   },
   {
     "id": "crafting-an-infusion-altar",
+    "order": 154,
     "name": "Crafting An Infusion Altar",
     "giver": "Ancient Researcher",
     "region": "Cinder's Cradle",
@@ -804,6 +851,7 @@
   },
   {
     "id": "crops-of-cinders-cradle",
+    "order": 142,
     "name": "Crops Of Cinder's Cradle",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -820,6 +868,7 @@
   },
   {
     "id": "crown-of-sorrow",
+    "order": 138,
     "name": "Crown Of Sorrow",
     "giver": "The Flame",
     "region": "Veilwater Basin",
@@ -840,6 +889,7 @@
   },
   {
     "id": "crucible-needed-for-a-smelter",
+    "order": 34,
     "name": "Crucible Needed For A Smelter",
     "giver": "Blacksmith",
     "region": "Revelwood",
@@ -860,6 +910,7 @@
   },
   {
     "id": "daggers-for-the-bard",
+    "order": 86,
     "name": "Daggers For The Bard",
     "giver": "Bard",
     "region": "Various / see journal",
@@ -876,6 +927,7 @@
   },
   {
     "id": "dark-rites",
+    "order": 108,
     "name": "Dark Rites",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -892,6 +944,7 @@
   },
   {
     "id": "diving-gear",
+    "order": 53,
     "name": "Diving Gear",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -908,6 +961,7 @@
   },
   {
     "id": "dog-search",
+    "order": 57,
     "name": "Dog Search",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -924,6 +978,7 @@
   },
   {
     "id": "ectoplasm-press-for-the-collector",
+    "order": 93,
     "name": "Ectoplasm Press For The Collector",
     "giver": "Collector",
     "region": "Various / see journal",
@@ -940,6 +995,7 @@
   },
   {
     "id": "emerald-shores-and-sanguine-seas",
+    "order": 1,
     "name": "Emerald Shores And Sanguine Seas",
     "giver": "The Flame",
     "region": "Veilwater Basin",
@@ -961,6 +1017,7 @@
   },
   {
     "id": "enveloping-blood",
+    "order": 59,
     "name": "Enveloping Blood",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -977,6 +1034,7 @@
   },
   {
     "id": "escaping-from-the-quarry",
+    "order": 124,
     "name": "Escaping From The Quarry",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -993,6 +1051,7 @@
   },
   {
     "id": "eternally-piercing",
+    "order": 84,
     "name": "Eternally Piercing",
     "giver": "Bard",
     "region": "Various / see journal",
@@ -1009,6 +1068,7 @@
   },
   {
     "id": "explore-the-hollow-halls",
+    "order": 23,
     "name": "Explore The Hollow Halls",
     "giver": "Alchemist",
     "region": "Springlands",
@@ -1030,6 +1090,7 @@
   },
   {
     "id": "farmers-advice",
+    "order": 71,
     "name": "Farmer's Advice",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -1046,6 +1107,7 @@
   },
   {
     "id": "find-the-sleeping-survivor",
+    "order": 2,
     "name": "Find the Sleeping Survivor",
     "giver": "The Flame",
     "region": "Springlands",
@@ -1066,6 +1128,7 @@
   },
   {
     "id": "finding-a-bard-assistant",
+    "order": 85,
     "name": "Finding A Bard Assistant",
     "giver": "Bard",
     "region": "Various / see journal",
@@ -1082,6 +1145,7 @@
   },
   {
     "id": "finding-a-garden-gnome",
+    "order": 103,
     "name": "Finding A Garden Gnome",
     "giver": "Springlands",
     "region": "Springlands",
@@ -1098,6 +1162,7 @@
   },
   {
     "id": "finding-and-using-a-gem-forge",
+    "order": 25,
     "name": "Finding And Using A Gem Forge",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -1114,6 +1179,7 @@
   },
   {
     "id": "finding-gold-coins",
+    "order": 81,
     "name": "Finding Gold Coins",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -1130,6 +1196,7 @@
   },
   {
     "id": "finding-masonry-tools",
+    "order": 75,
     "name": "Finding Masonry Tools",
     "giver": "Carpenter",
     "region": "Nomad Highlands",
@@ -1150,6 +1217,7 @@
   },
   {
     "id": "flame-altar-and-base-improvements",
+    "order": 14,
     "name": "Flame Altar And Base Improvements",
     "giver": "The Flame",
     "region": "Various / see journal",
@@ -1166,6 +1234,7 @@
   },
   {
     "id": "follow-the-melody",
+    "order": 8,
     "name": "Follow The Melody",
     "giver": "The Flame",
     "region": "Blackmire",
@@ -1187,6 +1256,7 @@
   },
   {
     "id": "forever-waiting",
+    "order": 127,
     "name": "Forever Waiting",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -1203,6 +1273,7 @@
   },
   {
     "id": "forge-weaponry-or-armor",
+    "order": 41,
     "name": "Forge Weaponry or Armor",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -1219,6 +1290,7 @@
   },
   {
     "id": "fortified",
+    "order": 105,
     "name": "Fortified",
     "giver": "Springlands",
     "region": "Springlands",
@@ -1235,6 +1307,7 @@
   },
   {
     "id": "gathering-capybara-bristles",
+    "order": 63,
     "name": "Gathering Capybara Bristles",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -1251,6 +1324,7 @@
   },
   {
     "id": "gathering-celestium",
+    "order": 140,
     "name": "Gathering Celestium",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -1267,6 +1341,7 @@
   },
   {
     "id": "gathering-wool-in-the-albaneve-summits",
+    "order": 68,
     "name": "Gathering Wool In The Albaneve Summits",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -1283,6 +1358,7 @@
   },
   {
     "id": "glider",
+    "order": 45,
     "name": "Glider",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -1299,6 +1375,7 @@
   },
   {
     "id": "gormanders-imperial-gardens",
+    "order": 113,
     "name": "Gormander's Imperial Gardens",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -1315,6 +1392,7 @@
   },
   {
     "id": "grappling-hook",
+    "order": 44,
     "name": "Grappling Hook",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -1331,6 +1409,7 @@
   },
   {
     "id": "growing-stronger-together",
+    "order": 52,
     "name": "Growing Stronger Together",
     "giver": "Hunter",
     "region": "Springlands",
@@ -1351,6 +1430,7 @@
   },
   {
     "id": "hand-drum-for-the-bard",
+    "order": 146,
     "name": "Hand Drum For The Bard",
     "giver": "Bard",
     "region": "Various / see journal",
@@ -1367,6 +1447,7 @@
   },
   {
     "id": "hannah-reed-needs-help",
+    "order": 100,
     "name": "Hannah Reed Needs Help",
     "giver": "Springlands",
     "region": "Springlands",
@@ -1383,6 +1464,7 @@
   },
   {
     "id": "hearing-voices",
+    "order": 157,
     "name": "Hearing Voices",
     "giver": "Cinder's Cradle",
     "region": "Various / see journal",
@@ -1399,6 +1481,7 @@
   },
   {
     "id": "hearts-of-iron",
+    "order": 46,
     "name": "Hearts Of Iron",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -1415,6 +1498,7 @@
   },
   {
     "id": "helping-hands",
+    "order": 77,
     "name": "Helping Hands",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -1431,6 +1515,7 @@
   },
   {
     "id": "hidden-crafting-recipes-blackmire",
+    "order": 114,
     "name": "Hidden Crafting Recipes - Blackmire",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -1447,6 +1532,7 @@
   },
   {
     "id": "hidden-crafting-recipes-hollow-halls",
+    "order": 136,
     "name": "Hidden Crafting Recipes - Hollow Halls",
     "giver": "Other",
     "region": "Various / see journal",
@@ -1463,6 +1549,7 @@
   },
   {
     "id": "hidden-flame-shrine",
+    "order": 122,
     "name": "Hidden Flame Shrine",
     "giver": "Kindlewastes",
     "region": "Kindlewastes",
@@ -1479,6 +1566,7 @@
   },
   {
     "id": "hollows-eve-decor",
+    "order": 126,
     "name": "Hollow's Eve Decor",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -1495,6 +1583,7 @@
   },
   {
     "id": "hunter-becomes-the-hunted",
+    "order": 3,
     "name": "Hunter Becomes The Hunted",
     "giver": "The Flame",
     "region": "Springlands",
@@ -1515,6 +1604,7 @@
   },
   {
     "id": "ignite-the-coldest-elixir-well",
+    "order": 11,
     "name": "Ignite The Coldest Elixir Well",
     "giver": "The Flame",
     "region": "Albaneve Summits",
@@ -1535,6 +1625,7 @@
   },
   {
     "id": "ignite-the-snowy-mountaintops",
+    "order": 9,
     "name": "Ignite The Snowy Mountaintops",
     "giver": "The Flame",
     "region": "Albaneve Summits",
@@ -1555,6 +1646,7 @@
   },
   {
     "id": "illuminate-the-night",
+    "order": 12,
     "name": "Illuminate The Night",
     "giver": "The Flame",
     "region": "Various / see journal",
@@ -1571,6 +1663,7 @@
   },
   {
     "id": "in-need-of-a-tanning-station",
+    "order": 50,
     "name": "In Need Of A Tanning Station",
     "giver": "Hunter",
     "region": "Nomad Highlands",
@@ -1591,6 +1684,7 @@
   },
   {
     "id": "increasing-your-follower-amount-and-flame-level",
+    "order": 13,
     "name": "Increasing Your Follower Amount And Flame Level",
     "giver": "The Flame",
     "region": "Various / see journal",
@@ -1607,6 +1701,7 @@
   },
   {
     "id": "know-your-crops",
+    "order": 143,
     "name": "Know Your Crops",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -1623,6 +1718,7 @@
   },
   {
     "id": "land-of-the-sky-islands",
+    "order": 139,
     "name": "Land Of The Sky Islands",
     "giver": "The Flame",
     "region": "Cinder's Cradle",
@@ -1644,6 +1740,7 @@
   },
   {
     "id": "logistics-management",
+    "order": 145,
     "name": "Logistics Management",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -1660,6 +1757,7 @@
   },
   {
     "id": "loom-for-the-hunter",
+    "order": 51,
     "name": "Loom For The Hunter",
     "giver": "Hunter",
     "region": "Kindlewastes",
@@ -1680,6 +1778,7 @@
   },
   {
     "id": "lord-vorgoths-throne-room",
+    "order": 133,
     "name": "Lord Vorgoth's Throne Room",
     "giver": "Veilwater Basin",
     "region": "Veilwater Basin",
@@ -1696,6 +1795,7 @@
   },
   {
     "id": "lucky-catch",
+    "order": 92,
     "name": "Lucky Catch",
     "giver": "Fisher",
     "region": "Various / see journal",
@@ -1712,6 +1812,7 @@
   },
   {
     "id": "lunar-new-year-plants",
+    "order": 98,
     "name": "Lunar New Year Plants",
     "giver": "Lunar New Year Trader",
     "region": "Various / see journal",
@@ -1728,6 +1829,7 @@
   },
   {
     "id": "magically-empowered-equipment",
+    "order": 141,
     "name": "Magically Empowered Equipment",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -1744,6 +1846,7 @@
   },
   {
     "id": "missing-socks",
+    "order": 128,
     "name": "Missing Socks",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -1760,6 +1863,7 @@
   },
   {
     "id": "nice-day-for-fishing",
+    "order": 91,
     "name": "Nice Day For Fishing",
     "giver": "Fisher",
     "region": "Various / see journal",
@@ -1776,6 +1880,7 @@
   },
   {
     "id": "not-so-scary-after-all",
+    "order": 88,
     "name": "Not So Scary After All",
     "giver": "Barber",
     "region": "Various / see journal",
@@ -1792,6 +1897,7 @@
   },
   {
     "id": "nursery-supplies",
+    "order": 118,
     "name": "Nursery Supplies",
     "giver": "Nomad Highlands",
     "region": "Nomad Highlands",
@@ -1808,6 +1914,7 @@
   },
   {
     "id": "obelisk-research",
+    "order": 137,
     "name": "Obelisk Research",
     "giver": "Other",
     "region": "Various / see journal",
@@ -1824,6 +1931,7 @@
   },
   {
     "id": "obtaining-a-mill",
+    "order": 21,
     "name": "Obtaining A Mill",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -1840,6 +1948,7 @@
   },
   {
     "id": "oscar-godwins-cousin",
+    "order": 125,
     "name": "Oscar Godwin's Cousin",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -1856,6 +1965,7 @@
   },
   {
     "id": "oswald-anders-chest",
+    "order": 48,
     "name": "Oswald Anders' Chest",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -1872,6 +1982,7 @@
   },
   {
     "id": "pit-fights",
+    "order": 116,
     "name": "Pit Fights",
     "giver": "Nomad Highlands",
     "region": "Nomad Highlands",
@@ -1888,6 +1999,7 @@
   },
   {
     "id": "playing-pranks",
+    "order": 106,
     "name": "Playing Pranks",
     "giver": "Springlands",
     "region": "Springlands",
@@ -1904,6 +2016,7 @@
   },
   {
     "id": "powerful-alchemy",
+    "order": 4,
     "name": "Powerful Alchemy",
     "giver": "The Flame",
     "region": "Springlands",
@@ -1924,6 +2037,7 @@
   },
   {
     "id": "ramones-writing",
+    "order": 109,
     "name": "Ramone's Writing",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -1940,6 +2054,7 @@
   },
   {
     "id": "reach-the-capital-pikemeads-reach",
+    "order": 35,
     "name": "Reach The Capital, Pikemead's Reach",
     "giver": "Blacksmith",
     "region": "Revelwood",
@@ -1960,6 +2075,7 @@
   },
   {
     "id": "reclaim-the-wilderness",
+    "order": 69,
     "name": "Reclaim The Wilderness",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -1976,6 +2092,7 @@
   },
   {
     "id": "red-marble-decoration",
+    "order": 156,
     "name": "Red Marble Decoration",
     "giver": "Veilwater Basin",
     "region": "Various / see journal",
@@ -1992,6 +2109,7 @@
   },
   {
     "id": "ringing-in-the-new-year",
+    "order": 78,
     "name": "Ringing In The New Year",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -2008,6 +2126,7 @@
   },
   {
     "id": "robert-gibson-needs-help",
+    "order": 121,
     "name": "Robert Gibson Needs Help",
     "giver": "Kindlewastes",
     "region": "Kindlewastes",
@@ -2024,6 +2143,7 @@
   },
   {
     "id": "salt-mine-location",
+    "order": 55,
     "name": "Salt Mine Location",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -2040,6 +2160,7 @@
   },
   {
     "id": "salvage-and-enhance",
+    "order": 47,
     "name": "Salvage And Enhance",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -2056,6 +2177,7 @@
   },
   {
     "id": "scientific-instruments-for-a-laboratory",
+    "order": 24,
     "name": "Scientific Instruments For A Laboratory",
     "giver": "Alchemist",
     "region": "Kindlewastes",
@@ -2077,6 +2199,7 @@
   },
   {
     "id": "scouting-mission-to-the-obelisk",
+    "order": 129,
     "name": "Scouting Mission To The Obelisk",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -2093,6 +2216,7 @@
   },
   {
     "id": "seafood-grill-for-the-farmer",
+    "order": 66,
     "name": "Seafood Grill For The Farmer",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -2109,6 +2233,7 @@
   },
   {
     "id": "secret-brewery",
+    "order": 130,
     "name": "Secret Brewery",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -2125,6 +2250,7 @@
   },
   {
     "id": "seed-of-suspicion",
+    "order": 107,
     "name": "Seed Of Suspicion",
     "giver": "Springlands",
     "region": "Springlands",
@@ -2141,6 +2267,7 @@
   },
   {
     "id": "slaying-the-corrupted-beast",
+    "order": 7,
     "name": "Slaying The Corrupted Beast",
     "giver": "The Flame",
     "region": "Albaneve Summits",
@@ -2162,6 +2289,7 @@
   },
   {
     "id": "star-signs",
+    "order": 147,
     "name": "Star Signs",
     "giver": "Barber",
     "region": "Various / see journal",
@@ -2178,6 +2306,7 @@
   },
   {
     "id": "staves-and-spells",
+    "order": 29,
     "name": "Staves And Spells",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -2194,6 +2323,7 @@
   },
   {
     "id": "sun-temple-stories",
+    "order": 76,
     "name": "Sun Temple Stories",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -2210,6 +2340,7 @@
   },
   {
     "id": "table-saw-for-the-carpenter",
+    "order": 74,
     "name": "Table Saw For The Carpenter",
     "giver": "Carpenter",
     "region": "Revelwood",
@@ -2230,6 +2361,7 @@
   },
   {
     "id": "the-albaneve-summits-hollow-halls",
+    "order": 97,
     "name": "The Albaneve Summits Hollow Halls",
     "giver": "Collector",
     "region": "Various / see journal",
@@ -2246,6 +2378,7 @@
   },
   {
     "id": "the-alchemists-mortar",
+    "order": 17,
     "name": "The Alchemist's Mortar",
     "giver": "Alchemist",
     "region": "Springlands",
@@ -2266,6 +2399,7 @@
   },
   {
     "id": "the-alchemists-rumors",
+    "order": 26,
     "name": "The Alchemist's Rumors",
     "giver": "Alchemist",
     "region": "Various / see journal",
@@ -2282,6 +2416,7 @@
   },
   {
     "id": "the-alchemy-of-bean-and-water",
+    "order": 134,
     "name": "The Alchemy Of Bean And Water",
     "giver": "Veilwater Basin",
     "region": "Veilwater Basin",
@@ -2298,6 +2433,7 @@
   },
   {
     "id": "the-ancient-spires",
+    "order": 40,
     "name": "The Ancient Spires",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -2314,6 +2450,7 @@
   },
   {
     "id": "the-blacksmith-needs-a-shop",
+    "order": 43,
     "name": "The Blacksmith Needs A Shop",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -2330,6 +2467,7 @@
   },
   {
     "id": "the-blacksmiths-family",
+    "order": 42,
     "name": "The Blacksmith's Family",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -2346,6 +2484,7 @@
   },
   {
     "id": "the-blacksmiths-request",
+    "order": 38,
     "name": "The Blacksmith's Request",
     "giver": "Blacksmith",
     "region": "Various / see journal",
@@ -2362,6 +2501,7 @@
   },
   {
     "id": "the-dragons-last-breath",
+    "order": 131,
     "name": "The Dragons' Last Breath",
     "giver": "Albaneve Summits",
     "region": "Albaneve Summits",
@@ -2378,6 +2518,7 @@
   },
   {
     "id": "the-good-old-days",
+    "order": 149,
     "name": "The Good Old Days",
     "giver": "Fisher",
     "region": "Various / see journal",
@@ -2394,6 +2535,7 @@
   },
   {
     "id": "the-greatest-game",
+    "order": 61,
     "name": "The Greatest Game",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -2410,6 +2552,7 @@
   },
   {
     "id": "the-hunters-hand-spindle",
+    "order": 49,
     "name": "The Hunter's Hand Spindle",
     "giver": "Hunter",
     "region": "Revelwood",
@@ -2430,6 +2573,7 @@
   },
   {
     "id": "the-kindlewastes-hollow-halls",
+    "order": 95,
     "name": "The Kindlewastes Hollow Halls",
     "giver": "Collector",
     "region": "Various / see journal",
@@ -2446,6 +2590,7 @@
   },
   {
     "id": "the-nomad-highlands-hollow-halls",
+    "order": 94,
     "name": "The Nomad Highlands Hollow Halls",
     "giver": "Collector",
     "region": "Various / see journal",
@@ -2462,6 +2607,7 @@
   },
   {
     "id": "the-oasis",
+    "order": 123,
     "name": "The Oasis",
     "giver": "Kindlewastes",
     "region": "Kindlewastes",
@@ -2478,6 +2624,7 @@
   },
   {
     "id": "the-spiral",
+    "order": 115,
     "name": "The Spiral",
     "giver": "Revelwood",
     "region": "Revelwood",
@@ -2494,6 +2641,7 @@
   },
   {
     "id": "the-veilwater-basin-hollow-halls",
+    "order": 150,
     "name": "The Veilwater Basin Hollow Halls",
     "giver": "Collector",
     "region": "Various / see journal",
@@ -2510,6 +2658,7 @@
   },
   {
     "id": "time-for-a-new-look",
+    "order": 148,
     "name": "Time For A New Look",
     "giver": "Barber",
     "region": "Various / see journal",
@@ -2526,6 +2675,7 @@
   },
   {
     "id": "tracing-the-footsteps",
+    "order": 120,
     "name": "Tracing The Footsteps",
     "giver": "Kindlewastes",
     "region": "Kindlewastes",
@@ -2542,6 +2692,7 @@
   },
   {
     "id": "treacherous-waters",
+    "order": 72,
     "name": "Treacherous Waters",
     "giver": "Farmer",
     "region": "Various / see journal",
@@ -2558,6 +2709,7 @@
   },
   {
     "id": "unknown-waters",
+    "order": 54,
     "name": "Unknown Waters",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -2574,6 +2726,7 @@
   },
   {
     "id": "using-the-spinning-wheel",
+    "order": 58,
     "name": "Using The Spinning Wheel",
     "giver": "Hunter",
     "region": "Various / see journal",
@@ -2590,6 +2743,7 @@
   },
   {
     "id": "veilwater-basin-flame-upgrade",
+    "order": 6,
     "name": "Veilwater Basin Flame Upgrade",
     "giver": "The Flame",
     "region": "Various / see journal",
@@ -2606,6 +2760,7 @@
   },
   {
     "id": "vengeance",
+    "order": 89,
     "name": "Vengeance",
     "giver": "Fisher",
     "region": "Various / see journal",
@@ -2622,6 +2777,7 @@
   },
   {
     "id": "vorgoths-ruminations",
+    "order": 158,
     "name": "Vorgoth's Ruminations",
     "giver": "Cinder's Cradle",
     "region": "Various / see journal",
@@ -2638,6 +2794,7 @@
   },
   {
     "id": "vukah-ceremony",
+    "order": 83,
     "name": "Vukah Ceremony",
     "giver": "Carpenter",
     "region": "Various / see journal",
@@ -2654,6 +2811,7 @@
   },
   {
     "id": "vukah-rituals-uncovered",
+    "order": 102,
     "name": "Vukah Rituals Uncovered",
     "giver": "Springlands",
     "region": "Springlands",
@@ -2670,6 +2828,7 @@
   },
   {
     "id": "we-the-only-ones",
+    "order": 101,
     "name": "We, The Only Ones",
     "giver": "Springlands",
     "region": "Springlands",

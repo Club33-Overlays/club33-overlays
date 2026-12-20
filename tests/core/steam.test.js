@@ -24,3 +24,12 @@ describe('steam', () => {
   });
   it('returns null when not installed', () => { expect(findGameDir(['C:\\x'], 'Enshrouded', () => false)).toBeNull(); });
 });
+
+describe('logPathIn (setup must not say Found for a missing log)', () => {
+  const { logPathIn } = require('../../app/core/steam.js');
+  it('returns the log path only when the file exists', () => {
+    expect(logPathIn('D:\\G', () => true).replace(/\\/g, '/')).toBe('D:/G/enshrouded.log');
+    expect(logPathIn('D:\\G', () => false)).toBeNull();
+    expect(logPathIn(null, () => true)).toBeNull();
+  });
+});

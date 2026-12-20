@@ -20,7 +20,7 @@ function attach(ctx) {
   autoUpdater.on('error', (e) => ctx.broadcast({ type: 'update', status: 'error', message: String(e && e.message || e) }));
   const check = () => autoUpdater.checkForUpdates().catch(() => {});
   ctx.hooks.checkUpdates = check;
-  ctx.hooks.installUpdate = () => autoUpdater.quitAndInstall(false, true);
+  ctx.hooks.installUpdate = () => { require('./closepolicy').setQuitting(true); autoUpdater.quitAndInstall(false, true); };
   ctx.hooks.afterReady.push(() => { setTimeout(check, 15000); setInterval(check, SIX_HOURS); });
 }
 module.exports = { attach };

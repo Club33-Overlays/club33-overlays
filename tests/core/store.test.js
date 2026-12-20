@@ -51,4 +51,24 @@ describe('store', () => {
     s.setActiveProfile(a.id);
     expect(createStore(dir).progress('enshrouded').quests.q1.done).toBe(true);
   });
+  it('treats valid-JSON non-objects as corrupt (finding 5)', () => {
+    fs.writeFileSync(path.join(dir, 'settings.json'), 'null');
+    fs.writeFileSync(path.join(dir, 'profiles.json'), '{"a":1}');
+    const s = createStore(dir);
+    expect(s.get().packs.enabled).toEqual([]);
+    expect(s.activeProfile().name).toBe('Main');
+    expect(fs.existsSync(path.join(dir, 'settings.json.bak'))).toBe(true);
+  });
+  it('a failed save does not throw (file locked by antivirus etc.) (finding 5)', () => {
+    const s = createStore(dir);
+    fs.rmSync(path.join(dir, 'settings.json'));
+    fs.mkdirSync(path.join(dir, 'settings.json'));   // rename onto a directory fails
+    expect(() => s.set({ user: { name: 'X' } })).not.toThrow();
+    expect(s.get().user.name).toBe('X');
+  });
+  it('a profile without a progress field does not crash', () => {
+    fs.writeFileSync(path.join(dir, 'profiles.json'), JSON.stringify([{ id: 'p1', name: 'Old' }]));
+    const s = createStore(dir);
+    expect(s.progress('enshrouded')).toEqual({});
+  });
 });

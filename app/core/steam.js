@@ -36,4 +36,10 @@ function detectGame(folderName) {
   return findGameDir(libs, folderName);
 }
 
-module.exports = { parseLibraryFolders, findGameDir, steamRoot, detectGame };
+function logPathIn(dir, exists = fs.existsSync, name = 'enshrouded.log') {
+  if (!dir) return null;
+  const p = path.win32.join(dir, name);
+  return exists(p) ? p : null;
+}
+
+module.exports = { parseLibraryFolders, findGameDir, steamRoot, detectGame, logPathIn };

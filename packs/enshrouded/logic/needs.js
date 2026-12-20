@@ -3,10 +3,12 @@
 // Everything the active character is working toward: pinned recipes + upgrade plans, merged.
 const L = typeof require === 'function' ? { ...require('./recipes.js'), ...require('./upgrades.js') } : globalThis.C33E;
 
-function levelsFor(data, itemId) {
+function levelsFor(data, itemId, progress) {
   if (itemId === 'flame') return data.flames || [];
   if (itemId === 'altar') return data.altars || [];
-  const it = (data.items || []).find((i) => i.id === itemId);
+  const mine = ((progress || {}).itemUpgrades || {})[itemId];
+  if (Array.isArray(mine) && mine.length) return mine;   // levels the player typed in from the Item Upgrade menu
+  const it = [...(data.items || []), ...(((progress || {}).customItems) || [])].find((i) => i.id === itemId);
   return (it && it.upgradeLevels) || [];
 }
 
@@ -19,7 +21,7 @@ function allNeeds(data, progress) {
   }
   for (const u of p.upgrades || []) {
     try {
-      const cost = L.upgradeCost(levelsFor(data, u.itemId), +u.from, +u.to);
+      const cost = L.upgradeCost(levelsFor(data, u.itemId, p), +u.from, +u.to);
       lists.push(L.stillNeeded({ ingredients: cost }, 1, have));
     } catch { /* plan no longer valid: skip it */ }
   }

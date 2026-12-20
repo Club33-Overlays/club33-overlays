@@ -45,3 +45,11 @@ describe('extractCodex', () => {
     expect(() => extractCodex('<html></html>')).toThrow('codex-data block not found');
   });
 });
+
+describe('quest order (finding 7)', () => {
+  it('keeps the Codex order as an order field', () => {
+    const d = extractCodex(html);
+    expect(d.quests.find((q) => q.id === 'q-b').order).toBe(0);
+    expect(d.quests.find((q) => q.id === 'q-a').order).toBe(1);
+  });
+});

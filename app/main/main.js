@@ -8,6 +8,7 @@ const { loadPacks } = require('../core/packs');
 const { registerHotkeys } = require('./hotkeys');
 const { createOverlay, createMainWindow, createWizardWindow } = require('./windows');
 const { buildTray } = require('./tray');
+const { setQuitting } = require('./closepolicy');
 
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
 app.setAppUserModelId('com.batchdigitalstudio.club33overlays');
@@ -75,6 +76,7 @@ function act(name, arg) {
   const ov = overlays[primaryPack()];
   switch (name) {
     case 'toggle': case 'lock': case 'pin': case 'reset': case 'hide': case 'show': if (ov) ov[name](); break;
+    case 'show-silent': if (ov) ov.show(true); break;
     case 'main': openMain(); break;
     case 'wizard': openWizard(); break;
     case 'cheatsheet': openMain('cheatsheet'); break;
@@ -133,6 +135,7 @@ function registerIpc() {
 
 app.on('second-instance', () => openMain());
 app.on('window-all-closed', (e) => e.preventDefault());   // keep running in the tray
+app.on('before-quit', () => setQuitting(true));
 app.on('will-quit', () => globalShortcut.unregisterAll());
 
 app.whenReady().then(() => {

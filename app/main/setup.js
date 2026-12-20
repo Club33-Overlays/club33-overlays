@@ -3,7 +3,7 @@
 const path = require('path');
 const fs = require('fs');
 const { ipcMain, dialog } = require('electron');
-const { detectGame } = require('../core/steam');
+const { detectGame, logPathIn } = require('../core/steam');
 const { readWindowMode, windowModeStatus } = require('../../packs/enshrouded/logic/gameconfig');
 
 function attach(ctx) {
@@ -16,8 +16,7 @@ function attach(ctx) {
   };
   ipcMain.handle('setup:detect', () => {
     const dir = findGame();
-    const logPath = dir && fs.existsSync(path.join(dir, 'enshrouded.log')) ? path.join(dir, 'enshrouded.log') : (dir ? path.join(dir, 'enshrouded.log') : null);
-    return { gameDir: dir, logPath };
+    return { gameDir: dir, logPath: logPathIn(dir) };
   });
   ipcMain.handle('setup:windowMode', () => {
     const dir = findGame();
@@ -28,7 +27,7 @@ function attach(ctx) {
     const r = await dialog.showOpenDialog({ title: 'Find enshrouded.log', properties: ['openFile'], filters: [{ name: 'Enshrouded log', extensions: ['log'] }] });
     return r.canceled || !r.filePaths[0] ? null : r.filePaths[0];
   });
-  ipcMain.handle('setup:show-overlay', () => ctx.act('show'));
+  ipcMain.handle('setup:show-overlay', () => ctx.act('show-silent'));
   ipcMain.handle('setup:open', () => ctx.openWizard());
   ipcMain.handle('setup:finished', () => { ctx.refreshTray(); ctx.broadcast({ type: 'setup-finished' }); });
 }

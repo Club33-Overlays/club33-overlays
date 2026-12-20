@@ -15,7 +15,7 @@ function makeBridge(over = {}) {
   const emit = (ev) => listeners.forEach((f) => f(ev));
   const c33 = {
     calls, emit, store,
-    getState: async () => ({ settings: store.get(), profile: store.activeProfile(), profiles: store.profiles(), hotkeys: { ok: ['toggle'], failed: [] },
+    getState: async () => ({ settings: store.get(), profile: store.activeProfile(), profiles: store.profiles(), hotkeys: { ok: ['toggle'], failed: over.startupFailed || [] },
       packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })), overlays: { enshrouded: ovOf() }, version: '0.1.0', game: over.game || {} }),
     setSettings: async (p) => { calls.push(['setSettings', p]); return { settings: store.set(p), hotkeys: { ok: [], failed: over.failedHotkeys || [] } }; },
     getProgress: async (id) => store.progress(id),
@@ -26,7 +26,7 @@ function makeBridge(over = {}) {
     renameProfile: async (id, n) => store.renameProfile(id, n),
     packData: async (id, name) => JSON.parse(fs.readFileSync(path.join(__dirname, '../../packs', id, 'data', `${name}.json`), 'utf8')),
     packs: async () => packs,
-    setup: async (name, arg) => { calls.push(['setup', name, arg]); return (over.setup || {})[name] ? over.setup[name](arg) : null; },
+    setup: async (name, arg) => { calls.push(['setup', name, arg]); if (name === 'show-overlay' && over.showEmits) emit({ type: 'overlay-toggled', packId: 'enshrouded' }); return (over.setup || {})[name] ? over.setup[name](arg) : null; },
     onEvent: (cb) => { listeners.push(cb); return () => {}; },
     onOverlayState: () => {},
     overlay: { toggle() { calls.push(['overlay', 'toggle']); }, hide() { calls.push(['overlay', 'hide']); }, lock() { calls.push(['overlay', 'lock']); }, pin() { calls.push(['overlay', 'pin']); } },

@@ -20,6 +20,10 @@ function clampToDisplays(bounds, workAreas) {
   b.width = Math.min(b.width, area.width - 2 * MARGIN);
   b.height = Math.min(b.height, area.height - 2 * MARGIN);
   if (!visible) { b.x = area.x + area.width - b.width - MARGIN; b.y = area.y + MARGIN; }
+  else {   // keep the whole window (and its drag bar) on that screen
+    b.x = Math.min(Math.max(b.x, area.x), area.x + area.width - b.width);
+    b.y = Math.min(Math.max(b.y, area.y), area.y + area.height - b.height);
+  }
   return b;
 }
 module.exports = { clampToDisplays, MIN_W, MIN_H };

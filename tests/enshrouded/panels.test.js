@@ -73,3 +73,20 @@ describe('context panel (fed by the log follower)', () => {
     expect(root.querySelector('[data-panel="context"]').textContent).toContain('Light the Flame');
   });
 });
+
+describe('review fixes: panels', () => {
+  it('next quest follows story order, not the alphabet (finding 7)', () => {
+    const d2 = { ...data, quests: [{ id: 'a', name: 'A Beehive Smoker', main: true, steps: [], order: 5 }, { id: 'z', name: 'Zeal of the Flame', main: true, steps: ['Go'], order: 0 }] };
+    renderPanels(root, base({ data: d2, panels: ['nextQuest'] }));
+    expect(root.querySelector('[data-panel="nextQuest"]').textContent).toContain('Zeal of the Flame');
+  });
+  it('flame panel uses the level from your Flame upgrade plan', () => {
+    const d2 = { ...data, flames: [{ level: 4, ingredients: [{ name: 'Shroud Core', qty: 9 }] }, { level: 2, ingredients: [{ name: 'Resin', qty: 5 }] }] };
+    renderPanels(root, base({ data: d2, panels: ['context'], events: { screen: 'flame' }, progress: { upgrades: [{ itemId: 'flame', from: 3, to: 4 }] } }));
+    expect(root.querySelector('[data-panel="context"]').textContent).toContain('Level 4');
+  });
+  it('flame panel asks for your level when it is unknown instead of guessing', () => {
+    renderPanels(root, base({ panels: ['context'], events: { screen: 'flame' } }));
+    expect(root.querySelector('[data-panel="context"]').textContent).toContain('Plan a Flame upgrade');
+  });
+});

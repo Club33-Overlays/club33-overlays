@@ -10,7 +10,7 @@
   "baselineDate": "2026-10-14",
   "reviewScope": "Official launch changelog, including its extended change list; release announcement; launch FAQ; final-note reconciliation against combat and Sparkworks previews. Added 63 crop profiles, 9 farm livestock + 6 named pets, traceable partial unlock records. Sources disagree on yield timers; interactive planner offers both models. Hotfixes 1.0.0.1-1.0.0.3 and post-launch Flame tables reviewed 24 October 2026.",
   "hotfixNote": "Dated offline snapshot. Reviewed against the 1.0.0.0 changelog (14 Oct) and hotfixes 1.0.0.1 (15 Oct), 1.0.0.2 (16 Oct) and 1.0.0.3 (21 Oct), checked 24 October 2026. It is not a live hotfix monitor.",
-  "extractedAt": "2026-12-20T17:34:02.801Z",
+  "extractedAt": "2026-12-20T18:01:59.163Z",
   "sources": {
     "launch": {
       "id": "launch",

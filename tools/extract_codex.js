@@ -17,8 +17,8 @@ function extractCodex(html) {
   if (!m) throw new Error('codex-data block not found');
   const d = JSON.parse(m[1]);
 
-  const quests = (d.quests || []).map((q) => ({
-    id: q.id, name: q.name, giver: q.giver || '', region: q.region || '', main: !!q.main,
+  const quests = (d.quests || []).map((q, order) => ({
+    id: q.id, order, name: q.name, giver: q.giver || '', region: q.region || '', main: !!q.main,
     steps: Array.isArray(q.steps) ? q.steps : [], reward: q.reward || '', prereq: q.prereq || '',
     url: q.url || '', note: q.note || '', source: srcOf(q), verified: q.status === 'baseline',
   }));

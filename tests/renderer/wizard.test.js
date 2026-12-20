@@ -77,4 +77,27 @@ describe('setup wizard', () => {
     expect(c33.calls).toContainEqual(['setSettings', { packs: { enabled: ['enshrouded'] } }]);
     window.close();
   });
+  it('practice step asks to show the overlay once and does not loop or tick by itself (finding 2)', async () => {
+    const c33 = makeBridge({ setup: setup('Borderless'), showEmits: true });
+    const { document, window } = await openPage('wizard.html', c33);
+    window.C33Wizard.go(7); await tick(); await tick();
+    expect(c33.calls.filter((c) => c[1] === 'show-overlay').length).toBe(1);
+    window.close();
+  });
+  it('step 7 shows hotkeys that failed at startup without pressing Save (finding 3)', async () => {
+    const c33 = makeBridge({ setup: setup('Borderless'), startupFailed: [{ action: 'toggle', accel: 'Ctrl+Alt+E' }] });
+    const { document, window } = await openPage('wizard.html', c33);
+    window.C33Wizard.go(6); await tick();
+    expect(document.querySelector('.hk-errors').textContent).toContain('Ctrl+Alt+E');
+    window.close();
+  });
+  it('finishing with a hotkey conflict goes back to the Hotkeys step instead of closing (finding 3)', async () => {
+    const c33 = makeBridge({ setup: setup('Borderless'), failedHotkeys: [{ action: 'pin', accel: 'Ctrl+Alt+T' }] });
+    const { document, window } = await openPage('wizard.html', c33);
+    window.C33Wizard.answers.name = 'Jason'; window.C33Wizard.answers.hotkeys = { toggle: 'Ctrl+Alt+E', lock: 'Ctrl+Alt+L', pin: 'Ctrl+Alt+T', main: 'Ctrl+Alt+M' };
+    const ok = await window.C33Wizard.finish();
+    expect(ok).toBe(false);
+    expect(document.querySelector('h2').textContent).toBe('Hotkeys');
+    window.close();
+  });
 });

@@ -88,3 +88,9 @@ describe('search', () => {
     expect(search(index, 'a', 1)).toHaveLength(1);
   });
 });
+
+describe('review fixes: logic', () => {
+  it('build totals leave out item level (it is not a bonus)', () => {
+    expect(buildTotals({ nodes: [], gear: [{ stats: { 'item level': 45, 'physical armor': 559 } }] })).toEqual({ 'physical armor': 559 });
+  });
+});

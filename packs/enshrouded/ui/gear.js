@@ -26,8 +26,10 @@ function render(root, ctx) {
   const a = byId(state.a), b = byId(state.b);
   const rows = a && b ? ctx.lib.compareItems(a, b) : [];
 
+  const mine = ctx.progress.itemUpgrades || {};
   const tracks = [{ id: 'flame', name: 'Flame Altar (Flame level)', levels: ctx.data.flames || [] }, { id: 'altar', name: 'Altar size', levels: ctx.data.altars || [] },
-    ...items.filter((i) => (i.upgradeLevels || []).length).map((i) => ({ id: i.id, name: i.name, levels: i.upgradeLevels }))];
+    ...items.filter((i) => (mine[i.id] || i.upgradeLevels || []).length).map((i) => ({ id: i.id, name: i.name, levels: (mine[i.id] && mine[i.id].length) ? mine[i.id] : i.upgradeLevels }))];
+  const parseIngs = (text) => String(text).split(/[,\n]/).map((part) => /^\s*([^:=]+?)\s*[:=]\s*(\d+)\s*$/.exec(part)).filter(Boolean).map((m) => ({ name: m[1].trim(), qty: +m[2] }));
   const nu = { itemId: tracks[0].id, from: 1, to: 2 };
 
   clear(root).append(
@@ -67,7 +69,20 @@ function render(root, ctx) {
             h('input', { type: 'number', min: '0', value: '1', class: 'up-from', onchange: (e) => { nu.from = +e.target.value; } }), '→',
             h('input', { type: 'number', min: '1', value: '2', class: 'up-to', onchange: (e) => { nu.to = +e.target.value; } }),
             h('button', { onclick: () => ctx.setProgress({ upgrades: [...upgrades, { ...nu }] }).then(rr) }, 'Plan upgrade')),
-          h('div', { class: 'small dim' }, 'Planned upgrades add their materials to "Still needed" and the overlay.')))));
+          h('div', { class: 'small dim' }, 'Planned upgrades add their materials to "Still needed" and the overlay.')),
+        h('div', { class: 'card' }, h('h3', {}, 'Add upgrade levels to an item'),
+          h('div', { class: 'small dim' }, 'Open the Item Upgrade menu in the game and copy what each level costs. Then plan the upgrade above.'),
+          h('select', { class: 'ul-item' }, items.map((i) => h('option', { value: i.id }, i.name))),
+          h('div', { class: 'row' }, 'Level', h('input', { type: 'number', min: '1', value: '2', class: 'ul-level' })),
+          h('input', { class: 'ul-ings', placeholder: 'Iron Bars: 4, Resin: 1' }),
+          h('button', { class: 'ul-add', onclick: () => {
+            const id = root.querySelector('select.ul-item').value, level = Math.floor(+root.querySelector('input.ul-level').value);
+            const ingredients = parseIngs(root.querySelector('input.ul-ings').value);
+            if (!id || !(level >= 1) || !ingredients.length) return;
+            const levels = [...(mine[id] || []).filter((l) => l.level !== level), { level, ingredients }].sort((a, b) => a.level - b.level);
+            ctx.setProgress({ itemUpgrades: { [id]: levels } }).then(rr);
+          } }, 'Save level'),
+          Object.keys(mine).length ? h('ul', { class: 'small' }, Object.entries(mine).map(([id, lv]) => h('li', {}, `${(byId(id) || {}).name || id}: levels ${lv.map((l) => l.level).join(', ')}`))) : null))));
 }
 
 const api = { render, parseStats };

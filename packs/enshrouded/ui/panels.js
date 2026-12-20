@@ -7,8 +7,10 @@ const KIND_TAB = { quest: 'quests', recipe: 'recipes', item: 'gear', location: '
 
 function nextQuest(data, progress) {
   const Q = (typeof require === 'function') ? require('./quests.js') : globalThis.C33Tools.quests;
-  const main = (data.quests || []).filter((q) => q.main);
-  for (const q of [...main, ...(data.quests || []).filter((q) => !q.main && ((progress.quests || {})[q.id]))]) {
+  const byOrder = (a, b) => (a.order ?? 1e9) - (b.order ?? 1e9);
+  const main = (data.quests || []).filter((q) => q.main).sort(byOrder);
+  const started = (data.quests || []).filter((q) => !q.main && ((progress.quests || {})[q.id])).sort(byOrder);
+  for (const q of [...main, ...started]) {
     const qp = Q.questProgress(progress, q);
     if (qp.done) continue;
     const step = Q.nextStep(q, qp);
@@ -78,8 +80,9 @@ const PANELS = {
     }
     if (scr === 'questlog') return PANELS.nextQuest(o);
     if (scr === 'flame') {
-      const done = +((o.progress.flame || {}).level || 1);
-      const next = (o.data.flames || []).find((f) => f.level === done + 1);
+      const plan = (o.progress.upgrades || []).filter((u) => u.itemId === 'flame').sort((a, b) => a.from - b.from)[0];
+      if (!plan) return [h('div', { class: 'ph' }, '🔥 Next Flame level'), h('div', { class: 'dim small' }, 'Plan a Flame upgrade on the Gear tab (your current level → next) to see what it needs here.')];
+      const next = (o.data.flames || []).find((f) => f.level === +plan.from + 1);
       return [h('div', { class: 'ph' }, '🔥 Next Flame level'), next ? h('div', { class: 'small' }, `Level ${next.level}: `, next.ingredients.map((i) => `${i.qty ?? '?'} × ${i.name}`).join(' · ')) : h('div', { class: 'dim small' }, 'No data for the next level.')];
     }
     if (scr === 'skilltree' || scr === 'equipment') {

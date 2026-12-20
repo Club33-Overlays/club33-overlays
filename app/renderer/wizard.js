@@ -82,8 +82,7 @@ const STEPS = [
       errs,
     ];
   } },
-  { title: 'Try it out', valid: () => practiceSkipped || Object.values(practice).every(Boolean), render: () => {
-    window.c33.setup('show-overlay');
+  { title: 'Try it out', valid: () => practiceSkipped || Object.values(practice).every(Boolean), enter: () => window.c33.setup('show-overlay'), render: () => {
     const hk = answers.hotkeys || st.settings.hotkeys;
     const item = (k, text) => h('li', { class: practice[k] ? 'done' : '' }, text);
     return [
@@ -132,23 +131,31 @@ function render() {
   updateNav();
 }
 
-function go(i) { idx = Math.max(0, Math.min(STEPS.length - 1, i)); render(); }
+function go(i) {
+  const prev = idx;
+  idx = Math.max(0, Math.min(STEPS.length - 1, i));
+  if (idx !== prev && STEPS[idx].enter) STEPS[idx].enter();
+  render();
+}
 
 async function finish() {
   const prof = await window.c33.listProfiles();
   if (answers.character.trim()) await window.c33.renameProfile(prof.active.id, answers.character.trim());
-  await window.c33.setSettings({
+  const r = await window.c33.setSettings({
     user: { name: answers.name.trim() }, packs: { enabled: answers.packs },
     ...(answers.panels ? { overlay: { enshrouded: { panels: answers.panels } } } : {}),
     logFollower: { enabled: answers.logEnabled, path: answers.logPath || null },
     ...(answers.hotkeys ? { hotkeys: answers.hotkeys } : {}),
     setupDone: true,
   });
+  answers.hotkeyFailed = (r && r.hotkeys && r.hotkeys.failed) || [];
+  if (answers.hotkeyFailed.length) { go(6); return false; }   // a hotkey clashes: fix it before closing
   await window.c33.setup('finished');
+  return true;
 }
 
 btnNext.addEventListener('click', async () => {
-  if (idx === STEPS.length - 1) { await finish(); window.close(); return; }
+  if (idx === STEPS.length - 1) { if (await finish()) window.close(); return; }
   if (idx === 2) await window.c33.setSettings({ packs: { enabled: answers.packs } });   // practice step needs the overlay
   go(idx + 1);
 });
@@ -165,6 +172,7 @@ window.C33Wizard = { STEPS, go, finish, answers };
   answers.name = st.settings.user.name || '';
   answers.logEnabled = st.settings.logFollower.enabled !== false;
   answers.logPath = st.settings.logFollower.path || null;
+  answers.hotkeyFailed = (st.hotkeys && st.hotkeys.failed) || [];
   if (st.settings.packs.enabled.length) answers.packs = [...st.settings.packs.enabled];
   answers.character = st.profile.name === 'Main' ? '' : st.profile.name;
   render();

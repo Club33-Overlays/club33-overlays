@@ -3,9 +3,10 @@
 // Build totals are plain sums of the bonuses listed on nodes and gear (no hidden formulas).
 function buildTotals(build) {
   const t = {};
-  const add = (obj) => { for (const [k, v] of Object.entries(obj || {})) if (Number.isFinite(+v)) t[k] = (t[k] || 0) + +v; };
-  for (const n of build.nodes || []) add(n.bonuses);
-  for (const g of build.gear || []) add(g.stats);
+  const NOT_BONUSES = new Set(['item level']);
+  const add = (obj) => { for (const [k, v] of Object.entries(obj || {})) if (!NOT_BONUSES.has(k) && Number.isFinite(+v)) t[k] = (t[k] || 0) + +v; };
+  for (const n of build.nodes || []) if (n) add(n.bonuses);
+  for (const g of build.gear || []) if (g) add(g.stats);
   return t;
 }
 

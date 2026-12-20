@@ -94,3 +94,37 @@ describe('farming tab', () => {
     expect(t).toContain('Longkeep');
   });
 });
+
+describe('review fixes: tools', () => {
+  it('ticking every step marks the quest done', () => {
+    progress = { quests: { q1: { steps: [true, false] } } };
+    quests.render(root, ctx());
+    const box = root.querySelector('[data-quest="q1"] input[data-step="1"]');
+    box.checked = true; box.dispatchEvent(new window.Event('change'));
+    expect(calls[0]).toEqual({ quests: { q1: { steps: [true, true], done: true } } });
+  });
+  it('a hostile build code with null/garbage entries imports safely and the tab still renders (finding 6)', async () => {
+    const code = lib.encodeBuild({ name: 'Bad', nodes: [null, 5, { id: 'n1', bonuses: 'x' }, { id: 'n1', bonuses: { mana: 'a', hp: 3 } }], gear: [null, { id: 7 }] });
+    builds.render(root, ctx());
+    root.querySelector('textarea.paste').value = code;
+    root.querySelector('button.import').click();
+    await new Promise((r) => setTimeout(r, 0));
+    const saved = progress.builds[0];
+    expect(saved.nodes).toEqual([{ id: 'n1', bonuses: {} }, { id: 'n1', bonuses: { hp: 3 } }]);
+    expect(saved.gear).toEqual([{ id: '7' }]);
+    expect(() => builds.render(root, ctx())).not.toThrow();
+  });
+  it('resolve tolerates junk already saved in progress', () => {
+    progress = { builds: [{ id: 'b', name: 'Old', nodes: [null], gear: [undefined] }], activeBuildId: 'b' };
+    expect(() => builds.render(root, ctx())).not.toThrow();
+  });
+  it('gear tab lets players add upgrade levels to an item (finding 8)', async () => {
+    gear.render(root, ctx());
+    root.querySelector('select.ul-item').value = 'i1';
+    root.querySelector('input.ul-level').value = '2';
+    root.querySelector('input.ul-ings').value = 'Iron Bars: 4, Resin: 1';
+    root.querySelector('button.ul-add').click();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(progress.itemUpgrades.i1).toEqual([{ level: 2, ingredients: [{ name: 'Iron Bars', qty: 4 }, { name: 'Resin', qty: 1 }] }]);
+  });
+});

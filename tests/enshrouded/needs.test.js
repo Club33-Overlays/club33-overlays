@@ -17,3 +17,10 @@ describe('allNeeds', () => {
     expect(allNeeds(data, { recipes: { pinned: [{ id: 'gone', crafts: 1 }] }, upgrades: [{ itemId: 'flame', from: 1, to: 9 }] })).toEqual([]);
   });
 });
+
+describe('player-entered item upgrade levels (finding 8)', () => {
+  it('uses progress.itemUpgrades for an owned item', () => {
+    const p = { itemUpgrades: { 'item-x': [{ level: 2, ingredients: [{ name: 'Iron Bars', qty: 4 }] }, { level: 3, ingredients: [{ name: 'Iron Bars', qty: 6 }] }] }, upgrades: [{ itemId: 'item-x', from: 1, to: 3 }] };
+    expect(allNeeds({ ...data, items: [{ id: 'item-x', name: 'Sword' }] }, p)).toEqual([{ name: 'Iron Bars', need: 10, have: 0, missing: 10, unknownQty: false }]);
+  });
+});

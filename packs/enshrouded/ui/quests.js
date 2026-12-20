@@ -20,7 +20,7 @@ function render(root, ctx) {
   const regions = [...new Set(quests.map((q) => q.region).filter(Boolean))].sort();
   const save = (q, qp) => ctx.setProgress({ quests: { [q.id]: { steps: qp.steps, done: qp.done } } }).then(() => render(root, ctx));
 
-  const list = quests.filter((q) => {
+  const list = [...quests].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).filter((q) => {
     const qp = questProgress(ctx.progress, q);
     return (!state.region || q.region === state.region) && (!state.mainOnly || q.main) && (!state.hideDone || !qp.done)
       && (!state.q || q.name.toLowerCase().includes(state.q.toLowerCase()));
@@ -47,7 +47,7 @@ function render(root, ctx) {
         nx ? h('div', { class: 'next' }, '▸ Next: ', nx) : null,
         q.steps.length ? h('ol', { class: 'steps' }, q.steps.map((s, i) => h('li', {},
           h('label', {}, h('input', { type: 'checkbox', 'data-step': String(i), checked: qp.steps[i],
-            onchange: (e) => { qp.steps[i] = e.target.checked; qp.done = qp.steps.every(Boolean) && qp.steps.length > 0 && qp.done; save(q, qp); } }), ' ', s))))
+            onchange: (e) => { qp.steps[i] = e.target.checked; qp.done = qp.steps.length > 0 && qp.steps.every(Boolean); save(q, qp); } }), ' ', s))))
           : h('div', { class: 'dim small' }, 'No step-by-step notes for this quest yet.'),
         q.reward ? h('div', { class: 'small' }, 'Reward: ', q.reward) : null,
         q.url ? h('a', { class: 'small link', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal && ctx.openExternal(q.url); } }, 'Open guide page ↗') : null);

@@ -3,6 +3,7 @@
 const path = require('path');
 const { BrowserWindow, screen } = require('electron');
 const { clampToDisplays, MIN_W, MIN_H } = require('../core/geometry');
+const { closeDecision, isQuitting } = require('./closepolicy');
 
 const RENDERER = path.join(__dirname, '..', 'renderer');
 const webPreferences = { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: false };
@@ -36,7 +37,7 @@ function createOverlay({ packId, getOv, setOv, onEvent }) {
   const saveBounds = () => { clearTimeout(t); t = setTimeout(() => setOv({ bounds: win.getBounds() }), 500); };
   win.on('moved', () => { saveBounds(); onEvent('overlay-moved'); });
   win.on('resized', () => { saveBounds(); onEvent('overlay-resized'); });
-  win.on('close', (e) => { if (!win.allowClose) { e.preventDefault(); actions.hide(); } });
+  win.on('close', (e) => { if (closeDecision({ allowClose: win.allowClose, quitting: isQuitting() }) === 'hide') { e.preventDefault(); actions.hide(); } });
 
   const rescue = () => { const nb = clampToDisplays(win.getBounds(), workAreas()); win.setBounds(nb); setOv({ bounds: nb }); };
   screen.on('display-removed', rescue);
@@ -44,7 +45,7 @@ function createOverlay({ packId, getOv, setOv, onEvent }) {
 
   const actions = {
     win, apply, rescue,
-    show() { setOv({ visible: true }); win.showInactive(); apply(); onEvent('overlay-toggled'); },
+    show(silent) { if (win.isVisible()) return; setOv({ visible: true }); win.showInactive(); apply(); if (!silent) onEvent('overlay-toggled'); },
     hide() { setOv({ visible: false }); win.hide(); apply(); onEvent('overlay-toggled'); },
     toggle() { if (win.isVisible()) actions.hide(); else actions.show(); },
     lock() { setOv({ locked: !getOv().locked }); apply(); onEvent('overlay-locked'); },
