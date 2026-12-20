@@ -38,7 +38,7 @@ describe('shared progress payload', () => {
     expect(a).toMatchObject({ schema: 1, game: 'enshrouded', server: { id: '3ad85aea', name: "Zac's Server" }, knowledge: { aaaaaaaa: 3 } });
     const b = { ...a, uploadedAt: 'later' };
     expect(fingerprint(a)).toBe(fingerprint(b));
-    expect(SHARED_REPO).toBe('Batch-Digital-Studio/club33-shared');
+    expect(SHARED_REPO).toBe('Club33-Overlays/club33-shared');
   });
 });
 

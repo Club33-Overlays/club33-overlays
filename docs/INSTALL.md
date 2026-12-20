@@ -7,7 +7,7 @@ It **never reads or changes game files or game memory**. It only reads Enshroude
 ## 1. Download
 
 Get the newest `Club-33-Overlays-Setup-<version>.exe` from the **Releases** page Jason shares with you:
-`https://github.com/Batch-Digital-Studio/club33-overlays-releases/releases/latest`
+`https://github.com/Club33-Overlays/club33-overlays-releases/releases/latest`
 
 ## 2. Get past the Windows warning (one time)
 

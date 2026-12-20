@@ -4,7 +4,7 @@
 const crypto = require('crypto');
 const zlib = require('zlib');
 
-const SHARED_REPO = 'Batch-Digital-Studio/club33-shared';
+const SHARED_REPO = 'Club33-Overlays/club33-shared';
 const API = `https://api.github.com/repos/${SHARED_REPO}/contents`;
 const HEADERS = { 'User-Agent': 'club33-overlays', 'X-GitHub-Api-Version': '2022-11-28' };
 const SAFE_ID = /^[0-9a-f]{8}$/;

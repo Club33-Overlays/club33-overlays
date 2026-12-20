@@ -1,6 +1,6 @@
 # Club 33 Overlays — notes for Claude
 
-Electron app (plain JS, no bundler) with one game pack so far: Enshrouded. Owners: Jason (Batch-Digital-Studio) and Zac (Zaccy33-Da-Man).
+Electron app (plain JS, no bundler) with one game pack so far: Enshrouded. Lives in the GitHub organization **Club33-Overlays**; owners: Jason (Batch-Digital-Studio) and Zac (Zaccy33-Da-Man).
 
 ## Hard rules (both owners agreed)
 - Never read or write game memory, inject, capture packets, or send input to the game. Controller access only *reads* button state (XInput).
@@ -18,8 +18,8 @@ Electron app (plain JS, no bundler) with one game pack so far: Enshrouded. Owner
 
 ## Releasing (see docs/RELEASING.md)
 1. Bump `version` in package.json (plain x.y.z), `npm test`, `npm run dist:zip`.
-2. New release on **Batch-Digital-Studio/club33-overlays-releases**, tag `v<version>`, attach the zip, and end the notes with `sha256: <hex>` (from `sha256sum dist/*.zip`). Without that line the app won't self-install.
+2. New release on **Club33-Overlays/club33-overlays-releases**, tag `v<version>`, attach the zip, and end the notes with `sha256: <hex>` (from `sha256sum dist/*.zip`). Without that line the app won't self-install.
 3. Copies on 0.2.1+ update with one click; older copies need one manual install.
 
 ## Shared server progress
-Host's app uploads to public **Batch-Digital-Studio/club33-shared** (`enshrouded/<worldId>.json` every 5 min when changed, `.research.json` hourly). Quest decoding from the research snapshots is open work.
+Host's app uploads to public **Club33-Overlays/club33-shared** (`enshrouded/<worldId>.json` every 5 min when changed, `.research.json` hourly). Quest decoding from the research snapshots is open work.

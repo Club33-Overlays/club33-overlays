@@ -47,4 +47,4 @@ Create `packs/<id>/pack.json` (`id`, `name`, `version`, `panels[]`, `tools[]`, `
 ## Releasing
 
 1. Bump `version` in `package.json`.
-2. `npm run release` with `GH_TOKEN` set in your shell (a token for `Batch-Digital-Studio/club33-overlays-releases`; never commit it). This uploads the installer to the public, installers-only releases repo; installed apps update from there.
+2. `npm run release` with `GH_TOKEN` set in your shell (a token for `Club33-Overlays/club33-overlays-releases`; never commit it). This uploads the installer to the public, installers-only releases repo; installed apps update from there.

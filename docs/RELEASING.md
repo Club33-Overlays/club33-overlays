@@ -1,6 +1,6 @@
 # Releasing a new alpha
 
-Friends' apps check https://github.com/Batch-Digital-Studio/club33-overlays-releases (latest release) every 30 minutes
+Friends' apps check https://github.com/Club33-Overlays/club33-overlays-releases (latest release) every 30 minutes
 and show an orange "⬆ Update" button when the version there is newer than theirs.
 
 1. Bump `version` in `package.json` (e.g. 0.1.0 → 0.1.1). Use plain x.y.z; pre-release tags are ignored by the app.

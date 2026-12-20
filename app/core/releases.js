@@ -2,7 +2,7 @@
 // Reads the latest GitHub release of the downloads repo and decides if it's an update for this copy.
 const { shouldNotify } = require('../main/updatecheck');
 const { parseSha256 } = require('./selfupdate');
-const RELEASES_API = 'https://api.github.com/repos/Batch-Digital-Studio/club33-overlays-releases/releases/latest';
+const RELEASES_API = 'https://api.github.com/repos/Club33-Overlays/club33-overlays-releases/releases/latest';
 const okUrl = (u) => typeof u === 'string' && /^https:\/\/github\.com\//.test(u);
 
 function pickUpdate(currentVersion, release) {
