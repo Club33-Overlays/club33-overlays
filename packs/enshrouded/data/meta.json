@@ -838,5 +838,10 @@
       "kind": "Changelog summary",
       "note": "Summary of Keen's 23 September combat preview."
     }
-  }
+  },
+  "credits": [
+    "Quests, recipes, unlocks, Flame/Altar levels, locations, NPCs, bosses and builds: The Embervale Codex (Jason), from its listed sources.",
+    "Skill tree (1.0): allthings.how — every Core, Warrior, Ranger and Mage skill guides.",
+    "Craftable armor sets (1.0): allthings.how — craftable armor sets and the Flame level that unlocks each one."
+  ]
 }

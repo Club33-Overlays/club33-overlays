@@ -1,0 +1,898 @@
+[
+ {
+  "id": "set-fur",
+  "name": "Fur set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Any",
+  "station": "Blacksmith",
+  "flameLevel": null,
+  "stats": {
+   "physical armor": 33,
+   "magical armor": 17
+  },
+  "note": "Craftable any set, Blacksmith. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-alchemist-apprentice",
+  "name": "Alchemist Apprentice set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": null,
+  "stats": {
+   "physical armor": 24,
+   "magical armor": 36
+  },
+  "note": "Craftable mage set, Alchemist. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-scout",
+  "name": "Scout set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": null,
+  "stats": {
+   "physical armor": 30,
+   "magical armor": 30
+  },
+  "note": "Craftable ranger set, Hunter. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-rising-fighter",
+  "name": "Rising Fighter set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": null,
+  "stats": {
+   "physical armor": 40,
+   "magical armor": 20
+  },
+  "note": "Craftable warrior set, Blacksmith. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-healer",
+  "name": "Healer set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 3,
+  "stats": {
+   "physical armor": 51,
+   "magical armor": 70,
+   "item level": 10
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 3. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-mage",
+  "name": "Mage set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 3,
+  "stats": {
+   "physical armor": 41,
+   "magical armor": 62,
+   "item level": 10
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 3. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-cutthroat",
+  "name": "Cutthroat set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 3,
+  "stats": {
+   "physical armor": 62,
+   "magical armor": 62,
+   "item level": 10
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 3. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-ranger",
+  "name": "Ranger set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 3,
+  "stats": {
+   "physical armor": 51,
+   "magical armor": 51,
+   "item level": 10
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 3. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-adventurer",
+  "name": "Adventurer set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 3,
+  "stats": {
+   "physical armor": 70,
+   "magical armor": 34,
+   "item level": 10
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 3. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-tank",
+  "name": "Tank set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 3,
+  "stats": {
+   "physical armor": 81,
+   "magical armor": 45,
+   "item level": 10
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 3. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-herbalist",
+  "name": "Herbalist set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 74,
+   "magical armor": 100,
+   "item level": 15
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-magician",
+  "name": "Magician set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 59,
+   "magical armor": 89,
+   "item level": 15
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-omen",
+  "name": "Omen set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 59,
+   "magical armor": 89,
+   "item level": 15
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-fowler",
+  "name": "Fowler set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 89,
+   "magical armor": 89,
+   "item level": 15
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-hunter",
+  "name": "Hunter set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 67,
+   "magical armor": 67,
+   "item level": 15
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-plaguebringer",
+  "name": "Plaguebringer set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 74,
+   "magical armor": 74,
+   "item level": 15
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-blackguard",
+  "name": "Blackguard set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 100,
+   "magical armor": 50,
+   "item level": 15
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-guardian",
+  "name": "Guardian set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 113,
+   "magical armor": 63,
+   "item level": 15
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-mercenary",
+  "name": "Mercenary set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 4,
+  "stats": {
+   "physical armor": 100,
+   "magical armor": 50,
+   "item level": 15
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 4. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-archmage",
+  "name": "Archmage set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 76,
+   "magical armor": 117,
+   "item level": 20
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-sage",
+  "name": "Sage set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 97,
+   "magical armor": 130,
+   "item level": 20
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-warlock",
+  "name": "Warlock set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 104,
+   "magical armor": 122,
+   "item level": 20
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-assassin",
+  "name": "Assassin set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 117,
+   "magical armor": 117,
+   "item level": 20
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-deadeye",
+  "name": "Deadeye set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 97,
+   "magical armor": 97,
+   "item level": 20
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-deerstalker",
+  "name": "Deerstalker set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 97,
+   "magical armor": 97,
+   "item level": 20
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-rogue",
+  "name": "Rogue set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 130,
+   "magical armor": 64,
+   "item level": 20
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-soldier",
+  "name": "Soldier set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 130,
+   "magical armor": 64,
+   "item level": 20
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-warden",
+  "name": "Warden set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 5,
+  "stats": {
+   "physical armor": 148,
+   "magical armor": 84,
+   "item level": 20
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 5. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-hailcaster",
+  "name": "Hailcaster set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 151,
+   "magical armor": 179,
+   "item level": 30
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-pearlfrost-mentor",
+  "name": "Pearlfrost Mentor set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 141,
+   "magical armor": 190,
+   "item level": 30
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-thaumaturge",
+  "name": "Thaumaturge set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 113,
+   "magical armor": 170,
+   "item level": 30
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-alpine-antler",
+  "name": "Alpine Antler set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 141,
+   "magical armor": 141,
+   "item level": 30
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-frostbite-slasher",
+  "name": "Frostbite Slasher set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 170,
+   "magical armor": 170,
+   "item level": 30
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-trailblazer",
+  "name": "Trailblazer set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 141,
+   "magical armor": 141,
+   "item level": 30
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-brazen-bull",
+  "name": "Brazen Bull set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 219,
+   "magical armor": 123,
+   "item level": 30
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-mountain-s-shadow",
+  "name": "Mountain's Shadow set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 190,
+   "magical armor": 94,
+   "item level": 30
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-wolf-s-fang",
+  "name": "Wolf's Fang set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 6,
+  "stats": {
+   "physical armor": 190,
+   "magical armor": 94,
+   "item level": 30
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 6. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-tidecaller",
+  "name": "Tidecaller set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 8,
+  "stats": {
+   "physical armor": 148,
+   "magical armor": 225,
+   "item level": 40
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 8. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-waveborne-ritualist",
+  "name": "Waveborne Ritualist set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 8,
+  "stats": {
+   "physical armor": 187,
+   "magical armor": 250,
+   "item level": 40
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 8. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-bloodfeather",
+  "name": "Bloodfeather set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 8,
+  "stats": {
+   "physical armor": 225,
+   "magical armor": 225,
+   "item level": 40
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 8. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-quetzal-hunter",
+  "name": "Quetzal Hunter set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 8,
+  "stats": {
+   "physical armor": 187,
+   "magical armor": 187,
+   "item level": 40
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 8. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-skull-stalker",
+  "name": "Skull Stalker set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 8,
+  "stats": {
+   "physical armor": 187,
+   "magical armor": 187,
+   "item level": 40
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 8. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-golden-bulwark",
+  "name": "Golden Bulwark set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 8,
+  "stats": {
+   "physical armor": 286,
+   "magical armor": 162,
+   "item level": 40
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 8. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-sunpiercer",
+  "name": "Sunpiercer set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 8,
+  "stats": {
+   "physical armor": 250,
+   "magical armor": 124,
+   "item level": 40
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 8. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-flame-arcanist",
+  "name": "Flame Arcanist set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 9,
+  "stats": {
+   "physical armor": 280,
+   "magical armor": 559,
+   "item level": 45
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 9. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-lifelock",
+  "name": "Lifelock set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Mage",
+  "station": "Alchemist",
+  "flameLevel": 9,
+  "stats": {
+   "physical armor": 238,
+   "magical armor": 350,
+   "item level": 45
+  },
+  "note": "Craftable mage set, Alchemist, unlocks at Flame level 9. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-ashwind-strider",
+  "name": "Ashwind Strider set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 9,
+  "stats": {
+   "physical armor": 420,
+   "magical armor": 420,
+   "item level": 45
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 9. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-sky-specter",
+  "name": "Sky Specter set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Ranger",
+  "station": "Hunter",
+  "flameLevel": 9,
+  "stats": {
+   "physical armor": 252,
+   "magical armor": 252,
+   "item level": 45
+  },
+  "note": "Craftable ranger set, Hunter, unlocks at Flame level 9. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-crestflame",
+  "name": "Crestflame set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 9,
+  "stats": {
+   "physical armor": 629,
+   "magical armor": 350,
+   "item level": 45
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 9. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ },
+ {
+  "id": "set-emberguard",
+  "name": "Emberguard set",
+  "slot": "Armor set (5 pieces)",
+  "class": "Warrior",
+  "station": "Blacksmith",
+  "flameLevel": 9,
+  "stats": {
+   "physical armor": 559,
+   "magical armor": 280,
+   "item level": 45
+  },
+  "note": "Craftable warrior set, Blacksmith, unlocks at Flame level 9. Stats are the 5-piece base totals.",
+  "source": [
+   "https://allthings.how/enshrouded-1-0-craftable-armor-sets-and-the-flame-level-that-unlocks-each-one/"
+  ],
+  "verified": false
+ }
+]

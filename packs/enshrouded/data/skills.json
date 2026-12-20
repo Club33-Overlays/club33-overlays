@@ -1,5 +1,21 @@
 [
   {
+    "id": "node-absorb",
+    "name": "Absorb",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "4% chance per Magic damage hit to restore Mana per Health lost; +4% per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "skill-advanced-necromancy",
     "name": "Advanced Necromancy",
     "role": "Skeleton support",
@@ -11,10 +27,17 @@
     "status": "official",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "requires": [],
+    "perRank": true
   },
   {
     "id": "skill-aerial-wand",
@@ -28,10 +51,33 @@
     "status": "official",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Mage",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-airborne",
+    "name": "Airborne",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Gliders use 12% less Stamina per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "skill-airborne-architect",
@@ -43,15 +89,70 @@
     ],
     "status": "official",
     "source": [
-      "launch"
+      "launch",
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Core",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-arachnoid",
+    "name": "Arachnoid",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Climbing costs 20% less Stamina per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-arcane-concentration",
+    "name": "Arcane Concentration",
+    "branch": "Mage",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "+1 Spirit per two Flame levels.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-arcane-deflection",
+    "name": "Arcane Deflection",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "A successful parry restores 10 Mana per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-arcane-proliferation",
     "name": "Arcane Proliferation",
-    "cost": null,
+    "cost": 3,
     "detail": "In the Battlemage tree; named by three lists. Its wiki page has no effect text yet.",
     "bonuses": {},
     "source": [
@@ -65,9 +166,33 @@
       "pd-endgame",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-arsonist",
+    "name": "Arsonist",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% Fire damage per rank.",
+    "bonuses": {
+      "fire damage %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-arsonist-thunder-iceman",
@@ -88,6 +213,40 @@
       "pd-db"
     ],
     "verified": false
+  },
+  {
+    "id": "node-athlete",
+    "name": "Athlete",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Max Health rises with Strength (multiplier not published).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-backstab-mastery",
+    "name": "Backstab Mastery",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+20% backstab damage per rank.",
+    "bonuses": {
+      "backstab damage %": 20
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-backstab-mastery-dagger-specialization-sneak-attack",
@@ -111,6 +270,40 @@
     "verified": false
   },
   {
+    "id": "node-barbarian",
+    "name": "Barbarian",
+    "branch": "Warrior",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "+1 Strength per two Flame levels.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-barbarian-s-path",
+    "name": "Barbarian's Path",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% damage with two-handed axes, clubs and hammers per rank.",
+    "bonuses": {
+      "two-handed axe/club/hammer damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "skill-barrage",
     "name": "Barrage",
     "role": "Bow durability support",
@@ -122,10 +315,49 @@
     "status": "official",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-bash",
+    "name": "Bash",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Parrying bashes for 10 Blunt damage per rank (scales with Strength).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-battle-heal",
+    "name": "Battle Heal",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Melee crits heal 1% max Health per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-battle-heal-soul-leech",
@@ -170,6 +402,54 @@
     "verified": false
   },
   {
+    "id": "node-beast-master",
+    "name": "Beast Master",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Wild animals within 50 m attack whoever attacks you.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-bee-sting",
+    "name": "Bee Sting",
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Aiming a bow in the air slows your fall; 10 Stamina/s.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-begone",
+    "name": "Begone!",
+    "branch": "Mage",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Magic punch that pushes back and stuns; 30 Mana.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "skill-blast-and-cast",
     "name": "Blast and Cast",
     "role": "Wand-to-staff combo",
@@ -181,15 +461,38 @@
     "status": "preview",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
     "verified": false,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-blessed-arrows",
+    "name": "Blessed Arrows",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Bow crits restore 8 Mana per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-blink",
     "name": "Blink",
-    "cost": null,
+    "cost": 4,
     "detail": "Replaces the dodge roll with a short teleport. Named by four lists.",
     "bonuses": {},
     "source": [
@@ -203,9 +506,47 @@
       "pd-endgame",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "active",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-blink-attack",
+    "name": "Blink Attack",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "Blinking into an enemy causes a small Fire explosion.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-blood-magic",
+    "name": "Blood Magic",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Below 20% Mana, restore up to 35% Mana using Health; 2 min cooldown.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-blood-rage",
@@ -224,9 +565,147 @@
       "pd-vorgoth",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-blood-warrior",
+    "name": "Blood Warrior",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Sneak or Merciless kills drop a Health Orb (10%).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-bloodletting",
+    "name": "Bloodletting",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Spell crits: 20% chance per rank to spawn two orbs.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-bone-to-ash",
+    "name": "Bone to Ash",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% damage vs Hollow per rank.",
+    "bonuses": {
+      "damage vs hollow %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-bounty-bonanza",
+    "name": "Bounty Bonanza",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "Skillshot kills of Fell enemies give the group 5 extra XP.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-bow-specialization",
+    "name": "Bow Specialization",
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Unlocks Bow Special Abilities (uses Focus).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-breach",
+    "name": "Breach",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Overpowered enemies take 100% more melee physical damage for 3 s.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-brute",
+    "name": "Brute",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% melee Blunt damage per rank.",
+    "bonuses": {
+      "melee blunt damage %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-calm-spirit",
+    "name": "Calm Spirit",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Wild animals within 50 m won't attack unless provoked.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-chain-hit",
@@ -245,9 +724,68 @@
       "pd-endgame",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-constitution-attribute",
+    "name": "Constitution (attribute)",
+    "branch": "Warrior",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "+1 Constitution: +50 Health. 11 of these on the tree.",
+    "bonuses": {
+      "Constitution": 1,
+      "health": 50
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-counter-battery",
+    "name": "Counter Battery",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+8% damage vs ranged enemies per rank.",
+    "bonuses": {
+      "damage vs ranged enemies %": 8
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-counterstrike",
+    "name": "Counterstrike",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "When hit: 8% chance to reflect 20% as Fire damage.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-crash-down-attack",
@@ -266,9 +804,15 @@
       "pd-vorgoth",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Warrior",
+    "type": "active",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
   },
   {
     "id": "node-crash-down-force",
@@ -287,14 +831,159 @@
       "pd-vorgoth",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-cull-the-herd",
+    "name": "Cull the Herd",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% damage vs wildlife per rank.",
+    "bonuses": {
+      "damage vs wildlife %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-cutthroat",
+    "name": "Cutthroat",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+100% Sneak Attack damage per rank.",
+    "bonuses": {
+      "sneak attack damage %": 100
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-dagger-mastery",
+    "name": "Dagger Mastery",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% dagger damage per rank.",
+    "bonuses": {
+      "dagger damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-dagger-specialization",
+    "name": "Dagger Specialization",
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Unlocks Dagger Special Abilities (uses Focus).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-dark-arts",
+    "name": "Dark Arts",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% Shroud damage per rank.",
+    "bonuses": {
+      "shroud damage %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-dessert-stomach",
+    "name": "Dessert Stomach",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "One extra Food slot.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-dexterity-attribute",
+    "name": "Dexterity (attribute)",
+    "branch": "Ranger",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "+1 Dexterity: +5% bow and dagger damage. 7 of these on the tree.",
+    "bonuses": {
+      "Dexterity": 1,
+      "bow/dagger damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-divine-surge",
+    "name": "Divine Surge",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Healing spells can crit.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-double-jump",
     "name": "Double Jump",
-    "cost": null,
+    "cost": 2,
     "detail": "Required to set up Crash Down: Force.",
     "bonuses": {},
     "source": [
@@ -308,9 +997,132 @@
       "pd-vorgoth",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Core",
+    "type": "active",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-eagle-eye",
+    "name": "Eagle Eye",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Much more zoom while aiming bows.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-eagle-s-bane",
+    "name": "Eagle's Bane",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+10% damage vs flying enemies per rank.",
+    "bonuses": {
+      "damage vs flying %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-earth-aura",
+    "name": "Earth Aura",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% Physical and Magical Resistance for you and nearby allies.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-echoing-explosives",
+    "name": "Echoing Explosives",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Explosive Arrows: 40% chance for a second 50% explosion.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-emergency-blink",
+    "name": "Emergency Blink",
+    "branch": "Mage",
+    "type": "active",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "Blink while stunned to break the stun.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-endurance-attribute",
+    "name": "Endurance (attribute)",
+    "branch": "Ranger",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "+1 Endurance: +10 Stamina. 8 of these on the tree.",
+    "bonuses": {
+      "Endurance": 1,
+      "stamina": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-endurance-of-the-flame",
+    "name": "Endurance of the Flame",
+    "branch": "Ranger",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "+1 Endurance per two Flame levels.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-eternal-spark",
@@ -329,9 +1141,248 @@
       "pd-endgame",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-evasion-attack",
+    "name": "Evasion Attack",
+    "branch": "Warrior",
+    "type": "active",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Dash attack while evading for 50% extra weapon damage; 25 Stamina.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-exalted",
+    "name": "Exalted",
+    "branch": "Mage",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "+1 Intelligence per two Flame levels.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-expose-weakness",
+    "name": "Expose Weakness",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Dagger crits make enemies take 25% more physical damage for 5 s.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-fatal-precision",
+    "name": "Fatal Precision",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+1% crit chance and +5% crit damage per rank.",
+    "bonuses": {
+      "crit chance %": 1,
+      "crit damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-felling-axe-specialization",
+    "name": "Felling Axe Specialization",
+    "branch": "Core",
+    "type": "active",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "Unlocks the Felling Axe Special Ability (uses Focus).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-finesse",
+    "name": "Finesse",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "One-handed hits: 15% chance per rank to restore 1 durability.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-fire-resistance",
+    "name": "Fire Resistance",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% Fire Resistance per rank.",
+    "bonuses": {
+      "fire resistance %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-fisherman-s-resolve",
+    "name": "Fisherman's Resolve",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5 Fishing Endurance per rank.",
+    "bonuses": {
+      "fishing endurance": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-frost",
+    "name": "Frost",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Melee attackers are slowed.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-giant-slayer-hook",
+    "name": "Giant Slayer Hook",
+    "branch": "Core",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Grappling Hook pulls you to large enemies; from 30 Stamina.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-good-metabolism",
+    "name": "Good Metabolism",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Orbs restore 30% instead of 10%; potions restore 20% more.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-graceful-stride",
+    "name": "Graceful Stride",
+    "branch": "Ranger",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "+1 Dexterity per two Flame levels.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-grounding-hook",
+    "name": "Grounding Hook",
+    "branch": "Core",
+    "type": "active",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Grappling Hook pulls flying enemies to you; from 30 Stamina.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-healer",
+    "name": "Healer",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+15% healing from spells and Water Aura per rank.",
+    "bonuses": {
+      "healing %": 15
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-healer-water-aura-waters-of-life",
@@ -351,11 +1402,45 @@
     "verified": false
   },
   {
+    "id": "node-healing-revive",
+    "name": "Healing Revive",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Revived players get 8% more Health per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-heavy-handed",
+    "name": "Heavy Handed",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+10% Stun Bar fill on blocking enemies per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "node-heavy-hitter",
     "name": "Heavy Hitter",
-    "cost": null,
+    "cost": 4,
     "detail": "In the Barbarian tree and named by three lists; its wiki page has no effect text yet.",
-    "bonuses": {},
+    "bonuses": {
+      "two-handed attack speed %": 10
+    },
     "source": [
       "gw-tier",
       "aoeah-tier",
@@ -367,9 +1452,33 @@
       "pd-vorgoth",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-heavy-plates",
+    "name": "Heavy Plates",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+4% Physical Armor from equipment per rank.",
+    "bonuses": {
+      "physical armor %": 4
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-heavy-plates-shiny-plates-earth-aura",
@@ -391,6 +1500,127 @@
     "verified": false
   },
   {
+    "id": "node-ice-resistance",
+    "name": "Ice Resistance",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% Ice Resistance per rank.",
+    "bonuses": {
+      "ice resistance %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-iceman",
+    "name": "Iceman",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% Ice damage per rank.",
+    "bonuses": {
+      "ice damage %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-inner-fires",
+    "name": "Inner Fires",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+60 seconds Time in the Shroud per rank.",
+    "bonuses": {
+      "shroud time (s)": 60
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-intelligence-attribute",
+    "name": "Intelligence (attribute)",
+    "branch": "Mage",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "+1 Intelligence: +5% Magic damage. 11 of these on the tree.",
+    "bonuses": {
+      "Intelligence": 1,
+      "magic damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-kick",
+    "name": "Kick",
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Attack while blocking (melee) to kick and fill the Stun Bar.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-last-meal",
+    "name": "Last Meal",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "Food buffs survive death but last half as long.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-life-burst",
+    "name": "Life Burst",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Magic kills heal nearby players for 5 × Intelligence.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "node-life-burst-healing-revive",
     "name": "Life Burst / Healing Revive",
     "cost": null,
@@ -406,6 +1636,58 @@
       "pd-db"
     ],
     "verified": false
+  },
+  {
+    "id": "node-life-essences",
+    "name": "Life Essences",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Max Health rises with Intelligence (multiplier not published).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-lumberjack",
+    "name": "Lumberjack",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Tools deal 10% more damage to wood per rank.",
+    "bonuses": {
+      "tool damage vs wood %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-mage-apprentice",
+    "name": "Mage Apprentice",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% wand and staff damage per rank.",
+    "bonuses": {
+      "wand/staff damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-mage-apprentice-wizard-quick-charge",
@@ -428,11 +1710,31 @@
     "verified": false
   },
   {
+    "id": "node-mana-currents",
+    "name": "Mana Currents",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5 base Mana regeneration per rank.",
+    "bonuses": {
+      "mana regen": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "node-marksman",
     "name": "Marksman",
-    "cost": null,
+    "cost": 1,
     "detail": "Core ranger damage node, named by four lists.",
-    "bonuses": {},
+    "bonuses": {
+      "bow damage %": 5
+    },
     "source": [
       "gw-tier",
       "aoeah-tier",
@@ -445,9 +1747,49 @@
       "nodecraft-combat",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-martyr",
+    "name": "Martyr",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "On death, nearby allies heal 50% and gain +100 max Health for 15 min.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-mason",
+    "name": "Mason",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Tools deal 10% more damage to stone per rank.",
+    "bonuses": {
+      "tool damage vs stone %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-mass-destruction",
@@ -466,9 +1808,15 @@
       "pd-endgame",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
   },
   {
     "id": "node-merciless-attack",
@@ -485,11 +1833,48 @@
       "g2a-builds",
       "pd-vorgoth",
       "trefoil-changes",
-      "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Core",
+    "type": "active",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-miner",
+    "name": "Miner",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "10% chance for one extra resource when mining.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-mithridatist",
+    "name": "Mithridatist",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "25% chance to avoid poison.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-multi-shot",
@@ -509,14 +1894,52 @@
       "nodecraft-combat",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-multi-shot-spread",
+    "name": "Multi Shot Spread",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "25% chance for a free extra arrow in each Flurry.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-multi-shot-trigger",
+    "name": "Multi Shot Trigger",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Special arrows can trigger a Flurry too.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-necromancer",
     "name": "Necromancer",
-    "cost": null,
+    "cost": 1,
     "detail": "Core summon node named by four lists.",
     "bonuses": {},
     "source": [
@@ -531,9 +1954,31 @@
       "nodecraft-combat",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-nemesis",
+    "name": "Nemesis",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% enemy attention per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-nemesis-arch-nemesis-tower-warden",
@@ -555,11 +2000,63 @@
     "verified": false
   },
   {
+    "id": "node-one-handed-specialization",
+    "name": "One-Handed Specialization",
+    "branch": "Warrior",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Unlocks one-handed melee Special Abilities (uses Focus).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-opportunity",
+    "name": "Opportunity",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Merciless Attack damage multiplier +40% per rank.",
+    "bonuses": {
+      "merciless attack multiplier %": 40
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-pickaxe-specialization",
+    "name": "Pickaxe Specialization",
+    "branch": "Core",
+    "type": "active",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "Unlocks the Pickaxe Special Ability (uses Focus).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "node-power-parry",
     "name": "Power Parry",
     "cost": 1,
     "detail": "Parries add 30% more to the enemy stun bar.",
-    "bonuses": {},
+    "bonuses": {
+      "parry power %": 10
+    },
     "source": [
       "gw-tier",
       "tew-tier",
@@ -569,11 +2066,52 @@
       "g2a-builds",
       "pd-vorgoth",
       "trefoil-changes",
-      "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-primal-force",
+    "name": "Primal Force",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% damage vs Vukah per rank.",
+    "bonuses": {
+      "damage vs vukah %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-prospector",
+    "name": "Prospector",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Tools deal 10% more damage to metal per rank.",
+    "bonuses": {
+      "tool damage vs metal %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "skill-puncture",
@@ -587,10 +2125,69 @@
     "status": "official",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {
+      "ranged piercing damage %": 10
+    },
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-purification",
+    "name": "Purification",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Melee kills of Shroud enemies restore Shroud time.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-quality-gear",
+    "name": "Quality Gear",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "Tools have a 20% chance to restore 1 durability on hit.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-quick-charge",
+    "name": "Quick Charge",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "-10% spell charge time per rank.",
+    "bonuses": {
+      "spell charge time %": -10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-quick-charge-mana-currents",
@@ -615,6 +2212,158 @@
     "verified": false
   },
   {
+    "id": "node-quick-reflex-block",
+    "name": "Quick Reflex Block",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Daggers briefly raise Block for near-miss parries.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-radiant-aura",
+    "name": "Radiant Aura",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Nearby Fell enemies take Fire damage per Intelligence each second.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-ranger",
+    "name": "Ranger",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+1 Dexterity, +1 Endurance and +5 Stamina regen per rank.",
+    "bonuses": {
+      "Dexterity": 1,
+      "Endurance": 1,
+      "stamina regen": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-rebound",
+    "name": "Rebound",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% base Stamina regeneration per rank.",
+    "bonuses": {
+      "stamina regen %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-relentless",
+    "name": "Relentless",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "Two-handed crits add +8% crit chance to the next hit.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-righteous-fire",
+    "name": "Righteous Fire",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Healing a target burns nearby Fell enemies for 20% of the heal per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-runner",
+    "name": "Runner",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% sprint speed and -5% sprint Stamina cost per rank.",
+    "bonuses": {
+      "sprint speed %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-saviour",
+    "name": "Saviour",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Revive an ally 1 second faster per rank (default 6 s).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-shared-misery",
+    "name": "Shared Misery",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Taking Shroud damage gives nearby players +15% Shroud Resistance.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "node-shell-shock",
     "name": "Shell Shock",
     "cost": 3,
@@ -632,9 +2381,83 @@
       "nodecraft-combat",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-shiny-plates",
+    "name": "Shiny Plates",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+4% Magical Armor from equipment per rank.",
+    "bonuses": {
+      "magical armor %": 4
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-shock-resistance",
+    "name": "Shock Resistance",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% Shock Resistance per rank.",
+    "bonuses": {
+      "shock resistance %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-shockwave",
+    "name": "Shockwave",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Parry or overpower releases a Shockwave (scales with Strength).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-shrapnel-blast",
+    "name": "Shrapnel Blast",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Each target hit by an Explosive Arrow takes 10% more damage.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-shrapnel-blast-echoing-explosives",
@@ -659,6 +2482,348 @@
     "verified": false
   },
   {
+    "id": "node-shroud-mitigation",
+    "name": "Shroud Mitigation",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Magic hits: 10% chance per rank to restore 9 s Shroud time to the group.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-shroud-resistance",
+    "name": "Shroud Resistance",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% Shroud Resistance per rank.",
+    "bonuses": {
+      "shroud resistance %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-silent-stride",
+    "name": "Silent Stride",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+20% sneaking speed per rank.",
+    "bonuses": {
+      "sneak speed %": 20
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-skill-shot",
+    "name": "Skill Shot",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+20% skillshot damage per rank.",
+    "bonuses": {
+      "skillshot damage %": 20
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-slasher",
+    "name": "Slasher",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% melee Cutting damage per rank.",
+    "bonuses": {
+      "melee cutting damage %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-sleight-of-hand",
+    "name": "Sleight of Hand",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+30% unarmed damage per rank.",
+    "bonuses": {
+      "unarmed damage %": 30
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-slice-and-dice",
+    "name": "Slice And Dice",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "After a dagger crit, next bow attack within 10 s: +50% base damage.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-snake-eater",
+    "name": "Snake Eater",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+4% Poison Resistance per rank.",
+    "bonuses": {
+      "poison resistance %": 4
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-snap",
+    "name": "Snap",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "A Merciless Attack restores 20% Mana.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-sneak-attack",
+    "name": "Sneak Attack",
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Attack an unaware enemy for +900% damage (not wands, staves, bows).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-sniper",
+    "name": "Sniper",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+2% bow crit chance per rank.",
+    "bonuses": {
+      "bow crit chance %": 2
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-soaked-dog",
+    "name": "Soaked Dog",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Wet/Soaked lower Stamina and regen by 10% instead of 20%.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-soul-leech",
+    "name": "Soul Leech",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Melee kills restore 15 Mana per rank to nearby players.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-spellslinger",
+    "name": "Spellslinger",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% staff damage per rank.",
+    "bonuses": {
+      "staff damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-spirit-attribute",
+    "name": "Spirit (attribute)",
+    "branch": "Mage",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "+1 Spirit: +20 Mana. 11 of these on the tree.",
+    "bonuses": {
+      "Spirit": 1,
+      "mana": 20
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-splash-dash",
+    "name": "Splash Dash",
+    "branch": "Warrior",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Evasive dash while swimming or diving; 40 Stamina.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-steadfast",
+    "name": "Steadfast",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "Melee kills restore 1 durability per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-sting",
+    "name": "Sting",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Repeated wand damage is increased by 20%.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-strategic-maneuver",
+    "name": "Strategic Maneuver",
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "With a target locked, dodge becomes a sideways roll (20 Stamina).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-strength-attribute",
+    "name": "Strength (attribute)",
+    "branch": "Warrior",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 1,
+    "detail": "+1 Strength: +5% melee damage. 11 of these on the tree.",
+    "bonuses": {
+      "Strength": 1,
+      "melee damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "skill-survival-instinct",
     "name": "Survival Instinct",
     "role": "Shroud-time support",
@@ -670,15 +2835,72 @@
     "status": "official",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-sweet-tooth",
+    "name": "Sweet Tooth",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "+50% Stamina regen from sweets.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-swift-blades",
+    "name": "Swift Blades",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "+15% attack speed with one-handed melee weapons.",
+    "bonuses": {
+      "one-handed attack speed %": 15
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-swiftshot-sustenance",
+    "name": "Swiftshot Sustenance",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Bow kills: 12% chance per rank for a Stamina Orb.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-terror",
     "name": "Terror",
-    "cost": null,
+    "cost": 2,
     "detail": "Crowd-control node named by GameWith and AOEAH.",
     "bonuses": {},
     "source": [
@@ -691,9 +2913,85 @@
       "lowms-10",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-thick-skin",
+    "name": "Thick Skin",
+    "branch": "Warrior",
+    "type": "attribute",
+    "ranks": 1,
+    "cost": 5,
+    "detail": "+1 Constitution per two Flame levels.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-thrust",
+    "name": "Thrust",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% melee Piercing damage per rank.",
+    "bonuses": {
+      "melee piercing damage %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-thunder",
+    "name": "Thunder",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+10% Shock damage per rank.",
+    "bonuses": {
+      "shock damage %": 10
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-titan-edge",
+    "name": "Titan Edge",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% damage with two-handed greatswords per rank.",
+    "bonuses": {
+      "greatsword damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "skill-totem-mastery",
@@ -707,10 +3005,49 @@
     "status": "official",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-tower",
+    "name": "Tower",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "+10% Physical Resistance with 3+ enemies within 20 m.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-two-handed-specialization",
+    "name": "Two-Handed Specialization",
+    "branch": "Warrior",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Unlocks two-handed melee Special Abilities (uses Focus).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-two-handed-specialization-barbarian-s-path",
@@ -750,9 +3087,113 @@
       "pd-endgame",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-updraft",
+    "name": "Updraft",
+    "branch": "Ranger",
+    "type": "active",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Jump while gliding for one lift per flight; 100 Mana.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-upwards-slash-attack",
+    "name": "Upwards Slash Attack",
+    "branch": "Warrior",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Upward strike while jumping; 25 Stamina.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-veiled-vigor",
+    "name": "Veiled Vigor",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+3 max Health per Dexterity point (rank 1).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-venom-mastery",
+    "name": "Venom Mastery",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "+100% Venomous Blades perk damage.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-venomous-blades",
+    "name": "Venomous Blades",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "With the perk, dagger poison chance rises to 30%.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-veteran",
+    "name": "Veteran",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+2% melee crit chance per rank.",
+    "bonuses": {
+      "melee crit chance %": 2
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   },
   {
     "id": "node-veteran-one-handed-specialization",
@@ -776,6 +3217,88 @@
     "verified": true
   },
   {
+    "id": "node-vigorous-deflection",
+    "name": "Vigorous Deflection",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "A successful parry restores 15 Stamina per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-vile-concoction",
+    "name": "Vile Concoction",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+12% throwable damage per rank.",
+    "bonuses": {
+      "throwable damage %": 12
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-vitality-surge",
+    "name": "Vitality Surge",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Bow/dagger/throwable crits restore 3 Stamina per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-vukah-culture",
+    "name": "Vukah Culture",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 4,
+    "detail": "Vukah within 50 m attack whoever attacks you.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-vukah-language",
+    "name": "Vukah Language",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Vukah within 50 m won't attack unless provoked.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "skill-evasion-wand",
     "name": "Wand Evasion Attack",
     "role": "Wand mobility attack",
@@ -787,10 +3310,17 @@
     "status": "official",
     "source": [
       "launch",
-      "combat"
+      "combat",
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
     ],
     "verified": true,
-    "bonuses": {}
+    "bonuses": {},
+    "branch": "Mage",
+    "type": "active",
+    "ranks": 1,
+    "cost": 4,
+    "requires": [],
+    "perRank": true
   },
   {
     "id": "node-wand-master",
@@ -814,6 +3344,154 @@
     "verified": false
   },
   {
+    "id": "node-wand-mastery",
+    "name": "Wand Mastery",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% wand damage per rank.",
+    "bonuses": {
+      "wand damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-wand-specialization",
+    "name": "Wand Specialization",
+    "branch": "Mage",
+    "type": "active",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Unlocks Wand Special Abilities (uses Focus).",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-wanderlust",
+    "name": "Wanderlust",
+    "branch": "Ranger",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Cheaper sprinting on roads.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-ranger-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-warden",
+    "name": "Warden",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "+10% Magical Resistance with 3+ enemies within 20 m.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-warrior-s-path",
+    "name": "Warrior's Path",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "+5% damage with one-handed axes, clubs and swords per rank.",
+    "bonuses": {
+      "one-handed axe/club/sword damage %": 5
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-water-aura",
+    "name": "Water Aura",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Healing aura within 5 m: 1 Health per 2 Intelligence.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-waters-of-life",
+    "name": "Waters Of Life",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 2,
+    "detail": "Water Aura heals 2 Health per 2 Intelligence.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-well-rested",
+    "name": "Well Rested",
+    "branch": "Core",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 1,
+    "detail": "Rested buff lasts 2 minutes longer per rank.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-skill-at-the-center-of-the-skill-tree/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
+    "id": "node-wet-dog",
+    "name": "Wet Dog",
+    "branch": "Warrior",
+    "type": "passive",
+    "ranks": 1,
+    "cost": 3,
+    "detail": "Wet/Soaked lower Stamina and regen by 20% instead of 30%.",
+    "bonuses": {},
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
+  },
+  {
     "id": "node-whirlwind-crescendo",
     "name": "Whirlwind Crescendo",
     "cost": 3,
@@ -830,8 +3508,32 @@
       "pd-vorgoth",
       "trefoil-changes",
       "wiki-skills",
-      "pd-db"
+      "pd-db",
+      "https://allthings.how/enshrouded-1-0-every-warrior-skill-and-what-it-does/"
     ],
-    "verified": false
+    "verified": false,
+    "branch": "Warrior",
+    "type": "active",
+    "ranks": 1,
+    "requires": [],
+    "perRank": true
+  },
+  {
+    "id": "node-wizard",
+    "name": "Wizard",
+    "branch": "Mage",
+    "type": "passive",
+    "ranks": 3,
+    "cost": 2,
+    "detail": "+2% wand and staff crit chance per rank.",
+    "bonuses": {
+      "wand/staff crit chance %": 2
+    },
+    "requires": [],
+    "source": [
+      "https://allthings.how/enshrouded-1-0-every-mage-skill-and-what-it-does/"
+    ],
+    "verified": false,
+    "perRank": true
   }
 ]

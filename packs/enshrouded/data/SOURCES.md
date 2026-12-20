@@ -1,0 +1,17 @@
+# Enshrouded pack data: sources and coverage (Dec 20, 2026)
+
+| File | Count | Source | Verified |
+|---|---|---|---|
+| quests.json | 159 (34 with steps) | Embervale Codex 1.0.0-guide.7 (Oct 24, 2026) → its sources | 15 marked verified (Codex "baseline") |
+| recipes.json | 155 | Embervale Codex | 131 verified |
+| unlocks.json | 223 | Embervale Codex | 9 verified ("verified 1.0 extract") |
+| flames.json / altars.json | 10 / 4 levels | Embervale Codex | per Codex status |
+| locations, survivors, bosses, builds | 32 / 28 / 6 / 9 | Embervale Codex | per Codex status |
+| skills.json | 192 nodes (59 with numeric per-rank bonuses) | Codex + allthings.how 1.0 skill guides (Core, Warrior, Ranger, Mage) | all public-source values unverified (single source) |
+| items.json | 81 (50 craftable armor sets with base armor totals + item level) | Codex build gear + allthings.how 1.0 craftable armor sets | unverified (single source) |
+
+Not covered yet: per-weapon damage (it varies by drop and level; players add their own items with tooltip stats on the Gear tab), per-item upgrade levels, loot-only armor sets, skill-tree prerequisites (`requires` empty).
+
+Rule: nothing here comes from extracting game files. A value becomes `verified: true` only when confirmed by two independent sources or official notes.
+
+Refresh: `npm run data` (re-extracts the Codex, then merges `tools/public/*.json`).
