@@ -1,0 +1,19 @@
+{
+  "name": "club33-overlays",
+  "productName": "Club 33 Overlays",
+  "version": "0.1.0",
+  "description": "Club 33 Overlays: game overlays for friends. First pack: Enshrouded.",
+  "main": "app/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "vitest run",
+    "extract": "node tools/extract_codex.js"
+  },
+  "author": "Batch Digital Studio",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "jsdom": "^25.0.1",
+    "vitest": "^2.1.9"
+  }
+}
