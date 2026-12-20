@@ -1,0 +1,108 @@
+'use strict';
+// Server progress sharing, wired into the app. The host (the player running the dedicated server on
+// their PC) uploads; everyone follows. The upload key is stored encrypted by Windows (safeStorage),
+// never in settings, never shown to the pages.
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const zlib = require('zlib');
+const crypto = require('crypto');
+const { app, net, ipcMain, dialog, BrowserWindow, safeStorage } = require('electron');
+const { steamLibraries } = require('../core/steam');
+const { findServerDirs, findWorldFiles, readWorldSave } = require('../core/worldsave');
+const { githubClient } = require('../core/sharedprogress');
+const { createHostSync, createFollower } = require('./serversync');
+const { knowledgeMarks } = require('../../packs/enshrouded/logic/importchar');
+
+const PACK = 'enshrouded';
+const zstd = (f) => new Uint8Array(zlib.zstdDecompressSync(f));
+const EXTRA_LIBS = ['C:\\steamcmd', 'C:\\SteamCMD', 'D:\\steamcmd', 'C:\\EnshroudedServer', 'D:\\EnshroudedServer'];
+
+function attach(ctx) {
+  const dataDir = path.join(app.getPath('userData'), 'data');
+  const keyFile = path.join(dataDir, 'host-key.bin');
+  const cacheFile = path.join(dataDir, 'server-cache.json');
+  const server = { data: null, marks: null, host: null, follower: null, servers: [] };
+  ctx.state.server = server;
+  const publicState = () => ({ data: server.data && { server: server.data.server, savedAt: server.data.savedAt, uploadedAt: server.data.uploadedAt, uploadedBy: server.data.uploadedBy, entries: Object.keys(server.data.knowledge).length },
+    marks: server.marks, host: server.host, follower: server.follower, servers: server.servers, hasKey: fs.existsSync(keyFile), settings: ctx.store.get().server });
+  ctx.serverState = publicState;
+
+  const computeMarks = () => {
+    if (!server.data) { server.marks = null; return; }
+    server.marks = knowledgeMarks(server.data.knowledge, { blocks: ctx.packData(PACK, 'blocks').blocks, recipes: ctx.packData(PACK, 'recipes'), gameids: ctx.packData(PACK, 'gameids') });
+  };
+  try { server.data = JSON.parse(fs.readFileSync(cacheFile, 'utf8')); computeMarks(); } catch { /* no cache yet */ }
+  const changed = () => { ctx.broadcast({ type: 'server-changed' }); };
+
+  // ---- everyone: follow
+  let follower = null;
+  const startFollower = () => {
+    if (follower) follower.stop();
+    follower = createFollower({
+      fetch: (u, o) => net.fetch(u, o),
+      getFollow: () => ctx.store.get().server.follow,
+      onData: (d) => { server.data = d; computeMarks(); try { fs.writeFileSync(cacheFile, JSON.stringify(d)); } catch { /* ignore */ } changed(); },
+      onStatus: (s) => { if (s.servers) server.servers = s.servers; server.follower = { ...s, at: new Date().toISOString() }; changed(); },
+    });
+  };
+
+  // ---- host: upload
+  let host = null;
+  const readKey = () => { try { return safeStorage.decryptString(fs.readFileSync(keyFile)); } catch { return ''; } };
+  const locate = () => {
+    const h = ctx.store.get().server.host;
+    if (h.folder) return { saveDir: h.folder, name: path.basename(path.dirname(h.folder)) === 'EnshroudedServer' ? readName(path.dirname(h.folder)) : 'Enshrouded server' };
+    const dirs = findServerDirs([...steamLibraries(), ...EXTRA_LIBS]);
+    if (!dirs.length) throw new Error("couldn't find the Enshrouded dedicated server on this PC — pick its savegame folder");
+    return dirs[0];
+  };
+  const readName = (serverDir) => { try { return String(JSON.parse(fs.readFileSync(path.join(serverDir, 'enshrouded_server.json'), 'utf8')).name || 'Enshrouded server').slice(0, 80); } catch { return 'Enshrouded server'; } };
+  const readWorld = () => {
+    const loc = locate();
+    const files = findWorldFiles(loc.saveDir);
+    if (!files.length) throw new Error(`no world save in ${loc.saveDir}`);
+    const tmp = path.join(os.tmpdir(), `c33-world-${crypto.randomBytes(6).toString('hex')}`);
+    try {
+      fs.copyFileSync(files[0].path, tmp);   // read a copy; the server's file is never opened for writing
+      return { server: { id: files[0].worldId, name: loc.name }, world: readWorldSave(fs.readFileSync(tmp), zstd) };
+    } finally { try { fs.unlinkSync(tmp); } catch { /* gone */ } }
+  };
+  const startHost = () => {
+    if (host) { host.stop(); host = null; }
+    const h = ctx.store.get().server.host;
+    if (!h.enabled) { server.host = null; changed(); return; }
+    host = createHostSync({
+      readWorld, client: githubClient({ fetch: (u, o) => net.fetch(u, o), token: readKey() }),
+      by: (ctx.store.get().user || {}).name || 'host', version: app.getVersion(),
+      onStatus: (s) => { server.host = s; if (!s.ok) console.warn('server upload:', s.error); changed(); if (s.ok && s.uploaded && follower) setTimeout(() => follower.runNow(), 3000); },
+    });
+  };
+
+  ctx.serverDebug = { readWorld, startHost, startFollower };
+  ipcMain.handle('setup:server-status', () => publicState());
+  ipcMain.handle('setup:server-follow', (_e, id) => { ctx.store.set({ server: { follow: /^[0-9a-f]{8}$/.test(String(id)) ? id : null } }); startFollower(); return publicState(); });
+  ipcMain.handle('setup:server-host', (_e, a) => {
+    ctx.store.set({ server: { host: { enabled: !!(a && a.enabled), ...(a && 'folder' in a ? { folder: a.folder || null } : {}) } } });
+    startHost(); return publicState();
+  });
+  ipcMain.handle('setup:server-key', (_e, key) => {
+    const k = String(key || '').trim();
+    if (!k) { try { fs.unlinkSync(keyFile); } catch { /* none */ } startHost(); return publicState(); }
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(k)) return { ...publicState(), error: "That doesn't look like a GitHub key (it starts with github_pat_)." };
+    if (!safeStorage.isEncryptionAvailable()) return { ...publicState(), error: 'Windows encryption is not available, so the key was not saved.' };
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.writeFileSync(keyFile, safeStorage.encryptString(k));
+    startHost(); return publicState();
+  });
+  ipcMain.handle('setup:server-pick-folder', async (e) => {
+    const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { title: "Pick the server's savegame folder", properties: ['openDirectory'] });
+    if (r.canceled || !r.filePaths.length) return publicState();
+    ctx.store.set({ server: { host: { folder: r.filePaths[0] } } }); startHost(); return publicState();
+  });
+  ipcMain.handle('setup:server-sync-now', async () => { if (host) await host.runNow(); if (follower) await follower.runNow(); return publicState(); });
+
+  ctx.hooks.afterReady.push(() => { startFollower(); startHost(); });
+}
+
+module.exports = { attach };

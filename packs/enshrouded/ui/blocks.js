@@ -9,7 +9,8 @@ function render(root, ctx) {
   const rr = () => render(root, ctx);
   const data = ctx.data.blocks || { meta: { sets: [] }, blocks: [] };
   const mine = ctx.progress.blocks || {}, fromGame = ctx.progress.gameBlocks || {};
-  const have = (b) => !!(mine[b.id] || fromGame[b.id]);
+  const onServer = (ctx.server && ctx.server.marks && ctx.server.marks.blocks) || {};
+  const have = (b) => !!(mine[b.id] || fromGame[b.id] || onServer[b.id]);
   const sets = [...data.meta.sets, { set: 0, region: 'No set (decoration)', xp: null }];
   const q = state.q.toLowerCase();
   const shown = (b) => (!state.missingOnly || !have(b)) && (!q || b.name.toLowerCase().includes(q) || String(b.where || '').toLowerCase().includes(q));
@@ -32,7 +33,8 @@ function render(root, ctx) {
             title: fromGame[b.id] ? 'Your save says you have this' : 'Tick when you have it',
             onchange: (e) => ctx.setProgress({ blocks: { [b.id]: e.target.checked } }).then(rr) })),
           h('td', {}, h('b', {}, b.name), b.type !== 'Block' ? h('span', { class: 'dim small' }, ` ${b.type}`) : null, ' ', badge(b),
-            fromGame[b.id] ? h('span', { class: 'small ok' }, ' ✓ from your save') : null),
+            fromGame[b.id] ? h('span', { class: 'small ok' }, ' ✓ from your save') : null,
+            onServer[b.id] && !fromGame[b.id] ? h('span', { class: 'small ok', title: 'Known on your server (shared by the host)' }, ' ✓ on the server') : null),
           h('td', {}, howTo(b), b.where ? h('span', { class: 'small' }, ` ${b.unlock === 'find' ? '' : 'from '}${b.where}`) : null,
             b.note ? h('div', { class: 'small unverified' }, b.note) : null),
           h('td', { class: 'small dim' }, (b.ingredients || []).map((i) => `${i.qty} ${i.name}`).join(', '), ` → ${b.yield}`)))));

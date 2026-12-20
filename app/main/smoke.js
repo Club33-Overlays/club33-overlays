@@ -61,6 +61,12 @@ function attach(ctx) {
         ctx.padMode.toggle();
       }
     });
+    await step('server world read (host)', async () => {
+      if (!process.env.C33_SMOKE_SERVER) return;
+      ctx.store.set({ server: { host: { enabled: false, folder: process.env.C33_SMOKE_SERVER } } });
+      const r = ctx.serverDebug.readWorld();
+      report.serverWorld = { id: r.server.id, name: r.server.name, savedAt: r.world.savedAt, entries: Object.keys(r.world.knowledge).length, research: Object.keys(r.world.research) };
+    });
     await step('add profile + switch', () => { const p = ctx.store.addProfile('Smoke'); ctx.act('profile', p.id); });
     await wait(1500);
     for (const w of BrowserWindow.getAllWindows()) report.windows.push({ title: w.getTitle(), visible: w.isVisible(), bounds: w.getBounds(), url: w.webContents.getURL().split('/').pop() });

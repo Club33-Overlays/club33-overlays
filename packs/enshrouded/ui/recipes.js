@@ -29,11 +29,12 @@ function render(root, ctx) {
     return;
   }
   const game = ctx.progress.gameRecipes || {};
+  const onServer = (ctx.server && ctx.server.marks && ctx.server.marks.recipes) || {};
   const rp = ctx.progress.recipes || {};
   const unlocked = rp.unlocked || {}, pinned = rp.pinned || [];
   const all = ctx.data.recipes || [];
   const stations = [...new Set(all.map((r) => r.station).filter(Boolean))].sort();
-  const list = all.filter((r) => (!state.station || r.station === state.station) && (!state.unlockedOnly || unlocked[r.id] || game[r.id])
+  const list = all.filter((r) => (!state.station || r.station === state.station) && (!state.unlockedOnly || unlocked[r.id] || game[r.id] || onServer[r.id])
     && (!state.q || r.name.toLowerCase().includes(state.q.toLowerCase()) || r.ingredients.some((i) => i.name.toLowerCase().includes(state.q.toLowerCase()))));
   const setPins = (next) => ctx.setProgress({ recipes: { pinned: next } }).then(rr);
 
@@ -53,7 +54,8 @@ function render(root, ctx) {
                 onchange: (e) => ctx.setProgress({ recipes: { unlocked: { [r.id]: e.target.checked } } }).then(rr) }), ' ', r.name),
               badge(r), h('span', { class: 'dim' }, `${r.station}${r.yield > 1 ? ` · makes ${r.yield}` : ''}`),
               game[r.id] === 'crafted' ? h('span', { class: 'small ok', title: 'Your save says you have crafted this' }, '✓ crafted')
-                : game[r.id] === 'known' ? h('span', { class: 'small unverified', title: 'Your save says you picked one up; that probably means the recipe is unlocked' }, 'picked up') : null,
+                : game[r.id] === 'known' ? h('span', { class: 'small unverified', title: 'Your save says you picked one up; that probably means the recipe is unlocked' }, 'picked up')
+                : onServer[r.id] ? h('span', { class: 'small ok', title: 'Known on your server (shared by the host)' }, '✓ on the server') : null,
               pin
                 ? h('span', { class: 'pinned' }, '× ', h('input', { type: 'number', min: '1', class: 'crafts', value: String(pin.crafts),
                   onchange: (e) => setPins(pinned.map((p) => (p.id === r.id ? { id: r.id, crafts: Math.max(1, Math.floor(+e.target.value || 1)) } : p))) }),

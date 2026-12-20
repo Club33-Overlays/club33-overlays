@@ -123,7 +123,7 @@ function registerIpc() {
   ipcMain.handle('state', () => ({
     settings: store.get(), profile: store.activeProfile(), profiles: store.profiles(), hotkeys: hotkeyResult,
     packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })),
-    overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(), game: state.game || {}, update: state.update || null, padMode: !!state.padMode,
+    overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(), game: state.game || {}, update: state.update || null, padMode: !!state.padMode, server: module.exports.ctx && module.exports.ctx.serverState ? module.exports.ctx.serverState() : null,
   }));
   ipcMain.handle('settings:set', (_e, patch) => applySettings(patch));
 }
@@ -177,6 +177,7 @@ app.whenReady().then(() => {
   require('./updater').attach(module.exports.ctx);
   require('./controllerattach').attach(module.exports.ctx);
   require('./charimport').attach(module.exports.ctx);
+  require('./serverattach').attach(module.exports.ctx);
   if (process.env.C33_SMOKE) require('./smoke').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();

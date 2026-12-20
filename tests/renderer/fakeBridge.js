@@ -16,7 +16,7 @@ function makeBridge(over = {}) {
   const c33 = {
     calls, emit, store,
     getState: async () => ({ settings: store.get(), profile: store.activeProfile(), profiles: store.profiles(), hotkeys: { ok: ['toggle'], failed: over.startupFailed || [] },
-      packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })), overlays: { enshrouded: ovOf() }, version: '0.1.0', game: over.game || {}, update: over.update || null }),
+      packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })), overlays: { enshrouded: ovOf() }, version: '0.1.0', game: over.game || {}, update: over.update || null, server: over.server || null }),
     setSettings: async (p) => { calls.push(['setSettings', p]); return { settings: store.set(p), hotkeys: { ok: [], failed: over.failedHotkeys || [] } }; },
     getProgress: async (id) => store.progress(id),
     setProgress: async (id, p) => store.setProgress(id, p),

@@ -22,7 +22,7 @@ async function loadData() {
 
 function ctx() {
   return {
-    data, lib: window.C33E, progress,
+    data, lib: window.C33E, progress, server: (state && state.server) || null,
     setProgress: async (patch) => { progress = await window.c33.setProgress(PACK, patch); return progress; },
     openTool: (id, opts) => { current = id; toolOpts = opts || null; render(); },
     openExternal: (url) => window.c33.openExternal(url),
@@ -139,6 +139,7 @@ window.c33.onEvent((ev) => {
   if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { if (ev.update) update = ev.update; upProg = ev; updateMode = 'auto'; renderUpdate(); if (current === 'update') render(); return; }
   if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }
   else if (ev.type === 'profile-changed' || ev.type === 'settings-changed') refresh();
+  else if (ev.type === 'server-changed') { if (window.C33ServerCard) window.C33ServerCard.reset(); window.c33.getState().then((s) => { state = s; if (current !== 'import' || !document.activeElement || document.activeElement === document.body) render(); }); }
   else if (ev.type === 'progress-changed') window.c33.getProgress(PACK).then((p) => { progress = p; if (!document.activeElement || document.activeElement === document.body) render(); });
 });
 

@@ -29,6 +29,11 @@ function steamRoot() {
   return 'C:\\Program Files (x86)\\Steam';
 }
 
+function steamLibraries() {
+  const root = steamRoot();
+  try { return [...new Set([root, ...parseLibraryFolders(fs.readFileSync(path.join(root, 'steamapps', 'libraryfolders.vdf'), 'utf8'))])]; } catch { return [root]; }
+}
+
 function detectGame(folderName) {
   const root = steamRoot();
   let libs = [root];
@@ -63,4 +68,4 @@ function findCharacterSaves(root, extraDirs = [], appId = ENSHROUDED_APP_ID) {
   return out.sort((a, b) => b.mtimeMs - a.mtimeMs);
 }
 
-module.exports = { parseLibraryFolders, findGameDir, steamRoot, detectGame, logPathIn, findCharacterSaves, ENSHROUDED_APP_ID };
+module.exports = { steamLibraries, parseLibraryFolders, findGameDir, steamRoot, detectGame, logPathIn, findCharacterSaves, ENSHROUDED_APP_ID };

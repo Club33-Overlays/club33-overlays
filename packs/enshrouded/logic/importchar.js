@@ -7,6 +7,22 @@ const GEAR_POS = new Set([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
 const ARMOR_POS = new Set([5, 6, 7, 8, 9]);
 const norm = (s) => String(s || '').toLowerCase().replace(/\s*\(attribute\)\s*$/, '').trim();
 
+// know: { saveIdHex: { known, crafted } } (or flag integers: 1 known, 2 crafted, 4 seen)
+function knowledgeMarks(know, data) {
+  const k = (h) => { const v = know[h]; if (v === undefined || v === null) return null; return typeof v === 'number' ? { known: !!(v & 1), crafted: !!(v & 2) } : v; };
+  const blocks = {};
+  for (const b of data.blocks || []) if ((b.gameIds || []).some((h) => { const x = k(h); return x && x.known; })) blocks[b.id] = true;
+  const idsByName = new Map();
+  for (const [h, v] of Object.entries((data.gameids && data.gameids.items) || {})) { const n = norm(v[0]); if (!idsByName.has(n)) idsByName.set(n, []); idsByName.get(n).push(h); }
+  const recipes = {};
+  for (const r of data.recipes || []) {
+    const ks = (idsByName.get(norm(r.name)) || []).map(k).filter(Boolean);
+    if (ks.some((x) => x.crafted)) recipes[r.id] = 'crafted';
+    else if (ks.some((x) => x.known)) recipes[r.id] = 'known';
+  }
+  return { blocks, recipes };
+}
+
 function planImport(parsed, data, progress, now = new Date()) {
   const p = progress || {};
   const skills = data.skills || [], items = data.items || [], recipes = data.recipes || [];
@@ -58,19 +74,13 @@ function planImport(parsed, data, progress, now = new Date()) {
   const importedHave = Object.keys(have).filter((k) => have[k] > 0);
 
   // Knowledge → building blocks found and recipes known. Old game marks are cleared, not merged.
-  const know = parsed.knowledge || {};
+  const marks = knowledgeMarks(parsed.knowledge || {}, data);
   const gameBlocks = {};
   for (const k of Object.keys(p.gameBlocks || {})) gameBlocks[k] = false;
-  for (const b of data.blocks || []) if ((b.gameIds || []).some((h) => know[h] && know[h].known)) gameBlocks[b.id] = true;
-  const idsByName = new Map();
-  for (const [h, v] of Object.entries((data.gameids && data.gameids.items) || {})) { const k = norm(v[0]); if (!idsByName.has(k)) idsByName.set(k, []); idsByName.get(k).push(h); }
+  Object.assign(gameBlocks, marks.blocks);
   const gameRecipes = {};
   for (const k of Object.keys(p.gameRecipes || {})) gameRecipes[k] = null;
-  for (const r of recipes) {
-    const ks = (idsByName.get(norm(r.name)) || []).map((h) => know[h]).filter(Boolean);
-    if (ks.some((x) => x.crafted)) gameRecipes[r.id] = 'crafted';
-    else if (ks.some((x) => x.known)) gameRecipes[r.id] = 'known';
-  }
+  Object.assign(gameRecipes, marks.recipes);
   const count = (o, v) => Object.values(o).filter((x) => x === v).length;
 
   const build = {
@@ -98,7 +108,7 @@ function planImport(parsed, data, progress, now = new Date()) {
   };
 }
 
-const api = { planImport };
+const api = { planImport, knowledgeMarks };
 globalThis.C33E = Object.assign(globalThis.C33E || {}, api);
 if (typeof module === 'object' && module.exports) module.exports = api;
 })();

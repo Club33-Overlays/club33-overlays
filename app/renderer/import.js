@@ -70,12 +70,14 @@ function render(root, deps) {
         h('button', { onclick: () => { ui.preview = null; ui.chosen = null; rr(); } }, 'Cancel')));
   }
 
+  const serverBox = h('div', {});
+  if (globalThis.C33ServerCard) globalThis.C33ServerCard.render(serverBox, deps.onApplied);
   clear(root).append(h('div', { class: 'card' }, h('h3', {}, 'Import your character'),
     h('p', {}, 'Reads a copy of your character save (read-only — the game\'s file is never changed) and fills in this profile. Import again any time; the game saves every few minutes.'),
     list,
     h('div', { class: 'row' }, h('button', { class: 'pick-save', onclick: pick }, 'Pick a save file…'),
       h('button', { onclick: () => { ui.saves = null; ui.chosen = null; ui.preview = null; ui.done = null; ui.error = ''; rr(); } }, 'Refresh list'))),
-  detail);
+  detail, serverBox);
 }
 
 function reset() { ui.saves = null; ui.chosen = null; ui.preview = null; ui.done = null; ui.error = ''; }
