@@ -3,7 +3,7 @@
 // The in-game overlay: bar (move, character, pin, lock, hide), panels, corner resize grip.
 const PACK = new URLSearchParams(location.search).get('pack') || 'enshrouded';
 const $ = (id) => document.getElementById(id);
-let data = null, progress = {}, st = null, game = { sessionStart: null, screen: null };
+let data = null, progress = {}, st = null, game = { sessionStart: null, screen: null }, update = null;
 
 async function loadData() {
   const out = {};
@@ -22,6 +22,14 @@ function render() {
   });
 }
 
+function renderUpdate() {
+  const { h, clear } = window.C33;
+  const slot = clear($('update-slot'));
+  if (!update) return;
+  slot.append(h('div', { class: 'update-banner' }, `⬆ Update ${update.version} is out`, h('span', { class: 'spacer' }),
+    h('button', { onclick: () => { window.c33.setup('download-update'); window.c33.openMain('update'); } }, 'Download')));
+}
+
 function applyOverlayState(s) {
   $('ov').classList.toggle('locked', !!s.locked);
   $('lock').textContent = s.locked ? '🔒' : '🔓';
@@ -36,6 +44,7 @@ async function refresh() {
   game = Object.assign({ sessionStart: null, screen: null }, (st.game || {})[PACK] || {});
   $('prof').textContent = `👤 ${st.profile.name}`;
   applyOverlayState(st.overlays[PACK] || {});
+  update = st.update || null; renderUpdate();
   render();
 }
 
@@ -60,6 +69,7 @@ $('prof').onclick = async () => {
 window.c33.onOverlayState((s) => applyOverlayState(s));
 window.c33.onEvent((ev) => {
   if (ev.type === 'game' && ev.packId === PACK) { game = Object.assign(game, ev.state); render(); }
+  else if (ev.type === 'update' && ev.status === 'available') { update = ev.update; renderUpdate(); }
   else if (['progress-changed', 'profile-changed', 'settings-changed'].includes(ev.type)) refresh();
 });
 setInterval(() => { if (game.sessionStart) render(); }, 1000);

@@ -10,6 +10,7 @@ let current = new URLSearchParams(location.search).get('tab') || 'quests';
 let toolOpts = null;
 
 const EXTRA_TABS = [{ id: 'cheatsheet', name: 'Hotkeys' }, { id: 'about', name: 'About' }];
+let update = null;
 
 async function loadData() {
   const pack = state.packs.find((p) => p.id === PACK);
@@ -49,6 +50,22 @@ function about(root) {
     (m.credits || []).length ? h('div', { class: 'small' }, h('h3', {}, 'Credits'), m.credits.map((c) => h('div', {}, c))) : null));
 }
 
+function renderUpdate() {
+  const slot = clear(document.getElementById('update-slot'));
+  if (update) slot.append(h('button', { class: 'update-btn', onclick: () => { window.c33.setup('download-update'); current = 'update'; render(); } }, `⬆ Update to ${update.version}`));
+}
+
+function updatePage(root) {
+  const v = update ? update.version : 'the new version';
+  clear(root).append(h('div', { class: 'card' }, h('h3', {}, `Updating to ${v}`),
+    update && update.notes ? h('p', {}, 'What\'s new: ', update.notes) : null,
+    h('p', {}, 'The new zip is downloading in your web browser. Then:'),
+    h('ol', {}, h('li', {}, 'Quit Club 33 Overlays: tray icon → Quit.'), h('li', {}, 'Delete the old Club 33 Overlays folder (your progress is stored elsewhere and is kept).'),
+      h('li', {}, 'Extract the new zip to the same place (right-click → Extract All).'), h('li', {}, 'Run "Club 33 Overlays.exe" again.')),
+    update ? h('button', { onclick: () => window.c33.setup('download-update') }, 'Download again') : null,
+    update ? h('a', { href: '#', class: 'link', onclick: (e) => { e.preventDefault(); window.c33.openExternal(update.page); } }, ' Release page ↗') : null));
+}
+
 function renderTabs(pack) {
   clear(tabsEl).append(...[...pack.tools, ...EXTRA_TABS].map((t) => h('button', { class: t.id === current ? 'active' : '', onclick: () => { current = t.id; toolOpts = null; render(); } }, t.name)));
 }
@@ -65,6 +82,7 @@ function render() {
   renderTabs(pack);
   if (current === 'cheatsheet') return cheatsheet(content);
   if (current === 'about') return about(content);
+  if (current === 'update') return updatePage(content);
   const tool = window.C33Tools[current] || window.C33Tools.quests;
   tool.render(content, ctx(), toolOpts);
 }
@@ -72,6 +90,7 @@ function render() {
 async function refresh() {
   state = await window.c33.getState();
   progress = await window.c33.getProgress(PACK);
+  update = state.update || null; renderUpdate();
   await renderProfiles();
   render();
 }
@@ -84,6 +103,7 @@ document.getElementById('add-profile').addEventListener('click', () => {
   document.getElementById('add-profile').before(box); box.focus();
 });
 window.c33.onEvent((ev) => {
+  if (ev.type === 'update' && ev.status === 'available') { update = ev.update; renderUpdate(); return; }
   if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }
   else if (ev.type === 'profile-changed' || ev.type === 'settings-changed') refresh();
   else if (ev.type === 'progress-changed') window.c33.getProgress(PACK).then((p) => { progress = p; if (!document.activeElement || document.activeElement === document.body) render(); });

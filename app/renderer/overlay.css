@@ -17,6 +17,8 @@ html, body { background: transparent; height: 100%; overflow: hidden; }
 .panel input[type=search] { width: 100%; }
 .hits .hit { padding: 1px 0; }
 .timer { font-size: 18px; font-variant-numeric: tabular-nums; }
+.update-banner { display: flex; align-items: center; gap: 6px; padding: 5px 8px; background: rgba(255, 122, 26, .18); border-bottom: 1px solid rgba(255, 122, 26, .5); font-size: 12px; }
+.update-banner button { background: var(--ember); color: #1a0d00; border: none; font-weight: 600; padding: 2px 8px; }
 .locked-hint { display: none; font-size: 11px; color: var(--dim); padding: 2px 8px; }
 .ov.locked .locked-hint { display: block; }
 .ov.locked .bar { -webkit-app-region: no-drag; }

@@ -49,4 +49,5 @@ input.have { width: 64px; }
 .tabs button { border: none; background: transparent; padding: 8px 12px; border-bottom: 2px solid transparent; border-radius: 0; }
 .tabs button.active { border-bottom-color: var(--ember); color: var(--ember2); }
 .spacer { flex: 1; }
+button.update-btn { background: var(--ember); border-color: var(--ember); color: #1a0d00; font-weight: 600; }
 .content { overflow: auto; padding: 16px; }

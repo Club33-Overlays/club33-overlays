@@ -39,3 +39,40 @@ describe('main window page (real data)', () => {
     window.close();
   });
 });
+
+describe('update button (alpha manual updates)', () => {
+  const update = { version: '0.1.1', url: 'https://github.com/x/y/releases/download/v0.1.1/a.zip', page: 'https://github.com/x/y/releases/tag/v0.1.1', notes: 'Fixes' };
+  it('overlay shows an Update button when a newer version is out, and it opens the download', async () => {
+    const c33 = makeBridge({ update });
+    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
+    const btn = document.querySelector('.update-banner button');
+    expect(document.querySelector('.update-banner').textContent).toContain('0.1.1');
+    btn.click();
+    expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
+    window.close();
+  });
+  it('main window shows the Update button and steps after clicking', async () => {
+    const c33 = makeBridge({ update });
+    const { document, window } = await openPage('main.html', c33);
+    const btn = document.querySelector('button.update-btn');
+    expect(btn.textContent).toContain('0.1.1');
+    btn.click(); await new Promise((r) => setTimeout(r, 30));
+    expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
+    expect(document.getElementById('content').textContent).toContain('Extract');
+    window.close();
+  });
+  it('no banner when up to date', async () => {
+    const c33 = makeBridge();
+    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
+    expect(document.querySelector('.update-banner')).toBeNull();
+    window.close();
+  });
+  it('banner appears live when an update event arrives', async () => {
+    const c33 = makeBridge();
+    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
+    c33.emit({ type: 'update', status: 'available', update });
+    await new Promise((r) => setTimeout(r, 30));
+    expect(document.querySelector('.update-banner').textContent).toContain('0.1.1');
+    window.close();
+  });
+});

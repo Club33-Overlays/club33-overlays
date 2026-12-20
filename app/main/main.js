@@ -123,7 +123,7 @@ function registerIpc() {
   ipcMain.handle('state', () => ({
     settings: store.get(), profile: store.activeProfile(), profiles: store.profiles(), hotkeys: hotkeyResult,
     packs: packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })),
-    overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(), game: state.game || {},
+    overlays: Object.fromEntries(Object.keys(overlays).map((id) => [id, ovOf(id)])), version: app.getVersion(), game: state.game || {}, update: state.update || null,
   }));
   ipcMain.handle('settings:set', (_e, patch) => applySettings(patch));
 }
