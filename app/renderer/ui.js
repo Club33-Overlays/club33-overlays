@@ -40,15 +40,24 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 
 function updateStatusText(p, version) {
   if (!p) return '';
-  if (p.status === 'downloading') return `Downloading ${version || ''}… ${p.pct || 0}%`;
-  if (p.status === 'installing') return 'Installing…';
-  if (p.status === 'restarting') return 'Restarting with the new version…';
-  if (p.status === 'error') return `Update failed: ${p.message || 'unknown error'}`;
+  const v = version || p.version || '';
+  if (p.status === 'downloading') return `Downloading update ${v}… ${p.pct || 0}%`;
+  if (p.status === 'ready') return `Update ${v} is ready`;
+  if (p.status === 'restarting') return `Restarting with ${v}…`;
+  if (p.status === 'error') return `Update problem: ${p.message || 'unknown error'}`;
   return '';
 }
-const UPDATE_STATES = ['downloading', 'installing', 'restarting', 'error'];
+const UPDATE_STATES = ['downloading', 'ready', 'restarting', 'failed', 'failure-dismissed', 'error'];
+// Folds a live update event into the page's copy of the update status {status, version, pct, failure}.
+function applyUpdateEvent(cur, ev) {
+  const u = { status: 'idle', version: null, pct: null, failure: null, ...(cur || {}) };
+  if (ev.status === 'failed') return { ...u, failure: ev.failure || u.failure };
+  if (ev.status === 'failure-dismissed') return { ...u, failure: null };
+  if (ev.status === 'error') return { ...u, status: u.status === 'downloading' ? 'idle' : u.status };
+  return { ...u, status: ev.status, version: ev.version || u.version, pct: ev.pct != null ? ev.pct : u.pct };
+}
 
-const api = { h, badge, sourcesText, deepMerge, clear, fmtTime, uid, updateStatusText, UPDATE_STATES };
+const api = { h, badge, sourcesText, deepMerge, clear, fmtTime, uid, updateStatusText, UPDATE_STATES, applyUpdateEvent };
 globalThis.C33 = Object.assign(globalThis.C33 || {}, api);
 if (typeof module === 'object' && module.exports) module.exports = api;
 })();

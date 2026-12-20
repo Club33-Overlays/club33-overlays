@@ -40,79 +40,65 @@ describe('main window page (real data)', () => {
   });
 });
 
-describe('one-click update', () => {
-  const update = { version: '0.1.2', url: 'https://github.com/x/y/releases/download/v0.1.2/a-win-x64.zip', page: 'https://github.com/x/y/releases/tag/v0.1.2', notes: 'Fixes', zip: true, sha256: 'a'.repeat(64) };
+describe('automatic updates', () => {
   const tick = () => new Promise((r) => setTimeout(r, 30));
-  it('overlay: Update now starts it and shows progress, installing and restarting', async () => {
-    const c33 = makeBridge({ update, setup: { 'download-update': () => ({ mode: 'auto' }) } });
-    const { document, window, errors } = await openPage('overlay.html', c33, '?pack=enshrouded');
+  const ready = { status: 'ready', version: '0.3.1', failure: null };
+  it('overlay: a downloaded update offers Restart, and clicking it installs', async () => {
+    const c33 = makeBridge({ update: ready, setup: { 'download-update': () => ({ mode: 'auto' }) } });
+    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
+    expect(document.querySelector('.update-banner').textContent).toContain('0.3.1');
     const btn = document.querySelector('.update-banner button');
-    expect(btn.textContent).toBe('Update now');
+    expect(btn.textContent).toMatch(/Restart/);
     btn.click(); await tick();
     expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
-    expect(c33.calls.some((c) => c[0] === 'openMain')).toBe(false);   // nothing else for the player to do
-    c33.emit({ type: 'update', status: 'downloading', pct: 42, update }); await tick();
-    expect(document.querySelector('.update-banner').textContent).toContain('42%');
-    c33.emit({ type: 'update', status: 'restarting', update }); await tick();
+    c33.emit({ type: 'update', status: 'restarting', version: '0.3.1' }); await tick();
     expect(document.querySelector('.update-banner').textContent).toMatch(/Restarting/);
-    expect(errors).toEqual([]);
     window.close();
   });
-  it('overlay: a failed update says so and offers to try again', async () => {
-    const c33 = makeBridge({ update, setup: { 'download-update': () => ({ mode: 'auto' }) } });
-    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
-    document.querySelector('.update-banner button').click(); await tick();
-    c33.emit({ type: 'update', status: 'error', message: 'download checksum does not match; not installing', update }); await tick();
-    expect(document.querySelector('.update-banner').textContent).toMatch(/checksum/);
-    expect(document.querySelector('.update-banner button').textContent).toMatch(/Try again/);
-    window.close();
-  });
-  it('main window: one-click mode shows progress instead of manual steps', async () => {
-    const c33 = makeBridge({ update, setup: { 'download-update': () => ({ mode: 'auto' }) } });
-    const { document, window } = await openPage('main.html', c33);
-    document.querySelector('button.update-btn').click(); await tick();
-    c33.emit({ type: 'update', status: 'installing', update }); await tick();
-    const t = document.getElementById('content').textContent;
-    expect(t).toMatch(/Installing/);
-    expect(t).not.toContain('Extract');
-    window.close();
-  });
-});
-
-describe('update button (manual fallback)', () => {
-  const update = { version: '0.1.1', url: 'https://github.com/x/y/releases/download/v0.1.1/a.zip', page: 'https://github.com/x/y/releases/tag/v0.1.1', notes: 'Fixes' };
-  it('overlay shows an Update button when a newer version is out, and it opens the download', async () => {
-    const c33 = makeBridge({ update });
-    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
-    const btn = document.querySelector('.update-banner button');
-    expect(document.querySelector('.update-banner').textContent).toContain('0.1.1');
-    btn.click();
-    expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
-    await new Promise((r) => setTimeout(r, 30));   // let the click finish before closing the page
-    window.close();
-  });
-  it('main window shows the Update button and steps after clicking', async () => {
-    const c33 = makeBridge({ update });
-    const { document, window } = await openPage('main.html', c33);
-    const btn = document.querySelector('button.update-btn');
-    expect(btn.textContent).toContain('0.1.1');
-    btn.click(); await new Promise((r) => setTimeout(r, 30));
-    expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
-    expect(document.getElementById('content').textContent).toContain('Extract');
-    window.close();
-  });
-  it('no banner when up to date', async () => {
+  it('overlay: downloading shows progress live, with no button to press', async () => {
     const c33 = makeBridge();
     const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
     expect(document.querySelector('.update-banner')).toBeNull();
+    c33.emit({ type: 'update', status: 'downloading', version: '0.3.1', pct: 42 }); await tick();
+    expect(document.querySelector('.update-banner').textContent).toContain('42%');
+    expect(document.querySelector('.update-banner button')).toBeNull();
+    c33.emit({ type: 'update', status: 'ready', version: '0.3.1' }); await tick();
+    expect(document.querySelector('.update-banner button').textContent).toMatch(/Restart/);
     window.close();
   });
-  it('banner appears live when an update event arrives', async () => {
+  it('main window: Restart button, no zip or manual steps anywhere', async () => {
+    const c33 = makeBridge({ update: ready, setup: { 'download-update': () => ({ mode: 'auto' }) } });
+    const { document, window } = await openPage('main.html', c33);
+    const btn = document.querySelector('button.update-btn');
+    expect(btn.textContent).toMatch(/Restart to update to 0\.3\.1/);
+    btn.click(); await tick();
+    expect(c33.calls).toContainEqual(['setup', 'download-update', undefined]);
+    expect(document.body.textContent).not.toMatch(/Extract|zip/i);
+    window.close();
+  });
+  it('main window: a failed update says so and offers the report and dismiss', async () => {
+    const failure = { from: '0.3.0', to: '0.3.1', stage: 'startup', error: 'boom', rolledBackTo: '0.3.0' };
+    const c33 = makeBridge({ update: { status: 'idle', version: null, failure }, setup: { 'update-report': () => ({ saved: true, path: 'C:/x.md' }) } });
+    const { document, window } = await openPage('main.html', c33);
+    const box = document.querySelector('.update-failed');
+    expect(box.textContent).toMatch(/0\.3\.1/);
+    expect(box.textContent).toMatch(/0\.3\.0/);
+    const [report, dismiss] = box.querySelectorAll('button');
+    expect(report.textContent).toMatch(/report/i);
+    report.click(); await tick();
+    expect(c33.calls).toContainEqual(['setup', 'update-report', undefined]);
+    expect(box.textContent).toContain('C:/x.md');
+    dismiss.click(); await tick();
+    expect(c33.calls).toContainEqual(['setup', 'update-dismiss', undefined]);
+    expect(document.querySelector('.update-failed')).toBeNull();
+    window.close();
+  });
+  it('main window: a failure reported live appears without reopening', async () => {
     const c33 = makeBridge();
-    const { document, window } = await openPage('overlay.html', c33, '?pack=enshrouded');
-    c33.emit({ type: 'update', status: 'available', update });
-    await new Promise((r) => setTimeout(r, 30));
-    expect(document.querySelector('.update-banner').textContent).toContain('0.1.1');
+    const { document, window } = await openPage('main.html', c33);
+    expect(document.querySelector('.update-failed')).toBeNull();
+    c33.emit({ type: 'update', status: 'failed', failure: { from: '0.3.0', to: '0.3.1', stage: 'install', error: 'x' } }); await tick();
+    expect(document.querySelector('.update-failed').textContent).toMatch(/0\.3\.1/);
     window.close();
   });
 });

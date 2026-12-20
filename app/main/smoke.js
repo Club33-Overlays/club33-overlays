@@ -72,15 +72,6 @@ function attach(ctx) {
       const r = ctx.serverDebug.readWorld();
       report.serverWorld = { id: r.server.id, name: r.server.name, savedAt: r.world.savedAt, entries: Object.keys(r.world.knowledge).length, research: Object.keys(r.world.research) };
     });
-    await step('unpack a real update zip inside Electron', async () => {
-      if (!process.env.C33_SMOKE_ZIP) return;
-      const { withNoAsar } = require('./selfinstall');
-      const { extractUpdate } = require('../core/selfupdate');
-      const out = require('path').join(process.env.C33_SMOKE_DIR || '/tmp', 'unpack-test');
-      const t = Date.now();
-      await Promise.race([withNoAsar(() => extractUpdate(process.env.C33_SMOKE_ZIP, out)), new Promise((_, rej) => setTimeout(() => rej(new Error('unpack hung for 90 s')), 90000))]);
-      report.unpack = { ms: Date.now() - t, asar: withNoAsarSync(() => fs.statSync(require('path').join(out, 'resources', 'app.asar')).size) };
-    });
     await step('add profile + switch', () => { const p = ctx.store.addProfile('Smoke'); ctx.act('profile', p.id); });
     await wait(1500);
     for (const w of BrowserWindow.getAllWindows()) report.windows.push({ title: w.getTitle(), visible: w.isVisible(), bounds: w.getBounds(), url: w.webContents.getURL().split('/').pop() });

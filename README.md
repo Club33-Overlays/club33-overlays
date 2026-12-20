@@ -30,10 +30,10 @@ tests/           vitest (Node + jsdom)
 npm ci
 npm test          :: all tests
 npm start         :: run the app
-npm run dist:zip  :: build dist\Club-33-Overlays-<version>-alpha-win-x64.zip (the download)
+npm run dist      :: build dist\Club-33-Overlays-Setup-<version>.exe (releases are built and published by GitHub, never by hand)
 ```
 
-Every download zip carries this source code in its `source` folder. Jason's save test copies (`tests/fixtures/saves`) are left out of it, so the tests that need them are skipped there; the full repo is Club33-Overlays/club33-overlays.
+The installed app carries this source code in its `source` folder (without Jason's save test copies). The full repo is Club33-Overlays/club33-overlays. How changes ship: see CLAUDE.md and docs/RELEASING.md.
 
 ## Refresh Enshrouded data from a new Codex edition
 

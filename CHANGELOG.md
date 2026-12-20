@@ -1,6 +1,12 @@
 # Changelog
 
-Each release needs a `## x.y.z` section here matching package.json. Merging a version bump into main publishes it automatically (see docs/RELEASING.md); the lines below become the release notes players see on the update page.
+From 0.3.0 on, release notes are written automatically from the commit messages.
+
+## 0.3.0
+- Real installer (Setup.exe) and automatic updates: downloads in the background, "Restart to update", done.
+- If an update fails to start, the app goes back to the last working version by itself and offers a report (.md) on the main screen.
+- Changes are merged, tested on Windows and published automatically.
+
 
 ## 0.2.5
 - The app looks for updates every 5 minutes, when your PC wakes up and when you open the main window.

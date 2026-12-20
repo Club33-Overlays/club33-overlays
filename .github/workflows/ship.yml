@@ -1,0 +1,154 @@
+name: Ship
+# Push to any branch -> merged with main -> tests (Linux) -> real Windows install test (and the full
+# update + rollback test when update code changed) -> main is moved forward -> a release is built and
+# published to Club33-Overlays/club33-overlays-releases. Every installed app picks it up within a minute.
+# Nobody merges, versions or uploads by hand. Needs the RELEASES_TOKEN secret (Contents: read and write
+# on club33-overlays-releases).
+on:
+  push:
+    branches: ['**', '!robot/**']
+  workflow_dispatch:
+concurrency:
+  group: ship-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  prepare:
+    name: Merge with main and run the tests
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.merge.outputs.sha }}
+      ref: ${{ steps.merge.outputs.ref }}
+      skip: ${{ steps.merge.outputs.skip }}
+      mode: ${{ steps.merge.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Combine this push with main
+        id: merge
+        shell: bash
+        run: |
+          git config user.name "Club 33 robot"
+          git config user.email "club33-robot@users.noreply.github.com"
+          git fetch origin main
+          base=$(git rev-parse origin/main)
+          if [ "$GITHUB_REF_NAME" = "main" ]; then
+            ref=main
+            before="${{ github.event.before }}"
+            git cat-file -e "$before" 2>/dev/null && diffbase="$before" || diffbase=""
+          else
+            if git diff --name-only "$base"..."$GITHUB_SHA" | grep -q '^\.github/workflows/'; then
+              echo "::error title=Workflow change::GitHub doesn't let the robot merge changes to .github/workflows. Push this change straight to main instead (git push origin HEAD:main)."
+              exit 1
+            fi
+            git checkout -B robot-merge origin/main
+            if ! git merge --no-ff --no-edit -m "Merge $GITHUB_REF_NAME into main (robot)" "$GITHUB_SHA"; then
+              echo "::error title=Can't combine with main::$GITHUB_REF_NAME and main changed the same lines in: $(git diff --name-only --diff-filter=U | tr '\n' ' '). Fix: git pull origin main, keep both people's changes, run npm test, push again."
+              exit 1
+            fi
+            if [ "$(git rev-parse HEAD)" = "$base" ] || git diff --quiet "$base" HEAD; then
+              echo "Nothing new compared to main; nothing to ship."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+            fi
+            ref="robot/merge-$GITHUB_RUN_ID"
+            git push origin "HEAD:refs/heads/$ref"
+            diffbase="$base"
+          fi
+          mode=quick
+          if [ -z "$diffbase" ] || git diff --name-only "$diffbase" HEAD | grep -Eq '^(app/main/(main|app|updater|updatemanager|updatecheck|closepolicy)\.js|app/core/updatestate\.js|package(-lock)?\.json|tools/updatee2e\.js|\.github/workflows/ship\.yml|build/)'; then mode=full; fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "combined commit $(git rev-parse --short HEAD), Windows test: $mode"
+      - uses: actions/setup-node@v4
+        if: steps.merge.outputs.skip != 'true'
+        with: { node-version: 24, cache: npm }
+      - if: steps.merge.outputs.skip != 'true'
+        run: npm ci
+      - if: steps.merge.outputs.skip != 'true'
+        run: npm test
+
+  windows:
+    name: Windows install, update and rollback test
+    needs: prepare
+    if: needs.prepare.outputs.skip != 'true'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.prepare.outputs.sha }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Install and update test (${{ needs.prepare.outputs.mode }})
+        run: node tools/updatee2e.js ${{ needs.prepare.outputs.mode }}
+
+  release:
+    name: Move main forward and publish the release
+    needs: [prepare, windows]
+    if: needs.prepare.outputs.skip != 'true'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ needs.prepare.outputs.sha }}', fetch-depth: 0 }
+      - name: Move main to the tested commit
+        id: main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ needs.prepare.outputs.ref }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          if [ "$REF" != "main" ]; then
+            if ! git push origin "$SHA:refs/heads/main"; then
+              echo "::notice::main moved while this was being tested (the other person shipped). Starting over on top of the new main."
+              git push origin --delete "$REF" || true
+              gh workflow run ship.yml --ref "$GITHUB_REF_NAME"
+              echo "restarted=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git push origin --delete "$REF" || true
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.main.outputs.restarted != 'true'
+        with: { node-version: 24, cache: npm }
+      - name: Pick the version and write the notes
+        if: steps.main.outputs.restarted != 'true'
+        id: v
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::error::RELEASES_TOKEN secret is missing (Settings → Secrets and variables → Actions)"; exit 1; fi
+          latest=$(gh release view --repo Club33-Overlays/club33-overlays-releases --json tagName -q .tagName 2>/dev/null || echo "")
+          ver=$(node tools/nextversion.js "$(node -p "require('./package.json').version")" "$latest")
+          prev=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || echo "")
+          { echo "What's new:"; git log ${prev:+$prev..}HEAD --no-merges --format='- %s' | head -40; } > notes.md
+          echo "latest release ${latest:-none} -> $ver"; cat notes.md
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+      - if: steps.main.outputs.restarted != 'true'
+        run: npm ci
+      - name: Build and publish
+        if: steps.main.outputs.restarted != 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          VER: ${{ steps.v.outputs.version }}
+        run: |
+          npm version "$VER" --no-git-tag-version --allow-same-version
+          npx electron-builder --win nsis --x64 --publish always -c.releaseInfo.releaseName="Club 33 Overlays $VER" -c.releaseInfo.releaseNotesFile=notes.md
+          ls dist
+      - name: Tag the source commit
+        if: steps.main.outputs.restarted != 'true'
+        shell: bash
+        env:
+          VER: ${{ steps.v.outputs.version }}
+          SHA: ${{ needs.prepare.outputs.sha }}
+        run: |
+          git tag "v$VER" "$SHA" && git push origin "v$VER"

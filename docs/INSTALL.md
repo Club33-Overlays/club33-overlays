@@ -20,7 +20,9 @@ Your browser may also say the file "isn't commonly downloaded". Choose **Keep** 
 
 ## 3. Install
 
-Pick a folder (or keep the default) and finish. A **Club 33 Overlays** shortcut goes on your desktop and in the Start menu.
+Double-click the Setup file. It installs for your Windows user (no admin), adds **Club 33 Overlays** shortcuts on your desktop and in the Start menu, and starts the app. Coming from the old zip version? Install this, then delete the old folder: your progress is kept.
+
+**Updates are automatic from now on.** The app checks about every minute, downloads new versions in the background and shows **Restart to update**. If a new version ever fails to start, the app goes back to the last working version by itself and the main window shows **Update failed — Download report**: give that .md file to Claude.
 
 ## 4. First launch: setup
 

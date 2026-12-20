@@ -58,35 +58,17 @@ function about(root) {
 
 function renderUpdate() {
   const slot = clear(document.getElementById('update-slot'));
-  if (update) slot.append(h('button', { class: 'update-btn', onclick: startUpdate }, upProg && upProg.status !== 'error' ? window.C33.updateStatusText(upProg, update.version) : `⬆ Update to ${update.version}`));
-}
-let upProg = null, updateMode = null;
-async function startUpdate() {
-  upProg = { status: 'downloading', pct: 0 }; updateMode = 'auto'; current = 'update'; render(); renderUpdate();
-  const r = await window.c33.setup('download-update');
-  if (!r || r.mode !== 'auto') { updateMode = 'manual'; upProg = null; }
-  render(); renderUpdate();
-}
-
-function updatePage(root) {
-  const v = update ? update.version : 'the new version';
-  if (updateMode === 'auto') {
-    const failed = upProg && upProg.status === 'error';
-    clear(root).append(h('div', { class: 'card' }, h('h3', {}, `Updating to ${v}`),
-      update && update.notes ? h('p', {}, 'What\'s new: ', update.notes) : null,
-      h('p', { class: failed ? 'error' : '' }, window.C33.updateStatusText(upProg, v) || 'Starting…'),
-      failed ? h('div', { class: 'row' }, h('button', { class: 'primary', onclick: startUpdate }, 'Try again'),
-        h('a', { href: '#', class: 'link', onclick: (e) => { e.preventDefault(); updateMode = 'manual'; window.c33.openExternal(update.url); render(); } }, ' Download it myself instead'))
-        : h('p', { class: 'small dim' }, 'Nothing to do: the app closes and opens again on its own. Your progress is kept.')));
-    return;
+  if (!update) return;
+  const f = update.failure;
+  if (f) {
+    const msg = h('span', { class: 'small dim report-msg' });
+    slot.append(h('div', { class: 'update-failed' },
+      h('span', {}, `⚠ Update to ${f.to || 'the new version'} didn't work — ${f.rolledBackTo ? `you're back on ${f.rolledBackTo}` : `still on ${f.from || (state && state.version) || 'the last version'}`}. `),
+      h('button', { onclick: async () => { const r = await window.c33.setup('update-report'); msg.textContent = r && r.saved ? ` Saved to ${r.path}` : ''; } }, 'Download report'),
+      h('button', { onclick: async () => { await window.c33.setup('update-dismiss'); update = { ...update, failure: null }; renderUpdate(); } }, 'Dismiss'), msg));
   }
-  clear(root).append(h('div', { class: 'card' }, h('h3', {}, `Updating to ${v}`),
-    update && update.notes ? h('p', {}, 'What\'s new: ', update.notes) : null,
-    h('p', {}, 'The new zip is downloading in your web browser. Then:'),
-    h('ol', {}, h('li', {}, 'Quit Club 33 Overlays: tray icon → Quit.'), h('li', {}, 'Delete the old Club 33 Overlays folder (your progress is stored elsewhere and is kept).'),
-      h('li', {}, 'Extract the new zip to the same place (right-click → Extract All).'), h('li', {}, 'Run "Club 33 Overlays.exe" again.')),
-    update ? h('button', { onclick: () => window.c33.setup('download-update') }, 'Download again') : null,
-    update ? h('a', { href: '#', class: 'link', onclick: (e) => { e.preventDefault(); window.c33.openExternal(update.page); } }, ' Release page ↗') : null));
+  if (update.status === 'ready') slot.append(h('button', { class: 'update-btn', onclick: () => window.c33.setup('download-update') }, `⟳ Restart to update to ${update.version}`));
+  else if (update.status === 'downloading' || update.status === 'restarting') slot.append(h('span', { class: 'update-btn busy' }, window.C33.updateStatusText(update)));
 }
 
 function renderTabs(pack) {
@@ -105,7 +87,6 @@ function render() {
   renderTabs(pack);
   if (current === 'cheatsheet') return cheatsheet(content);
   if (current === 'about') return about(content);
-  if (current === 'update') return updatePage(content);
   if (current === 'import') return window.C33Import.render(content, { ...ctx(), profileName: state.profile.name, profileId: state.profile.id });
   const tool = window.C33Tools[current] || window.C33Tools.quests;
   tool.render(content, ctx(), toolOpts);
@@ -137,8 +118,7 @@ function stepTab(d) {
 window.c33.onEvent((ev) => {
   if (ev.type === 'pad-mode') { setPad(ev.on); return; }
   if (ev.type === 'pad') { if (ev.button === 'RB') stepTab(1); else if (ev.button === 'LB') stepTab(-1); else pad.press(ev.button); return; }
-  if (ev.type === 'update' && ev.status === 'available') { update = ev.update; renderUpdate(); return; }
-  if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { if (ev.update) update = ev.update; upProg = ev; updateMode = 'auto'; renderUpdate(); if (current === 'update') render(); return; }
+  if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { update = window.C33.applyUpdateEvent(update, ev); renderUpdate(); return; }
   if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }
   else if (ev.type === 'profile-changed' || ev.type === 'settings-changed') refresh();
   else if (ev.type === 'server-changed') { if (window.C33ServerCard) window.C33ServerCard.reset(); window.c33.getState().then((s) => { state = s; if (current !== 'import' || !document.activeElement || document.activeElement === document.body) render(); }); }

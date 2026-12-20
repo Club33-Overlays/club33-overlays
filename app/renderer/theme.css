@@ -50,6 +50,8 @@ input.have { width: 64px; }
 .tabs button.active { border-bottom-color: var(--ember); color: var(--ember2); }
 .spacer { flex: 1; }
 button.update-btn { background: var(--ember); border-color: var(--ember); color: #1a0d00; font-weight: 600; }
+span.update-btn.busy { font-size: 12px; color: var(--ember); }
+.update-failed { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 8px; border: 1px solid #c0392b; background: rgba(192, 57, 43, .15); border-radius: 4px; font-size: 12px; }
 .content { overflow: auto; padding: 16px; }
 
 /* Controller mode */
