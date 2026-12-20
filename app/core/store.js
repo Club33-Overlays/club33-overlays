@@ -15,6 +15,7 @@ function defaults() {
     overlay: {},
     hotkeys: { ...DEFAULT_HOTKEYS },
     logFollower: { enabled: true, path: null },
+    controller: { enabled: true, combo: 'L3+R3' },
     setupDone: false,
     activeProfileId: null,
   };

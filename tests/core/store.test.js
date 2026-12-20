@@ -17,6 +17,13 @@ describe('store', () => {
     expect(s.activeProfile().name).toBe('Main');
   });
 
+  it('turns controller access on by default (hold L3+R3), and old settings files get it too', () => {
+    expect(createStore(dir).get().controller).toEqual({ enabled: true, combo: 'L3+R3' });
+    const d2 = fs.mkdtempSync(path.join(os.tmpdir(), 'c33-'));
+    fs.writeFileSync(path.join(d2, 'settings.json'), JSON.stringify({ version: 1, setupDone: true }));
+    expect(createStore(d2).get().controller).toEqual({ enabled: true, combo: 'L3+R3' });
+  });
+
   it('set deep-merges and persists across createStore', () => {
     const s = createStore(dir);
     s.set({ user: { name: 'Jason' }, overlay: { enshrouded: { pinned: false } } });

@@ -1,13 +1,14 @@
 (function () {
 'use strict';
-// First-run setup: 9 steps, each with plain instructions. Re-runnable from the tray.
+// First-run setup: 10 steps, each with plain instructions. Re-runnable from the tray.
 const { h, clear } = window.C33;
 const root = document.getElementById('step-root');
 const btnNext = document.querySelector('button.next');
 const btnBack = document.querySelector('button.back');
 const btnSkip = document.querySelector('button.skip');
 let st = null, idx = 0, packs = [];
-const answers = { name: '', character: '', packs: ['enshrouded'], logEnabled: true, logPath: null, panels: null, hotkeys: null, hotkeyFailed: [] };
+const answers = { name: '', character: '', packs: ['enshrouded'], logEnabled: true, logPath: null, panels: null, hotkeys: null, hotkeyFailed: [], controller: null };
+let padSeen = false;
 const practice = { 'overlay-toggled': false, 'overlay-moved': false, 'overlay-resized': false, 'overlay-locked': false };
 let practiceSkipped = false;
 
@@ -82,6 +83,21 @@ const STEPS = [
       errs,
     ];
   } },
+  { title: 'Controller', render: () => {
+    if (!answers.controller) answers.controller = { enabled: true, combo: 'L3+R3', ...(st.settings.controller || {}) };
+    const c = answers.controller;
+    const label = { 'L3+R3': 'Click both sticks (L3 + R3)', 'VIEW+MENU': 'View + Menu (the two small middle buttons)', 'LB+RB+VIEW': 'LB + RB + View' };
+    return [
+      h('p', {}, 'Playing on a controller? Hold a button combo for 1 second and the overlay comes up, ready for your controller. Hold it again to go back to the game.'),
+      h('label', {}, h('input', { type: 'checkbox', class: 'pad-enabled', checked: c.enabled, onchange: (e) => { c.enabled = e.target.checked; } }), ' Turn on controller access'),
+      h('p', {}, 'Combo to hold: ', h('select', { class: 'pad-combo', onchange: (e) => { c.combo = e.target.value; } },
+        Object.keys(label).map((k) => h('option', { value: k, selected: k === c.combo }, label[k])))),
+      h('ul', {}, h('li', {}, 'In controller mode: D-pad moves, A selects, Y opens the full app, B goes back.'),
+        h('li', {}, 'Pick a combo the game doesn\'t use for something you\'d trigger by accident.')),
+      h('p', { class: 'small dim' }, `Not working? In Steam, set a controller chord (Steam → Controller settings for Enshrouded) to press ${(answers.hotkeys || st.settings.hotkeys).toggle} — that's your show/hide hotkey.`),
+      h('p', { class: 'pad-status' }, padSeen ? '✓ Controller mode works!' : 'Try it now: hold the combo for 1 second (Windows, controller plugged in).'),
+    ];
+  } },
   { title: 'Try it out', valid: () => practiceSkipped || Object.values(practice).every(Boolean), enter: () => window.c33.setup('show-overlay'), render: () => {
     const hk = answers.hotkeys || st.settings.hotkeys;
     const item = (k, text) => h('li', { class: practice[k] ? 'done' : '' }, text);
@@ -99,7 +115,7 @@ const STEPS = [
     const hk = answers.hotkeys || st.settings.hotkeys;
     return [
       h('p', {}, 'Cheat sheet (also in the tray menu → Hotkey cheat sheet):'),
-      h('table', {}, [['Show / hide overlay', hk.toggle], ['Lock (click-through)', hk.lock], ['Always on top', hk.pin], ['Main window', hk.main]].map(([a, k]) => h('tr', {}, h('td', {}, a), h('td', {}, h('b', {}, k))))),
+      h('table', {}, [['Show / hide overlay', hk.toggle], ['Lock (click-through)', hk.lock], ['Always on top', hk.pin], ['Main window', hk.main], ...((answers.controller || st.settings.controller || {}).enabled ? [['Controller mode (hold 1s)', (answers.controller || st.settings.controller).combo]] : [])].map(([a, k]) => h('tr', {}, h('td', {}, a), h('td', {}, h('b', {}, k))))),
       h('ul', {}, h('li', {}, 'Pin recipes and plan upgrades in the main window — the overlay shows what you still need.'),
         h('li', {}, 'Everything marked ', h('span', { class: 'unverified' }, 'unverified'), ' isn\'t confirmed for the current game version yet.'),
         h('li', {}, 'Lost the overlay? Tray icon → Reset overlay position.')),
@@ -121,7 +137,7 @@ function updateNav() {
   btnBack.disabled = idx === 0;
   btnNext.textContent = idx === STEPS.length - 1 ? 'Finish' : 'Next';
   btnNext.disabled = !!(s.valid && !s.valid());
-  btnSkip.style.display = idx === 7 ? '' : 'none';
+  btnSkip.style.display = STEPS[idx].title === 'Try it out' ? '' : 'none';
 }
 
 function render() {
@@ -146,6 +162,7 @@ async function finish() {
     ...(answers.panels ? { overlay: { enshrouded: { panels: answers.panels } } } : {}),
     logFollower: { enabled: answers.logEnabled, path: answers.logPath || null },
     ...(answers.hotkeys ? { hotkeys: answers.hotkeys } : {}),
+    ...(answers.controller ? { controller: answers.controller } : {}),
     setupDone: true,
   });
   answers.hotkeyFailed = (r && r.hotkeys && r.hotkeys.failed) || [];
@@ -162,7 +179,8 @@ btnNext.addEventListener('click', async () => {
 btnBack.addEventListener('click', () => go(idx - 1));
 btnSkip.addEventListener('click', () => { practiceSkipped = true; go(idx + 1); });
 window.c33.onEvent((ev) => {
-  if (ev.type in practice) { practice[ev.type] = true; if (idx === 7) render(); }
+  if (ev.type in practice) { practice[ev.type] = true; if (STEPS[idx].title === 'Try it out') render(); }
+  if (ev.type === 'pad-mode' && ev.on) { padSeen = true; if (STEPS[idx].title === 'Controller') render(); }
 });
 
 window.C33Wizard = { STEPS, go, finish, answers };

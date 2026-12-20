@@ -51,3 +51,6 @@ input.have { width: 64px; }
 .spacer { flex: 1; }
 button.update-btn { background: var(--ember); border-color: var(--ember); color: #1a0d00; font-weight: 600; }
 .content { overflow: auto; padding: 16px; }
+
+/* Controller mode */
+.pad-focus { outline: 2px solid #ffc440 !important; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(255, 196, 64, .25) !important; }

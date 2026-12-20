@@ -25,3 +25,8 @@ html, body { background: transparent; height: 100%; overflow: hidden; }
 .ov.locked .resize { display: none; }
 .resize { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; cursor: nwse-resize; -webkit-app-region: no-drag;
   background: linear-gradient(135deg, transparent 50%, rgba(255, 122, 26, .6) 50%); }
+
+/* Controller mode */
+.pad-hint { display: none; font-size: 11px; padding: 3px 8px; background: rgba(255, 196, 64, .15); color: #ffd36b; border-bottom: 1px solid rgba(255, 196, 64, .35); }
+.ov.pad-mode .pad-hint { display: block; }
+.pad-focus { outline: 2px solid #ffc440 !important; outline-offset: 1px; box-shadow: 0 0 0 4px rgba(255, 196, 64, .25) !important; }

@@ -102,12 +102,21 @@ document.getElementById('add-profile').addEventListener('click', () => {
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter') done(); if (e.key === 'Escape') box.remove(); });
   document.getElementById('add-profile').before(box); box.focus();
 });
+const pad = window.C33.createPadNav(document.querySelector('.app'));
+function setPad(on) { document.body.classList.toggle('pad-mode', !!on); pad.setActive(on); }
+function stepTab(d) {
+  const btns = [...document.querySelectorAll('#tabs button')];
+  const i = btns.findIndex((b) => b.classList.contains('active'));
+  if (btns.length) btns[(i + d + btns.length) % btns.length].click();
+}
 window.c33.onEvent((ev) => {
+  if (ev.type === 'pad-mode') { setPad(ev.on); return; }
+  if (ev.type === 'pad') { if (ev.button === 'RB') stepTab(1); else if (ev.button === 'LB') stepTab(-1); else pad.press(ev.button); return; }
   if (ev.type === 'update' && ev.status === 'available') { update = ev.update; renderUpdate(); return; }
   if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }
   else if (ev.type === 'profile-changed' || ev.type === 'settings-changed') refresh();
   else if (ev.type === 'progress-changed') window.c33.getProgress(PACK).then((p) => { progress = p; if (!document.activeElement || document.activeElement === document.body) render(); });
 });
 
-(async () => { state = await window.c33.getState(); await loadData(); await refresh(); })();
+(async () => { state = await window.c33.getState(); await loadData(); await refresh(); if (state.padMode) setPad(true); })();
 })();

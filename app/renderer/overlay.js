@@ -66,13 +66,18 @@ $('prof').onclick = async () => {
   window.addEventListener('mouseup', () => { if (start) { start = null; window.c33.setup('resize-overlay', { packId: PACK, done: true }); } });
 })();
 
+const pad = window.C33.createPadNav($('ov'));
+function setPad(on) { $('ov').classList.toggle('pad-mode', !!on); pad.setActive(on); }
+
 window.c33.onOverlayState((s) => applyOverlayState(s));
 window.c33.onEvent((ev) => {
+  if (ev.type === 'pad-mode') { setPad(ev.on); return; }
+  if (ev.type === 'pad') { pad.press(ev.button); return; }
   if (ev.type === 'game' && ev.packId === PACK) { game = Object.assign(game, ev.state); render(); }
   else if (ev.type === 'update' && ev.status === 'available') { update = ev.update; renderUpdate(); }
   else if (['progress-changed', 'profile-changed', 'settings-changed'].includes(ev.type)) refresh();
 });
 setInterval(() => { if (game.sessionStart) render(); }, 1000);
 
-(async () => { await loadData(); await refresh(); })();
+(async () => { await loadData(); await refresh(); if (st && st.padMode) setPad(true); })();
 })();
