@@ -57,6 +57,22 @@ function planImport(parsed, data, progress, now = new Date()) {
   }
   const importedHave = Object.keys(have).filter((k) => have[k] > 0);
 
+  // Knowledge → building blocks found and recipes known. Old game marks are cleared, not merged.
+  const know = parsed.knowledge || {};
+  const gameBlocks = {};
+  for (const k of Object.keys(p.gameBlocks || {})) gameBlocks[k] = false;
+  for (const b of data.blocks || []) if ((b.gameIds || []).some((h) => know[h] && know[h].known)) gameBlocks[b.id] = true;
+  const idsByName = new Map();
+  for (const [h, v] of Object.entries((data.gameids && data.gameids.items) || {})) { const k = norm(v[0]); if (!idsByName.has(k)) idsByName.set(k, []); idsByName.get(k).push(h); }
+  const gameRecipes = {};
+  for (const k of Object.keys(p.gameRecipes || {})) gameRecipes[k] = null;
+  for (const r of recipes) {
+    const ks = (idsByName.get(norm(r.name)) || []).map((h) => know[h]).filter(Boolean);
+    if (ks.some((x) => x.crafted)) gameRecipes[r.id] = 'crafted';
+    else if (ks.some((x) => x.known)) gameRecipes[r.id] = 'known';
+  }
+  const count = (o, v) => Object.values(o).filter((x) => x === v).length;
+
   const build = {
     id: `fromgame-${now.getTime()}`, fromGame: true,
     name: `From game (${parsed.name}, ${MONTHS[now.getMonth()]} ${now.getDate()})`,
@@ -69,10 +85,12 @@ function planImport(parsed, data, progress, now = new Date()) {
       name: parsed.name, level: parsed.level, xp: parsed.xp,
       skills: parsed.skills.length, skillPoints: nodes.length, mappedSkills: mapped,
       gear: gear.length, itemKinds: Object.keys(carried).length, itemCount: parsed.items.reduce((a, i) => a + i.count, 0),
+      blocks: count(gameBlocks, true), recipesCrafted: count(gameRecipes, 'crafted'), recipesKnown: count(gameRecipes, 'known'),
       warnings: parsed.warnings || [],
     },
     patch: {
-      character: { name: parsed.name, level: parsed.level, xp: parsed.xp, importedAt: now.toISOString() },
+      character: { name: parsed.name, level: parsed.level, xp: parsed.xp, importedAt: now.toISOString(), equipped: parsed.equipped },
+      gameBlocks, gameRecipes,
       builds, activeBuildId: build.id,
       customItems: [...custom.values()],
       have, importedHave,

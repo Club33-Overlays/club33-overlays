@@ -6,9 +6,10 @@ const { parseCharacter } = require('../../packs/enshrouded/logic/savechar.js');
 
 const D = path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data');
 const load = (n) => JSON.parse(fs.readFileSync(path.join(D, `${n}.json`), 'utf8'));
-const data = { skills: load('skills'), items: load('items'), recipes: load('recipes') };
+const data = { skills: load('skills'), items: load('items'), recipes: load('recipes'), blocks: load('blocks').blocks, gameids: load('gameids') };
 const fix = (name) => { const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'saves', `${name}.json`), 'utf8'));
-  return parseCharacter({ characterData: new Uint8Array(Buffer.from(j.characterData, 'base64')), playerCharacter: new Uint8Array(Buffer.from(j.playerCharacter, 'base64')) }, load('gameids')); };
+  return parseCharacter({ characterData: new Uint8Array(Buffer.from(j.characterData, 'base64')), playerCharacter: new Uint8Array(Buffer.from(j.playerCharacter, 'base64')),
+    playerKnowledge: j.playerKnowledge ? new Uint8Array(Buffer.from(j.playerKnowledge, 'base64')) : undefined }, load('gameids')); };
 const NOW = new Date('2026-12-20T12:00:00Z');
 
 describe('import plan', () => {
@@ -45,7 +46,7 @@ describe('import plan', () => {
     expect(patch.have.Runes).toBe(305);
     expect(patch.have.Flax).toBe(16);
     expect(patch.have['Plant Fiber OR Paper Reed']).toBe(8);   // 8 Plant Fiber carried, no Paper Reed
-    expect(patch.character).toEqual({ name: 'Avaline', level: 15, xp: 715, importedAt: NOW.toISOString() });
+    expect(patch.character).toMatchObject({ name: 'Avaline', level: 15, xp: 715, importedAt: NOW.toISOString() });
   });
   it('re-import replaces the old From-game build, zeroes items no longer carried, keeps hand-typed counts', () => {
     const before = { builds: [{ id: 'mine', name: 'My plan', nodes: [], gear: [] }, { id: 'old', name: 'From game (old)', fromGame: true, nodes: [], gear: [] }],
@@ -61,5 +62,31 @@ describe('import plan', () => {
     const { summary, patch } = planImport(fix('yomama'), data, {}, NOW);
     expect(summary).toMatchObject({ level: 25, skillPoints: 0, gear: 0, itemKinds: 0 });
     expect(patch.character.level).toBe(25);
+  });
+  it('keeps the worn gear for the character screen', () => {
+    const { patch } = planImport(ava, data, {}, NOW);
+    expect(patch.character.equipped.find((e) => e.slot === 'boots')).toMatchObject({ name: 'Hawk Boots', level: 21, rarity: 'Rare' });
+    expect(patch.character.equipped).toHaveLength(16);
+  });
+  it('ticks building blocks the character has picked up, and counts them in the summary', () => {
+    const { patch, summary } = planImport(ava, data, {}, NOW);
+    expect(patch.gameBlocks['block-boneblock']).toBe(true);
+    expect(patch.gameBlocks['block-roughstoneblock']).toBe(true);
+    expect(summary.blocks).toBe(Object.keys(patch.gameBlocks).length);
+    expect(summary.blocks).toBeGreaterThan(20);
+  });
+  it('marks recipes: crafted for certain, picked-up as probable', () => {
+    const { patch, summary } = planImport(ava, data, {}, NOW);
+    const vals = Object.values(patch.gameRecipes);
+    expect(vals.every((v) => v === 'crafted' || v === 'known')).toBe(true);
+    expect(vals.filter((v) => v === 'crafted').length).toBeGreaterThan(5);
+    expect(summary.recipesCrafted).toBe(vals.filter((v) => v === 'crafted').length);
+    const wb = data.recipes.find((r) => r.name === 'Workbench');
+    if (wb) expect(patch.gameRecipes[wb.id]).toBe('crafted');
+  });
+  it('re-import replaces game marks rather than merging old ones', () => {
+    const { patch } = planImport(ava, data, { gameBlocks: { 'block-zzz': true }, gameRecipes: { 'r-zzz': 'known' } }, NOW);
+    expect(patch.gameBlocks['block-zzz']).toBe(false);
+    expect(patch.gameRecipes['r-zzz']).toBe(null);
   });
 });

@@ -50,7 +50,7 @@ function createCharImport({ steamRoot, extraDirs, tmpDir, packData, getProgress,
     if (!allowed.has(file)) return { ok: false, error: 'Pick a save from the list first.' };
     let parsed;
     try { parsed = readCopy(file); } catch (e) { return { ok: false, error: FORMAT_MSG, detail: e.message }; }
-    const data = { skills: packData('skills'), items: packData('items'), recipes: packData('recipes') };
+    const data = { skills: packData('skills'), items: packData('items'), recipes: packData('recipes'), blocks: packData('blocks').blocks, gameids: packData('gameids') };
     const r = planImport(parsed, data, getProgress(), new Date());
     return { ok: true, ...r };
   }
