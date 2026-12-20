@@ -41,7 +41,7 @@ function createUpdateManager(d) {
     state = U.startRollback(state, { target }); save();
     try {
       const file = await ensureInstaller(target);
-      d.runInstaller(file, ['/S', '--force-run']);
+      d.runInstaller(file, ['--updated', '/S', '--force-run']);
       log(`started the ${target} installer; closing this version`);
     } catch (e) {
       log('rollback failed:', e);

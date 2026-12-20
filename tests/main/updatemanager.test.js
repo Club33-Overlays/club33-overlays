@@ -94,7 +94,7 @@ describe('update manager: rollback', () => {
   it('a crash while the new version starts reinstalls the last good version silently and quits', async () => {
     const t = setup({ version: '0.3.1', state: pending, installers: { '0.3.0': 'setup 0.3.0' } });
     await t.m.crashed(new Error('boom'));
-    expect(t.calls.ran).toEqual([{ file: path.join(t.instDir, '0.3.0.exe'), args: ['/S', '--force-run'], body: 'setup 0.3.0' }]);
+    expect(t.calls.ran).toEqual([{ file: path.join(t.instDir, '0.3.0.exe'), args: ['--updated', '/S', '--force-run'], body: 'setup 0.3.0' }]);
     expect(t.calls.quit).toBe(1);
     expect(t.readState()).toMatchObject({ failure: { to: '0.3.1', stage: 'startup' }, pending: { rollback: '0.3.0' } });
   });
