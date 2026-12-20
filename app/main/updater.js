@@ -37,8 +37,15 @@ function makeManager({ updater, broadcast }) {
       if (!res.ok) throw new Error(`download of ${installerName(v)} failed: HTTP ${res.status}`);
       fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
     },
-    runInstaller: (file, args) => spawn(file, args, { detached: true, stdio: 'ignore' }).unref(),
-    quit: () => { try { require('./closepolicy').setQuitting(true); } catch { /* early crash */ } setTimeout(() => app.exit(0), 800); },
+    // Started through "cmd /c start" so the installer is NOT a child of this app: the installer closes the
+    // running app together with everything the app started, which would otherwise include itself.
+    runInstaller: (file, args) => {
+      if (process.platform !== 'win32') return spawn(file, args, { detached: true, stdio: 'ignore' }).unref();
+      const line = `/d /c start "" "${file}" ${args.join(' ')}`;
+      spawn(process.env.ComSpec || 'cmd.exe', [line], { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true }).unref();
+    },
+    // Leave right away so the installer finds the app already closed.
+    quit: () => { try { require('./closepolicy').setQuitting(true); } catch { /* early crash */ } setTimeout(() => app.exit(0), 50); },
   });
 }
 
