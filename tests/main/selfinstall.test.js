@@ -15,14 +15,14 @@ const zipBuf = (entries) => new Promise((res) => {
   z.end();
 });
 
-async function run(buf, over = {}) {
+async function run(buf, over = {}, deps = {}) {
   const dataDir = tmp(), installDir = 'C:\\Games\\Club 33';
   const events = [], spawned = []; let quit = 0;
   const upd = { version: '0.1.2', url: 'https://github.com/x/y/releases/download/v0.1.2/a-win-x64.zip', size: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), ...over };
   const r = await runSelfUpdate(upd, {
     fetch: async () => new Response(buf, { status: 200, headers: { 'content-length': String(buf.length) } }),
     dataDir, installDir, onProgress: (e) => events.push(e),
-    spawnScript: (file) => spawned.push(file), quit: () => quit++,
+    spawnScript: (file) => spawned.push(file), quit: () => quit++, ...deps,
   });
   return { r, events, spawned, quit, dataDir };
 }
@@ -52,5 +52,21 @@ describe('one-click update', () => {
       fetch: async () => new Response('nope', { status: 404 }), dataDir: tmp(), installDir: 'C:\\x', onProgress: () => {}, spawnScript: () => {}, quit: () => { throw new Error('should not quit'); },
     });
     expect(r.ok).toBe(false); expect(r.error).toMatch(/404/);
+  });
+  it('unpacks with Electron archive handling off (otherwise writing app.asar never finishes), and turns it back on', async () => {
+    const buf = await zipBuf({ [EXE]: 'exe', 'resources/app.asar': 'asar' });
+    let seen = null;
+    const before = process.noAsar;
+    const { r } = await run(buf, { }, { extractUpdate: async (zip, out) => { seen = process.noAsar; return require('../../app/core/selfupdate.js').extractUpdate(zip, out); } });
+    expect(r.ok).toBe(true);
+    expect(seen).toBe(true);
+    expect(process.noAsar).toBe(before);
+  });
+  it('an unpack that never finishes becomes an error instead of hanging', async () => {
+    const buf = await zipBuf({ [EXE]: 'exe', 'resources/app.asar': 'asar' });
+    const { r, quit } = await run(buf, {}, { extractUpdate: () => new Promise(() => {}), unpackTimeoutMs: 50 });
+    expect(r.ok).toBe(false);
+    expect(r.error).toMatch(/unpack/i);
+    expect(quit).toBe(0);
   });
 });

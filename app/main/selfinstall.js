@@ -5,9 +5,21 @@ const fs = require('fs');
 const path = require('path');
 const { Readable } = require('stream');
 const { pipeline } = require('stream/promises');
-const { verifyFile, extractUpdate, buildSwapScript } = require('../core/selfupdate');
+const { verifyFile, extractUpdate: realExtract, buildSwapScript } = require('../core/selfupdate');
 
-async function runSelfUpdate(upd, { fetch, dataDir, installDir, onProgress, spawnScript, quit }) {
+// Inside Electron, fs treats *.asar files as folders, so writing the new resources/app.asar never
+// finishes. Turn that off while unpacking (Electron's process.noAsar) and put it back after.
+async function withNoAsar(fn) {
+  const before = process.noAsar;
+  process.noAsar = true;
+  try { return await fn(); } finally { process.noAsar = before; }
+}
+function timeout(promise, ms, msg) {
+  let t;
+  return Promise.race([promise, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t));
+}
+
+async function runSelfUpdate(upd, { fetch, dataDir, installDir, onProgress, spawnScript, quit, extractUpdate = realExtract, unpackTimeoutMs = 5 * 60 * 1000 }) {
   const dir = path.join(dataDir, 'updates');
   const zip = path.join(dir, `${upd.version}.zip`);
   try {
@@ -29,8 +41,8 @@ async function runSelfUpdate(upd, { fetch, dataDir, installDir, onProgress, spaw
     fs.renameSync(`${zip}.part`, zip);
     verifyFile(zip, upd);
     onProgress({ status: 'installing', version: upd.version });
-    const appDir = await extractUpdate(zip, path.join(dir, upd.version, 'app'));
-    fs.rmSync(zip, { force: true });
+    const appDir = await withNoAsar(() => timeout(extractUpdate(zip, path.join(dir, upd.version, 'app')), unpackTimeoutMs, 'unpacking the update took too long; nothing was changed'));
+    await withNoAsar(async () => fs.rmSync(zip, { force: true }));
     const script = path.join(dir, `install-${upd.version}.cmd`);
     fs.writeFileSync(script, buildSwapScript({ sourceDir: appDir, installDir, logFile: path.join(dataDir, 'logs', 'update.log') }));
     fs.mkdirSync(path.join(dataDir, 'logs'), { recursive: true });
@@ -44,4 +56,4 @@ async function runSelfUpdate(upd, { fetch, dataDir, installDir, onProgress, spaw
     return { ok: false, error: e.message };
   }
 }
-module.exports = { runSelfUpdate };
+module.exports = { runSelfUpdate, withNoAsar };
