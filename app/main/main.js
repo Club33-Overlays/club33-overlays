@@ -142,6 +142,7 @@ app.whenReady().then(() => {
   registerIpc();
   require('./setup').attach(module.exports.ctx);
   require('./logfollow').attach(module.exports.ctx);
+  require('./updater').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();
   refreshTray();

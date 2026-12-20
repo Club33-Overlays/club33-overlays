@@ -1,0 +1,49 @@
+# Club 33 Overlays
+
+Game overlays for Jason's friend group, by Batch Digital Studio. One app ("the master") holds game **packs**; the first pack is **Enshrouded**.
+
+- Friends: see **[docs/INSTALL.md](docs/INSTALL.md)**.
+- Design: `docs/superpowers/specs/2026-12-20-club33-overlays-design.md`
+- Build plan: `docs/superpowers/plans/2026-12-20-club33-overlays-v1.md`
+
+## Hard rules
+
+- Never read or write game memory, inject, capture packets, automate input, or read saves (`*.ksd`) or game archives (`*.dat`, `*.kfc`). The only game files touched: the game's text log (read) and its display-settings JSON (read).
+- No tokens or secrets in this repo or the app.
+- Every data entry carries a `source` and a `verified` flag; unverified data is marked in the UI.
+
+## Layout
+
+```
+app/core/        pure logic: settings/profiles store, pack loader, geometry, Steam detection, log tail
+app/main/        Electron main process: windows, tray, hotkeys, setup, log follower, updater
+app/renderer/    pages: overlay, main window, setup wizard (plain JS, no bundler)
+packs/<game>/    pack.json, data/*.json, logic/*.js (pure), ui/*.js (tool pages + overlay panels)
+tools/           extract_codex.js (Embervale Codex → packs/enshrouded/data)
+tests/           vitest (Node + jsdom)
+```
+
+## Develop (on Windows)
+
+```bat
+npm ci
+npm test          :: all tests
+npm start         :: run the app
+npm run dist      :: build dist\Club-33-Overlays-Setup-<version>.exe
+```
+
+## Refresh Enshrouded data from a new Codex edition
+
+```bat
+copy "%USERPROFILE%\Downloads\Embervale_Codex_<edition>.html" tools\input\
+node tools\extract_codex.js tools\input\Embervale_Codex_<edition>.html packs\enshrouded\data
+```
+
+## Adding a game
+
+Create `packs/<id>/pack.json` (`id`, `name`, `version`, `panels[]`, `tools[]`, `data[]`), its `data/`, `logic/` and `ui/` files, and register its scripts in the renderer pages. The master handles windows, hotkeys, settings, profiles and updates.
+
+## Releasing
+
+1. Bump `version` in `package.json`.
+2. `npm run release` with `GH_TOKEN` set in your shell (a token for `Batch-Digital-Studio/club33-overlays-releases`; never commit it). This uploads the installer to the public, installers-only releases repo; installed apps update from there.

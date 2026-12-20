@@ -8,7 +8,9 @@
   "scripts": {
     "start": "electron .",
     "test": "vitest run",
-    "extract": "node tools/extract_codex.js"
+    "extract": "node tools/extract_codex.js",
+    "dist": "electron-builder --win nsis",
+    "release": "electron-builder --win nsis --publish always"
   },
   "author": "Batch Digital Studio",
   "license": "UNLICENSED",
@@ -20,5 +22,43 @@
   },
   "dependencies": {
     "electron-updater": "^6.8.11"
+  },
+  "build": {
+    "appId": "com.batchdigitalstudio.club33overlays",
+    "productName": "Club 33 Overlays",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "app/**/*",
+      "packs/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.test.js"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Club 33 Overlays",
+      "artifactName": "Club-33-Overlays-Setup-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Batch-Digital-Studio",
+        "repo": "club33-overlays-releases",
+        "releaseType": "release"
+      }
+    ]
   }
 }
