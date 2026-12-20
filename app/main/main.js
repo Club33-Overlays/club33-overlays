@@ -176,6 +176,7 @@ app.whenReady().then(() => {
   require('./logfollow').attach(module.exports.ctx);
   require('./updater').attach(module.exports.ctx);
   require('./controllerattach').attach(module.exports.ctx);
+  require('./charimport').attach(module.exports.ctx);
   if (process.env.C33_SMOKE) require('./smoke').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();

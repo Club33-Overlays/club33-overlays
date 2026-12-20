@@ -19,5 +19,5 @@
     { "id": "gear", "name": "Gear" },
     { "id": "builds", "name": "Builds" }
   ],
-  "data": ["quests", "recipes", "unlocks", "flames", "altars", "locations", "survivors", "bosses", "skills", "builds", "items", "meta"]
+  "data": ["quests", "recipes", "unlocks", "flames", "altars", "locations", "survivors", "bosses", "skills", "builds", "items", "meta", "gameids"]
 }

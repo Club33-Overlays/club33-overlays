@@ -42,4 +42,25 @@ function logPathIn(dir, exists = fs.existsSync, name = 'enshrouded.log') {
   return exists(p) ? p : null;
 }
 
-module.exports = { parseLibraryFolders, findGameDir, steamRoot, detectGame, logPathIn };
+const ENSHROUDED_APP_ID = '1203620';
+// Enshrouded character saves: <Steam>\userdata\<account>\1203620\remote\characterN.ksd (+ any extra folders).
+function findCharacterSaves(root, extraDirs = [], appId = ENSHROUDED_APP_ID) {
+  const dirs = [];
+  try {
+    for (const acc of fs.readdirSync(path.join(root, 'userdata'))) dirs.push({ dir: path.join(root, 'userdata', acc, appId, 'remote'), account: acc });
+  } catch { /* no userdata */ }
+  for (const d of extraDirs || []) dirs.push({ dir: d, account: null });
+  const out = [];
+  for (const { dir, account } of dirs) {
+    let names = [];
+    try { names = fs.readdirSync(dir); } catch { continue; }
+    for (const file of names) {
+      if (!/^character\d+\.ksd$/i.test(file)) continue;
+      const p = path.join(dir, file);
+      try { const st = fs.statSync(p); if (st.isFile()) out.push({ path: p, account, file, mtimeMs: st.mtimeMs, size: st.size }); } catch { /* gone */ }
+    }
+  }
+  return out.sort((a, b) => b.mtimeMs - a.mtimeMs);
+}
+
+module.exports = { parseLibraryFolders, findGameDir, steamRoot, detectGame, logPathIn, findCharacterSaves, ENSHROUDED_APP_ID };
