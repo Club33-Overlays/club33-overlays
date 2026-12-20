@@ -37,15 +37,28 @@ function makeManager({ updater, broadcast }) {
       if (!res.ok) throw new Error(`download of ${installerName(v)} failed: HTTP ${res.status}`);
       fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
     },
-    // Started through "cmd /c start" so the installer is NOT a child of this app: the installer closes the
-    // running app together with everything the app started, which would otherwise include itself.
+    // A hidden PowerShell launcher (not a child the installer would close) first force-closes every
+    // Club 33 Overlays process - a crashed version can hang instead of exiting, and the installer only
+    // installs once the app is gone - then runs the old installer and waits for it.
     runInstaller: (file, args) => {
       if (process.platform !== 'win32') return spawn(file, args, { detached: true, stdio: 'ignore' }).unref();
-      const line = `/d /c start "" "${file}" ${args.join(' ')}`;
-      spawn(process.env.ComSpec || 'cmd.exe', [line], { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true }).unref();
+      const q = (x) => `'${String(x).replace(/'/g, "''")}'`;
+      const script = [
+        `Start-Sleep -Milliseconds 500`,
+        `Get-Process | Where-Object { $_.Path -and $_.Path -ieq ${q(process.execPath)} } | Stop-Process -Force -ErrorAction SilentlyContinue`,
+        `Start-Sleep -Seconds 2`,
+        `Start-Process -FilePath ${q(file)} -ArgumentList ${args.map(q).join(',')} -Wait`,
+      ].join('; ');
+      const enc = Buffer.from(script, 'utf16le').toString('base64');
+      spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-EncodedCommand', enc],
+        { detached: true, stdio: 'ignore', windowsHide: true }).unref();
     },
     // Leave right away so the installer finds the app already closed.
-    quit: () => { try { require('./closepolicy').setQuitting(true); } catch { /* early crash */ } setTimeout(() => app.exit(0), 50); },
+    quit: () => {
+      try { require('./closepolicy').setQuitting(true); } catch { /* early crash */ }
+      setTimeout(() => app.exit(0), 50);
+      setTimeout(() => process.exit(0), 3000).unref();   // backstop if Electron doesn't exit
+    },
   });
 }
 
