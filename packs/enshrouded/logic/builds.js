@@ -1,3 +1,4 @@
+(function () {
 'use strict';
 // Build totals are plain sums of the bonuses listed on nodes and gear (no hidden formulas).
 function buildTotals(build) {
@@ -30,4 +31,7 @@ function decodeBuild(code) {
     return b;
   } catch { throw new Error('not a Club 33 build code'); }
 }
-module.exports = { buildTotals, encodeBuild, decodeBuild };
+const api = { buildTotals, encodeBuild, decodeBuild };
+if (typeof module === 'object' && module.exports) module.exports = api;
+else Object.assign((globalThis.C33E = globalThis.C33E || {}), api);
+})();

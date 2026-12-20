@@ -1,3 +1,4 @@
+(function () {
 'use strict';
 const KINDS = { quests: 'quest', recipes: 'recipe', items: 'item', locations: 'location', unlocks: 'unlock' };
 function buildIndex(data) {
@@ -19,4 +20,7 @@ function search(index, query, limit = 20) {
   hits.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   return hits.slice(0, limit);
 }
-module.exports = { buildIndex, search };
+const api = { buildIndex, search };
+if (typeof module === 'object' && module.exports) module.exports = api;
+else Object.assign((globalThis.C33E = globalThis.C33E || {}), api);
+})();

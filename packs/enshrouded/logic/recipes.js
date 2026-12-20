@@ -1,3 +1,4 @@
+(function () {
 'use strict';
 // What you still need for a recipe (or any ingredient list) given crafts wanted and what you have.
 // Unknown quantities count as 1 and are flagged so the UI can mark them.
@@ -23,4 +24,7 @@ function mergeNeeds(lists) {
   return [...map.values()];
 }
 
-module.exports = { stillNeeded, mergeNeeds };
+const api = { stillNeeded, mergeNeeds };
+if (typeof module === 'object' && module.exports) module.exports = api;
+else Object.assign((globalThis.C33E = globalThis.C33E || {}), api);
+})();

@@ -1,3 +1,4 @@
+(function () {
 'use strict';
 // Total materials to go from level `from` to level `to` (sum of levels from+1..to).
 function upgradeCost(levels, from, to) {
@@ -10,4 +11,7 @@ function upgradeCost(levels, from, to) {
   }
   return [...sum].map(([name, qty]) => ({ name, qty }));
 }
-module.exports = { upgradeCost };
+const api = { upgradeCost };
+if (typeof module === 'object' && module.exports) module.exports = api;
+else Object.assign((globalThis.C33E = globalThis.C33E || {}), api);
+})();

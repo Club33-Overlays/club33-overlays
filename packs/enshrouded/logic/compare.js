@@ -1,3 +1,4 @@
+(function () {
 'use strict';
 const LOWER_IS_BETTER = new Set(['weight', 'durabilityLoss']);
 // Side-by-side stat comparison over the union of both items' stats (missing = 0).
@@ -11,4 +12,7 @@ function compareItems(a, b) {
     return { stat, a: va, b: vb, diff: Math.abs(vb - va), better };
   });
 }
-module.exports = { compareItems, LOWER_IS_BETTER };
+const api = { compareItems, LOWER_IS_BETTER };
+if (typeof module === 'object' && module.exports) module.exports = api;
+else Object.assign((globalThis.C33E = globalThis.C33E || {}), api);
+})();
