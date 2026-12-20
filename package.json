@@ -73,32 +73,8 @@
       {
         "from": "build/READ-ME-FIRST.txt",
         "to": "READ-ME-FIRST.txt"
-      },
-      {
-        "from": ".",
-        "to": "source",
-        "filter": [
-          "app/**/*",
-          "packs/**/*",
-          "tools/**/*",
-          "tests/**/*",
-          "docs/**/*",
-          "build/**/*",
-          "package.json",
-          "package-lock.json",
-          "README.md",
-          "CLAUDE.md",
-          "THIRD_PARTY.md",
-          "vitest.config.js",
-          ".gitignore",
-          "!tests/fixtures/saves/**",
-          "!**/node_modules/**",
-          "!dist/**",
-          "!.git/**",
-          "!tools/input/**",
-          "!.superpowers/**"
-        ]
       }
-    ]
+    ],
+    "afterPack": "build/afterPack.js"
   }
 }
