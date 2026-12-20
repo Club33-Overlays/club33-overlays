@@ -105,7 +105,7 @@ function registerIpc() {
     const before = store.get();
     const s = store.set(patch);
     if (patch.hotkeys) applyHotkeys();
-    if (patch.packs) syncOverlays();
+    if (patch.packs) { syncOverlays(); if (hooks.onPacksChanged) hooks.onPacksChanged(); }
     if (patch.overlay) for (const id of Object.keys(patch.overlay)) if (overlays[id]) overlays[id].apply();
     if (patch.logFollower && hooks.onLogSettings) hooks.onLogSettings(before.logFollower, s.logFollower);
     broadcast({ type: 'settings-changed' }); refreshTray();
@@ -141,6 +141,7 @@ app.whenReady().then(() => {
   module.exports.ctx = { store, packs, packData, broadcast, act, hooks, state, applyHotkeys, refreshTray, overlays, ovOf, openWizard, openMain };
   registerIpc();
   require('./setup').attach(module.exports.ctx);
+  require('./logfollow').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();
   refreshTray();

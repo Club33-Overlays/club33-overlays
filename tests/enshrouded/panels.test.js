@@ -48,3 +48,28 @@ describe('renderPanels', () => {
     expect(root.querySelector('[data-panel="session"]').textContent).toContain('1:05');
   });
 });
+
+describe('context panel (fed by the log follower)', () => {
+  const pinned = { recipes: { pinned: [{ id: 'r1', crafts: 1 }] }, have: { 'Iron Bars': 2 } };
+  it('is hidden in normal play', () => {
+    renderPanels(root, base({ panels: ['context'], events: { screen: null } }));
+    expect(root.querySelector('[data-panel="context"]')).toBeNull();
+  });
+  it('crafting screen shows still-needed materials', () => {
+    renderPanels(root, base({ panels: ['context'], progress: pinned, events: { screen: 'crafting' } }));
+    expect(root.querySelector('[data-panel="context"]').textContent).toContain('2/10 Iron Bars');
+  });
+  it('map screen lists materials to farm', () => {
+    renderPanels(root, base({ panels: ['context'], progress: pinned, events: { screen: 'map' } }));
+    expect(root.querySelector('[data-panel="context"]').textContent).toContain('Iron Bars');
+  });
+  it('skill tree screen shows the active build', () => {
+    const progress = { builds: [{ id: 'b', name: 'Battlemage', nodes: [], gear: [] }], activeBuildId: 'b' };
+    renderPanels(root, base({ panels: ['context'], progress, events: { screen: 'skilltree' } }));
+    expect(root.querySelector('[data-panel="context"]').textContent).toContain('Battlemage');
+  });
+  it('quest log screen shows the next quest', () => {
+    renderPanels(root, base({ panels: ['context'], events: { screen: 'questlog' } }));
+    expect(root.querySelector('[data-panel="context"]').textContent).toContain('Light the Flame');
+  });
+});
