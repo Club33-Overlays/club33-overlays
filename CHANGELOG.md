@@ -2,6 +2,10 @@
 
 Each release needs a `## x.y.z` section here matching package.json. Merging a version bump into main publishes it automatically (see docs/RELEASING.md); the lines below become the release notes players see on the update page.
 
+## 0.2.6
+- Fixes updates getting stuck: a release published without the app download no longer blocks the update button. The app now installs the newest release that has the app download.
+- This build also replaces the hand-made 0.2.5, which had no app download.
+
 ## 0.2.5
 - The app looks for updates every 5 minutes, when your PC wakes up and when you open the main window.
 - Releases are now built, checked on Windows and published automatically.
