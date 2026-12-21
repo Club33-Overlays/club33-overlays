@@ -51,13 +51,73 @@ function sanitizeGoals(raw) {
   return out;
 }
 
-function buildPayload({ server, world, by, version, now = new Date(), groupGoals }) {
+const MAX_BASES = 50, MAX_CHESTS = 300, MAX_CHEST_ITEMS = 200;
+const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+const int = (v, max = 99999) => { const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 ? Math.min(n, max) : 0; };
+const slug = (v) => str(v, 60).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'none';
+
+// Shared base storage: keep only chest inventory facts (which base, which chest, which items).
+// Chest ids are rebuilt from base/type/number so world coordinates never travel inside them; positions,
+// base bounds, player ids and local paths are dropped.
+function sanitizeStorageItem(it) {
+  if (!it || typeof it !== 'object') return null;
+  const id = str(it.id, 8).toLowerCase();
+  if (!/^[0-9a-f]{8}$/.test(id)) return null;
+  const name = str(it.name, 80);
+  if (!name) return null;
+  const out = { id, name, count: Math.max(1, int(it.count)) };
+  if (Number.isInteger(it.slot) && it.slot >= 0 && it.slot < 1000) out.slot = it.slot;
+  if (it.rarity) out.rarity = str(it.rarity, 20);
+  if (it.level) out.level = int(it.level, 1000);
+  if (it.upgrades && typeof it.upgrades === 'object') out.upgrades = { applied: int(it.upgrades.applied, 100), unlocked: int(it.upgrades.unlocked, 100) };
+  if (it.gem && typeof it.gem === 'object') {
+    const gid = str(it.gem.id, 8).toLowerCase();
+    out.gem = { ...( /^[0-9a-f]{8}$/.test(gid) ? { id: gid } : {}), name: str(it.gem.name, 80) || null, level: int(it.gem.level, 100) };
+  }
+  return out;
+}
+
+function sanitizeStorage(raw) {
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.chests)) return null;
+  const chests = [];
+  const perBase = new Map();
+  for (const ch of raw.chests.slice(0, MAX_CHESTS)) {
+    if (!ch || typeof ch !== 'object') continue;
+    const base = ch.base ? str(ch.base, 60) : null;
+    const type = str(ch.type, 40) || 'Storage Chest';
+    const index = int(ch.index, 10000) || 1;
+    const id = `chest-${slug(base || 'unassigned')}-${slug(type)}-${index}`;
+    const items = (Array.isArray(ch.items) ? ch.items : []).slice(0, MAX_CHEST_ITEMS).map(sanitizeStorageItem).filter(Boolean);
+    const key = base || 'Unassigned';
+    perBase.set(key, (perBase.get(key) || 0) + 1);
+    chests.push({ id, base, type, isMagic: !!ch.isMagic, index,
+      label: str(ch.label, 120) || (base ? `${base} · ${type} #${index}` : `${type} #${index}`),
+      itemCount: items.length, items });
+  }
+  if (!chests.length) return null;
+  const baseNames = Array.isArray(raw.bases) ? raw.bases.map((b) => (b && typeof b === 'object' ? b.name : b)).filter(Boolean).map((n) => str(n, 60)) : [];
+  const names = [...new Set([...baseNames, ...[...perBase.keys()].filter((k) => k !== 'Unassigned')])].slice(0, MAX_BASES);
+  const bases = names.map((name) => ({ name, chestCount: perBase.get(name) || 0 }));
+  const totalItems = chests.reduce((a, c) => a + c.items.reduce((b, it) => b + it.count, 0), 0);
+  return {
+    savedAt: raw.savedAt ? str(raw.savedAt, 40) : null,
+    bases,
+    chests,
+    totalChests: chests.length,
+    totalItems: raw.totalItems != null ? int(raw.totalItems, 1e7) : totalItems,
+    gearItems: int(raw.gearItems, 1e6),
+  };
+}
+
+function buildPayload({ server, world, by, version, now = new Date(), groupGoals, storage }) {
   const knowledge = {};
   for (const k of Object.keys(world.knowledge).sort()) knowledge[k] = flagInt(world.knowledge[k]);
   const payload = { schema: 1, game: 'enshrouded', server: { id: server.id, name: server.name }, savedAt: world.savedAt,
     uploadedAt: now.toISOString(), uploadedBy: String(by || '').slice(0, 40), appVersion: version, knowledge };
   const goals = sanitizeGoals(groupGoals);
   if (goals.length) payload.groupGoals = goals;
+  const stored = sanitizeStorage(storage || (world && world.storage));
+  if (stored) payload.storage = stored;
   return payload;
 }
 
@@ -117,7 +177,8 @@ async function readShared(fetch, id) {
   const knowledge = {};
   for (const [k, v] of Object.entries(j.knowledge)) if (/^[0-9a-f]{8}$/.test(k) && Number.isInteger(v)) knowledge[k] = v;
   return { server: { id: String(j.server.id).slice(0, 8), name: String(j.server.name || 'Server').slice(0, 80) }, savedAt: String(j.savedAt || ''),
-    uploadedAt: String(j.uploadedAt || ''), uploadedBy: String(j.uploadedBy || '').slice(0, 40), knowledge, groupGoals: sanitizeGoals(j.groupGoals) };
+    uploadedAt: String(j.uploadedAt || ''), uploadedBy: String(j.uploadedBy || '').slice(0, 40), knowledge, groupGoals: sanitizeGoals(j.groupGoals),
+    storage: sanitizeStorage(j.storage) };
 }
 
 async function updateSharedGoals({ client, serverId, updater, message, now = new Date() }) {
@@ -137,4 +198,4 @@ async function updateSharedGoals({ client, serverId, updater, message, now = new
   return { groupGoals: nextGoals, uploadedAt: nextPayload.uploadedAt };
 }
 
-module.exports = { SHARED_REPO, GOAL_KINDS, sanitizeGoals, buildPayload, buildResearch, fingerprint, githubClient, listShared, readShared, updateSharedGoals };
+module.exports = { SHARED_REPO, GOAL_KINDS, sanitizeGoals, sanitizeStorage, buildPayload, buildResearch, fingerprint, githubClient, listShared, readShared, updateSharedGoals };
