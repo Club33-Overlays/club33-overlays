@@ -66,7 +66,7 @@ function attach(ctx) {
       const list = ctx.charImport.list();
       const r = ctx.charImport.apply(list[0].path);
       if (!r.ok) throw new Error(r.error);
-      report.imported = { list: list.map((x) => `${x.name} L${x.level}`), summary: r.summary, character: ctx.store.progress('enshrouded').character };
+      report.imported = { list: list.map((x) => `${x.name} L${x.level}`), summary: r.summary, equipped: (ctx.store.progress('enshrouded').character || {}).equipped };
       ctx.openMain('builds'); await wait(800);
       if (process.env.C33_SHOTS) {
         const w = ctx.openMain('import'); await wait(1500);
@@ -74,6 +74,15 @@ function attach(ctx) {
         fs.writeFileSync(`${process.env.C33_SHOTS}/import.png`, (await w.webContents.capturePage()).toPNG());
         ctx.openMain('gear'); await wait(1200);
         fs.writeFileSync(`${process.env.C33_SHOTS}/gear.png`, (await w.webContents.capturePage()).toPNG());
+        report.gearSwap = await w.webContents.executeJavaScript(`(async () => {
+          const c = () => document.querySelector('[data-section="swap"]');
+          const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+          set(c().querySelector('select.slot'), 'chest'); await new Promise(r => setTimeout(r, 200));
+          set(c().querySelector('input.item'), 'Radiant Paladin Chestplate'); await new Promise(r => setTimeout(r, 300));
+          c().scrollIntoView();
+          return { worn: c().querySelectorAll('.worn tr').length, rows: c().querySelectorAll('.swap-table tr').length - 1, db: document.querySelector('[data-section="gear-db"] h3').textContent };
+        })()`); await wait(500);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/gear-swap.png`, (await w.webContents.capturePage()).toPNG());
         ctx.openMain('recipes'); await wait(1200);
         await w.webContents.executeJavaScript("[...document.querySelectorAll('.view-switch button')].find(b=>b.textContent==='Building blocks').click()"); await wait(800);
         fs.writeFileSync(`${process.env.C33_SHOTS}/blocks.png`, (await w.webContents.capturePage()).toPNG());

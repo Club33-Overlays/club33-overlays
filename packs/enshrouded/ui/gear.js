@@ -242,8 +242,10 @@ function render(root, ctx) {
   const nu = { itemId: tracks[0].id, from: 1, to: 2 };
 
   const cs = globalThis.C33Tools && globalThis.C33Tools.charscreen;
+  const gs = typeof require === 'function' ? require('./gearswap.js') : globalThis.C33Tools.gearSwap;
   clear(root).append(
     cs ? cs.render(ctx) : null,
+    gs ? gs.renderSwap(ctx, rr) : null,
     renderRecommendations(ctx, rr),
     renderBaseStorage(ctx, rr),
     h('div', { class: 'split' },
@@ -297,7 +299,8 @@ function render(root, ctx) {
           } }, 'Save level'),
           Object.keys(mine).length ? h('ul', { class: 'small' }, Object.entries(mine).map(([id, lv]) => h('li', {}, `${(byId(id) || {}).name || id}: levels ${lv.map((l) => l.level).join(', ')}`))) : null))));
   // Every gear item in the database, with its icon (compare picks two of these).
-  root.append(h('div', { class: 'card gear-list' }, h('h3', {}, `All gear (${items.length})`),
+  if (gs) root.append(gs.renderDb(ctx));
+  root.append(h('div', { class: 'card gear-list' }, h('h3', {}, `Codex gear (${items.length})`),
     h('div', { class: 'gear-grid' }, [...items].sort((x, y) => x.name.localeCompare(y.name)).map((i) => h('div', { class: 'gear-item', 'data-item': i.id },
       icon('gear', i), h('span', { class: 'gear-name' }, i.name), i.slot ? h('span', { class: 'small dim' }, i.slot) : null, i.custom ? h('span', { class: 'tag' }, 'yours') : null)))));
 

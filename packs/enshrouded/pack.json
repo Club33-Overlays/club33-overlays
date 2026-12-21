@@ -86,6 +86,7 @@
     "blocks",
     "questids",
     "itemstats",
-    "tree"
+    "tree",
+    "gear"
   ]
 }
