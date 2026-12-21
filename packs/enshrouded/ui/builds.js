@@ -13,7 +13,11 @@ function sanitizeBuild(b) {
   const tree = {};
   if (isObj(b.tree)) for (const [k, v] of Object.entries(b.tree)) if (Number.isInteger(v) && v > 0 && v < 10 && /^[a-z0-9-]{1,60}$/.test(k)) tree[k] = v;
   const treeEstimated = (Array.isArray(b.treeEstimated) ? b.treeEstimated : []).filter((x) => typeof x === 'string' && tree[x]);
-  return { name: String(b.name || 'Imported build').slice(0, 80), nodes, gear, tree, treeEstimated };
+  const SLOTNAMES = ['head', 'chest', 'hands', 'legs', 'feet', 'ring1', 'ring2', 'melee', 'shield', 'ranged', 'wand'];
+  const loadout = (Array.isArray(b.loadout) ? b.loadout : []).filter((x) => isObj(x) && SLOTNAMES.includes(x.slot) && typeof x.name === 'string' && x.name.length < 100)
+    .map((x) => ({ slot: x.slot, ...(typeof x.slug === 'string' && /^[a-z0-9-]{1,100}$/.test(x.slug) ? { slug: x.slug } : {}), name: x.name,
+      rarity: ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'].includes(x.rarity) ? x.rarity : 'Common' }));
+  return { name: String(b.name || 'Imported build').slice(0, 80), nodes, gear, tree, treeEstimated, loadout };
 }
 
 function resolve(ctx, build) {
@@ -23,6 +27,38 @@ function resolve(ctx, build) {
     nodes: (build.nodes || []).filter(isObj).map((n) => { const s = skills.find((x) => x.id === n.id) || {}; return { ...s, ...n, bonuses: { ...(s.bonuses || {}), ...(n.bonuses || {}) } }; }),
     gear: (build.gear || []).filter(isObj).map((g) => { const it = items.find((x) => x.id === g.id) || {}; return { ...it, ...g, stats: { ...(it.stats || {}), ...(g.stats || {}) } }; }),
   };
+}
+
+// A build's gear, one item per slot, from the gear catalog (enshrouded.tools). Same shape as an imported build's loadout.
+const SLOTS = [['head', 'Head', (g) => g.category === 'Armor' && g.type === 'Head'], ['chest', 'Chest', (g) => g.category === 'Armor' && g.type === 'Chest'],
+  ['hands', 'Hands', (g) => g.category === 'Armor' && g.type === 'Hands'], ['legs', 'Legs', (g) => g.category === 'Armor' && g.type === 'Legs'],
+  ['feet', 'Feet', (g) => g.category === 'Armor' && g.type === 'Feet'], ['ring1', 'Ring', (g) => g.category === 'Rings'], ['ring2', 'Ring', (g) => g.category === 'Rings'],
+  ['melee', 'Melee', (g) => g.category === 'Weapons' && !/Bow|Wand|Staff|Throwable/.test(g.type)], ['shield', 'Shield', (g) => g.category === 'Shields'],
+  ['ranged', 'Bow', (g) => g.category === 'Weapons' && /Bow/.test(g.type)], ['wand', 'Wand or staff', (g) => g.category === 'Weapons' && /Wand|Staff/.test(g.type)]];
+const RARITIES = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'];
+
+function loadoutEditor(ctx, active, saveBuild) {
+  const { h } = globalThis.C33;
+  const catalog = ((ctx.data.gear && ctx.data.gear.items) || []).filter((g) => !g.cosmetic && g.variant !== 'outdated');
+  const lo = active.loadout || [];
+  const put = (next) => saveBuild({ ...active, loadout: next });
+  return h('div', { class: 'card', 'data-section': 'loadout-edit' }, h('h3', {}, 'Gear'),
+    h('div', { class: 'small dim' }, 'Type to pick from the gear list. The character sheet uses these pieces.'),
+    h('div', { class: 'lo-grid' }, SLOTS.map(([slot, label, fits]) => {
+      const cur = lo.find((x) => x.slot === slot);
+      const listId = `lo-${active.id}-${slot}`;
+      return h('div', { class: 'lo-row row' },
+        h('span', { class: 'small dim lo-slot' }, label),
+        h('input', { 'data-slot': slot, list: listId, value: cur ? cur.name : '', placeholder: '— empty —', onchange: (e) => {
+          const g = catalog.find((x) => fits(x) && x.name.toLowerCase() === e.target.value.trim().toLowerCase());
+          if (!g) return;
+          put([...lo.filter((x) => x.slot !== slot), { slot, slug: g.slug, name: g.name, rarity: cur && cur.slug === g.slug ? cur.rarity : g.rarity }]);
+        } }),
+        h('datalist', { id: listId }, catalog.filter(fits).map((g) => h('option', { value: g.name }, g.name))),
+        cur ? h('select', { 'data-rarity-slot': slot, onchange: (e) => put(lo.map((x) => (x.slot === slot ? { ...x, rarity: e.target.value } : x))) },
+          RARITIES.map((r) => h('option', { value: r, selected: r === cur.rarity }, r))) : null,
+        cur ? h('button', { class: 'small', 'data-remove': slot, onclick: () => put(lo.filter((x) => x.slot !== slot)) }, '✕') : null);
+    })));
 }
 
 function render(root, ctx) {
@@ -50,18 +86,11 @@ function render(root, ctx) {
           h('button', { class: 'danger small', onclick: () => ctx.setProgress({ builds: list.filter((b) => b.id !== active.id), activeBuildId: null }).then(rr) }, 'Delete')),
         h('div', { class: 'card tree-card' }, h('h3', {}, 'Skill tree'), treeEl),
         ...((globalThis.C33Tools || {}).buildImport ? globalThis.C33Tools.buildImport.renderBuildExtras(ctx, active) : []),
-        (active.loadout || []).length ? null : h('div', { class: 'card' }, h('h3', {}, 'Codex gear (older list)'),
-          h('select', { class: 'add-gear', onchange: (e) => { if (e.target.value) saveBuild({ ...active, gear: [...(active.gear || []), { id: e.target.value }] }); } },
-            h('option', { value: '' }, '+ add gear…'), items.map((it) => h('option', { value: it.id }, `${it.name}${it.slot ? ` (${it.slot})` : ''}`))),
-          h('ul', {}, r.gear.map((g, i) => h('li', {}, h('b', {}, g.name || g.id), ' ', badge(g), ' ', h('button', { class: 'small', onclick: () => saveBuild({ ...active, gear: active.gear.filter((_, j) => j !== i) }) }, '✕')))))),
+        loadoutEditor(ctx, active, saveBuild)),
       h('div', { class: 'col side' },
         (globalThis.C33Tools || {}).charSheet ? globalThis.C33Tools.charSheet.render(ctx, { tree: active.tree || {}, loadout: active.loadout || null, title: `${active.name}: character sheet`, rr }) : null,
-        h('div', { class: 'card totals' }, h('h3', {}, 'Gear totals (listed bonuses)'),
-          tKeys.length ? h('table', {}, tKeys.map((k) => h('tr', {}, h('td', {}, k), h('td', { class: 'num' }, String(totals[k])))))
-            : h('div', { class: 'dim' }, 'Add nodes or gear with bonuses to see totals.'),
-          h('div', { class: 'small dim' }, 'Sums of the bonuses written on nodes and gear. The character sheet above turns them into Health, armor and damage.')),
         h('div', { class: 'card' }, h('h3', {}, 'Share'),
-          h('button', { class: 'copy', onclick: () => { const code = ctx.lib.encodeBuild({ name: active.name, nodes: active.nodes, gear: active.gear, tree: active.tree || {}, treeEstimated: active.treeEstimated || [] }); if (navigator.clipboard) navigator.clipboard.writeText(code); root.querySelector('textarea.paste').value = code; } }, 'Copy code'))));
+          h('button', { class: 'copy', onclick: () => { const code = ctx.lib.encodeBuild({ name: active.name, nodes: active.nodes, gear: active.gear, tree: active.tree || {}, treeEstimated: active.treeEstimated || [], loadout: (active.loadout || []).map(({ slot, slug, name, rarity }) => ({ slot, slug, name, rarity })) }); if (navigator.clipboard) navigator.clipboard.writeText(code); root.querySelector('textarea.paste').value = code; } }, 'Copy code'))));
   }
 
   clear(root).append(...[

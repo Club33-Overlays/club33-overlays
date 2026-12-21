@@ -42,7 +42,7 @@ function inferArchetype(skills, skillsData) {
     const rank = Math.max(1, Number(s.rank) || 1);
     const name = String(s.name || '');
     const appSkill = byName.get(name.toLowerCase());
-    const hay = [name, (appSkill && appSkill.tree) || '', (appSkill && appSkill.branch) || '', s.detail || ''].join(' ');
+    const hay = [name, (appSkill && (appSkill.group || appSkill.tree)) || '', (appSkill && appSkill.branch) || '', s.detail || ''].join(' ');
     if (SKILL_KEYWORDS.warrior.test(hay)) counts.warrior += rank;
     if (SKILL_KEYWORDS.ranger.test(hay)) counts.ranger += rank;
     if (SKILL_KEYWORDS.mage.test(hay)) counts.mage += rank;
@@ -283,7 +283,8 @@ function enrichItem(item, itemstats, archetype) {
 function recommendGear(character, data, opts = {}) {
   const c = character || {};
   const itemstats = (data && data.itemstats) || null;
-  const skillsData = (data && data.skills) || [];
+  // the skill tree (enshrouded.tools); its nodes carry their area (Warrior, Ranger, Mage, Neutral)
+  const skillsData = (data && data.tree && data.tree.nodes) || (data && data.skills) || [];
   const requestedArchetype = opts.archetype || 'auto';
 
   let archetype = requestedArchetype;

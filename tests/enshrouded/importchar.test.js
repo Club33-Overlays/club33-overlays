@@ -8,7 +8,7 @@ const NO_SAVES = !require('node:fs').existsSync(require('node:path').join(__dirn
 
 const D = path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data');
 const load = (n) => JSON.parse(fs.readFileSync(path.join(D, `${n}.json`), 'utf8'));
-const data = { skills: load('skills'), items: load('items'), recipes: load('recipes'), blocks: load('blocks').blocks, gameids: load('gameids') };
+const data = { tree: load('tree'), gear: load('gear'), recipes: load('recipes'), blocks: load('blocks').blocks, gameids: load('gameids') };
 const fix = (name) => { const j = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'saves', `${name}.json`), 'utf8'));
   return parseCharacter({ characterData: new Uint8Array(Buffer.from(j.characterData, 'base64')), playerCharacter: new Uint8Array(Buffer.from(j.playerCharacter, 'base64')),
     playerKnowledge: j.playerKnowledge ? new Uint8Array(Buffer.from(j.playerKnowledge, 'base64')) : undefined }, load('gameids')); };
@@ -23,25 +23,24 @@ describe.skipIf(NO_SAVES)('import plan', () => {
     expect(summary.itemKinds).toBeGreaterThan(40);
     expect(summary.gear).toBe(11);   // helmet..backpack; the 5 "look" slots are appearance only
   });
-  it('makes a "From game" build: one node per rank, app skills where the name matches, tree nodes otherwise', () => {
+  it('makes a "From game" build: the skill tree filled from the save', () => {
     const { patch } = planImport(ava, data, {}, NOW);
     const b = patch.builds.find((x) => x.fromGame);
     expect(b.name).toBe('From game (Avaline, Dec 20)');
     expect(patch.activeBuildId).toBe(b.id);
-    const qc = data.skills.find((s) => s.name === 'Quick Charge');
-    if (qc) expect(b.nodes.filter((n) => n.id === qc.id)).toHaveLength(3);
-    const blink = b.nodes.filter((n) => (n.name || (data.skills.find((s) => s.id === n.id) || {}).name) === 'Blink');
-    expect(blink).toHaveLength(1);
-    expect(b.nodes).toHaveLength(ava.skills.reduce((a, s) => a + s.rank, 0));
+    const placed = require('../../packs/enshrouded/logic/tree.js').placeImported(data.tree, ava.skills).alloc;
+    expect(b.tree).toEqual(placed);
+    expect(Object.keys(b.tree).length).toBeGreaterThan(5);
+    expect(b.nodes).toEqual([]);
   });
-  it('gear: armor pieces map to the app\'s sets when one exists, others become your own items', () => {
+  it('gear: the worn pieces become the build\'s loadout, matched to the gear catalog', () => {
     const { patch } = planImport(ava, data, {}, NOW);
     const b = patch.builds.find((x) => x.fromGame);
-    const all = [...data.items, ...patch.customItems];
-    const names = b.gear.map((g) => (all.find((i) => i.id === g.id) || {}).name);
-    expect(names).toContain('Hawk Boots');
-    expect(names.every(Boolean)).toBe(true);
-    expect(new Set(b.gear.map((g) => g.id)).size).toBe(b.gear.length);
+    const boots = b.loadout.find((x) => x.slot === 'feet');
+    expect(boots).toMatchObject({ name: 'Hawk Boots', rarity: 'Rare', level: 21 });
+    expect(boots.slug).toBeTruthy();
+    expect(b.loadout.every((x) => x.slot && x.name)).toBe(true);
+    expect(b.gear).toEqual([]);
   });
   it('carried items fill "have" counts, summed per name, including "A OR B" ingredients', () => {
     const { patch } = planImport(ava, data, {}, NOW);

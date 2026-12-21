@@ -5,6 +5,10 @@
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const GEAR_POS = new Set([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
 const ARMOR_POS = new Set([5, 6, 7, 8, 9]);
+// save slot → build loadout slot (the slots imported build links use)
+const LOADOUT_SLOT = { helmet: 'head', chest: 'chest', hands: 'hands', legs: 'legs', boots: 'feet', 'ring 1': 'ring1', 'ring 2': 'ring2', shield: 'shield' };
+const getTree = () => (typeof require === 'function' ? require('./tree.js') : (globalThis.C33E || {}).tree);
+const getGearstats = () => (typeof require === 'function' ? require('./gearstats.js') : (globalThis.C33E || {}).gearstats);
 const norm = (s) => String(s || '').toLowerCase().replace(/\s*\(attribute\)\s*$/, '').trim();
 const getQuestSync = () => (typeof require === 'function' ? require('./questsync') : (globalThis.C33E || {}));
 
@@ -30,37 +34,25 @@ function knowledgeMarks(know, data) {
 
 function planImport(parsed, data, progress, now = new Date(), opts = {}) {
   const p = progress || {};
-  const skills = data.skills || [], items = data.items || [], recipes = data.recipes || [];
+  const recipes = data.recipes || [];
 
-  // Skills: one node per rank (the planner counts bonuses per rank).
-  const skillByName = new Map(skills.map((s) => [norm(s.name), s]));
-  const nodes = [];
-  let mapped = 0;
-  for (const s of parsed.skills) {
-    const app = skillByName.get(norm(s.name));
-    if (app) mapped++;
-    for (let r = 0; r < s.rank; r++) nodes.push(app ? { id: app.id } : { id: `tree-${s.id}`, name: s.name || `Skill ${s.id}`, detail: s.detail || '', bonuses: {} });
-  }
+  // Skills: placed on the skill tree (enshrouded.tools), the same way the character sheet reads them.
+  const treeLib = getTree();
+  const placed = data.tree && treeLib && treeLib.placeImported ? treeLib.placeImported(data.tree, parsed.skills).alloc : {};
+  const points = parsed.skills.reduce((a, s) => a + s.rank, 0);
 
-  // Gear: real slots only (the 5 "look" slots are appearance).
-  const itemByName = new Map(items.map((i) => [norm(i.name), i]));
-  const custom = new Map((p.customItems || []).map((c) => [c.id, c]));
-  const gearIds = [];
+  // Gear: the real slots (the 5 "look" slots are appearance) become the build's loadout, matched to the gear catalog.
+  const catalog = (data.gear && data.gear.items) || [];
+  const gs = getGearstats();
   const gear = parsed.equipped.filter((e) => GEAR_POS.has(e.pos));
+  const loadout = [];
   for (const e of gear) {
-    let it = itemByName.get(norm(e.name));
-    if (!it && ARMOR_POS.has(e.pos)) {
-      const words = e.name.split(' ');
-      for (let k = words.length - 1; k > 0 && !it; k--) it = itemByName.get(norm(`${words.slice(0, k).join(' ')} set`));
-    }
-    let id;
-    if (it) id = it.id;
-    else {
-      id = `game-${e.id}`;
-      custom.set(id, { id, name: e.name, slot: e.slot, stats: {}, note: e.level ? `Level ${e.level} when imported.` : '', fromGame: true });
-    }
-    if (!gearIds.includes(id)) gearIds.push(id);
+    const slot = LOADOUT_SLOT[e.slot];
+    if (!slot) continue;
+    const it = gs && gs.matchItem ? gs.matchItem(catalog, e.name, e.level) : null;
+    loadout.push({ slot, name: e.name, ...(it ? { slug: it.slug } : { unknown: true }), rarity: e.rarity || (it && it.rarity) || 'Common', ...(Number.isFinite(e.level) ? { level: e.level } : {}) });
   }
+  const custom = new Map((p.customItems || []).map((c) => [c.id, c]));
 
   // Carried items → have counts.
   const carried = {};
@@ -98,14 +90,14 @@ function planImport(parsed, data, progress, now = new Date(), opts = {}) {
   const build = {
     id: `fromgame-${now.getTime()}`, fromGame: true,
     name: `From game (${parsed.name}, ${MONTHS[now.getMonth()]} ${now.getDate()})`,
-    nodes, gear: gearIds.map((id) => ({ id })),
+    nodes: [], gear: [], tree: placed, loadout,
   };
   const builds = [...(p.builds || []).filter((b) => b && !b.fromGame), build];
 
   return {
     summary: {
       name: parsed.name, level: parsed.level, xp: parsed.xp,
-      skills: parsed.skills.length, skillPoints: nodes.length, mappedSkills: mapped,
+      skills: parsed.skills.length, skillPoints: points, mappedSkills: Object.keys(placed).length,
       gear: gear.length, itemKinds: Object.keys(carried).length, itemCount: parsed.items.reduce((a, i) => a + i.count, 0),
       blocks: count(gameBlocks, true), recipesCrafted: count(gameRecipes, 'crafted'), recipesKnown: count(gameRecipes, 'known'), quests: questSync.counts.total,
       warnings: parsed.warnings || [],

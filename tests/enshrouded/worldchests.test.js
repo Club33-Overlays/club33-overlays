@@ -14,7 +14,7 @@ const { readWorldSave } = require('../../app/core/worldsave.js');
 const { recommendGear } = require('../../packs/enshrouded/logic/gearrec.js');
 const gameids = require('../../packs/enshrouded/data/gameids.json');
 const itemstats = require('../../packs/enshrouded/data/itemstats.json');
-const skillsData = require('../../packs/enshrouded/data/skills.json');
+const tree = require('../../packs/enshrouded/data/tree.json');
 
 const findId = (name) => {
   const hit = Object.entries(gameids.items).find(([, v]) => v[0] === name);
@@ -229,7 +229,7 @@ describe('combined character + storage recommendations & Base Storage UI', () =>
       items: [],
     };
 
-    const rec = recommendGear(char, { itemstats, gameids, skills: skillsData }, {
+    const rec = recommendGear(char, { itemstats, gameids, tree }, {
       archetype: 'auto',
       storage,
       chestLabels: { [chestId]: 'Armory Chest' },
@@ -269,7 +269,7 @@ describe('combined character + storage recommendations & Base Storage UI', () =>
       chestLabels: {},
     };
     const ctx = {
-      data: { items: [], flames: [], altars: [], skills: skillsData, itemstats, gameids },
+      data: { flames: [], altars: [], itemstats, gameids, tree },
       lib,
       progress,
       setProgress: async (patch) => Object.assign(progress, patch),

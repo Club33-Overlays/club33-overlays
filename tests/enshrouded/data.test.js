@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
-const items = require('../../packs/enshrouded/data/items.json');
-const skills = require('../../packs/enshrouded/data/skills.json');
+const fs = require('fs');
+const path = require('path');
 const meta = require('../../packs/enshrouded/data/meta.json');
+const D = path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data');
+const read = (n) => JSON.parse(fs.readFileSync(path.join(D, `${n}.json`), 'utf8'));
 
 const check = (list) => {
   const ids = new Set();
@@ -14,23 +16,17 @@ const check = (list) => {
   return ids;
 };
 describe('enshrouded data', () => {
-  it('items: ids, sources, numeric stats, valid upgrade levels', () => {
-    check(items);
-    for (const i of items) {
-      for (const v of Object.values(i.stats || {})) expect(typeof v).toBe('number');
-      for (const l of i.upgradeLevels || []) { expect(Number.isInteger(l.level)).toBe(true); expect(Array.isArray(l.ingredients)).toBe(true); }
-    }
+  it('the old Codex skill and item lists are retired (the skill tree and gear catalog replace them)', () => {
+    expect(fs.existsSync(path.join(D, 'skills.json'))).toBe(false);
+    expect(fs.existsSync(path.join(D, 'items.json'))).toBe(false);
+    expect(read('../pack').data).not.toContain('skills');
   });
-  it('skills: ids, sources, numeric bonuses, requires point at real nodes', () => {
-    const ids = check(skills);
-    for (const s of skills) {
-      for (const v of Object.values(s.bonuses || {})) expect(typeof v).toBe('number');
-      for (const r of s.requires || []) expect(ids.has(r), `${s.id} requires missing ${r}`).toBe(true);
-    }
+  it('quests, recipes and survivors: ids, sources and verified flags on every entry', () => {
+    check(read('quests')); check(read('recipes')); check(read('survivors'));
   });
-  it('has items with real stats and skill nodes with real bonuses from public sources', () => {
-    expect(items.filter((i) => Object.keys(i.stats || {}).length).length).toBeGreaterThan(10);
-    expect(skills.filter((s) => Object.keys(s.bonuses || {}).length).length).toBeGreaterThan(10);
+  it('every place and region carries a source and verified', () => {
+    const w = read('world');
+    for (const x of [...w.regions, ...w.places]) { expect(x.source).toBeTruthy(); expect(typeof x.verified).toBe('boolean'); }
   });
   it('credits list the public sources used', () => {
     expect(Array.isArray(meta.credits) && meta.credits.length > 0).toBe(true);
