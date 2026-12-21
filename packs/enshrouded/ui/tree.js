@@ -24,11 +24,11 @@ function render(el, ctx, build, save) {
 
   const info = h('div', { class: 'tree-info small' }, 'Hover a node to see it. Click to take a point, right-click to give one back.');
   const show = (n) => {
-    clear(info).append(h('b', {}, n.name), ` — ${n.kind}, ${alloc[n.id] || 0} / ${n.maxRank}`, n.cost > 1 ? `, ${n.cost} points per rank` : '',
+    clear(info).append(...[h('b', {}, n.name), ` — ${n.kind}, ${alloc[n.id] || 0} / ${n.maxRank}`, n.cost > 1 ? `, ${n.cost} points per rank` : '',
       n.group ? h('span', { class: 'dim' }, ` · ${n.group}`) : null, estimated.has(n.id) ? h('span', { class: 'unverified' }, ' · position estimated') : null,
       h('div', { class: 'tree-text' }, n.text || ''), n.perLevel ? h('div', { class: 'dim' }, n.perLevel) : null,
       h('div', { class: 'dim' }, 'links to: ', (T.graph(tree).get(n.id) || []).map((m) => byId.get(m).name).join(', ')),
-      n.textSource && n.textSource !== 'enshrouded.tools' ? h('div', { class: 'unverified small' }, `Text from ${n.textSource}`) : null);
+      n.textSource && n.textSource !== 'enshrouded.tools' ? h('div', { class: 'unverified small' }, `Text from ${n.textSource}`) : null].filter(Boolean));
   };
 
   const xs = tree.nodes.map((n) => n.x), ys = tree.nodes.map((n) => n.y);
@@ -84,6 +84,8 @@ function render(el, ctx, build, save) {
     save({ tree: r.alloc, treeEstimated: r.estimated, treeFrom: { name: ch.name, level: ch.level, unplaced: r.unplaced } });
   };
   const taken = tree.nodes.filter((n) => alloc[n.id] && n.kind !== 'attribute');
+  // Points saved on node ids this tree no longer has (attribute nodes before 0.3.7 shared ids).
+  const stale = Object.entries(build.tree || {}).filter(([id]) => !byId.has(id)).reduce((t, [, r]) => t + (+r || 0), 0);
   clear(el).append(...[
     h('div', { class: 'toolbar' },
       h('span', { class: 'tree-points' }, `Points: ${used} / ${tree.totalPoints}`),
@@ -93,6 +95,7 @@ function render(el, ctx, build, save) {
     build.treeFrom ? h('div', { class: 'small dim' }, `From ${build.treeFrom.name || 'your character'}${build.treeFrom.level ? ` (level ${build.treeFrom.level})` : ''}. `,
       estimated.size ? h('span', { class: 'unverified' }, `${estimated.size} attribute node${estimated.size > 1 ? 's' : ''} estimated: the save says which attributes you took, not where — placed where they connect your skills.`) : null,
       (build.treeFrom.unplaced || []).length ? h('span', { class: 'error' }, ` Not on the tree: ${build.treeFrom.unplaced.join(', ')}.`) : null) : null,
+    stale ? h('div', { class: 'tree-stale unverified small' }, `${stale} point${stale > 1 ? 's' : ''} in this build no longer match a node (the tree was corrected in 0.3.7).${ch && (ch.skills || []).length ? ' Press "From my character" to place your points again exactly.' : ' Import your character (Import tab), then press "From my character" to place them again exactly.'}`) : null,
     h('div', { class: 'tree-wrap' }, svg),
     info,
     h('div', { class: 'tree-attrs small' }, 'Attributes: ', Object.keys(attrs).length ? Object.entries(attrs).map(([k, v]) => `${k} +${v}`).join(' · ') : 'none yet'),
