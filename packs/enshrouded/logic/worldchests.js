@@ -18,6 +18,7 @@ const CHEST_TEMPLATES = {
 };
 
 const hex = (n) => (n >>> 0).toString(16).padStart(8, '0');
+const PLACEHOLDER_ITEM_ID = '72346fbc';
 const round1 = (n) => Math.round(n * 10) / 10;
 
 function readGuid(bytes, offset) {
@@ -190,7 +191,8 @@ function parseEntityChunk(e, bases, gameids, seenKeys, warnings) {
   const subchunks = findSubChunks(e, afterPal);
   const itemsDb = (gameids && gameids.items) || {};
   const rarities = (gameids && gameids.rarities) || [];
-  const itemName = (id) => (itemsDb[hex(id)] || [])[0] || null;
+  // 72346fbc = "First Flameborn Reward Items": placeholder stacks, not real storage items.
+  const itemName = (id) => (hex(id) === PLACEHOLDER_ITEM_ID ? null : (itemsDb[hex(id)] || [])[0] || null);
   const itemRarity = (id) => {
     const ri = (itemsDb[hex(id)] || [])[2];
     return typeof ri === 'number' ? rarities[ri] || null : null;

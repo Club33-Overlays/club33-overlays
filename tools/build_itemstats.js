@@ -21,6 +21,8 @@ const nfItems = JSON.parse(fs.readFileSync(path.join(dir, 'items.json'), 'utf8')
 const nfStats = JSON.parse(fs.readFileSync(path.join(dir, 'item-stats.json'), 'utf8'));
 
 const hexOf = (id) => (Number(id) >>> 0).toString(16).padStart(8, '0');
+// Placeholder stacks a fresh character starts with ("First Flameborn Reward Items"); never a real item.
+const PLACEHOLDER_IDS = new Set(['72346fbc']);
 const round4 = (n) => Math.round(n * 10000) / 10000;
 
 const catIndex = new Map((gameids.cats || []).map((c, i) => [c, i]));
@@ -30,6 +32,7 @@ const rarIndex = new Map((gameids.rarities || []).map((r, i) => [r, i]));
 let addedIds = 0;
 for (const [idStr, obj] of Object.entries(nfItems)) {
   const hex = hexOf(idStr);
+  if (PLACEHOLDER_IDS.has(hex)) continue;
   if (gameids.items[hex]) continue;
   const name = obj.en || obj.pt || obj.debug;
   if (!name) continue;
@@ -108,6 +111,7 @@ for (const [idStr, meta] of Object.entries(nfItems)) {
   if (!stat && !GEAR_SLOTS.has(mappedSlot)) continue;
 
   const hex = hexOf(idStr);
+  if (PLACEHOLDER_IDS.has(hex)) continue;
   const entry = {};
   if (mappedSlot) entry.s = mappedSlot;
   if (CLASS_CODE[meta.class]) entry.c = CLASS_CODE[meta.class];

@@ -16,6 +16,7 @@ class SaveFormatError extends Error {
 const SLOT_NAMES = ['look: head', 'look: chest', 'look: hands', 'look: legs', 'look: feet',
   'helmet', 'chest', 'hands', 'legs', 'boots', 'ring 1', 'ring 2', 'shield', 'hook', 'glider', 'backpack'];
 const hex = (n) => (n >>> 0).toString(16).padStart(8, '0');
+const PLACEHOLDER_ITEM_ID = '72346fbc';
 
 function classifyInventorySlot(where, slot) {
   if (where === 'bag' && slot >= 16 && slot <= 23) return { section: 'actionbar1', bar: 1, barSlot: slot - 15 };
@@ -111,7 +112,8 @@ function parseCharacter({ characterData, playerCharacter, playerKnowledge }, gam
   const cdv = new DataView(cd.buffer, cd.byteOffset, cd.byteLength);
   const items = (gameids && gameids.items) || {};
   const tree = (gameids && gameids.skills) || {};
-  const itemName = (id) => (items[hex(id)] || [])[0] || null;
+  // 72346fbc = "First Flameborn Reward Items": placeholder stacks a fresh character starts with, not real items.
+  const itemName = (id) => (hex(id) === PLACEHOLDER_ITEM_ID ? null : (items[hex(id)] || [])[0] || null);
   const rarities = (gameids && gameids.rarities) || [];
   const rarity = (id) => { const r = (items[hex(id)] || [])[2]; return typeof r === 'number' ? rarities[r] || null : null; };
 
