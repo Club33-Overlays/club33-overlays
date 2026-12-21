@@ -22,6 +22,8 @@ function readPerks(L, from, fallbackRarity, skillNames) {
     if (STOP.has(t)) break;
     if (/^(Item level|Upgrade tiers|Tier \d+|Level \d+)$/.test(t)) break;   // upgrade tables follow the perk list
     if (RARITIES.includes(t)) { rarity = t; last = null; continue; }
+    // tool pages print the sign and the number as separate lines: "+", "12"
+    if ((t === '+' || t === '-') && last && VALUE.test(L[i + 1] || '')) { const v = L[++i]; last.value = (last.value || 0) + (t === '-' ? -1 : 1) * num(v); if (/%$/.test(v)) last.unit = '%'; continue; }
     if (VALUE.test(t) && last) { last.value = (last.value || 0) + num(t); if (/%$/.test(t)) last.unit = '%'; continue; }
     if (isSentence(t)) { if (last && /skill level/i.test(t)) last.skill = true; continue; }
     last = { rarity, name: t };
@@ -41,7 +43,8 @@ function parsePage(page, tree) {
   const skillNames = new Set(tree.nodes.filter((n) => n.kind !== 'attribute').map((n) => n.name));
   const full = L[4], name = L[5];
   const vm = /\((crafted|drop)(?:, level \d+)?\)/i.exec(full);
-  const item = { slug: page.url.split('/').pop(), name, variant: vm ? vm[1].toLowerCase() : null, category: L[2], rarity: L[6], type: L[7], cls: null,
+  const slug = page.url.split('/').pop();
+  const item = { slug, name, variant: vm ? vm[1].toLowerCase() : /-outdated$/.test(slug) ? 'outdated' : null, category: L[2], rarity: L[6], type: L[7], cls: null,
     level: [0, 0], base: {}, url: page.url };
   let i = 8;
   if (['Warrior', 'Ranger', 'Mage'].includes(L[8])) { item.cls = L[8]; i = 9; }
@@ -108,7 +111,7 @@ function parsePage(page, tree) {
 function buildGear(pages, tree) {
   return {
     source: 'https://www.enshrouded.tools/items',
-    credits: 'Weapons, armor, shields and rings from enshrouded.tools item pages (fan site; Enshrouded and its assets belong to Keen Games GmbH).',
+    credits: 'Weapons, armor, shields, rings, tools and gear from enshrouded.tools item pages (fan site; Enshrouded and its assets belong to Keen Games GmbH).',
     note: 'Armor between the two ends of an item level range is worked out in the app and marked estimated.',
     items: pages.map((p) => parsePage(p, tree)),
   };
@@ -118,7 +121,10 @@ if (require.main === module) {
   const root = path.join(__dirname, '..');
   const pages = JSON.parse(fs.readFileSync(path.join(__dirname, 'input', 'c33-gear-pages.json'), 'utf8'));
   const tree = JSON.parse(fs.readFileSync(path.join(root, 'packs', 'enshrouded', 'data', 'tree.json'), 'utf8'));
-  const g = buildGear(pages.items, tree);
+  // tools and gear (backpacks, gliders, grappling hooks, picks, axes …) come from a second capture
+  const toolsFile = path.join(__dirname, 'input', 'c33-tools-pages.json');
+  const tools = fs.existsSync(toolsFile) ? JSON.parse(fs.readFileSync(toolsFile, 'utf8')).items : [];
+  const g = buildGear([...pages.items, ...tools], tree);
   g.captured = pages.captured;
   fs.writeFileSync(path.join(root, 'packs', 'enshrouded', 'data', 'gear.json'), JSON.stringify(g));
   console.log(`gear.json: ${g.items.length} items`);

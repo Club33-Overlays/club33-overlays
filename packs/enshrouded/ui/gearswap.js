@@ -92,7 +92,7 @@ function renderDb(ctx) {
   };
   draw();
   return h('div', { class: 'card gear-db', 'data-section': 'gear-db' },
-    h('h3', {}, `Item database (${all.length.toLocaleString('en-US')} weapons, armor pieces, shields and rings)`),
+    h('h3', {}, `Item database (${all.length.toLocaleString('en-US')} weapons, armor pieces, shields, rings and tools)`),
     h('div', { class: 'row' },
       h('input', { class: 'search', placeholder: 'Search by name or set…', value: st.q, oninput: (e) => { st.q = e.target.value; draw(); } }),
       h('select', { class: 'type', onchange: (e) => { st.type = e.target.value; draw(); } }, h('option', { value: '' }, 'All types'), types.map((t) => h('option', { value: t, selected: t === st.type }, t)))),

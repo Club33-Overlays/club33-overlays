@@ -67,11 +67,12 @@ function render() {
         rarities(item).map((r) => h('option', { value: r, selected: r === rarity }, r))),
       ` ${item.type || item.category}`, item.cls ? h('div', { class: 'ic-class' }, item.cls) : null),
     h('div', { class: 'ic-rows' }, rows),
+    item.missing ? h('p', { class: 'ic-missing unverified' }, `${item.name} is not in the item lists for 1.0 (enshrouded.tools, wikily.gg), so its stats aren't published. It may have been renamed or removed since your save was made. The name, rarity and level shown come from your save.`) : null,
     perks.length ? h('div', { class: 'ic-perks' }, perks) : null,
     item.inGameText ? h('p', { class: 'ic-flavor' }, item.inGameText) : null,
     src.length ? h('div', { class: 'ic-source small' }, src.map((t) => h('div', {}, t))) : null,
     h('div', { class: 'ic-foot small dim' },
-      h('a', { class: 'ic-src', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal(item.url); } }, 'Open on enshrouded.tools'),
+      item.url ? h('a', { class: 'ic-src', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal(item.url); } }, 'Open on enshrouded.tools') : null,
       item.weapon ? ' · damage per level: wikily.gg' : ''));
   const old = document.querySelector('.item-card-wrap');
   const wrap = h('div', { class: 'item-card-wrap', onclick: (e) => { if (e.target === wrap) close(); } }, body);
@@ -84,6 +85,11 @@ function open(ref) {
   const gear = gearList(ctx);
   let item = ref.slug ? gear.find((g) => g.slug === ref.slug) : null;
   if (!item && ref.name) item = lib().gearstats.matchItem(gear, ref.name, ref.level);
+  // not in the 1.0 item lists (renamed or removed items in an older save): a card from what the save says
+  if (!item && ref.name) {
+    const lv = Number.isFinite(ref.level) ? ref.level : 0;
+    item = { name: ref.name, rarity: RAR.includes(ref.rarity) ? ref.rarity : 'Common', level: [lv, lv], missing: true, category: 'Item from your save' };
+  }
   if (!item) return;
   const rs = rarities(item);
   const rarity = rs.includes(ref.rarity) ? ref.rarity : item.rarity;

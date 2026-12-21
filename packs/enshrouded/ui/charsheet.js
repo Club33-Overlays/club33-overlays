@@ -15,8 +15,18 @@ function render(ctx, { tree: allocOverride, title = 'Character sheet', rr } = {}
   const flame = p.flameLevel || 1;
   const notes = [];
   // skill points: the build's tree, else the imported character's
-  let alloc = allocOverride;
-  if (!alloc) alloc = ch && (ch.skills || []).length && T ? lib().tree.placeImported(T, ch.skills).alloc : {};
+  // On the Gear tab you choose: your imported character's skills, or one of your builds. By default the active
+  // build when it has points (so editing the tree in Builds shows here), else the save.
+  let alloc = allocOverride, skillsFrom = null;
+  const builds = (p.builds || []).filter((b) => b && b.id);
+  const pts = (t) => Object.values(t || {}).reduce((x, y) => x + (+y || 0), 0);
+  if (!alloc) {
+    const active = builds.find((b) => b.id === p.activeBuildId);
+    const valid = (v) => v === 'save' || builds.some((b) => `build:${b.id}` === v);
+    skillsFrom = valid(p.sheetSkills) ? p.sheetSkills : active && pts(active.tree) ? `build:${active.id}` : 'save';
+    const b = skillsFrom.startsWith('build:') ? builds.find((x) => `build:${x.id}` === skillsFrom) : null;
+    alloc = b ? { ...(b.tree || {}) } : ch && (ch.skills || []).length && T ? lib().tree.placeImported(T, ch.skills).alloc : {};
+  }
   // worn armor, rings and shield from the save
   const SLOTS = new Set(['helmet', 'chest', 'hands', 'legs', 'boots', 'ring 1', 'ring 2', 'shield']);
   const worn = ((ch && ch.equipped) || []).filter((e) => SLOTS.has(e.slot)).map((e) => {
@@ -43,7 +53,11 @@ function render(ctx, { tree: allocOverride, title = 'Character sheet', rr } = {}
   const armorNote = h('div', { class: 'small dim' }, `Armor takes 1 damage per point off a hit, at most 60%: a 100-damage physical hit becomes ${100 - lib().charstats.blocked(s.armor.physical, 100)}.`);
 
   const wl = 'sheet-weapons';
+  const skillsPick = skillsFrom ? h('label', { class: 'small' }, 'Skills from ', h('select', { class: 'skills-from', title: 'Which skill tree the numbers use', onchange: (e) => save({ sheetSkills: e.target.value }) },
+    h('option', { value: 'save', selected: skillsFrom === 'save' }, ch ? `Your character (${ch.name || 'save'})` : 'Your character (not imported)'),
+    builds.map((b) => h('option', { value: `build:${b.id}`, selected: skillsFrom === `build:${b.id}` }, `Build: ${b.name || b.id} (${pts(b.tree)} points)`)))) : null;
   const pick = h('div', { class: 'row' },
+    skillsPick,
     h('label', { class: 'small' }, 'Flame level ', h('select', { class: 'flame', onchange: (e) => save({ flameLevel: +e.target.value }) },
       Array.from({ length: 11 }, (_, i) => i + 1).map((L) => h('option', { value: L, selected: L === flame }, String(L))))),
     h('input', { class: 'weapon', list: wl, placeholder: 'Weapon in hand…', value: witem ? witem.name : '',
