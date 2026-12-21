@@ -8,14 +8,46 @@ const SHARED_REPO = 'Club33-Overlays/club33-shared';
 const API = `https://api.github.com/repos/${SHARED_REPO}/contents`;
 const HEADERS = { 'User-Agent': 'club33-overlays', 'X-GitHub-Api-Version': '2022-11-28' };
 const SAFE_ID = /^[0-9a-f]{8}$/;
+const GOAL_KINDS = new Set(['material', 'recipe', 'flame', 'boss', 'other']);
+const MAX_GOALS = 50;
 
-const flagInt = (v) => (v.known ? 1 : 0) | (v.crafted ? 2 : 0) | (v.seen ? 4 : 0);
+const flagInt = (v) => (typeof v.value === 'number' ? v.value : ((v.known ? 1 : 0) | (v.crafted ? 2 : 0) | (v.seen ? 4 : 0)));
 
-function buildPayload({ server, world, by, version, now = new Date() }) {
+function sanitizeGoals(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const g of raw) {
+    if (!g || typeof g !== 'object') continue;
+    const name = String(g.name || '').trim().slice(0, 80);
+    if (!name) continue;
+    const id = String(g.id || '').trim().slice(0, 40) || `g-${crypto.createHash('sha1').update(`${name}|${out.length}`).digest('hex').slice(0, 8)}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    const kind = GOAL_KINDS.has(g.kind) ? g.kind : 'material';
+    const qtyNum = Math.floor(Number(g.qty));
+    const qty = Number.isFinite(qtyNum) && qtyNum > 0 ? Math.min(qtyNum, 99999) : 1;
+    out.push({
+      id,
+      kind,
+      name,
+      qty,
+      addedBy: String(g.addedBy || '').trim().slice(0, 40),
+      addedAt: String(g.addedAt || '').slice(0, 40),
+    });
+    if (out.length >= MAX_GOALS) break;
+  }
+  return out;
+}
+
+function buildPayload({ server, world, by, version, now = new Date(), groupGoals }) {
   const knowledge = {};
   for (const k of Object.keys(world.knowledge).sort()) knowledge[k] = flagInt(world.knowledge[k]);
-  return { schema: 1, game: 'enshrouded', server: { id: server.id, name: server.name }, savedAt: world.savedAt,
+  const payload = { schema: 1, game: 'enshrouded', server: { id: server.id, name: server.name }, savedAt: world.savedAt,
     uploadedAt: now.toISOString(), uploadedBy: String(by || '').slice(0, 40), appVersion: version, knowledge };
+  const goals = sanitizeGoals(groupGoals);
+  if (goals.length) payload.groupGoals = goals;
+  return payload;
 }
 
 function buildResearch({ server, world, now = new Date() }) {
@@ -66,7 +98,24 @@ async function readShared(fetch, id) {
   const knowledge = {};
   for (const [k, v] of Object.entries(j.knowledge)) if (/^[0-9a-f]{8}$/.test(k) && Number.isInteger(v)) knowledge[k] = v;
   return { server: { id: String(j.server.id).slice(0, 8), name: String(j.server.name || 'Server').slice(0, 80) }, savedAt: String(j.savedAt || ''),
-    uploadedAt: String(j.uploadedAt || ''), uploadedBy: String(j.uploadedBy || '').slice(0, 40), knowledge };
+    uploadedAt: String(j.uploadedAt || ''), uploadedBy: String(j.uploadedBy || '').slice(0, 40), knowledge, groupGoals: sanitizeGoals(j.groupGoals) };
 }
 
-module.exports = { SHARED_REPO, buildPayload, buildResearch, fingerprint, githubClient, listShared, readShared };
+async function updateSharedGoals({ client, serverId, updater, message, now = new Date() }) {
+  if (!SAFE_ID.test(String(serverId))) throw new Error('Invalid server id');
+  const filePath = `enshrouded/${serverId}.json`;
+  const cur = await client.get(filePath);
+  if (!cur || !cur.text) throw new Error('No shared server file found yet — the host must share progress at least once first.');
+  let j;
+  try { j = JSON.parse(cur.text); } catch { throw new Error('Shared server file is not valid JSON.'); }
+  if (!j || j.schema !== 1 || !j.server || typeof j.knowledge !== 'object') throw new Error('Shared server file has an unexpected format.');
+  const prevGoals = sanitizeGoals(j.groupGoals);
+  const nextGoals = sanitizeGoals(updater(prevGoals));
+  const nextPayload = { ...j, uploadedAt: now.toISOString(), groupGoals: nextGoals };
+  if (!nextGoals.length) delete nextPayload.groupGoals;
+  const serverName = String(j.server.name || 'Server').slice(0, 80);
+  await client.put(filePath, JSON.stringify(nextPayload), cur.sha, message || `${serverName}: update group goals`);
+  return { groupGoals: nextGoals, uploadedAt: nextPayload.uploadedAt };
+}
+
+module.exports = { SHARED_REPO, GOAL_KINDS, sanitizeGoals, buildPayload, buildResearch, fingerprint, githubClient, listShared, readShared, updateSharedGoals };

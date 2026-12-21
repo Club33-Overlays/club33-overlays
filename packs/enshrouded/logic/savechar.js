@@ -82,7 +82,7 @@ function parseKnowledge(data) {
   if (8 + 8 * n > data.length) return out;
   for (let i = 0; i < n; i++) {
     const f = dv.getUint32(8 + 4 * n + 4 * i, true);
-    out[hex(dv.getUint32(8 + 4 * i, true))] = { known: !!(f & 1), crafted: !!(f & 2), seen: !!(f & 4) };
+    out[hex(dv.getUint32(8 + 4 * i, true))] = { known: !!(f & 1), crafted: !!(f & 2), seen: !!(f & 4), value: f };
   }
   return out;
 }

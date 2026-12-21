@@ -13,7 +13,7 @@ const PACK = 'enshrouded';
 const zstd = (frame) => new Uint8Array(zlib.zstdDecompressSync(frame));
 const FORMAT_MSG = "Couldn't read this save (format changed after a game update?). Nothing was changed.";
 
-function createCharImport({ steamRoot, extraDirs, tmpDir, packData, getProgress, setProgress, broadcast }) {
+function createCharImport({ steamRoot, extraDirs, tmpDir, packData, getProgress, setProgress, broadcast, getWorldKnowledge }) {
   let allowed = new Map();   // path → listing entry
 
   function readCopy(src) {
@@ -50,8 +50,10 @@ function createCharImport({ steamRoot, extraDirs, tmpDir, packData, getProgress,
     if (!allowed.has(file)) return { ok: false, error: 'Pick a save from the list first.' };
     let parsed;
     try { parsed = readCopy(file); } catch (e) { return { ok: false, error: FORMAT_MSG, detail: e.message }; }
-    const data = { skills: packData('skills'), items: packData('items'), recipes: packData('recipes'), blocks: packData('blocks').blocks, gameids: packData('gameids') };
-    const r = planImport(parsed, data, getProgress(), new Date());
+    let questids = null; try { questids = packData('questids'); } catch { /* optional in older fixtures */ }
+    const data = { skills: packData('skills'), items: packData('items'), recipes: packData('recipes'), blocks: packData('blocks').blocks, gameids: packData('gameids'), questids };
+    const worldKnowledge = getWorldKnowledge ? getWorldKnowledge() : null;
+    const r = planImport(parsed, data, getProgress(), new Date(), { worldKnowledge });
     return { ok: true, ...r };
   }
 
@@ -82,6 +84,7 @@ function attach(ctx) {
     getProgress: () => ctx.store.progress(PACK),
     setProgress: (patch) => ctx.store.setProgress(PACK, patch),
     broadcast: ctx.broadcast,
+    getWorldKnowledge: () => (ctx.state && ctx.state.server && ctx.state.server.data && ctx.state.server.data.knowledge) || null,
   });
   ctx.charImport = ci;
   ipcMain.handle('setup:char-list', () => ci.list());

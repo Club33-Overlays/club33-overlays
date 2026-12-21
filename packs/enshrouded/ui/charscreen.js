@@ -1,6 +1,7 @@
 (function () {
 'use strict';
 // Character screen: worn gear in the same places as the game's Character page.
+const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 const RIGHT = [['helmet', 'Helmet'], ['chest', 'Chest'], ['hands', 'Gloves'], ['legs', 'Legs'], ['boots', 'Boots']];
 const LEFT = [['shield', 'Shield'], ['backpack', 'Backpack'], ['hook', 'Grappling hook'], ['glider', 'Glider'], ['ring 1', 'Ring'], ['ring 2', 'Ring']];
 
@@ -18,7 +19,7 @@ function render(ctx) {
     const rarity = e && e.rarity ? `rarity-${e.rarity.toLowerCase()}` : '';
     return h('div', { class: `slot ${e ? rarity : 'empty'}`, 'data-slot': slot, title: e ? `${e.name}${e.rarity ? ` (${e.rarity})` : ''}` : `${label}: empty`,
       onclick: e ? () => ctx.openTool('gear', { compare: e.name }) : null },
-    h('div', { class: 'slot-label' }, label),
+    h('div', { class: 'slot-label' }, e ? [icon('gear', e), ' '] : null, label),
     e ? h('div', { class: 'slot-name' }, e.name) : h('div', { class: 'slot-name dim' }, '—'),
     e && e.level ? h('div', { class: 'slot-level' }, `Lv ${e.level}`) : null);
   };

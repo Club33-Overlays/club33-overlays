@@ -89,3 +89,23 @@ table.blocks tr.done b { opacity: .7; }
 .rarity-legendary { border-color: #e0a526; background: rgba(224,165,38,.14); }
 .server-card .host-part { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
 .server-card input.host-key { flex: 1; min-width: 280px; }
+
+/* Item icons (Recipes, Building blocks, Gear): built-in SVG fallback, wiki thumbnail fades in over it. */
+.item-icon { position: relative; display: inline-flex; flex: 0 0 28px; width: 28px; height: 28px; align-items: center; justify-content: center;
+  vertical-align: middle; border-radius: 6px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); color: #d8c7b0; overflow: hidden; }
+.item-icon svg { width: 20px; height: 20px; display: block; transition: opacity .18s ease; }
+.item-icon img { position: absolute; inset: 2px; width: 24px; height: 24px; object-fit: contain; opacity: 0; transition: opacity .18s ease; image-rendering: auto; }
+.item-icon img.loaded { opacity: 1; }
+.item-icon.has-img svg { opacity: 0; }
+.recipe .title .item-icon { margin: 0 2px; }
+.recipe .title { display: inline-flex; align-items: center; gap: 4px; }
+table.blocks td .item-icon { margin-right: 4px; }
+.compare th .item-icon, .upgrade .item-icon, li .item-icon { width: 24px; height: 24px; flex-basis: 24px; margin-right: 3px; }
+.compare th .item-icon img, .upgrade .item-icon img, li .item-icon img { width: 20px; height: 20px; }
+.slot-label .item-icon { width: 20px; height: 20px; flex-basis: 20px; margin-right: 3px; }
+.slot-label .item-icon svg { width: 15px; height: 15px; }
+.slot-label .item-icon img { width: 16px; height: 16px; }
+.gear-list { margin-top: 14px; }
+.gear-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 12px; }
+.gear-item { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.gear-item .gear-name { font-weight: 600; }

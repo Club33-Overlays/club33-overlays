@@ -23,5 +23,6 @@ contextBridge.exposeInMainWorld('c33', {
     pin: () => ipcRenderer.send('overlay', 'pin'),
   },
   openMain: (tab, focus) => ipcRenderer.send('open-main', tab, focus),
+  icons: (items) => ipcRenderer.invoke('icons:get', items),
   openExternal: (url) => ipcRenderer.send('open-external', url),
 });

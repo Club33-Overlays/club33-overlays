@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
   <title>Club 33 Overlay</title>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="overlay.css">
@@ -11,12 +11,14 @@
   <div class="ov" id="ov">
     <div class="bar" id="bar">
       <span class="grip" title="Drag to move">⋮⋮</span>
-      <span class="name">ENSHROUDED</span>
+      <span class="name">Club 33 Enshrouded Overlay</span>
       <span class="app-version" id="app-version"></span>
       <button class="ib prof" id="prof" title="Switch character"></button>
       <span class="spacer"></span>
       <button class="ib" id="import" title="Import your character from the game save">⬇</button>
       <button class="ib" id="pin" title="Always on top">📌</button>
+      <button class="ib" id="compact" title="Compact HUD mode">▤</button>
+      <input type="range" class="opacity-slider" id="opacity" min="40" max="100" step="5" value="100" title="Overlay opacity (40%–100%)">
       <button class="ib" id="lock" title="Lock (clicks pass through)">🔓</button>
       <button class="ib" id="hide" title="Hide">✕</button>
     </div>
@@ -34,6 +36,9 @@
   <script src="../../packs/enshrouded/logic/builds.js"></script>
   <script src="../../packs/enshrouded/logic/search.js"></script>
   <script src="../../packs/enshrouded/logic/needs.js"></script>
+  <script src="../../packs/enshrouded/logic/questsync.js"></script>
+  <script src="../../packs/enshrouded/ui/icons.js"></script>
+  <script src="../../packs/enshrouded/ui/farming.js"></script>
   <script src="../../packs/enshrouded/ui/quests.js"></script>
   <script src="../../packs/enshrouded/ui/charscreen.js"></script>
   <script src="../../packs/enshrouded/ui/gear.js"></script>

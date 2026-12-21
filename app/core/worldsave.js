@@ -24,13 +24,27 @@ function findServerDirs(libraries) {
   return out;
 }
 
+// Old dedicated-server saves: "3ad85aea" (+ backups "3ad85aea-1"), the world id was the file name.
+// Since the October 2026 update: "world0.ksd" (world slots worldN.ksd); backups live in backup\ as worldN.ksd.backup-K.
+const OLD_WORLD = /^[0-9a-f]{8}(-\d+)?$/i;
+const NEW_WORLD = /^world\d+\.ksd$/i;
+
 function findWorldFiles(saveDir) {
   let names = [];
   try { names = fs.readdirSync(saveDir); } catch { return []; }
-  return names.filter((f) => /^[0-9a-f]{8}(-\d+)?$/i.test(f)).map((file) => {
+  return names.filter((f) => OLD_WORLD.test(f) || NEW_WORLD.test(f)).map((file) => {
     const p = path.join(saveDir, file);
-    try { const st = fs.statSync(p); return st.isFile() ? { path: p, file, worldId: file.slice(0, 8).toLowerCase(), mtimeMs: st.mtimeMs, size: st.size } : null; } catch { return null; }
+    // worldId null = not in the file name; take it from the save's header (worldIdOf) after reading.
+    const worldId = NEW_WORLD.test(file) ? null : file.slice(0, 8).toLowerCase();
+    try { const st = fs.statSync(p); return st.isFile() ? { path: p, file, worldId, mtimeMs: st.mtimeMs, size: st.size } : null; } catch { return null; }
   }).filter(Boolean).sort((a, b) => b.mtimeMs - a.mtimeMs);
+}
+
+// Shared progress is stored as enshrouded/<8 hex>.json, so the id must be 8 hex digits.
+// New-format saves carry a 16-byte world GUID in the SV2C header; its first 4 bytes (8 hex digits) identify the world.
+function worldIdOf(file, bytes) {
+  if (file && file.worldId && /^[0-9a-f]{8}$/.test(file.worldId)) return file.worldId;
+  return readHeader(bytes).guid.slice(0, 8).toLowerCase();
 }
 
 function readWorldSave(bytes, zstd) {
@@ -46,4 +60,4 @@ function readWorldSave(bytes, zstd) {
   return { savedAt, knowledge: parseKnowledge(wk), research };
 }
 
-module.exports = { findServerDirs, findWorldFiles, readWorldSave, WorldFormatError, RESEARCH };
+module.exports = { findServerDirs, findWorldFiles, worldIdOf, readWorldSave, WorldFormatError, RESEARCH };
