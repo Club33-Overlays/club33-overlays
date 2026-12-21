@@ -67,7 +67,7 @@ function render(box, refresh) {
     h('label', {}, h('input', { type: 'checkbox', class: 'host-enabled', checked: !!hs.enabled, onchange: (e) => set('server-host', { enabled: e.target.checked }) }),
       ' I host the server on this PC — share its progress with everyone'),
     hs.enabled ? h('div', { class: 'host-setup' },
-      h('p', { class: 'small' }, 'Every 5 minutes this app reads a copy of the server\'s world save (never changes it) and uploads what changed: the server\'s shared recipes and items, plus data for quest research. Building layouts and player ids are never uploaded.'),
+      h('p', { class: 'small' }, 'Every 5 minutes this app reads a copy of the server\'s world save (never changes it) and uploads what changed: the server\'s shared recipes and items, the base chest inventory (which base and chest each item is in), plus data for quest research. Building layouts, chest and base coordinates, and player ids are never uploaded.'),
       h('div', { class: 'row' }, keyBox, h('button', { class: 'save-key', onclick: () => { const v = keyBox.value; keyBox.value = ''; set('server-key', v); } }, 'Save key')),
       h('div', { class: 'row small' }, `World save folder: ${hs.folder || 'found automatically'} `, h('button', { class: 'small pick-folder', onclick: () => set('server-pick-folder') }, 'Pick folder…'),
         h('button', { class: 'small sync-now', onclick: () => set('server-sync-now') }, 'Share now')),

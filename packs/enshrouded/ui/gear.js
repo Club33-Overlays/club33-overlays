@@ -4,6 +4,25 @@
 const state = { a: '', b: '', archetype: '', storageQuery: '', storageBase: '', storageGearOnly: true, editingChest: '', storageMsg: '' };
 const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 
+// Base storage source: the local world0.ksd copy and/or storage shared by the followed server.
+// Use whichever is newer by savedAt; local wins ties or when a time is missing.
+function pickStorage(ctx) {
+  const local = ctx.progress && ctx.progress.worldStorage;
+  const sd = ctx.server && ctx.server.data;
+  const shared = sd && sd.storage;
+  const has = (s) => !!(s && Array.isArray(s.chests) && s.chests.length);
+  const t = (s) => { const n = Date.parse((s && s.savedAt) || ''); return Number.isFinite(n) ? n : null; };
+  if (has(local) && has(shared)) {
+    const lt = t(local), st = t(shared);
+    if (lt != null && st != null && st > lt) return { storage: shared, source: 'shared', serverName: (sd.server && sd.server.name) || 'server' };
+    return { storage: local, source: 'local' };
+  }
+  if (has(local)) return { storage: local, source: 'local' };
+  if (has(shared)) return { storage: shared, source: 'shared', serverName: (sd.server && sd.server.name) || 'server' };
+  return { storage: null, source: null };
+}
+
+
 // Items to compare and chase: the gear catalog (enshrouded.tools) at each piece's own rarity and top level, plus your own items.
 function catalogItems(ctx) {
   const G = (globalThis.C33E && globalThis.C33E.gearstats) || (typeof require === 'function' ? require('../logic/gearstats.js') : null);
@@ -29,7 +48,7 @@ function renderRecommendations(ctx, rr) {
   if (!c || !Array.isArray(c.equipped) || !lib.recommendGear) return null;
 
   const selectedArch = state.archetype || ctx.progress.gearArchetype || 'auto';
-  const rec = lib.recommendGear(c, ctx.data, { archetype: selectedArch, storage: ctx.progress.worldStorage || null, chestLabels: ctx.progress.chestLabels || {} });
+  const rec = lib.recommendGear(c, ctx.data, { archetype: selectedArch, storage: pickStorage(ctx).storage, chestLabels: ctx.progress.chestLabels || {} });
   const archetypes = lib.ARCHETYPES || [
     { id: 'auto', label: 'Auto (from skills)' },
     { id: 'warrior', label: 'Warrior / Tank' },
@@ -111,7 +130,9 @@ function isGearItem(it, itemstats) {
 
 function renderBaseStorage(ctx, rr) {
   const { h } = globalThis.C33;
-  const storage = ctx.progress.worldStorage;
+  const picked = pickStorage(ctx);
+  const storage = picked.storage;
+  const sourceNote = picked.source === 'shared' ? `Synced from ${picked.serverName}` : 'Local world0.ksd';
   const labels = ctx.progress.chestLabels || {};
   const itemstats = ctx.data && ctx.data.itemstats;
   const hasBridge = typeof window !== 'undefined' && window.c33 && typeof window.c33.setup === 'function';
@@ -167,7 +188,7 @@ function renderBaseStorage(ctx, rr) {
       hasBridge ? h('button', { class: 'small', onclick: () => doRefresh('storage-refresh') }, 'Refresh') : null,
       hasBridge ? h('button', { class: 'small', onclick: () => doRefresh('storage-pick') }, 'Pick world0.ksd') : null),
     h('div', { class: 'small dim storage-note' },
-      `Synced world0.ksd (${savedLabel}) · ${storage.gearItems || 0} gear pieces across ${storage.chests.length} chests. OneDrive copies may lag ~30 min behind live moves.`),
+      `${sourceNote} (${savedLabel}) · ${storage.gearItems || 0} gear pieces across ${storage.chests.length} chests. OneDrive copies may lag ~30 min behind live moves.`),
     state.storageMsg ? h('div', { class: 'small dim' }, state.storageMsg) : null,
     h('div', { class: 'row storage-filters' },
       h('input', {

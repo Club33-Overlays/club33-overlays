@@ -11,10 +11,11 @@ function createHostSync({ readWorld, client, by, version, setTimer = setTimeout,
     if (stopped) return;
     try {
       const { server, world } = await readWorld();
-      const payload = buildPayload({ server, world, by, version, now: new Date(now()) });
+      // world.storage (when the host read chests) rides along; buildPayload sanitizes it before upload.
+      const payload = buildPayload({ server, world, by, version, now: new Date(now()), storage: world.storageSummary || world.storage });
       const path = `enshrouded/${server.id}.json`;
       let uploaded = false;
-      const fp = fingerprint({ ...payload, savedAt: null });
+      const fp = fingerprint({ ...payload, savedAt: null, ...(payload.storage ? { storage: { ...payload.storage, savedAt: null } } : {}) });
       if (fp !== lastFp) {
         const cur = await client.get(path);
         // Preserve any shared groupGoals already stored on GitHub so host save syncs never wipe them.

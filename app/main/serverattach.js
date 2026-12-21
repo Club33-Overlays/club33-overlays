@@ -25,7 +25,7 @@ function attach(ctx) {
   const cacheFile = path.join(dataDir, 'server-cache.json');
   const server = { data: null, marks: null, host: null, follower: null, servers: [] };
   ctx.state.server = server;
-  const publicState = () => ({ data: server.data && { server: server.data.server, savedAt: server.data.savedAt, uploadedAt: server.data.uploadedAt, uploadedBy: server.data.uploadedBy, entries: Object.keys(server.data.knowledge).length, groupGoals: sanitizeGoals(server.data.groupGoals) },
+  const publicState = () => ({ data: server.data && { server: server.data.server, savedAt: server.data.savedAt, uploadedAt: server.data.uploadedAt, uploadedBy: server.data.uploadedBy, entries: Object.keys(server.data.knowledge).length, groupGoals: sanitizeGoals(server.data.groupGoals), storage: server.data.storage || null },
     marks: server.marks, host: server.host, follower: server.follower, servers: server.servers, hasKey: fs.existsSync(keyFile), settings: ctx.store.get().server });
   ctx.serverState = publicState;
 
@@ -76,6 +76,7 @@ function attach(ctx) {
       if (world.storage) {
         const worldStorage = summarizeStorage(world.storage, itemstats);
         ctx.store.setProgress(PACK, { worldStorage });
+        world.storageSummary = worldStorage;   // summarized chest inventory, shared (sanitized) with followers
         ctx.broadcast({ type: 'progress-changed', packId: PACK });
       }
       return { server: { id: worldIdOf(files[0], bytes), name: loc.name }, world };
