@@ -33,10 +33,10 @@ describe('main window page (real data)', () => {
     expect(errors).toEqual([]);
     window.close();
   });
-  it('quests tab lists all 159 Codex quests', async () => {
+  it('quests tab lists all 170 quests', async () => {
     const c33 = makeBridge();
     const { document, window } = await openPage('main.html', c33);
-    expect(document.querySelectorAll('[data-quest]').length).toBe(159);
+    expect(document.querySelectorAll('[data-quest]').length).toBe(170);
     window.close();
   });
 });

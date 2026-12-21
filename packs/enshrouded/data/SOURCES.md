@@ -13,6 +13,10 @@
 
 Not covered yet: per-weapon damage (it varies by drop and level; players add their own items with tooltip stats on the Gear tab), per-item upgrade levels, loot-only armor sets, skill-tree prerequisites (`requires` empty).
 
+## Quests, survivors, Flame Altar (enshrouded.tools, Dec 2026)
+
+`tools/build_world.js` reads text captured from enshrouded.tools pages (`tools/input/c33-et-world.json`): 170 quests (steps with the place and distances, giver, rescued survivor, XP, recommended level where shown, rewards), 28 survivors (role, rescue, assistants, daily schedule, recipes, stations, their quests with levels) and the Flame Altar table (levels 2 to 11: region, survivors needed, Shroud time, offering; attribute points = level − 1 as the page states). Only facts are kept; journal text and the site's descriptions are not copied. The Flame offerings match the two community guides used before exactly, so they are cross-confirmed. Quests and survivors come from this one site, which builds its pages from the game's data; they are marked `verified: true` on that basis. 11 base-building tutorial quests are new and have no save-game mapping (ticked by hand). Quest levels exist for 45 quests; the rest show none.
+
 Rule: nothing here comes from extracting game files. A value becomes `verified: true` only when confirmed by two independent sources or official notes.
 
 Refresh: `npm run data` (re-extracts the Codex, then merges `tools/public/*.json`).

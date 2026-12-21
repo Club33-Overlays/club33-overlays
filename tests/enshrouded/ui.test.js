@@ -45,6 +45,41 @@ describe('quests tab', () => {
     expect(root.querySelector('[data-quest="q2"] .unverified')).not.toBeNull();
     expect(root.querySelector('[data-quest="q1"] .unverified')).toBeNull();
   });
+  it('shows a step\'s place and distances, the level, XP and who you rescue', () => {
+    const q3 = { id: 'q3', name: 'A Beehive Smoker', region: 'Springlands', giver: 'Farmer', survivor: 'Emily Fray', level: 6, xp: 300, main: false, order: 3,
+      steps: [{ title: 'Investigate The Tavern', at: '"Far Away Fray" Tavern', near: [{ m: 90, dir: 'W', of: 'Brittlebush' }] }, { title: 'Place The Smoker' }],
+      rewards: [{ name: 'Beehive Smoker', qty: 1 }], reward: 'Beehive Smoker; unlocks Honey Beehive', rescues: 'Lady Leclair', source: ['enshrouded.tools'], verified: true };
+    quests.render(root, { ...ctx(), data: { ...data, quests: [q3] } });
+    const card = root.querySelector('[data-quest="q3"]');
+    const step = card.querySelector('ol.steps li').textContent;
+    expect(step).toContain('Investigate The Tavern');
+    expect(step).toContain('"Far Away Fray" Tavern');
+    expect(step).toContain('90 m W of Brittlebush');
+    expect(card.querySelector('.next').textContent).toContain('Investigate The Tavern');
+    expect(card.querySelector('.next').textContent).not.toContain('[object');
+    const facts = card.querySelector('.quest-facts').textContent;
+    expect(facts).toContain('Level 6'); expect(facts).toContain('300 XP'); expect(facts).toContain('Rescues Lady Leclair');
+    expect(card.textContent).toContain('Farmer (Emily Fray)');
+    expect(quests.stepText(q3.steps[0])).toBe('Investigate The Tavern — at "Far Away Fray" Tavern (90 m W of Brittlebush)');
+    expect(quests.stepText('Plain step')).toBe('Plain step');
+  });
+});
+
+describe('quests tab: survivors view', () => {
+  it('lists survivors with role, rescue, assistants and daily schedule', () => {
+    const sv = [{ id: 'npc-oswald-anders', name: 'Oswald Anders', role: 'Blacksmith', type: 'Craftspeople', region: 'Springlands', rescuedAt: 'Ancient Vault (Blacksmith)',
+      rescueQuest: 'Find the Sleeping Survivor', assistants: ['Rochelle Anders'], bed: '21:30 to 23:00', up: '6:30 to 8:00', recipes: 223, stations: ['Forge'],
+      quests: [{ name: 'Glider', level: 3, xp: 75 }], url: 'https://www.enshrouded.tools/survivors/oswald-anders', source: ['enshrouded.tools'], verified: true }];
+    quests.render(root, { ...ctx(), data: { ...data, survivors: sv } });
+    root.querySelector('button.view-survivors').click();
+    const card = root.querySelector('[data-survivor="npc-oswald-anders"]');
+    expect(card).not.toBeNull();
+    const t = card.textContent;
+    for (const x of ['Blacksmith', 'Springlands', 'Ancient Vault (Blacksmith)', 'Find the Sleeping Survivor', 'Rochelle Anders', '21:30 to 23:00', '6:30 to 8:00', '223 recipes', 'Forge', 'Glider']) expect(t).toContain(x);
+    root.querySelector('button.view-quests').click();
+    expect(root.querySelector('[data-survivor]')).toBeNull();
+    expect(root.querySelector('[data-quest="q1"]')).not.toBeNull();
+  });
 });
 
 describe('recipes tab', () => {

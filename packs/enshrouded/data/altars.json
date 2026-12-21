@@ -15,9 +15,10 @@
       }
     ],
     "source": [
-      "altar-1-0"
+      "altar-1-0",
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "level": 2,
@@ -31,9 +32,10 @@
       }
     ],
     "source": [
-      "altar-1-0"
+      "altar-1-0",
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "level": 3,
@@ -47,9 +49,10 @@
       }
     ],
     "source": [
-      "altar-1-0"
+      "altar-1-0",
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true
   },
   {
     "level": 4,
@@ -63,8 +66,9 @@
       }
     ],
     "source": [
-      "altar-1-0"
+      "altar-1-0",
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true
   }
 ]

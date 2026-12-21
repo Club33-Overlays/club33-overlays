@@ -177,6 +177,12 @@ const PANELS = {
       header,
       meta,
       h('div', { class: 'small' }, `Next: Flame Lv ${nextEntry.level}${nextEntry.altars ? ` (${nextEntry.altars} altars)` : ''}`),
+      h('div', { class: 'dim small flame-next-facts' }, [
+        nextEntry.opens ? `Opens ${nextEntry.opens}` : null,
+        nextEntry.survivors !== undefined ? `needs ${nextEntry.survivors} happy survivors` : null,
+        nextEntry.shroudTime ? `Shroud time ${nextEntry.shroudTime}` : null,
+        nextEntry.attributePoints !== undefined ? `+${nextEntry.attributePoints - (curEntry && curEntry.attributePoints !== undefined ? curEntry.attributePoints : curLv - 1)} attribute point` : null,
+      ].filter(Boolean).join(' · ')),
       missingList || h('div', { class: 'small ok' }, `Ready for Flame Lv ${nextEntry.level} ✓`),
       haveItems.length && missingList ? h('div', { class: 'dim small' }, `Have: ${haveItems.map((n) => `✓ ${n.name}`).join(', ')}`) : null,
     ];

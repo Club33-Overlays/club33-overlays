@@ -85,6 +85,16 @@ describe('review fixes: panels', () => {
     renderPanels(root, base({ data: d2, panels: ['context'], events: { screen: 'flame' }, progress: { upgrades: [{ itemId: 'flame', from: 3, to: 4 }] } }));
     expect(root.querySelector('[data-panel="context"]').textContent).toContain('Level 4');
   });
+  it('flame panel shows what the next level needs and gives: survivors, Shroud time, attribute point, region', () => {
+    const d2 = { ...data, flames: [{ level: 2, opens: 'Springlands', survivors: 0, shroudTime: '6:00', attributePoints: 1, ingredients: [{ name: 'Resin', qty: 5 }] },
+      { level: 3, opens: 'Revelwood', survivors: 2, shroudTime: '7:00', attributePoints: 2, ingredients: [{ name: 'Wax', qty: 10 }] }] };
+    renderPanels(root, base({ data: d2, panels: ['flame'], progress: { flameLevel: 2 } }));
+    const t = root.querySelector('[data-panel="flame"]').textContent;
+    expect(t).toContain('2 happy survivors');
+    expect(t).toContain('Shroud time 7:00');
+    expect(t).toContain('+1 attribute point');
+    expect(t).toContain('Opens Revelwood');
+  });
   it('flame panel asks for your level when it is unknown instead of guessing', () => {
     renderPanels(root, base({ panels: ['context'], events: { screen: 'flame' } }));
     expect(root.querySelector('[data-panel="context"]').textContent).toContain('Plan a Flame upgrade');
