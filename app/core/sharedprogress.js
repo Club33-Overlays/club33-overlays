@@ -7,6 +7,17 @@ const zlib = require('zlib');
 const SHARED_REPO = 'Club33-Overlays/club33-shared';
 const API = `https://api.github.com/repos/${SHARED_REPO}/contents`;
 const HEADERS = { 'User-Agent': 'club33-overlays', 'X-GitHub-Api-Version': '2022-11-28' };
+const NO_CACHE = { 'Cache-Control': 'no-cache' };
+
+// GitHub's error body: { message, errors: [{ message | code }] } → ": <detail>" (max ~160 chars), or '' if unreadable.
+async function errorDetail(r) {
+  let j; try { j = await r.json(); } catch { return ''; }
+  if (!j || typeof j !== 'object') return '';
+  const first = Array.isArray(j.errors) && j.errors[0] ? (j.errors[0].message || j.errors[0].code || '') : '';
+  let detail = [typeof j.message === 'string' ? j.message : '', typeof first === 'string' ? first : ''].filter(Boolean).join(' — ').replace(/\s+/g, ' ').trim();
+  if (detail.length > 160) detail = `${detail.slice(0, 159)}…`;
+  return detail ? `: ${detail}` : '';
+}
 const SAFE_ID = /^[0-9a-f]{8}$/;
 const GOAL_KINDS = new Set(['material', 'recipe', 'flame', 'boss', 'other']);
 const MAX_GOALS = 50;
@@ -65,7 +76,9 @@ function githubClient({ fetch, token }) {
   const auth = () => (token ? { Authorization: `Bearer ${token}` } : {});
   return {
     async get(path) {
-      const r = await fetch(`${API}/${path}`, { headers: { ...HEADERS, ...auth(), Accept: 'application/vnd.github+json' } });
+      // Never let Electron's HTTP cache serve an old copy: a stale 404 hides the file's sha, and GitHub then
+      // rejects the update with HTTP 422 ("sha" wasn't supplied).
+      const r = await fetch(`${API}/${path}`, { cache: 'no-store', headers: { ...HEADERS, ...auth(), ...NO_CACHE, Accept: 'application/vnd.github+json' } });
       if (r.status === 404) return null;
       if (!r.ok) throw new Error(`GitHub ${r.status}`);
       const j = await r.json();
@@ -73,17 +86,23 @@ function githubClient({ fetch, token }) {
     },
     async put(path, text, sha, message) {
       if (!token) throw new Error('no upload key set (Import tab → Server → I host the server)');
-      const r = await fetch(`${API}/${path}`, { method: 'PUT', headers: { ...HEADERS, ...auth(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, content: Buffer.from(text).toString('base64'), ...(sha ? { sha } : {}) }) });
+      const send = (useSha) => fetch(`${API}/${path}`, { method: 'PUT', cache: 'no-store', headers: { ...HEADERS, ...auth(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message, content: Buffer.from(text).toString('base64'), ...(useSha ? { sha: useSha } : {}) }) });
+      let r = await send(sha);
+      if (!sha && r.status === 422) {
+        // Updating an existing file without its sha is rejected with 422. Look the sha up again (uncached) and retry once.
+        const cur = await this.get(path).catch(() => null);
+        if (cur && cur.sha) { sha = cur.sha; r = await send(sha); }
+      }
       if (r.status === 401 || r.status === 403) throw new Error(`GitHub refused the upload key (HTTP ${r.status}) — check it's for ${SHARED_REPO} with Contents: Read and write`);
-      if (!r.ok) throw new Error(`GitHub upload failed (HTTP ${r.status})`);
+      if (!r.ok) throw new Error(`GitHub upload failed (HTTP ${r.status})${await errorDetail(r)}`);
       return (await r.json()).content.sha;
     },
   };
 }
 
 async function listShared(fetch) {
-  const r = await fetch(`${API}/enshrouded`, { headers: { ...HEADERS, Accept: 'application/vnd.github+json' } });
+  const r = await fetch(`${API}/enshrouded`, { cache: 'no-store', headers: { ...HEADERS, ...NO_CACHE, Accept: 'application/vnd.github+json' } });
   if (r.status === 404) return [];
   if (!r.ok) throw new Error(`GitHub ${r.status}`);
   return (await r.json()).map((f) => /^([0-9a-f]{8})\.json$/.exec(f.name)).filter(Boolean).map((m) => m[1]);
@@ -91,7 +110,7 @@ async function listShared(fetch) {
 
 async function readShared(fetch, id) {
   if (!SAFE_ID.test(String(id))) return null;
-  const r = await fetch(`${API}/enshrouded/${id}.json`, { headers: { ...HEADERS, Accept: 'application/vnd.github.raw' } });
+  const r = await fetch(`${API}/enshrouded/${id}.json`, { cache: 'no-store', headers: { ...HEADERS, ...NO_CACHE, Accept: 'application/vnd.github.raw' } });
   if (!r.ok) return null;
   let j; try { j = JSON.parse(await r.text()); } catch { return null; }
   if (!j || j.schema !== 1 || !j.server || typeof j.knowledge !== 'object') return null;
