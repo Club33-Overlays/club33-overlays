@@ -53,6 +53,16 @@ describe('Builds tab: the skill tree', () => {
     expect(info).toContain(ma.text.slice(0, 30));
     expect(info).toContain('5% damage per level');
     expect(info).toContain('links to');
+    expect(info).not.toMatch(/null|undefined/);
+    window.close();
+  });
+  it('a build saved with points on nodes that no longer exist says so, instead of losing them silently', async () => {
+    const wr = byName('Well Rested').id;
+    const { document, window } = await builds({ builds: [{ id: 'b1', name: 'Old', nodes: [], gear: [], tree: { [wr]: 1, 'strength-3': 1, 'spirit-7': 2 } }] });
+    const note = document.querySelector('.tree-stale');
+    expect(note.textContent).toMatch(/3 points.*no longer match/);
+    expect(note.textContent).toMatch(/From my character/);
+    expect(document.querySelector('.tree-points').textContent).toContain('Points: 1 / 212');
     window.close();
   });
   it('"From my character" puts every imported point exactly on its node, nothing estimated', async () => {
