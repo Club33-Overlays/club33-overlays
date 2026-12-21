@@ -303,6 +303,50 @@ function buildWorld(pages) {
   return { source: SITE, note: 'Facts from enshrouded.tools region, place and location pages.', regions, places };
 }
 
+// The place's own map position is the first map link that carries a pin: "/map#…&pin=0.33412,0.8334" (u east, v south, 0–1).
+function pinOf(rec) {
+  for (const p of (rec && rec.pins) || []) {
+    const m = /[#&]pin=(-?[\d.]+),(-?[\d.]+)/.exec(p.map || '');
+    if (m) return { u: +m[1], v: +m[2] };
+  }
+  return null;
+}
+function addPins(world, pinRecs) {
+  const by = new Map((pinRecs || []).map((r) => [r.path, r]));
+  for (const p of world.places || []) {
+    const path = String(p.url || '').replace(/^https?:\/\/[^/]+/, '');
+    const pin = pinOf(by.get(path));
+    if (pin) Object.assign(p, pin);
+  }
+  return world;
+}
+
+const STEP = { 'north-east': [1, -1], 'north-west': [-1, -1], 'south-east': [1, 1], 'south-west': [-1, 1], north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+// A place with no pin gets the average of where its neighbours' "N m <direction>" notes put it.
+function fillFromNearby(world) {
+  const places = world.places || [];
+  for (const p of places) {
+    if (typeof p.u === 'number') continue;
+    const guesses = [];
+    for (const q of places) {
+      if (typeof q.u !== 'number' || q.estimated) continue;
+      for (const n of q.nearby || []) {
+        if (placeKey(n.name) !== placeKey(p.name)) continue;
+        const m = /^(\d[\d,]*) m (north-east|north-west|south-east|south-west|north|south|east|west)$/.exec(n.dist || '');
+        if (!m) continue;
+        const d = STEP[m[2]], f = d[0] && d[1] ? Math.SQRT1_2 : 1, metres = num(m[1]);
+        guesses.push({ u: q.u + (d[0] * f * metres) / 10240, v: q.v + (d[1] * f * metres) / 10240 });
+      }
+    }
+    if (guesses.length) {
+      p.u = Math.round((guesses.reduce((a, g) => a + g.u, 0) / guesses.length) * 1e5) / 1e5;
+      p.v = Math.round((guesses.reduce((a, g) => a + g.v, 0) / guesses.length) * 1e5) / 1e5;
+      p.estimated = true;
+    }
+  }
+  return world;
+}
+
 if (require.main === module) {
   const dir = path.join(__dirname, '..', 'packs', 'enshrouded', 'data');
   const pages = JSON.parse(fs.readFileSync(path.join(__dirname, 'input', 'c33-et-world.json'), 'utf8')).items;
@@ -316,10 +360,12 @@ if (require.main === module) {
     fs.writeFileSync(path.join(dir, 'altars.json'), JSON.stringify(buildAltars(fa, read('altars.json')), null, 2));
   }
   const world = buildWorld(pages);
+  const pinFile = path.join(__dirname, 'input', 'c33-et-mappins.json');
+  if (fs.existsSync(pinFile)) { addPins(world, JSON.parse(fs.readFileSync(pinFile, 'utf8'))); fillFromNearby(world); }
   fs.writeFileSync(path.join(dir, 'world.json'), JSON.stringify(world));
   console.log(`world.json: ${world.regions.length} regions, ${world.places.length} places`);
   fs.writeFileSync(path.join(dir, 'survivors.json'), JSON.stringify(survivors, null, 2));
   fs.writeFileSync(path.join(dir, 'quests.json'), JSON.stringify(quests, null, 2));
   console.log(`quests.json: ${quests.length} (${quests.filter((q) => q.steps.length).length} with steps); survivors.json: ${survivors.length}`);
 }
-module.exports = { parseRegion, parsePlace, buildWorld, parseFlames, buildFlames, buildAltars, parseQuest, parseSurvivor, parseNear, buildQuests, buildSurvivors, placeRegions, placeKey };
+module.exports = { fillFromNearby, pinOf, addPins, parseRegion, parsePlace, buildWorld, parseFlames, buildFlames, buildAltars, parseQuest, parseSurvivor, parseNear, buildQuests, buildSurvivors, placeRegions, placeKey };

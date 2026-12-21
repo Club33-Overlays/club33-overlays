@@ -25,6 +25,10 @@ Not covered yet: per-weapon damage (it varies by drop and level; players add the
 
 `world.json` (from `tools/build_world.js`): 9 region pages (7 regions plus the Low Meadows and Blackmire sub-regions) with Flame level, enemy/quest/Shroud levels, area, altitude, rain, bosses and where they stand, creatures with faction, spawn points and levels, survivors rescued there and the region's totals; and 311 place and dungeon pages with region, type, level, chests, Flame Shrines, quests, creatures, ores and plants within 300 m, and what is nearby. The Bestiary joins this with `enemies.json`. Enemy factions were fixed: pages without a Regions line had the next fields run into the faction; 23 enemies now carry the site's boss flag.
 
+## Map positions (Dec 2026)
+
+Every place page on enshrouded.tools links to its spot on the site's map; `tools/build_world.js` reads those links (`tools/input/c33-et-mappins.json`) and stores `u`, `v` (0–1, east and south) on 299 of 311 places. 5 more are estimated from the "N m <direction>" notes of nearby places and marked `estimated`; the Hollow Halls interiors have no outdoor spot. Quest steps, boss spots and survivor rescue starts are placed at runtime from those positions (`logic/navmap.js`): 121 of 170 quests, 27 of 28 survivors, all 136 boss spots. Gear now records where its chests are (`chests`: total, gold/silver, per region) for 637 items; the site's one-paragraph write-ups (`about`) were removed from `gear.json`, as only facts are kept.
+
 Rule: nothing here comes from extracting game files. A value becomes `verified: true` only when confirmed by two independent sources or official notes.
 
 Refresh: `npm run data` (re-extracts the Codex, then merges `tools/public/*.json`).

@@ -2,7 +2,7 @@
 'use strict';
 // World tab: each region (Flame level, enemy and quest levels, bosses, survivors, what it holds) and its places
 // (chests, shrines, quests, ores, plants, what is near). Data: world.json from enshrouded.tools.
-const state = { region: '', q: '', type: '', limit: 60 };
+const state = { region: '', q: '', type: '', limit: 60, view: 'map' };
 const PAGE = 60;
 
 function regionCard(r) {
@@ -37,6 +37,10 @@ function placeCard(p, ctx) {
 function render(root, ctx) {
   const { h, clear } = globalThis.C33;
   const rr = () => render(root, ctx);
+  const mapMod = (typeof require === 'function' ? (() => { try { return require('./map.js'); } catch (e) { return null; } })() : null) || (globalThis.C33Tools && globalThis.C33Tools.map);
+  const views = h('div', { class: 'view-switch' }, [['map', 'Map'], ['places', 'Regions & places']].map(([id, label]) =>
+    h('button', { class: `view-${id}${state.view === id ? ' active' : ''}`, onclick: () => { state.view = id; rr(); } }, label)));
+  if (state.view === 'map' && mapMod) { const box = h('div', {}); clear(root).append(views, box); mapMod.render(box, ctx); return; }
   const w = ctx.data.world || { regions: [], places: [] };
   const regions = [...(w.regions || [])].sort((a, b) => (parseInt(a.flame, 10) || 99) - (parseInt(b.flame, 10) || 99) || a.name.localeCompare(b.name));
   if (!regions.length) { clear(root).append(h('div', { class: 'dim' }, 'No world data loaded.')); return; }
@@ -49,6 +53,7 @@ function render(root, ctx) {
   const types = [...new Set(inRegion.map((p) => p.type).filter(Boolean))].sort();
   const list = inRegion.filter((p) => hit(p) && (!state.type || p.type === state.type)).sort((a, b) => (a.level || 0) - (b.level || 0) || a.name.localeCompare(b.name));
   clear(root).append(
+    views,
     h('div', { class: 'view-switch region-pick' }, regions.map((r) => h('button', { 'data-pick': r.id, class: r.id === state.region ? 'active' : '', onclick: () => { state.region = r.id; state.type = ''; state.limit = PAGE; rr(); } },
       r.partOf ? `${r.name} (${r.partOf})` : r.name))),
     regionCard(region),

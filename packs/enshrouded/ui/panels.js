@@ -102,6 +102,21 @@ function flameOfferingsForBoss(data, boss) {
 }
 
 const PANELS = {
+  nav(o) {
+    const { h } = globalThis.C33;
+    const N = (globalThis.C33E && globalThis.C33E.navmap) || (typeof require === 'function' ? require('../logic/navmap.js') : null);
+    const n = (o.progress && o.progress.nav) || {};
+    const head = h('div', { class: 'ph' }, '🧭 Navigate');
+    if (!n.target) return [head, h('div', { class: 'dim small' }, 'Pick a target on the World map (survivor, quest, boss, place or weapon).')];
+    if (!n.me || !N) return [head, h('div', { class: 'small' }, n.target.label), h('div', { class: 'dim small' }, "Mark where you are on the World map (I'm here) to get a direction.")];
+    const deg = N.bearing(n.me, n.target);
+    const arrow = h('div', { class: 'nav-arrow', title: 'North is up: line it up with the compass at the top of your screen' }, '⬆');
+    arrow.style.transform = `rotate(${Math.round(deg)}deg)`;
+    return [head, h('div', { class: 'nav-row' }, arrow,
+      h('div', {}, h('div', { class: 'nav-dist' }, `${N.compass(deg)} · ${Math.round(N.distance(n.me, n.target)).toLocaleString('en-US')} m`),
+        h('div', { class: 'small' }, n.target.label), h('div', { class: 'dim small' }, n.me.how === 'live' ? 'from your live position' : 'from the spot you marked')))];
+  },
+
   chasing(o) {
     const { h } = globalThis.C33;
     const pins = ((o.progress.recipes || {}).pinned || []).map((p) => (o.data.recipes || []).find((r) => r.id === p.id)).filter(Boolean);

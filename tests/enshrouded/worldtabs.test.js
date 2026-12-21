@@ -22,6 +22,7 @@ const ctx = (over = {}) => ({ data: { world: W, enemies, ...over }, progress: {}
 beforeEach(() => { document.body.innerHTML = '<div id="r"></div>'; root = document.getElementById('r'); });
 
 describe('World tab', () => {
+  beforeEach(() => { world.render(root, ctx()); const b = root.querySelector('button.view-places'); if (b && !b.classList.contains('active')) b.click(); });
   it('shows a region with its Flame level, levels, bosses, survivors and totals', () => {
     world.render(root, ctx());
     const t = root.querySelector('[data-region="springlands"]').textContent;
@@ -74,5 +75,67 @@ describe('typing in a search box', () => {
     expect(document.activeElement).toBe(box);
     expect(box.value).toBe('al');
     expect(box.selectionStart).toBe(2);
+  });
+});
+
+describe('World map', () => {
+  const map = require('../../packs/enshrouded/ui/map.js');
+  globalThis.C33E = { ...(globalThis.C33E || {}), navmap: require('../../packs/enshrouded/logic/navmap.js') };
+  const world = { regions: [{ id: 'springlands', name: 'Springlands', places: ['Rookmore', 'Wolf Cave'], bosses: [{ name: 'Direwolf', where: ['At Wolf Cave'] }] }],
+    places: [{ id: 'rookmore', name: 'Rookmore', region: 'Springlands', type: 'Village', level: 3, u: 0.33, v: 0.83 },
+      { id: 'wolf-cave', name: 'Wolf Cave', region: 'Springlands', type: 'Cave', level: 5, u: 0.36, v: 0.80 }] };
+  const quests = [{ id: 'find', name: 'Find the Sleeping Survivor', steps: [{ title: 'Travel', at: 'Rookmore' }] }];
+  const survivors = [{ id: 'npc-oswald', name: 'Oswald Anders', role: 'Blacksmith', rescueQuest: 'Find the Sleeping Survivor' }];
+  const gear = { items: [{ slug: 'axe', name: 'Abyssal Wing Axe', chests: { total: 10, regions: { Springlands: 8 } } }] };
+  let progress, patches;
+  const c = () => ({ data: { world, quests, survivors, gear }, progress, setProgress: (p) => { patches.push(p); progress = { ...progress, ...p, nav: { ...(progress.nav || {}), ...(p.nav || {}) } }; return Promise.resolve(progress); }, openExternal: () => {} });
+  beforeEach(() => { progress = {}; patches = []; });
+
+  it('draws a pin for every place with a position, a boss pin and a grid', () => {
+    map.render(root, c());
+    expect(root.querySelectorAll('svg .pin-place').length).toBe(2);
+    expect(root.querySelectorAll('svg .pin-boss').length).toBe(1);
+    expect(root.querySelector('svg').textContent).toContain('A');
+  });
+  it('finds a survivor and navigates to the start of their rescue quest', () => {
+    map.render(root, c());
+    const box = root.querySelector('input.map-q'); box.value = 'oswald'; box.dispatchEvent(new window.Event('input'));
+    root.querySelector('.map-results button.go').click();
+    expect(patches.at(-1).nav.target).toMatchObject({ label: 'Oswald Anders: start of Find the Sleeping Survivor', u: 0.33, v: 0.83 });
+  });
+  it('"I\'m here" then clicking the map sets your spot, and the arrow shows distance and direction', () => {
+    progress = { nav: { target: { u: 0.33, v: 0.73, label: 'Somewhere north' } } };
+    map.render(root, c());
+    root.querySelector('button.here').click();
+    const svg = root.querySelector('svg');
+    svg.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 1000 });
+    svg.dispatchEvent(new window.MouseEvent('click', { clientX: 330, clientY: 830, bubbles: true }));
+    expect(patches.at(-1).nav.me.u).toBeCloseTo(0.33, 3);
+    map.render(root, c());
+    const t = root.querySelector('.nav-readout').textContent;
+    expect(t).toContain('N'); expect(t).toContain('1,024 m'); expect(t).toContain('Somewhere north');
+  });
+  it('a weapon shows the regions whose chests can roll it', () => {
+    map.render(root, c());
+    const box = root.querySelector('input.map-q'); box.value = 'abyssal'; box.dispatchEvent(new window.Event('input'));
+    root.querySelector('.map-results button.go').click();
+    expect(root.querySelector('.region-hl[data-region="Springlands"]')).not.toBeNull();
+    expect(patches.at(-1).nav.target.label).toContain('Abyssal Wing Axe');
+  });
+});
+
+describe('overlay navigation panel', () => {
+  const { PANELS } = require('../../packs/enshrouded/ui/panels.js');
+  globalThis.C33E = { ...(globalThis.C33E || {}), navmap: require('../../packs/enshrouded/logic/navmap.js') };
+  it('shows an arrow toward the target with distance and compass direction', () => {
+    const out = PANELS.nav({ data: {}, progress: { nav: { me: { u: 0.5, v: 0.5 }, target: { u: 0.6, v: 0.5, label: 'Rookmore' } } } });
+    root.append(...[].concat(out).filter(Boolean));
+    expect(root.textContent).toContain('Rookmore'); expect(root.textContent).toContain('E'); expect(root.textContent).toContain('1,024 m');
+    expect(root.querySelector('.nav-arrow').style.transform).toBe('rotate(90deg)');
+  });
+  it('asks for a target or your spot when it has none', () => {
+    const out = PANELS.nav({ data: {}, progress: {} });
+    root.append(...[].concat(out).filter(Boolean));
+    expect(root.textContent).toContain('Pick a target on the World map');
   });
 });

@@ -155,3 +155,32 @@ describe('build_world: World tab data (regions and places)', () => {
     for (const x of [...w.regions, ...w.places]) { expect(x.source).toEqual(['enshrouded.tools']); expect(x.verified).toBe(true); }
   });
 });
+
+describe('build_world: map positions', () => {
+  const { pinOf, addPins } = require('../../tools/build_world.js');
+  it('reads the place\'s own pin from its first map link', () => {
+    expect(pinOf({ pins: [{ map: '/map' }, { map: '/map#map=embervale&z=5&u=0.33412&v=0.8334&pin=0.33412,0.8334' }, { map: '/map#map=embervale&z=6.5&u=0.3366&v=0.8345&3d=1' }] }))
+      .toEqual({ u: 0.33412, v: 0.8334 });
+    expect(pinOf({ pins: [{ map: '/map' }] })).toBeNull();
+  });
+  it('adds u and v to the places that have a pin', () => {
+    const w = { regions: [], places: [{ id: 'rookmore', name: 'Rookmore', url: 'https://www.enshrouded.tools/places/rookmore' }, { id: 'x', name: 'X', url: 'https://www.enshrouded.tools/locations/x' }] };
+    addPins(w, [{ path: '/places/rookmore', pins: [{ map: '/map#map=embervale&u=0.3&v=0.8&pin=0.33412,0.8334' }] }, { path: '/locations/x', pins: [{ map: '/map' }] }]);
+    expect(w.places[0]).toMatchObject({ u: 0.33412, v: 0.8334 });
+    expect(w.places[1].u).toBeUndefined();
+  });
+});
+
+describe('build_world: places with no pin of their own', () => {
+  const { fillFromNearby } = require('../../tools/build_world.js');
+  it('estimates them from the "nearby" notes of places that have a pin, and marks them estimated', () => {
+    const w = { places: [
+      { name: 'Rookmore', u: 0.5, v: 0.5, nearby: [{ name: 'Longkeep', dist: '1024 m east' }] },
+      { name: 'Woodgard', u: 0.6, v: 0.6, nearby: [{ name: 'Longkeep', dist: '1024 m north' }] },
+      { name: 'Longkeep' }] };
+    fillFromNearby(w);
+    const l = w.places[2];
+    expect(l.u).toBeCloseTo(0.6, 6); expect(l.v).toBeCloseTo(0.5, 6);
+    expect(l.estimated).toBe(true);
+  });
+});

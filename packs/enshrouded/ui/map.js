@@ -1,0 +1,178 @@
+(function () {
+'use strict';
+// World map: our own drawing of Embervale (10,240 m square, 1 km grid A–J × 1–10) with every place, boss and
+// survivor rescue start, a search that sets a navigation target, and "I'm here" to mark where you stand.
+// Positions: map u/v from enshrouded.tools (see logic/navmap.js). The overlay's nav panel points from you to the target.
+const SVGNS = 'http://www.w3.org/2000/svg';
+const state = { q: '', pick: null, hereMode: false, zoom: { x: 0, y: 0, w: 1000 }, regionsHl: null, layers: { places: true, bosses: true, survivors: true } };
+const fmtM = (m) => `${Math.round(m).toLocaleString('en-US')} m`;
+const nav = () => (globalThis.C33E && globalThis.C33E.navmap) || (typeof require === 'function' ? require('../logic/navmap.js') : null);
+
+function svg(tag, attrs, ...kids) {
+  const el = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) el.append(typeof k === 'string' ? document.createTextNode(k) : k);
+  return el;
+}
+
+function hull(points) {
+  const p = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  if (p.length < 3) return p;
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lower = []; for (const q of p) { while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], q) <= 0) lower.pop(); lower.push(q); }
+  const upper = []; for (const q of [...p].reverse()) { while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], q) <= 0) upper.pop(); upper.push(q); }
+  return lower.slice(0, -1).concat(upper.slice(0, -1));
+}
+
+function regionShapes(world) {
+  const places = (world && world.places) || [];
+  return ((world && world.regions) || []).filter((r) => !r.partOf).map((r) => {
+    const pts = places.filter((p) => p.region === r.name && typeof p.u === 'number' && !p.estimated).map((p) => [p.u * 1000, p.v * 1000]);
+    const cx = pts.reduce((a, q) => a + q[0], 0) / (pts.length || 1), cy = pts.reduce((a, q) => a + q[1], 0) / (pts.length || 1);
+    const hl = pts.length >= 3 ? hull(pts) : [];
+    // too few places for an outline: a small square around them
+    return { name: r.name, hull: hl.length >= 3 ? hl : pts.length ? [[cx - 30, cy - 30], [cx + 30, cy - 30], [cx + 30, cy + 30], [cx - 30, cy + 30]] : [], cx, cy };
+  }).filter((r) => r.hull.length >= 3);
+}
+
+// Everything you can search for, each with a way to get a navigation target.
+function searchTargets(ctx, q) {
+  const N = nav();
+  const d = ctx.data;
+  const idx = N.indexPlaces(d.world);
+  const s = q.trim().toLowerCase();
+  if (!s) return [];
+  const out = [];
+  for (const sv of d.survivors || []) if (sv.name.toLowerCase().includes(s) || String(sv.role || '').toLowerCase().includes(s)) {
+    const t = N.survivorTarget(idx, sv, d.quests);
+    out.push({ kind: 'Survivor', name: `${sv.name}${sv.role ? ` (${sv.role})` : ''}`, target: t, note: t ? null : 'no map spot known' });
+  }
+  for (const qu of d.quests || []) if (qu.name.toLowerCase().includes(s)) {
+    const t = N.questStart(idx, qu);
+    out.push({ kind: 'Quest', name: qu.name, target: t && { u: t.u, v: t.v, label: t.label, how: t.how }, note: t ? null : 'happens at your base or has no map spot' });
+  }
+  for (const b of N.bossTargets(idx, d.world)) if (b.boss.toLowerCase().includes(s)) out.push({ kind: 'Boss', name: b.label, target: b });
+  for (const p of (d.world && d.world.places) || []) if (p.name.toLowerCase().includes(s) && typeof p.u === 'number') {
+    out.push({ kind: p.type || 'Place', name: `${p.name}${p.region ? ` (${p.region})` : ''}`, target: { u: p.u, v: p.v, label: p.name, estimated: !!p.estimated } });
+  }
+  for (const g of (d.gear && d.gear.items) || []) if (g.name.toLowerCase().includes(s) && g.chests && g.chests.regions) {
+    const regs = Object.entries(g.chests.regions).sort((a, b) => b[1] - a[1]);
+    out.push({ kind: 'Gear', name: g.name, regions: regs, note: `${g.chests.total} chests: ${regs.map(([r, n]) => `${r} ${n}`).join(', ')}` });
+  }
+  return out.slice(0, 14);
+}
+
+function readout(me, target) {
+  const N = nav();
+  if (!target) return 'No target yet: search above, or click a pin and press Navigate here.';
+  if (!me) return `Target: ${target.label}. Press "I'm here" and click where you stand to get a direction.`;
+  const b = N.bearing(me, target);
+  return `${N.compass(b)} · ${fmtM(N.distance(me, target))} to ${target.label}${target.estimated ? ' (spot estimated)' : ''}`;
+}
+
+function render(root, ctx) {
+  const { h, clear } = globalThis.C33;
+  const N = nav();
+  const rr = () => render(root, ctx);
+  const world = ctx.data.world || { regions: [], places: [] };
+  const navState = (ctx.progress && ctx.progress.nav) || {};
+  const setNav = (patch) => ctx.setProgress({ nav: { ...navState, ...patch } }).then(rr);
+  const idx = N.indexPlaces(world);
+  const z = state.zoom;
+
+  const goTo = (r) => {
+    if (r.regions) {
+      state.regionsHl = Object.fromEntries(r.regions);
+      state.q = '';
+      rr();
+      const shapes = regionShapes(world);
+      const top = shapes.find((s) => s.name === r.regions[0][0]);
+      const me = navState.me;
+      const candidates = (world.places || []).filter((p) => typeof p.u === 'number' && r.regions.some(([reg]) => reg === p.region));
+      const near = me && candidates.length ? N.nearest(me, candidates) : null;
+      const spot = near ? { u: near.u, v: near.v } : top ? { u: top.cx / 1000, v: top.cy / 1000 } : null;
+      if (spot) return setNav({ target: { ...spot, label: `${r.name}: chests in ${r.regions.map(([reg]) => reg).join(', ')}${near ? ` (nearest: ${near.name})` : ''}` } });
+      return rr();
+    }
+    state.regionsHl = null;
+    if (r.target) setNav({ target: { u: r.target.u, v: r.target.v, label: r.target.label || r.name, estimated: !!r.target.estimated } });
+  };
+
+  const map = svg('svg', { class: 'world-map', viewBox: `${z.x} ${z.y} ${z.w} ${z.w}`, role: 'img', 'aria-label': 'Map of Embervale' });
+  map.append(svg('rect', { x: 0, y: 0, width: 1000, height: 1000, class: 'map-ground' }));
+  const shapes = regionShapes(world);
+  for (const s of shapes) {
+    const hl = state.regionsHl && state.regionsHl[s.name];
+    map.append(svg('polygon', { points: s.hull.map((p) => p.join(',')).join(' '), class: `map-region${hl ? ' region-hl' : ''}`, 'data-region': s.name }));
+  }
+  for (let i = 0; i <= 10; i++) {
+    map.append(svg('line', { x1: i * 100, y1: 0, x2: i * 100, y2: 1000, class: 'map-grid' }), svg('line', { x1: 0, y1: i * 100, x2: 1000, y2: i * 100, class: 'map-grid' }));
+    if (i < 10) map.append(svg('text', { x: i * 100 + 50, y: 14, class: 'map-grid-label' }, String.fromCharCode(65 + i)), svg('text', { x: 6, y: i * 100 + 54, class: 'map-grid-label' }, String(i + 1)));
+  }
+  for (const s of shapes) {
+    const hl = state.regionsHl && state.regionsHl[s.name];
+    map.append(svg('text', { x: s.cx, y: s.cy, class: 'map-region-label' }, hl ? `${s.name} (${hl})` : s.name));
+  }
+  const pinR = Math.max(1.6, 4 * (z.w / 1000));
+  const pick = (p) => { state.pick = p; rr(); };
+  if (state.layers.places) for (const p of world.places || []) if (typeof p.u === 'number') {
+    map.append(svg('circle', { cx: p.u * 1000, cy: p.v * 1000, r: pinR, class: `pin pin-place${p.estimated ? ' est' : ''}`, 'data-place': p.id, onclick: null },
+      svg('title', {}, `${p.name}${p.type ? ` · ${p.type}` : ''}${p.level ? ` · Lv ${p.level}` : ''}`)));
+  }
+  if (state.layers.bosses) for (const b of N.bossTargets(idx, world)) {
+    const x = b.u * 1000, y = b.v * 1000, r = pinR * 1.4;
+    map.append(svg('polygon', { points: `${x},${y - r} ${x + r},${y} ${x},${y + r} ${x - r},${y}`, class: 'pin pin-boss' }, svg('title', {}, b.label)));
+  }
+  if (state.layers.survivors) for (const sv of ctx.data.survivors || []) {
+    const t = N.survivorTarget(idx, sv, ctx.data.quests);
+    if (t) map.append(svg('circle', { cx: t.u * 1000, cy: t.v * 1000, r: pinR * 1.2, class: 'pin pin-survivor' }, svg('title', {}, t.label)));
+  }
+  const me = navState.me, target = navState.target;
+  if (me && target) map.append(svg('line', { x1: me.u * 1000, y1: me.v * 1000, x2: target.u * 1000, y2: target.v * 1000, class: 'map-route' }));
+  if (target) map.append(svg('circle', { cx: target.u * 1000, cy: target.v * 1000, r: pinR * 2.2, class: 'map-target' }, svg('title', {}, target.label)));
+  if (me) map.append(svg('circle', { cx: me.u * 1000, cy: me.v * 1000, r: pinR * 1.8, class: 'map-me' }, svg('title', {}, 'You')));
+
+  // pins are picked by the nearest one to the click, so small pins are easy to hit
+  map.addEventListener('click', (e) => {
+    const r = map.getBoundingClientRect();
+    if (!r.width) return;
+    const u = (z.x + ((e.clientX - r.left) / r.width) * z.w) / 1000, v = (z.y + ((e.clientY - r.top) / r.height) * z.w) / 1000;
+    if (state.hereMode) { state.hereMode = false; setNav({ me: { u, v, at: Date.now(), how: 'clicked' } }); return; }
+    const near = N.nearest({ u, v }, (world.places || []).filter((p) => typeof p.u === 'number'));
+    if (near && N.distance({ u, v }, near) < 120 * (z.w / 1000) * 4) pick(near);
+  });
+  map.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = map.getBoundingClientRect();
+    const fx = r.width ? (e.clientX - r.left) / r.width : 0.5, fy = r.height ? (e.clientY - r.top) / r.height : 0.5;
+    const w = Math.max(80, Math.min(1000, z.w * (e.deltaY > 0 ? 1.25 : 0.8)));
+    const cx = z.x + fx * z.w, cy = z.y + fy * z.w;
+    state.zoom = { x: Math.max(0, Math.min(1000 - w, cx - fx * w)), y: Math.max(0, Math.min(1000 - w, cy - fy * w)), w };
+    rr();
+  }, { passive: false });
+
+  const results = searchTargets(ctx, state.q);
+  const p = state.pick;
+  clear(root).append(
+    h('div', { class: 'toolbar' },
+      h('input', { type: 'search', class: 'map-q', placeholder: 'Find a survivor, quest, boss, place or weapon…', value: state.q, oninput: (e) => { state.q = e.target.value; rr(); } }),
+      h('button', { class: `here${state.hereMode ? ' active' : ''}`, title: 'Then click the map where you stand', onclick: () => { state.hereMode = !state.hereMode; rr(); } }, state.hereMode ? 'Click the map where you are…' : "📍 I'm here"),
+      h('button', { class: 'zoom-out', onclick: () => { state.zoom = { x: 0, y: 0, w: 1000 }; rr(); } }, 'Whole map'),
+      ['places', 'bosses', 'survivors'].map((k) => h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: state.layers[k], onchange: (e) => { state.layers[k] = e.target.checked; rr(); } }), ` ${k[0].toUpperCase()}${k.slice(1)}`)),
+      target ? h('button', { class: 'clear-target', onclick: () => { state.regionsHl = null; setNav({ target: null }); } }, 'Clear target') : null),
+    results.length ? h('div', { class: 'map-results' }, results.map((r) => h('div', { class: 'map-result row' },
+      h('span', { class: 'tag' }, r.kind), h('span', {}, r.name), r.note ? h('span', { class: 'dim small' }, r.note) : null,
+      (r.target || r.regions) ? h('button', { class: 'go', onclick: () => goTo(r) }, r.regions ? 'Show where' : 'Navigate here') : null))) : null,
+    h('div', { class: 'nav-readout card small' }, readout(me, target)),
+    h('div', { class: 'map-wrap' }, map,
+      p ? h('div', { class: 'card map-pick' }, h('b', {}, p.name), h('div', { class: 'small dim' }, [p.type, p.region, p.level ? `Lv ${p.level}` : null, `grid ${N.gridRef(p)}`, p.estimated ? 'position estimated' : null].filter(Boolean).join(' · ')),
+        h('button', { class: 'go', onclick: () => { state.pick = null; setNav({ target: { u: p.u, v: p.v, label: p.name, estimated: !!p.estimated } }); } }, 'Navigate here'),
+        h('button', { class: 'small', onclick: () => { state.pick = null; setNav({ me: { u: p.u, v: p.v, at: Date.now(), how: 'place' } }); } }, "I'm here"),
+        h('button', { class: 'small', onclick: () => { state.pick = null; rr(); } }, '✕')) : null),
+    h('div', { class: 'small dim' }, 'Scroll to zoom. Grid squares are 1 km. Pins: places (dots), bosses (diamonds), survivor rescue starts (gold). Positions from enshrouded.tools; hollow pins are estimated from nearby places.'));
+}
+
+const api = { render, searchTargets, regionShapes, hull };
+if (typeof module === 'object' && module.exports) module.exports = api;
+else (globalThis.C33Tools = globalThis.C33Tools || {}).map = api;
+})();

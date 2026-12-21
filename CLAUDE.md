@@ -3,7 +3,8 @@
 Electron app (plain JS, no bundler) with one game pack so far: Enshrouded. Lives in the GitHub organization **Club33-Overlays**; owners: Jason (Batch-Digital-Studio) and Zac (Zaccy33-Da-Man).
 
 ## Hard rules (both owners agreed)
-- Never read or write game memory, inject, capture packets, or send input to the game. Controller access only *reads* button state (XInput).
+- Never write game memory, inject, capture packets, or send input to the game. Controller access only *reads* button state (XInput).
+- One exception, agreed by Jason and Zac (2026-12-21): when the player turns on **Live position** (off by default), the app reads the player's position and facing from the game's memory, read-only, for the map and the navigation arrow. Nothing else is read; nothing is ever written. The reader lives in one module, stops on an unknown game build, and the app works without it.
 - Never write to any game file. Saves (`character*.ksd`, server world saves) are only ever read from a temporary **copy**, and only when the player imports or the host turns on sharing. Never read game archives (`*.dat`, `*.kfc`).
 - No keys, tokens or secrets in this repo or the app. The host's upload key is pasted by the user and stored encrypted (Electron safeStorage), never in settings.
 - Every data entry carries `source` and `verified`; unverified data is marked in the UI. Flag anything unverified when reporting to Jason or Zac.

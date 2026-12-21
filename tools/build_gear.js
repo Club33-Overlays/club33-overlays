@@ -90,7 +90,16 @@ function parsePage(page, tree) {
   else if (at('Perks') >= 0) item.perksByRarity = readPerks(L, at('Perks') + 1, item.rarity, skillNames);
   else item.perksByRarity = [];
   if (at('In-game text') >= 0) item.inGameText = L[at('In-game text') + 1];
-  if (at('About') >= 0) item.about = L[at('About') + 1];
+  // Where it can drop: "347 chests can roll it" then "120 gold, 227 silver; 195 in the Veilwater Basin, …; 13 inside the Hollow Halls."
+  if (at('Found in chests') >= 0) {
+    const n = /^(\d[\d,]*) chests? can roll it$/.exec(L[at('Found in chests') + 1] || '');
+    const line = L[at('Found in chests') + 2] || '';
+    const ch = { total: n ? num(n[1].replace(/,/g, '')) : 0 };
+    for (const m of line.matchAll(/(\d[\d,]*) (gold|silver|wooden)\b/g)) ch[m[2]] = num(m[1].replace(/,/g, ''));
+    for (const m of line.matchAll(/(\d[\d,]*) in (?:the )?([^,;.]+)/g)) (ch.regions = ch.regions || {})[m[2].trim()] = num(m[1].replace(/,/g, ''));
+    const hh = /(\d[\d,]*) inside the Hollow Halls/.exec(line); if (hh) ch.hollowHalls = num(hh[1].replace(/,/g, ''));
+    if (ch.total) item.chests = ch;
+  }
   if (at('Dropped by') >= 0) {
     item.droppedBy = [];
     for (let j = at('Dropped by') + 2; j + 1 < L.length && !STOP.has(L[j]) && !['Perks', 'How to craft', 'Bonus per rarity', 'Found in'].includes(L[j]); j += 2) item.droppedBy.push({ name: L[j], kind: L[j + 1] });

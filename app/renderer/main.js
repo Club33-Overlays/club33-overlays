@@ -58,6 +58,7 @@ function about(root) {
     h('details', {}, h('summary', {}, `Embervale Codex sources (${Object.keys(m.sources || {}).length})`),
       h('ul', { class: 'small' }, Object.values(m.sources || {}).map((s) => h('li', {}, s.title || s.id, s.url ? [' — ', link(s.url)] : null))))),
   h('div', { class: 'card about' }, h('h3', {}, 'Character import'),
+    credit('Map size and coordinates', 'Enshrouded Minimap by Miguel Oppermann (MIT); place positions from enshrouded.tools'),
     credit('Save container reading', 'shroud-reader by ClairLibre (MIT)'),
     credit('Item and skill-tree ids', 'Kimikozi\'s Enshrouded Save Editor reference data (MIT)'),
     credit('Extended item ids and per-upgrade stats', 'Enshrouded Save Editor by Nicolas Ferreira (MIT)'),
