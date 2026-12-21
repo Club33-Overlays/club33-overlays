@@ -37,8 +37,15 @@ function makeManager({ updater, broadcast }) {
       if (!res.ok) throw new Error(`download of ${installerName(v)} failed: HTTP ${res.status}`);
       fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
     },
+    // Started exactly the way electron-updater starts an update (that path is proven on Windows): the
+    // installer, with --updated, waits for this app to close and then installs.
     runInstaller: (file, args) => spawn(file, args, { detached: true, stdio: 'ignore' }).unref(),
-    quit: () => { try { require('./closepolicy').setQuitting(true); } catch { /* early crash */ } setTimeout(() => app.exit(0), 800); },
+    // Leave right away so the installer finds the app already closed.
+    quit: () => {
+      try { require('./closepolicy').setQuitting(true); } catch { /* early crash */ }
+      setTimeout(() => app.exit(0), 50);
+      setTimeout(() => process.exit(0), 3000).unref();   // backstop if Electron doesn't exit
+    },
   });
 }
 
@@ -101,6 +108,7 @@ function startupCrash(err) {
   app.whenReady().then(async () => {
     const action = await m.crashed(err);
     if (action !== 'rollback') {
+      // Nothing to go back to: tell the player (a rollback must never show this: the box blocks the exit).
       dialog.showErrorBox('Club 33 Overlays could not start', String((err && (err.stack || err.message)) || err));
       app.exit(1);
     }
