@@ -1,0 +1,105 @@
+(function () {
+'use strict';
+// Skill tree view for the Builds tab: the full tree from enshrouded.tools (game build in tree.json), drawn as SVG.
+// Click = take a point, right-click = give one back, drag = move, wheel = zoom. Hover shows the node.
+const SVGNS = 'http://www.w3.org/2000/svg';
+const R = { active: 70, passive: 42, attribute: 24 };
+const lib = () => (typeof require === 'function' ? require('../logic/tree.js') : globalThis.C33E.tree);
+const view = { x: 0, y: 0, k: 1, ready: false };
+
+function svgEl(tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; }
+
+// el: container; tree: tree.json; build: the active build; save(tree) stores the new allocation.
+function render(el, ctx, build, save) {
+  const { h, clear } = globalThis.C33;
+  const T = lib();
+  const tree = ctx.data.tree;
+  if (!tree) { clear(el).append(h('div', { class: 'dim' }, 'Skill tree data is missing.')); return; }
+  const alloc = { ...(build.tree || {}) };
+  const estimated = new Set(build.treeEstimated || []);
+  const byId = new Map(tree.nodes.map((n) => [n.id, n]));
+  const used = T.pointsUsed(tree, alloc);
+  const attrs = T.attributeTotals(tree, alloc);
+  const commit = (next, extra = {}) => save({ tree: next, treeEstimated: [...estimated].filter((id) => next[id]), ...extra });
+
+  const info = h('div', { class: 'tree-info small' }, 'Hover a node to see it. Click to take a point, right-click to give one back.');
+  const show = (n) => {
+    clear(info).append(h('b', {}, n.name), ` — ${n.kind}, ${alloc[n.id] || 0} / ${n.maxRank}`, n.cost > 1 ? `, ${n.cost} points per rank` : '',
+      n.group ? h('span', { class: 'dim' }, ` · ${n.group}`) : null, estimated.has(n.id) ? h('span', { class: 'unverified' }, ' · position estimated') : null,
+      h('div', {}, n.text || ''), n.textSource && n.textSource !== 'enshrouded.tools' ? h('div', { class: 'unverified small' }, `Text from ${n.textSource}`) : null);
+  };
+
+  const xs = tree.nodes.map((n) => n.x), ys = tree.nodes.map((n) => n.y);
+  const pad = 120, minX = Math.min(...xs) - pad, minY = Math.min(...ys) - pad, W = Math.max(...xs) + pad - minX, H = Math.max(...ys) + pad - minY;
+  if (!view.ready) { Object.assign(view, { x: minX, y: minY, k: 1, ready: true }); }
+  const svg = svgEl('svg', { class: 'tree-svg', viewBox: `${view.x} ${view.y} ${W / view.k} ${H / view.k}`, preserveAspectRatio: 'xMidYMid meet' });
+  const gE = svgEl('g', { class: 'tree-edges' }), gN = svgEl('g', { class: 'tree-nodes' });
+  for (const e of tree.edges) {
+    const a = byId.get(e[0]), b = byId.get(e[1]);
+    if (!a || !b) continue;
+    gE.append(svgEl('line', { class: `tedge${alloc[a.id] && alloc[b.id] ? ' on' : ''}${e[2] ? ' unsure' : ''}`, x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+  }
+  for (const n of tree.nodes) {
+    const r = alloc[n.id] || 0;
+    const cls = ['tnode', n.kind, r ? 'taken' : T.canAdd(tree, alloc, n.id) ? 'open' : 'locked', estimated.has(n.id) ? 'estimated' : '', n.id === tree.start ? 'start' : ''].filter(Boolean).join(' ');
+    const g = svgEl('g', { class: cls, 'data-id': n.id, transform: `translate(${n.x} ${n.y})` });
+    g.append(svgEl('circle', { r: R[n.kind] }));
+    if (n.maxRank > 1 || r) { const t = svgEl('text', { y: R[n.kind] + 34, 'text-anchor': 'middle' }); t.textContent = `${r}/${n.maxRank}`; g.append(t); }
+    const title = svgEl('title'); title.textContent = n.name; g.append(title);
+    g.addEventListener('mouseover', () => show(n));
+    g.addEventListener('click', (ev) => { ev.preventDefault(); if (T.canAdd(tree, alloc, n.id)) commit(T.add(tree, alloc, n.id)); });
+    g.addEventListener('contextmenu', (ev) => { ev.preventDefault(); if (T.canRemove(tree, alloc, n.id)) commit(T.remove(tree, alloc, n.id)); });
+    gN.append(g);
+  }
+  svg.append(gE, gN);
+  // zoom (wheel) and move (drag) without re-rendering
+  const setVB = () => svg.setAttribute('viewBox', `${view.x} ${view.y} ${W / view.k} ${H / view.k}`);
+  svg.addEventListener('wheel', (ev) => {
+    ev.preventDefault();
+    const rect = svg.getBoundingClientRect();
+    const fx = rect.width ? (ev.clientX - rect.left) / rect.width : 0.5, fy = rect.height ? (ev.clientY - rect.top) / rect.height : 0.5;
+    const cx = view.x + fx * W / view.k, cy = view.y + fy * H / view.k;
+    view.k = Math.min(8, Math.max(1, view.k * (ev.deltaY < 0 ? 1.25 : 0.8)));
+    view.x = cx - fx * W / view.k; view.y = cy - fy * H / view.k; setVB();
+  }, { passive: false });
+  let drag = null;
+  svg.addEventListener('pointerdown', (ev) => { if (ev.button === 0) drag = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y, moved: false }; });
+  svg.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    const rect = svg.getBoundingClientRect(), s = rect.width ? (W / view.k) / rect.width : 1;
+    const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+    view.x = drag.vx - dx * s; view.y = drag.vy - dy * s; setVB();
+  });
+  const endDrag = (ev) => { if (drag && drag.moved) { ev.stopPropagation(); svg.addEventListener('click', (e) => e.stopPropagation(), { capture: true, once: true }); } drag = null; };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointerleave', () => { drag = null; });
+
+  const ch = ctx.progress.character;
+  const fromChar = () => {
+    const r = T.placeImported(tree, ch.skills || []);
+    estimated.clear(); r.estimated.forEach((id) => estimated.add(id));
+    save({ tree: r.alloc, treeEstimated: r.estimated, treeFrom: { name: ch.name, level: ch.level, unplaced: r.unplaced } });
+  };
+  const taken = tree.nodes.filter((n) => alloc[n.id] && n.kind !== 'attribute');
+  clear(el).append(...[
+    h('div', { class: 'toolbar' },
+      h('span', { class: 'tree-points' }, `Points: ${used} / ${tree.totalPoints}`),
+      ch && (ch.skills || []).length ? h('button', { onclick: fromChar }, `From my character (${ch.name || 'imported'}${ch.level ? `, level ${ch.level}` : ''})`) : null,
+      h('button', { onclick: () => { view.ready = false; render(el, ctx, build, save); } }, 'Fit'),
+      h('button', { class: 'danger small', onclick: () => { estimated.clear(); commit({}, { treeFrom: null }); } }, 'Clear tree')),
+    build.treeFrom ? h('div', { class: 'small dim' }, `From ${build.treeFrom.name || 'your character'}${build.treeFrom.level ? ` (level ${build.treeFrom.level})` : ''}. `,
+      estimated.size ? h('span', { class: 'unverified' }, `${estimated.size} attribute node${estimated.size > 1 ? 's' : ''} estimated: the save says which attributes you took, not where — placed where they connect your skills.`) : null,
+      (build.treeFrom.unplaced || []).length ? h('span', { class: 'error' }, ` Not on the tree: ${build.treeFrom.unplaced.join(', ')}.`) : null) : null,
+    h('div', { class: 'tree-wrap' }, svg),
+    info,
+    h('div', { class: 'tree-attrs small' }, 'Attributes: ', Object.keys(attrs).length ? Object.entries(attrs).map(([k, v]) => `${k} +${v}`).join(' · ') : 'none yet'),
+    taken.length ? h('details', { class: 'tree-taken small' }, h('summary', {}, `Skills taken (${taken.length})`),
+      h('ul', {}, taken.map((n) => h('li', {}, h('b', {}, n.name), ` ${alloc[n.id]}/${n.maxRank} — ${n.text}`)))) : null,
+    h('div', { class: 'small dim' }, `Tree from enshrouded.tools (game build ${tree.gameBuild}). Connections read from its drawn tree; dashed = unconfirmed.`)].filter(Boolean));
+}
+
+const api = { render };
+if (typeof module === 'object' && module.exports) module.exports = api;
+else (globalThis.C33Tools = globalThis.C33Tools || {}).treeView = api;
+})();

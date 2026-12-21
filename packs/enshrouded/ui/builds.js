@@ -10,7 +10,10 @@ function numbersOnly(o) { const out = {}; if (isObj(o)) for (const [k, v] of Obj
 function sanitizeBuild(b) {
   const nodes = (Array.isArray(b.nodes) ? b.nodes : []).filter((n) => isObj(n) && n.id !== undefined && n.id !== null).map((n) => ({ id: String(n.id), bonuses: numbersOnly(n.bonuses) }));
   const gear = (Array.isArray(b.gear) ? b.gear : []).filter((g) => isObj(g) && g.id !== undefined && g.id !== null).map((g) => ({ id: String(g.id), ...(isObj(g.stats) ? { stats: numbersOnly(g.stats) } : {}) }));
-  return { name: String(b.name || 'Imported build').slice(0, 80), nodes, gear };
+  const tree = {};
+  if (isObj(b.tree)) for (const [k, v] of Object.entries(b.tree)) if (Number.isInteger(v) && v > 0 && v < 10 && /^[a-z0-9-]{1,60}$/.test(k)) tree[k] = v;
+  const treeEstimated = (Array.isArray(b.treeEstimated) ? b.treeEstimated : []).filter((x) => typeof x === 'string' && tree[x]);
+  return { name: String(b.name || 'Imported build').slice(0, 80), nodes, gear, tree, treeEstimated };
 }
 
 function resolve(ctx, build) {
@@ -35,31 +38,28 @@ function render(root, ctx) {
   if (!active) body = h('div', { class: 'dim' }, 'No builds yet. Press "New build" or paste a code from a friend.');
   else {
     const r = resolve(ctx, active);
+    const treeEl = h('div', { class: 'tree-view' });
+    const tv = typeof require === 'function' ? require('./tree.js') : globalThis.C33Tools.treeView;
+    const saveTree = (patch) => { const nb = { ...active, ...patch }; ctx.setProgress({ builds: list.map((x) => (x.id === nb.id ? nb : x)) }).then((p) => { if (p) ctx.progress = p; rr(); }); };
+    setTimeout(() => tv.render(treeEl, ctx, active, saveTree), 0);
     const totals = ctx.lib.buildTotals(r);
     const tKeys = Object.keys(totals).sort();
     body = h('div', { class: 'split' },
       h('div', { class: 'col' },
         h('div', { class: 'row' }, h('input', { class: 'build-name', value: active.name, onchange: (e) => saveBuild({ ...active, name: e.target.value || 'Build' }) }),
           h('button', { class: 'danger small', onclick: () => ctx.setProgress({ builds: list.filter((b) => b.id !== active.id), activeBuildId: null }).then(rr) }, 'Delete')),
-        h('div', { class: 'card' }, h('h3', {}, 'Skill nodes'),
-          h('select', { class: 'add-node', onchange: (e) => { if (e.target.value) saveBuild({ ...active, nodes: [...(active.nodes || []), { id: e.target.value }] }); } },
-            h('option', { value: '' }, '+ add a skill node…'), skills.map((s) => h('option', { value: s.id }, `${s.branch ? `${s.branch}: ` : ''}${s.name}${s.cost ? ` (${s.cost} pt${s.ranks > 1 ? `, ${s.ranks} ranks` : ''})` : ''}`))),
-          h('div', { class: 'small dim' }, 'For multi-rank skills, add the node once per rank you take; bonuses are per rank.'),
-          h('ul', {}, r.nodes.map((n, i) => h('li', {}, h('b', {}, n.name || n.id), ' ', badge(n), n.detail ? h('span', { class: 'small dim' }, ` ${n.detail}`) : null,
-            h('div', { class: 'small' }, 'Bonuses: ', h('input', { class: 'bonus-edit', value: Object.entries(n.bonuses).map(([k, v]) => `${k}: ${v}`).join(', '), placeholder: 'e.g. mana: 10, wand damage: 8',
-              onchange: (e) => { const nodes = (active.nodes || []).filter(isObj); nodes[i] = { ...nodes[i], bonuses: gearLib().parseStats(e.target.value) }; saveBuild({ ...active, nodes }); } }),
-              ' ', h('button', { class: 'small', onclick: () => saveBuild({ ...active, nodes: active.nodes.filter((_, j) => j !== i) }) }, '✕')))))),
+        h('div', { class: 'card tree-card' }, h('h3', {}, 'Skill tree'), treeEl),
         h('div', { class: 'card' }, h('h3', {}, 'Gear'),
           h('select', { class: 'add-gear', onchange: (e) => { if (e.target.value) saveBuild({ ...active, gear: [...(active.gear || []), { id: e.target.value }] }); } },
             h('option', { value: '' }, '+ add gear…'), items.map((it) => h('option', { value: it.id }, `${it.name}${it.slot ? ` (${it.slot})` : ''}`))),
           h('ul', {}, r.gear.map((g, i) => h('li', {}, h('b', {}, g.name || g.id), ' ', badge(g), ' ', h('button', { class: 'small', onclick: () => saveBuild({ ...active, gear: active.gear.filter((_, j) => j !== i) }) }, '✕')))))),
       h('div', { class: 'col side' },
-        h('div', { class: 'card totals' }, h('h3', {}, 'Totals (listed bonuses)'),
+        h('div', { class: 'card totals' }, h('h3', {}, 'Gear totals (listed bonuses)'),
           tKeys.length ? h('table', {}, tKeys.map((k) => h('tr', {}, h('td', {}, k), h('td', { class: 'num' }, String(totals[k])))))
             : h('div', { class: 'dim' }, 'Add nodes or gear with bonuses to see totals.'),
           h('div', { class: 'small dim' }, 'Sums of the bonuses written on nodes and gear. Enshrouded doesn\'t publish its damage formulas, so no derived numbers.')),
         h('div', { class: 'card' }, h('h3', {}, 'Share'),
-          h('button', { class: 'copy', onclick: () => { const code = ctx.lib.encodeBuild({ name: active.name, nodes: active.nodes, gear: active.gear }); if (navigator.clipboard) navigator.clipboard.writeText(code); root.querySelector('textarea.paste').value = code; } }, 'Copy code'))));
+          h('button', { class: 'copy', onclick: () => { const code = ctx.lib.encodeBuild({ name: active.name, nodes: active.nodes, gear: active.gear, tree: active.tree || {}, treeEstimated: active.treeEstimated || [] }); if (navigator.clipboard) navigator.clipboard.writeText(code); root.querySelector('textarea.paste').value = code; } }, 'Copy code'))));
   }
 
   clear(root).append(
