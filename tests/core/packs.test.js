@@ -22,7 +22,7 @@ describe('loadPacks', () => {
     const e = packs.find((p) => p.id === 'enshrouded');
     expect(e.name).toBe('Enshrouded');
     expect(e.panels.map((p) => p.id)).toEqual(['chasing', 'nextQuest', 'flame', 'bosses', 'serverChasing', 'search', 'session', 'context']);
-    expect(e.tools.map((t) => t.id)).toEqual(['quests', 'recipes', 'farming', 'gear', 'builds']);
+    expect(e.tools.map((t) => t.id)).toEqual(['quests', 'recipes', 'farming', 'world', 'bestiary', 'gear', 'builds']);
   });
   it('returns [] for a missing folder', () => {
     expect(loadPacks(path.join(dir, 'nope'))).toEqual([]);

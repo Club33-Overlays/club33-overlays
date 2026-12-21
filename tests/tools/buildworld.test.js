@@ -113,3 +113,45 @@ describe('build_world: Flame Altar levels', () => {
     expect(alt[0].verified).toBe(true);
   });
 });
+
+describe('build_world: World tab data (regions and places)', () => {
+  const { parseRegion, parsePlace, buildWorld } = require('../../tools/build_world.js');
+  it('reads a region: Flame level, levels, area, bosses with places, creatures, survivors and totals', () => {
+    const r = parseRegion(page('/regions/springlands'));
+    expect(r).toMatchObject({ id: 'springlands', name: 'Springlands', flame: 2, enemyLevels: '3 to 9', allEnemyLevels: '1 to 18', questLevels: '1 to 13', shroudLevels: '1 and 2', area: '8.4 km²' });
+    expect(r.bosses.find((b) => b.name === 'Fell Thunderbrute').where).toHaveLength(4);
+    expect(r.bosses.find((b) => b.name === 'Direwolf').where).toEqual(['140 m east of Ancient Vault (Farmer)']);
+    expect(r.creatures).toHaveLength(60);
+    expect(r.creatures[0]).toEqual({ name: 'Fell Scout', faction: 'The Fell', spawns: 656, levels: '3 to 11' });
+    expect(r.creatures.find((c) => c.name === 'Common Goat')).toMatchObject({ onlyHere: true, faction: 'Wildlife' });
+    expect(r.creatures.find((c) => c.name === 'Fell Thunderbrute')).toMatchObject({ boss: true, onlyHere: true });
+    expect(r.survivors).toContainEqual({ name: 'Oswald Anders', role: 'Blacksmith', where: 'Ancient Vault (Blacksmith)' });
+    expect(r.totals).toMatchObject({ 'Gold chests': 68, 'Flame altars': 13, 'Grapple points': 145 });
+    expect(r.places).toContain('Rookmore');
+  });
+  it('reads a sub-region and a region opened at two Flame levels', () => {
+    const sub = parseRegion({ url: 'https://www.enshrouded.tools/regions/low-meadows', lines: ['Regions', '/', 'Springlands', '/', 'Low Meadows', 'Part of', 'Springlands', 'Typical enemy levels', '3 to 9'] });
+    expect(sub).toMatchObject({ name: 'Low Meadows', partOf: 'Springlands', enemyLevels: '3 to 9' });
+    expect(parseRegion({ url: 'x/regions/albaneve-summits', lines: ['Regions', '/', 'Albaneve Summits', 'Opened at Flame level', '6 and 7'] }).flame).toBe('6 and 7');
+  });
+  it('reads a place: region, type, level, chests, quests, creatures, ores, plants and what is nearby', () => {
+    const p = parsePlace(page('/places/rookmore'));
+    expect(p).toMatchObject({ id: 'rookmore', name: 'Rookmore', region: 'Springlands', type: 'Village', level: 3, chests: { gold: 1, silver: 3, wooden: 5 }, shrines: 1 });
+    expect(p.quests).toEqual(['Forge Weaponry or Armor']);
+    expect(p.creatures).toContain('Fell Scout');
+    expect(p.ores).toEqual(['Flintstone', 'Salt']);
+    expect(p.plants).toContain('Penny Bun');
+    expect(p.nearby[0]).toEqual({ name: 'Ancient Vault (Blacksmith)', dist: '180 m north-east' });
+  });
+  it('reads a dungeon location page too', () => {
+    const p = parsePlace(page('/locations/springlands-hollow-halls'));
+    expect(p).toMatchObject({ name: 'Springlands Hollow Halls', region: 'Springlands', type: 'Hollow Halls', level: 3 });
+    expect(p.creatures).toContain('Hollow Wretch');
+  });
+  it('builds world.json with source and verified', () => {
+    const w = buildWorld(sample);
+    expect(w.regions.map((r) => r.name)).toEqual(['Springlands']);
+    expect(w.places.map((p) => p.name).sort()).toEqual(['Rookmore', 'Springlands Hollow Halls']);
+    for (const x of [...w.regions, ...w.places]) { expect(x.source).toEqual(['enshrouded.tools']); expect(x.verified).toBe(true); }
+  });
+});

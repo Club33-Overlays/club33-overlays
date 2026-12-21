@@ -27,9 +27,14 @@ function attach(ctx) {
     await step('pin off', () => ctx.act('pin'));
     await step('pin on', () => ctx.act('pin'));
     await step('reset', () => ctx.act('reset'));
-    for (const tab of ['quests', 'recipes', 'farming', 'gear', 'builds', 'import', 'cheatsheet', 'about']) await step(`main tab ${tab}`, async () => {
+    for (const tab of ['quests', 'recipes', 'farming', 'world', 'bestiary', 'gear', 'builds', 'import', 'cheatsheet', 'about']) await step(`main tab ${tab}`, async () => {
       const w = ctx.openMain(tab);
       if (process.env.C33_SHOTS && w && w.webContents) { await wait(900); fs.writeFileSync(`${process.env.C33_SHOTS}/tab-${tab}.png`, (await w.webContents.capturePage()).toPNG()); }
+      if (w && w.webContents) {
+        await wait(300);
+        const wide = await w.webContents.executeJavaScript('[document.documentElement.scrollWidth, window.innerWidth]');
+        if (wide[0] > wide[1] + 1) throw new Error(`${tab} tab is wider than the window (${wide[0]} > ${wide[1]})`);
+      }
     });
     await step('shots', async () => {
       if (!process.env.C33_SHOTS) return;

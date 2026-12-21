@@ -300,3 +300,24 @@ table.blocks td .item-icon { margin-right: 4px; }
 .survivor .sv-row { font-size: 13px; margin: 2px 0; }
 .survivor .sv-row .dim { display: inline-block; min-width: 96px; }
 .survivor details { margin-top: 4px; }
+
+/* World and Bestiary */
+.region-pick { flex-wrap: wrap; }
+.region h3 { margin: 0; }
+.region-facts { color: var(--ember2); margin: 4px 0 8px; }
+.region-totals { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.region ul { margin: 4px 0 6px 18px; padding: 0; }
+.enemy .taken .weak { color: var(--ember); font-weight: 600; }
+.enemy .taken .strong { color: var(--shroud, #9b7fc4); }
+.enemy .taken .even { color: var(--dim); }
+.tag.warn { background: rgba(155, 127, 196, .16); color: #cdb6ef; border-color: rgba(155, 127, 196, .35); }
+button.more { margin: 10px 0; }
+
+/* Ten tabs must fit: the tab strip scrolls sideways on its own instead of widening the window */
+.app { grid-template-columns: minmax(0, 1fr); }
+.topbar { min-width: 0; }
+.tabs { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { padding: 0 11px; white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 1320px) { .brand .brand-sub, .brand .app-version, #profile { display: none; } .topbar { gap: 10px; padding: 0 12px; } }
+.toolbar select { width: auto; max-width: 320px; }

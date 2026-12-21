@@ -161,6 +161,18 @@ describe('farming tab', () => {
     expect(t).toContain('Tap trees in Springlands');
     expect(t).toContain('Longkeep');
   });
+  it('lists the places where a plant or ore grows, lowest level first, and item drops', () => {
+    const world = { regions: [], places: [
+      { id: 'b', name: 'Big Mine', region: 'Revelwood', type: 'Mine', level: 15, ores: ['Salt', 'Iron Ore'] },
+      { id: 'a', name: 'Rookmore', region: 'Springlands', type: 'Village', level: 3, ores: ['Flintstone', 'Salt'] },
+      { id: 'c', name: 'Pond', region: 'Springlands', level: 2, plants: ['Penny Bun'] }] };
+    const consumables = { items: [{ id: 'g', name: 'Gem of Skulls', droppedBy: ['Hollow Reaper'], chests: 3, found: { places: 1, firstPlace: 'Hollow Halls' } }] };
+    const hits = farming.sourcesFor({ ...data, world, consumables }, 'salt');
+    const found = hits.filter((x) => x.kind === 'Found at');
+    expect(found.map((x) => x.title)).toEqual(['Rookmore (Springlands, Lv 3)', 'Big Mine (Revelwood, Lv 15)']);
+    const gem = farming.sourcesFor({ ...data, world, consumables }, 'Gem of Skulls');
+    expect(gem.find((x) => x.kind === 'Drops and chests').text).toContain('dropped by Hollow Reaper');
+  });
 });
 
 describe('review fixes: tools', () => {

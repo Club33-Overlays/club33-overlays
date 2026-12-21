@@ -217,6 +217,92 @@ function buildAltars(page, old = []) {
   });
 }
 
+const val = (L, label) => { const i = L.indexOf(label); return i < 0 ? undefined : L[i + 1]; };
+const between = (L, from, stops) => { const i = L.indexOf(from); if (i < 0) return []; const out = []; for (let k = i + 1; k < L.length && !stops.includes(L[k]); k++) out.push(L[k]); return out; };
+
+function parseRegion(page) {
+  const L = page.lines || [];
+  const r = { id: slugOf(page.url), name: L[3] === '/' ? L[4] : L[2] };
+  if (L[3] === '/') r.partOf = L[2];
+  const flame = val(L, 'Opened at Flame level'); if (flame) r.flame = /^\d+$/.test(flame) ? num(flame) : flame;
+  const set = (k, label) => { const v = val(L, label); if (v) r[k] = v; };
+  set('enemyLevels', 'Typical enemy levels'); set('allEnemyLevels', 'All enemy levels'); set('questLevels', 'Quest levels'); set('shroudLevels', 'Shroud levels');
+  set('area', 'Area'); set('share', 'Share of the map'); set('altitude', 'Altitude'); set('rain', 'Rain');
+  const bi = L.indexOf('Bosses');
+  r.bosses = [];
+  if (bi >= 0) {
+    for (let i = L.indexOf('Where', bi) + 1; i < L.length && L[i] !== 'Creatures'; i++) {
+      if (/^(At |\d[\d,]* m )/.test(L[i]) && r.bosses.length) r.bosses[r.bosses.length - 1].where.push(L[i]);
+      else r.bosses.push({ name: L[i], where: [] });
+    }
+  }
+  const ci = L.indexOf('by spawn points in this region');
+  r.creatures = [];
+  if (ci >= 0) {
+    for (let i = L.indexOf('Levels', ci) + 1; i < L.length && L[i] !== 'Survivors rescued here' && L[i] !== 'Quests that lead here'; ) {
+      const c = { name: L[i++] };
+      while (L[i] === 'boss' || L[i] === 'only here') { if (L[i] === 'boss') c.boss = true; else c.onlyHere = true; i++; }
+      c.faction = L[i++]; c.spawns = num(L[i++]); c.levels = L[i++];
+      r.creatures.push(c);
+    }
+  }
+  const si = L.indexOf('Survivors rescued here');
+  r.survivors = [];
+  if (si >= 0) { const n = num(L[si + 1]) || 0; for (let k = 0; k < n; k++) r.survivors.push({ name: L[si + 2 + k * 3], role: L[si + 3 + k * 3], where: L[si + 4 + k * 3] }); }
+  const pi = L.lastIndexOf('Places');
+  r.places = [];
+  if (pi >= 0) { const n = num(L[pi + 1]) || 0; r.places = L.slice(pi + 2, pi + 2 + n); }
+  const ti = L.indexOf('What the region holds');
+  r.totals = {};
+  if (ti >= 0) for (let i = ti + 1; i + 1 < L.length && L[i] !== 'Resources'; i += 2) { if (!/^\d[\d,]*$/.test(L[i + 1])) break; r.totals[L[i]] = num(L[i + 1]); }
+  return r;
+}
+
+function namesUntil(L, label, step, stops) {
+  const i = L.indexOf(label);
+  if (i < 0) return undefined;
+  const out = [];
+  for (let k = i + 2; k < L.length && !stops.includes(L[k]); k += step) out.push(L[k]);
+  return out;
+}
+
+function parsePlace(page) {
+  const L = page.lines || [];
+  const crumbs = L[1] === '/' && L[3] === '/' ? 4 : 2;
+  const p = { id: slugOf(page.url), name: L[crumbs], region: val(L, 'Region'), type: val(L, 'Type') };
+  const lv = [val(L, 'Level'), val(L, 'Area level')].find((x) => x && /^\d+$/.test(x)); if (lv) p.level = num(lv);
+  const g = val(L, 'Gold chests'), sv = val(L, 'Silver chests'), w = val(L, 'Wooden chests');
+  if (g || sv || w) p.chests = { gold: num(g || 0), silver: num(sv || 0), wooden: num(w || 0) };
+  const gsw = val(L, 'Gold, silver, wooden');
+  if (gsw) { const [a, b, c] = gsw.split(',').map((x) => num(x.trim())); p.chests = { gold: a, silver: b, wooden: c }; }
+  const sh = val(L, 'Flame Shrines'); if (sh) p.shrines = num(sh);
+  const SECT = ['Lore notes', 'Creatures', 'Ores and minerals', 'Plants and resources', 'Nearby places', 'Survivors rescued here', 'Always in its chests', 'Loot found only here', 'Where it is'];
+  const qi = L.indexOf('Quests here');
+  if (qi >= 0) { const n = num(L[qi + 1]) || 0; p.quests = []; for (let k = qi + 2; k < L.length && p.quests.length < n; k++) { if (L[k] === ':') { k++; continue; } if (L[k + 1] === ':' || !SECT.includes(L[k])) { p.quests.push(L[k]); if (L[k + 1] === ':') k += 2; } else break; } }
+  const cr = L.indexOf('Creatures');
+  if (cr >= 0) {
+    p.creatures = [];
+    let k = cr + 1;
+    while (k < L.length && !(L[k + 1] && /spawn points?$/.test(L[k + 1])) && !(L[k] === 'Spawn points')) k++;
+    if (L[k] === 'Spawn points') k++;
+    for (; k + 1 < L.length && !SECT.includes(L[k]); k += 2) p.creatures.push(L[k]);
+  }
+  const ores = namesUntil(L, 'Ores and minerals', 2, SECT); if (ores) p.ores = ores;
+  const plants = namesUntil(L, 'Plants and resources', 2, SECT); if (plants) p.plants = plants;
+  const ni = L.indexOf('Nearby places');
+  if (ni >= 0) { p.nearby = []; for (let k = ni + 1; k + 1 < L.length && /^\d[\d,]* m/.test(L[k + 1]); k += 2) p.nearby.push({ name: L[k], dist: L[k + 1] }); }
+  for (const k of Object.keys(p)) if (p[k] === undefined) delete p[k];
+  return p;
+}
+
+function buildWorld(pages) {
+  const mark = (x, url) => ({ ...x, url, source: ['enshrouded.tools'], verified: true });
+  const regions = pages.filter((p) => /\/regions\/[^/]+$/.test(p.url)).map((p) => mark(parseRegion(p), p.url));
+  const places = pages.filter((p) => /\/(places|locations)\/[^/]+$/.test(p.url) && (p.lines || []).includes('Region')).map((p) => mark(parsePlace(p), p.url))
+    .filter((p) => p.region);
+  return { source: SITE, note: 'Facts from enshrouded.tools region, place and location pages.', regions, places };
+}
+
 if (require.main === module) {
   const dir = path.join(__dirname, '..', 'packs', 'enshrouded', 'data');
   const pages = JSON.parse(fs.readFileSync(path.join(__dirname, 'input', 'c33-et-world.json'), 'utf8')).items;
@@ -229,8 +315,11 @@ if (require.main === module) {
     fs.writeFileSync(path.join(dir, 'flames.json'), JSON.stringify(buildFlames(fa, read('flames.json')), null, 2));
     fs.writeFileSync(path.join(dir, 'altars.json'), JSON.stringify(buildAltars(fa, read('altars.json')), null, 2));
   }
+  const world = buildWorld(pages);
+  fs.writeFileSync(path.join(dir, 'world.json'), JSON.stringify(world));
+  console.log(`world.json: ${world.regions.length} regions, ${world.places.length} places`);
   fs.writeFileSync(path.join(dir, 'survivors.json'), JSON.stringify(survivors, null, 2));
   fs.writeFileSync(path.join(dir, 'quests.json'), JSON.stringify(quests, null, 2));
   console.log(`quests.json: ${quests.length} (${quests.filter((q) => q.steps.length).length} with steps); survivors.json: ${survivors.length}`);
 }
-module.exports = { parseFlames, buildFlames, buildAltars, parseQuest, parseSurvivor, parseNear, buildQuests, buildSurvivors, placeRegions, placeKey };
+module.exports = { parseRegion, parsePlace, buildWorld, parseFlames, buildFlames, buildAltars, parseQuest, parseSurvivor, parseNear, buildQuests, buildSurvivors, placeRegions, placeKey };

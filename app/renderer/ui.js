@@ -36,11 +36,25 @@ function deepMerge(base, patch) {
 
 // Empties an element and returns it. Its append() then skips empty slots (null, undefined, false), so a section
 // that has nothing to show never prints "null" on the page.
+// Pages re-render on each key press; remember which text box had the cursor so the new one gets it back.
+const focusKey = (n) => `${n.tagName}|${n.type || ''}|${n.className || ''}|${n.placeholder || ''}|${n.name || ''}`;
+function restoreFocus(el) {
+  const f = el.__c33Focus;
+  if (!f) return;
+  const hit = [...el.querySelectorAll('input,textarea')].find((n) => focusKey(n) === f.key);
+  if (!hit) return;
+  el.__c33Focus = null;
+  hit.focus();
+  try { if (f.start != null) hit.setSelectionRange(f.start, f.end); } catch (e) { /* number inputs have no selection */ }
+}
 function clear(el) {
+  const a = el.ownerDocument && el.ownerDocument.activeElement;
+  el.__c33Focus = a && a !== el && el.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName) && !/^(checkbox|radio|button|submit)$/.test(a.type)
+    ? { key: focusKey(a), start: (() => { try { return a.selectionStart; } catch (e) { return null; } })(), end: (() => { try { return a.selectionEnd; } catch (e) { return null; } })() } : null;
   while (el.firstChild) el.removeChild(el.firstChild);
   if (!el.__c33SafeAppend) {
     const raw = el.append.bind(el);
-    el.append = (...kids) => raw(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false));
+    el.append = (...kids) => { raw(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false)); restoreFocus(el); };
     el.__c33SafeAppend = true;
   }
   return el;

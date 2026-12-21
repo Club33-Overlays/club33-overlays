@@ -21,6 +21,10 @@ Not covered yet: per-weapon damage (it varies by drop and level; players add the
 
 `tools/build_crafting.js` reads all 42 crafting-station pages: 2,279 recipes (each station's own list; recipes borrowed from other crafters are skipped, item-level variants kept apart), with yield, time, tools needed, water charges, item level and ingredients. Per-station counts equal the counts the site states. Old recipe ids are kept where the name and station match, so pins still work; one old recipe the site doesn't show (Tiny Backpack) stays unverified. `tools/build_consumables.js` reads 399 item pages into `consumables.json`: 164 food, 47 potions, 29 weapon gems, 102 spells, 44 arrows, 13 fishing baits, with numbers, recipe, unlock and where found. 18 items (mostly fish, 3 gems) have no source on their page beyond the site's write-up, which is not copied.
 
+## World and Bestiary (enshrouded.tools, Dec 2026)
+
+`world.json` (from `tools/build_world.js`): 9 region pages (7 regions plus the Low Meadows and Blackmire sub-regions) with Flame level, enemy/quest/Shroud levels, area, altitude, rain, bosses and where they stand, creatures with faction, spawn points and levels, survivors rescued there and the region's totals; and 311 place and dungeon pages with region, type, level, chests, Flame Shrines, quests, creatures, ores and plants within 300 m, and what is nearby. The Bestiary joins this with `enemies.json`. Enemy factions were fixed: pages without a Regions line had the next fields run into the faction; 23 enemies now carry the site's boss flag.
+
 Rule: nothing here comes from extracting game files. A value becomes `verified: true` only when confirmed by two independent sources or official notes.
 
 Refresh: `npm run data` (re-extracts the Codex, then merges `tools/public/*.json`).

@@ -17,8 +17,15 @@ function parseEnemy(page) {
   const head = t.split('Faction')[0].split('/');
   const name = head[head.length - 1].trim();
   if (!name) return null;
-  const faction = (between(t, 'Faction', 'Regions') || between(t, 'Faction', 'Early Access name') || '').trim();
-  const regionsRaw = between(t, 'Regions', 'XP multiplier');
+  // The fields run together in the page text; each one ends where the next known field starts.
+  const FIELDS = ['Regions', 'Early Access name', 'Boss', 'Behavior', 'XP multiplier', 'Health per extra player'];
+  const upTo = (s) => { let end = s.length; for (const f of FIELDS) { const k = s.indexOf(f); if (k >= 0 && k < end) end = k; } return s.slice(0, end); };
+  const fi = t.indexOf('Faction');
+  const faction = fi < 0 ? '' : upTo(t.slice(fi + 'Faction'.length)).trim();
+  const head2 = fi < 0 ? '' : t.slice(fi, t.indexOf('Damage taken') < 0 ? undefined : t.indexOf('Damage taken'));
+  const boss = /BossYes/.test(head2.split('Health per extra player')[0]);
+  const ri = t.indexOf('Regions');
+  const regionsRaw = ri < 0 ? null : upTo(t.slice(ri + 'Regions'.length));
   const xp = (t.match(/XP multiplierx([\d.]+)/) || [])[1];
   const hpp = (t.match(/Health per extra player\+(\d+)%/) || [])[1];
   const taken = {};
@@ -27,7 +34,7 @@ function parseEnemy(page) {
   if (/immune/i.test(dt)) for (const ty of TYPES) if (new RegExp(`${ty}Immune`, 'i').test(dt)) taken[ty] = 0;
   return {
     id: page.path.split('/').pop(), name, faction, regions: regionsRaw ? regionsRaw.split(',').map((s) => s.trim()).filter(Boolean) : [],
-    xp: xp ? +xp : undefined, healthPerExtraPlayer: hpp ? +hpp / 100 : undefined, taken,
+    ...(boss ? { boss: true } : {}), xp: xp ? +xp : undefined, healthPerExtraPlayer: hpp ? +hpp / 100 : undefined, taken,
     url: `https://www.enshrouded.tools${page.path}`,
   };
 }
