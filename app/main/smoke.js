@@ -61,6 +61,28 @@ function attach(ctx) {
       if (!n[1]) throw new Error('no taken nodes drawn');
       if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/builds-tree.png`, (await w.webContents.capturePage()).toPNG());
     });
+    await step('builds tab: import a build from a link (real hidden-window reader, local page)', async () => {
+      const http = require('http');
+      const page = fs.readFileSync(require('path').join(__dirname, '../../tests/fixtures/pages/guide-sample.html'), 'utf8').replace(/<p>Plan it yourself.*?<\/p>/, '');
+      const srv = http.createServer((_q, res) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(page); });
+      await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+      const url = `http://127.0.0.1:${srv.address().port}/sample-battlemage`;
+      try {
+        const w = ctx.openMain('builds'); await wait(1200);
+        await w.webContents.executeJavaScript(`(() => { const c = document.querySelector('[data-section="link-import"]'); c.querySelector('input.link').value = ${JSON.stringify(url)}; c.querySelector('button.read').click(); })()`);
+        await wait(5000);
+        const pv = await w.webContents.executeJavaScript("(document.querySelector('.li-preview')||{}).innerText || (document.querySelector('[data-section=\"link-import\"] .error')||{}).textContent || ''");
+        report.linkImport = pv.slice(0, 300);
+        if (!/skill order table/.test(pv)) throw new Error(`no preview: ${pv.slice(0, 200)}`);
+        if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/link-preview.png`, (await w.webContents.capturePage()).toPNG());
+        await w.webContents.executeJavaScript("document.querySelector('.li-preview button.add').click()"); await wait(1500);
+        const got = await w.webContents.executeJavaScript("[!!document.querySelector('[data-section=\"build-notes\"]'), !!document.querySelector('[data-section=\"loadout\"]'), document.querySelectorAll('.tnode.taken').length]");
+        report.linkImportBuild = got;
+        if (!got[0] || !got[1] || !got[2]) throw new Error(`imported build not shown: ${got}`);
+        await w.webContents.executeJavaScript("(document.querySelector('[data-section=\"build-notes\"]')).scrollIntoView()"); await wait(300);
+        if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/link-build.png`, (await w.webContents.capturePage()).toPNG());
+      } finally { srv.close(); }
+    });
     await step('import character save', async () => {
       if (!process.env.C33_SMOKE_STEAM) return;
       const list = ctx.charImport.list();
