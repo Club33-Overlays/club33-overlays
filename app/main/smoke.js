@@ -45,6 +45,22 @@ function attach(ctx) {
       ctx.padMode.nav('B'); await wait(300);
       if (ctx.padMode.active) throw new Error('B did not leave');
     });
+    await step('builds tab: skill tree with a planned path', async () => {
+      const tree = ctx.packData('enshrouded', 'tree');
+      const T = require('../../packs/enshrouded/logic/tree.js');
+      let alloc = {};
+      const want = ['Spirit', 'Mage Apprentice', 'Mage Apprentice', 'Mana Currents', 'Intelligence', 'Wizard'];
+      for (const nm of want) { const n = tree.nodes.find((x) => x.name === nm && T.canAdd(tree, alloc, x.id)); if (n) alloc = T.add(tree, alloc, n.id); }
+      ctx.store.setProgress('enshrouded', { builds: [{ id: 'smoke-tree', name: 'Smoke mage', nodes: [], gear: [], tree: alloc }], activeBuildId: 'smoke-tree' });
+      ctx.broadcast({ type: 'progress-changed', packId: 'enshrouded' });
+      const w = ctx.openMain('builds'); await wait(1500);
+      const n = await w.webContents.executeJavaScript("[document.querySelectorAll('.tnode').length, document.querySelectorAll('.tnode.taken').length, (document.querySelector('.tree-points')||{}).textContent]");
+      report.tree = n;
+      report.treeDebug = await w.webContents.executeJavaScript("JSON.stringify({tools:Object.keys(window.C33Tools||{}), lib: !!(window.C33E&&window.C33E.tree), content:(document.getElementById('content')||{}).innerText.slice(0,400)})");
+      if (n[0] !== tree.nodes.length) throw new Error(`tree drew ${n[0]} nodes`);
+      if (!n[1]) throw new Error('no taken nodes drawn');
+      if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/builds-tree.png`, (await w.webContents.capturePage()).toPNG());
+    });
     await step('import character save', async () => {
       if (!process.env.C33_SMOKE_STEAM) return;
       const list = ctx.charImport.list();
