@@ -37,22 +37,9 @@ function makeManager({ updater, broadcast }) {
       if (!res.ok) throw new Error(`download of ${installerName(v)} failed: HTTP ${res.status}`);
       fs.writeFileSync(dest, Buffer.from(await res.arrayBuffer()));
     },
-    // A hidden PowerShell launcher (not a child the installer would close) first force-closes every
-    // Club 33 Overlays process - a crashed version can hang instead of exiting, and the installer only
-    // installs once the app is gone - then runs the old installer and waits for it.
-    runInstaller: (file, args) => {
-      if (process.platform !== 'win32') return spawn(file, args, { detached: true, stdio: 'ignore' }).unref();
-      const q = (x) => `'${String(x).replace(/'/g, "''")}'`;
-      const script = [
-        `Start-Sleep -Milliseconds 500`,
-        `Stop-Process -Name ${q(path.basename(process.execPath, '.exe'))} -Force -ErrorAction SilentlyContinue`,
-        `Start-Sleep -Seconds 2`,
-        `Start-Process -FilePath ${q(file)} -ArgumentList ${args.map(q).join(',')} -Wait`,
-      ].join('; ');
-      const enc = Buffer.from(script, 'utf16le').toString('base64');
-      spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-WindowStyle', 'Hidden', '-EncodedCommand', enc],
-        { detached: true, stdio: 'ignore', windowsHide: true }).unref();
-    },
+    // Started exactly the way electron-updater starts an update (that path is proven on Windows): the
+    // installer, with --updated, waits for this app to close and then installs.
+    runInstaller: (file, args) => spawn(file, args, { detached: true, stdio: 'ignore' }).unref(),
     // Leave right away so the installer finds the app already closed.
     quit: () => {
       try { require('./closepolicy').setQuitting(true); } catch { /* early crash */ }
