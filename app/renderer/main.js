@@ -14,7 +14,7 @@ let update = null;
 
 async function loadData() {
   const pack = state.packs.find((p) => p.id === PACK);
-  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks', 'itemstats', 'tree', 'gear'];
+  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks', 'itemstats', 'tree', 'gear', 'damage', 'enemies'];
   const out = {};
   for (const n of names) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
   data = out; return pack;
@@ -126,5 +126,5 @@ window.c33.onEvent((ev) => {
   else if (ev.type === 'progress-changed') window.c33.getProgress(PACK).then((p) => { progress = p; if (!document.activeElement || document.activeElement === document.body) render(); });
 });
 
-(async () => { state = await window.c33.getState(); await loadData(); await refresh(); if (state.padMode) setPad(true); })();
+(async () => { state = await window.c33.getState(); await loadData(); if (window.C33Tools && window.C33Tools.itemCard) window.C33Tools.itemCard.install(ctx); await refresh(); if (state.padMode) setPad(true); })();
 })();

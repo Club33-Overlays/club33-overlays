@@ -87,6 +87,8 @@
     "questids",
     "itemstats",
     "tree",
-    "gear"
+    "gear",
+    "damage",
+    "enemies"
   ]
 }

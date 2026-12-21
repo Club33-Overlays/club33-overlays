@@ -177,7 +177,8 @@ function sheet({ tree, alloc = {}, flame = 1, worn = [], held = null, damage = n
 
 const blocked = (armor, hit) => Math.min(armor, Math.floor(hit * 0.6));
 
-const api = { sheet, blocked, gearStat, WEAPON, ATTRS, TYPES, flameSkillPoints };
+const shownDamage = (item, level, damage) => weaponShown(item, level, damage, []);
+const api = { sheet, blocked, shownDamage, gearStat, WEAPON, ATTRS, TYPES, flameSkillPoints };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else Object.assign((globalThis.C33E = globalThis.C33E || {}), { charstats: api });
 })();

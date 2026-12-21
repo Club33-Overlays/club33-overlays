@@ -23,7 +23,7 @@ function render(ctx) {
     const title = e
       ? [e.name + (e.rarity ? ` (${e.rarity})` : ''), meta, gemText].filter(Boolean).join(' — ')
       : `${label}: empty`;
-    return h('div', { class: `slot ${e ? rarity : 'empty'}`, 'data-slot': slot, title,
+    return h('div', { class: `slot ${e ? rarity : 'empty'}`, 'data-slot': slot, title, ...(e && (globalThis.C33Tools || {}).itemCard ? globalThis.C33Tools.itemCard.attrs(e) : {}),
       onclick: e ? () => ctx.openTool('gear', { compare: e.name }) : null },
     h('div', { class: 'slot-label' }, e ? [icon('gear', e), ' '] : null, label),
     e ? h('div', { class: 'slot-name' }, e.name) : h('div', { class: 'slot-name dim' }, '—'),
