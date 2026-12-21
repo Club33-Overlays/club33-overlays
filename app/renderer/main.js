@@ -8,6 +8,7 @@ const tabsEl = document.getElementById('tabs');
 let data = null, progress = {}, state = null;
 let current = new URLSearchParams(location.search).get('tab') || 'quests';
 let toolOpts = null;
+let live = null, liveStatus = null, liveDrawn = 0;
 
 const EXTRA_TABS = [{ id: 'import', name: 'Import' }, { id: 'cheatsheet', name: 'Hotkeys' }, { id: 'about', name: 'About' }];
 let update = null;
@@ -26,6 +27,8 @@ function ctx() {
     setProgress: async (patch) => { progress = await window.c33.setProgress(PACK, patch); return progress; },
     openTool: (id, opts) => { current = id; toolOpts = opts || null; render(); },
     openExternal: (url) => window.c33.openExternal(url),
+    live, liveStatus, settings: (state && state.settings) || {},
+    setSettings: (patch) => window.c33.setSettings(patch),
   };
 }
 
@@ -45,7 +48,7 @@ function about(root) {
   const credit = (what, ...who) => h('div', { class: 'credit' }, h('span', { class: 'credit-what' }, what), h('span', { class: 'credit-who' }, ...who));
   clear(root).append(h('div', { class: 'card about' }, h('h3', {}, 'About Club 33 Overlays'),
     h('p', {}, `Version ${state.version}. An unofficial fan tool for Enshrouded, made by Club 33. It is not made by or affiliated with Keen Games; Enshrouded, its names and its item icons belong to Keen Games.`),
-    h('p', {}, 'It never changes game files and never touches game memory. It reads Enshrouded\'s own text log, its display setting, and — only when you press Import — a temporary copy of your character save.'),
+    h('p', {}, 'It never changes game files or game memory. It reads Enshrouded\'s own text log, its display setting, and — only when you press Import — a temporary copy of your character save. Only if you turn on Live position (World map) does it read your position and camera direction from the game\'s memory, read-only.'),
     h('p', {}, 'Entries marked ', h('span', { class: 'unverified' }, 'unverified'), ' are not confirmed for the current game version.')),
   h('div', { class: 'card about' }, h('h3', {}, 'Where the data comes from'),
     credit('Skill tree, gear catalog, enemies, gems, food and spell names', link('https://www.enshrouded.tools', 'enshrouded.tools'), ' (fan site, data read from the game)'),
@@ -128,6 +131,8 @@ window.c33.onEvent((ev) => {
   if (ev.type === 'pad-mode') { setPad(ev.on); return; }
   if (ev.type === 'pad') { if (ev.button === 'RB') stepTab(1); else if (ev.button === 'LB') stepTab(-1); else pad.press(ev.button); return; }
   if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { update = window.C33.applyUpdateEvent(update, ev); renderUpdate(); return; }
+  if (ev.type === 'live-pos') { live = ev; if (current === 'world' && Date.now() - liveDrawn > 1000) { liveDrawn = Date.now(); render(); } return; }
+  if (ev.type === 'live-status') { const ch = !liveStatus || liveStatus.state !== ev.state; liveStatus = ev; if (ch && current === 'world') render(); return; }
   if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }
   else if (ev.type === 'profile-changed' || ev.type === 'settings-changed') refresh();
   else if (ev.type === 'server-changed') { if (window.C33ServerCard) window.C33ServerCard.reset(); window.c33.getState().then((s) => { state = s; if (current !== 'import' || !document.activeElement || document.activeElement === document.body) render(); }); }

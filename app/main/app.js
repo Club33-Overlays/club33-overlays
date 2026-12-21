@@ -138,6 +138,7 @@ function applySettings(patch) {
     if (patch.packs) { syncOverlays(); if (hooks.onPacksChanged) hooks.onPacksChanged(); }
     if (patch.overlay) for (const id of Object.keys(patch.overlay)) if (overlays[id]) overlays[id].apply();
     if (patch.logFollower && hooks.onLogSettings) hooks.onLogSettings(before.logFollower, s.logFollower);
+    if (patch.livePosition && hooks.onLiveSettings) hooks.onLiveSettings(s.livePosition);
     broadcast({ type: 'settings-changed' }); refreshTray();
     return { settings: s, hotkeys: hotkeyResult };
 }
@@ -183,6 +184,7 @@ app.whenReady().then(() => {
   require('./serverattach').attach(module.exports.ctx);
   require('./iconcache').attach(module.exports.ctx);
   require('./pagereader').attach(module.exports.ctx);
+  require('./liveattach').attach(module.exports.ctx);
   if (process.env.C33_SMOKE) require('./smoke').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();

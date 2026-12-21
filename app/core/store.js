@@ -16,6 +16,7 @@ function defaults() {
     hotkeys: { ...DEFAULT_HOTKEYS },
     logFollower: { enabled: true, path: null },
     controller: { enabled: true, combo: 'L3+R3' },
+    livePosition: { enabled: false, headingOffset: 0 },
     server: { follow: null, host: { enabled: false, folder: null } },
     setupDone: false,
     activeProfileId: null,

@@ -2,7 +2,7 @@
 
 Club 33 Overlays puts a small, movable window on top of your game. The first game is **Enshrouded**: quest tracker, recipe tracker, farming locations, gear compare and upgrade planner, and a build planner.
 
-It **never reads or changes game files or game memory**. It only reads Enshrouded's own text log (to know when you open a menu) and its display setting.
+It **never changes game files or game memory**. Only if you turn on **Live position** (World map, off by default) does it read your position and camera direction from the game's memory, read-only. It only reads Enshrouded's own text log (to know when you open a menu) and its display setting.
 
 ## 1. Download
 
