@@ -5,7 +5,8 @@ const { buildTree, parseMeta } = require('../../tools/build_tree.js');
 
 const IN = path.join(__dirname, '..', '..', 'tools', 'input');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(IN, f), 'utf8'));
-const tree = buildTree({ nodes: load('c33-tree-nodes.json'), skills: load('c33-tree-skills.json'), lines: load('c33-tree-lines.json'),
+const HAVE = fs.existsSync(path.join(IN, 'c33-tree-nodes.json'));   // tools/input is not in the installed app's source copy
+const tree = HAVE && buildTree({ nodes: load('c33-tree-nodes.json'), skills: load('c33-tree-skills.json'), lines: load('c33-tree-lines.json'),
   extraLines: load('c33-tree-lines-extra.json'), groups: load('c33-tree-groups.json'), gameids: JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data', 'gameids.json'), 'utf8')) });
 
 describe('skill tree meta line', () => {
@@ -16,7 +17,7 @@ describe('skill tree meta line', () => {
   });
 });
 
-describe('skill tree data (enshrouded.tools, game build 25988036)', () => {
+describe.skipIf(!HAVE)('skill tree data (enshrouded.tools, game build 25988036)', () => {
   it('has all 231 drawn nodes: 43 active, 123 passive, 65 attribute', () => {
     expect(tree.nodes.length).toBe(231);
     const k = {}; tree.nodes.forEach((n) => { k[n.kind] = (k[n.kind] || 0) + 1; });
