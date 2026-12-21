@@ -81,12 +81,37 @@ function weaponShown(item, level, damage, notes) {
   return null;
 }
 
-function sheet({ tree, alloc = {}, flame = 1, worn = [], held = null, damage = null, target = null, scale = {} }) {
+// Food: the game keeps three food buffs at once. Max Health/Mana/Stamina and weapon-group damage count on the sheet;
+// the rest (regeneration, resistances, Shroud time, oxygen) is listed. Potions are instant and are left out.
+const FOOD_DMG = { 'Melee Damage': 'dmg:Melee', 'Ranged Damage': 'dmg:Ranged', 'Dagger Damage': 'dmg:Dagger', 'Magic Damage': 'dmg:Magic' };
+function foodBuffs(food) {
+  const eaten = (food || []).filter((f) => f && f.kind === 'food' && f.duration);
+  const used = eaten.slice(0, 3);
+  const out = { used, vitals: { health: 0, mana: 0, stamina: 0 }, gear: {}, other: [], tooMany: eaten.length > 3 };
+  const other = {};
+  for (const f of used) for (const st of f.stats || []) {
+    const pct = /%$/.test(st.value), v = parseFloat(String(st.value).replace(/[^\d.-]/g, ''));
+    if (!Number.isFinite(v)) continue;
+    const vit = { Health: 'health', Mana: 'mana', Stamina: 'stamina' }[st.stat];
+    const vs = /^Damage against (.+)$/.exec(st.stat);
+    if (vit && !pct) out.vitals[vit] += v;
+    else if (FOOD_DMG[st.stat] && pct) out.gear[FOOD_DMG[st.stat]] = (out.gear[FOOD_DMG[st.stat]] || 0) + v / 100;
+    else if (vs && pct) for (const fac of vs[1].split(/\s+and\s+/)) out.gear[`vs:${fac.replace(/s$/, '')}`] = (out.gear[`vs:${fac.replace(/s$/, '')}`] || 0) + v / 100;
+    else other[st.stat] = (other[st.stat] || 0) + v;
+  }
+  out.other = Object.entries(other).map(([stat, value]) => ({ stat, value }));
+  return out;
+}
+
+function sheet({ tree, alloc = {}, flame = 1, worn = [], held = null, damage = null, target = null, scale = {}, food = [] }) {
   const notes = [];
+  const fb = foodBuffs(food);
+  if (fb.tooMany) notes.push('Only three food buffs count at once, like in the game: the first three are used.');
   // Gear first: its skill levels add to the tree's.
   const gearAll = G.characterTotals([...(worn || []), ...(held ? [{ slot: 'held', ...held }] : [])]);
   const gear = {};
   for (const [k, v] of Object.entries(gearAll.stats)) { const g = gearStat(k); if (g) gear[g.stat] = (gear[g.stat] || 0) + (g.pct ? v / 100 : v); }
+  for (const [k, v] of Object.entries(fb.gear)) gear[k] = (gear[k] || 0) + v;
   const bonus = {};
   const add = (k, v) => { bonus[k] = (bonus[k] || 0) + v; };
   const attrs = Object.fromEntries(ATTRS.map((a) => [a, { total: 0, tree: 0, flame: Math.max(0, flame - 1), flameSkill: 0 }]));
@@ -120,9 +145,9 @@ function sheet({ tree, alloc = {}, flame = 1, worn = [], held = null, damage = n
 
   const sc = (k) => scale[k] || 1;
   const vitals = {
-    health: { value: Math.round((100 + 50 * attrs.Constitution.total + (gear.health || 0)) * sc('health')) },
-    mana: { value: Math.round((100 + 20 * attrs.Spirit.total + (gear.mana || 0)) * sc('mana')) },
-    stamina: { value: Math.round((100 + 10 * attrs.Endurance.total + (gear.stamina || 0)) * sc('stamina')) },
+    health: { value: Math.round((100 + 50 * attrs.Constitution.total + (gear.health || 0) + fb.vitals.health) * sc('health')) },
+    mana: { value: Math.round((100 + 20 * attrs.Spirit.total + (gear.mana || 0) + fb.vitals.mana) * sc('mana')) },
+    stamina: { value: Math.round((100 + 10 * attrs.Endurance.total + (gear.stamina || 0) + fb.vitals.stamina) * sc('stamina')) },
   };
   const armor = {
     physical: Math.round((gear['armor:physical'] || 0) * (1 + (bonus['armorPct:physical'] || 0))),
@@ -172,13 +197,13 @@ function sheet({ tree, alloc = {}, flame = 1, worn = [], held = null, damage = n
   }
   const conditional = Object.entries(bonus).filter(([k]) => k.includes('|')).map(([k, v]) => ({ when: k.split('|')[0], stat: k.split('|')[1], value: v }));
   for (const k of ['backstab', 'merciless', 'sneak', 'skillshot']) if (gear[k]) conditional.push({ when: k, stat: k, value: gear[k] });
-  return { attributes: attrs, vitals, armor, weapon, gear, bonus, conditional, perks: gearAll.perks, notes };
+  return { attributes: attrs, vitals, armor, weapon, gear, bonus, conditional, perks: gearAll.perks, food: { used: fb.used, other: fb.other }, notes };
 }
 
 const blocked = (armor, hit) => Math.min(armor, Math.floor(hit * 0.6));
 
 const shownDamage = (item, level, damage) => weaponShown(item, level, damage, []);
-const api = { sheet, blocked, shownDamage, gearStat, WEAPON, ATTRS, TYPES, flameSkillPoints };
+const api = { foodBuffs, sheet, blocked, shownDamage, gearStat, WEAPON, ATTRS, TYPES, flameSkillPoints };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else Object.assign((globalThis.C33E = globalThis.C33E || {}), { charstats: api });
 })();

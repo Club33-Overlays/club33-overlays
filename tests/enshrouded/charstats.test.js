@@ -90,3 +90,28 @@ describe('the weapon in hand', () => {
     expect(s.notes.join(' ')).toMatch(/no published damage/i);
   });
 });
+
+describe('food buffs', () => {
+  const stew = { name: 'Beef Stew', kind: 'food', duration: '50 min', stats: [{ stat: 'Health', value: '240' }, { stat: 'Health Regeneration', value: '12' }, { stat: 'Frost Resistance', value: '2' }] };
+  const fish = { name: 'Fish Tacos', kind: 'food', duration: '30 min', stats: [{ stat: 'Melee Damage', value: '12%' }, { stat: 'Stamina', value: '60' }, { stat: 'Damage against Hollow', value: '10%' }] };
+  const potion = { name: 'Health Potion', kind: 'potion', stats: [{ stat: 'Health', value: '200' }] };
+  it('adds Health, Mana and Stamina from up to three foods; potions are instant and do not count', () => {
+    const s = C.sheet({ tree, alloc: {}, flame: 1, food: [stew, fish, potion] });
+    expect(s.vitals.health.value).toBe(100 + 240);
+    expect(s.vitals.stamina.value).toBe(100 + 60);
+    expect(s.food.used.map((f) => f.name)).toEqual(['Beef Stew', 'Fish Tacos']);
+    expect(s.food.other).toContainEqual({ stat: 'Health Regeneration', value: 12 });
+    expect(s.food.other).toContainEqual({ stat: 'Frost Resistance', value: 2 });
+  });
+  it('food damage bonuses reach the weapon, and "against" bonuses count only on that enemy', () => {
+    const plain = C.sheet({ tree, alloc: {}, flame: 1, held: { item: greatsword, rarity: 'Legendary', level: 55 }, damage, target: hollow });
+    const fed = C.sheet({ tree, alloc: {}, flame: 1, held: { item: greatsword, rarity: 'Legendary', level: 55 }, damage, target: hollow, food: [fish] });
+    expect(fed.weapon.bonus.general - plain.weapon.bonus.general).toBeCloseTo(0.12, 6);
+    expect(fed.weapon.vsTarget.total).toBeGreaterThan(fed.weapon.hit.total * (plain.weapon.vsTarget.total / plain.weapon.hit.total));
+  });
+  it('only three foods at once, like the game', () => {
+    const s = C.sheet({ tree, alloc: {}, flame: 1, food: [stew, fish, { ...stew, name: 'A' }, { ...stew, name: 'B' }] });
+    expect(s.food.used).toHaveLength(3);
+    expect(s.notes.join(' ')).toMatch(/three food/);
+  });
+});
