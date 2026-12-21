@@ -9,8 +9,8 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 const { app, net, ipcMain, dialog, BrowserWindow, safeStorage } = require('electron');
 const { steamLibraries } = require('../core/steam');
-const { findServerDirs, findWorldFiles, readWorldSave } = require('../core/worldsave');
-const { githubClient } = require('../core/sharedprogress');
+const { findServerDirs, findWorldFiles, worldIdOf, readWorldSave } = require('../core/worldsave');
+const { githubClient, sanitizeGoals, updateSharedGoals } = require('../core/sharedprogress');
 const { createHostSync, createFollower } = require('./serversync');
 const { knowledgeMarks } = require('../../packs/enshrouded/logic/importchar');
 
@@ -24,14 +24,17 @@ function attach(ctx) {
   const cacheFile = path.join(dataDir, 'server-cache.json');
   const server = { data: null, marks: null, host: null, follower: null, servers: [] };
   ctx.state.server = server;
-  const publicState = () => ({ data: server.data && { server: server.data.server, savedAt: server.data.savedAt, uploadedAt: server.data.uploadedAt, uploadedBy: server.data.uploadedBy, entries: Object.keys(server.data.knowledge).length },
+  const publicState = () => ({ data: server.data && { server: server.data.server, savedAt: server.data.savedAt, uploadedAt: server.data.uploadedAt, uploadedBy: server.data.uploadedBy, entries: Object.keys(server.data.knowledge).length, groupGoals: sanitizeGoals(server.data.groupGoals) },
     marks: server.marks, host: server.host, follower: server.follower, servers: server.servers, hasKey: fs.existsSync(keyFile), settings: ctx.store.get().server });
   ctx.serverState = publicState;
 
   const computeMarks = () => {
     if (!server.data) { server.marks = null; return; }
-    server.marks = knowledgeMarks(server.data.knowledge, { blocks: ctx.packData(PACK, 'blocks').blocks, recipes: ctx.packData(PACK, 'recipes'), gameids: ctx.packData(PACK, 'gameids') });
+    server.data.groupGoals = sanitizeGoals(server.data.groupGoals);
+    let questids = null; try { questids = ctx.packData(PACK, 'questids'); } catch { /* optional */ }
+    server.marks = knowledgeMarks(server.data.knowledge, { blocks: ctx.packData(PACK, 'blocks').blocks, recipes: ctx.packData(PACK, 'recipes'), gameids: ctx.packData(PACK, 'gameids'), questids });
   };
+  const saveCache = () => { try { fs.mkdirSync(dataDir, { recursive: true }); fs.writeFileSync(cacheFile, JSON.stringify(server.data)); } catch { /* ignore */ } };
   try { server.data = JSON.parse(fs.readFileSync(cacheFile, 'utf8')); computeMarks(); } catch { /* no cache yet */ }
   const changed = () => { ctx.broadcast({ type: 'server-changed' }); };
 
@@ -42,7 +45,7 @@ function attach(ctx) {
     follower = createFollower({
       fetch: (u, o) => net.fetch(u, o),
       getFollow: () => ctx.store.get().server.follow,
-      onData: (d) => { server.data = d; computeMarks(); try { fs.writeFileSync(cacheFile, JSON.stringify(d)); } catch { /* ignore */ } changed(); },
+      onData: (d) => { server.data = d; computeMarks(); saveCache(); changed(); },
       onStatus: (s) => { if (s.servers) server.servers = s.servers; server.follower = { ...s, at: new Date().toISOString() }; changed(); },
     });
   };
@@ -65,7 +68,8 @@ function attach(ctx) {
     const tmp = path.join(os.tmpdir(), `c33-world-${crypto.randomBytes(6).toString('hex')}`);
     try {
       fs.copyFileSync(files[0].path, tmp);   // read a copy; the server's file is never opened for writing
-      return { server: { id: files[0].worldId, name: loc.name }, world: readWorldSave(fs.readFileSync(tmp), zstd) };
+      const bytes = fs.readFileSync(tmp);
+      return { server: { id: worldIdOf(files[0], bytes), name: loc.name }, world: readWorldSave(bytes, zstd) };
     } finally { try { fs.unlinkSync(tmp); } catch { /* gone */ } }
   };
   const startHost = () => {
@@ -77,6 +81,37 @@ function attach(ctx) {
       by: (ctx.store.get().user || {}).name || 'host', version: app.getVersion(),
       onStatus: (s) => { server.host = s; if (!s.ok) console.warn('server upload:', s.error); changed(); if (s.ok && s.uploaded && follower) setTimeout(() => follower.runNow(), 3000); },
     });
+  };
+
+  // ---- shared group goals (Server Chasing)
+  const mutateGoals = async (updater, message) => {
+    const serverId = server.data && server.data.server && server.data.server.id;
+    if (!serverId) return { ...publicState(), error: 'No shared server connected yet.' };
+    const token = readKey();
+    if (!token) return { ...publicState(), error: 'Read-only: save the server upload key in Import → Server to edit group goals.' };
+    const prevGoals = sanitizeGoals(server.data.groupGoals);
+    const optimistic = sanitizeGoals(updater(prevGoals));
+    server.data.groupGoals = optimistic;
+    saveCache();
+    changed();
+    try {
+      const res = await updateSharedGoals({
+        client: githubClient({ fetch: (u, o) => net.fetch(u, o), token }),
+        serverId,
+        updater,
+        message,
+      });
+      server.data.groupGoals = res.groupGoals;
+      server.data.uploadedAt = res.uploadedAt;
+      saveCache();
+      changed();
+      return publicState();
+    } catch (e) {
+      server.data.groupGoals = prevGoals;
+      saveCache();
+      changed();
+      return { ...publicState(), error: e.message };
+    }
   };
 
   ctx.serverDebug = { readWorld, startHost, startFollower };
@@ -101,6 +136,20 @@ function attach(ctx) {
     ctx.store.set({ server: { host: { folder: r.filePaths[0] } } }); startHost(); return publicState();
   });
   ipcMain.handle('setup:server-sync-now', async () => { if (host) await host.runNow(); if (follower) await follower.runNow(); return publicState(); });
+  ipcMain.handle('setup:server-goal-add', async (_e, arg) => {
+    const name = String((arg && arg.name) || '').trim().slice(0, 80);
+    if (!name) return { ...publicState(), error: 'Enter a goal name first.' };
+    const qty = Math.max(1, Math.min(99999, Math.floor(Number(arg && arg.qty) || 1)));
+    const kind = (arg && arg.kind) || 'material';
+    const by = (ctx.store.get().user || {}).name || (ctx.store.activeProfile() && ctx.store.activeProfile().name) || 'player';
+    const goal = { id: `g-${crypto.randomBytes(4).toString('hex')}`, kind, name, qty, addedBy: String(by).slice(0, 40), addedAt: new Date().toISOString() };
+    return mutateGoals((goals) => [...goals, goal], `Group goal added: ${qty} x ${name}`);
+  });
+  ipcMain.handle('setup:server-goal-remove', async (_e, goalId) => {
+    const id = String(goalId || '').trim();
+    if (!id) return publicState();
+    return mutateGoals((goals) => goals.filter((g) => g.id !== id), 'Group goal removed');
+  });
 
   ctx.hooks.afterReady.push(() => { startFollower(); startHost(); });
 }

@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-// Server progress card (Import tab): who you follow, and the host's upload settings.
+// Server progress card (Import tab): who you follow, shared Server Chasing goals, and the host's upload settings.
 let st = null, msg = '';
 
 function ago(iso) {
@@ -29,6 +29,35 @@ function render(box, refresh) {
   const servers = (st.servers || []).length > 1 ? h('p', {}, 'Server: ', h('select', { class: 'follow-server', onchange: (e) => set('server-follow', e.target.value) },
     st.servers.map((id) => h('option', { value: id, selected: (st.settings || {}).follow === id }, id)))) : null;
 
+  // Shared group goals ("Server Chasing")
+  let goalsPart = null;
+  if (d) {
+    const goals = d.groupGoals || [];
+    const nameIn = h('input', { type: 'text', class: 'server-goal-name', placeholder: 'e.g. Spark, Iron Ore, Flame 6…' });
+    const qtyIn = h('input', { type: 'number', class: 'server-goal-qty', min: '1', value: '10', style: 'width:70px' });
+    const kindSel = h('select', { class: 'server-goal-kind' },
+      ['material', 'recipe', 'flame', 'boss', 'other'].map((k) => h('option', { value: k }, k)));
+    const addGoal = () => {
+      const name = nameIn.value.trim();
+      if (!name) return;
+      const qty = Math.max(1, Math.floor(Number(qtyIn.value) || 1));
+      nameIn.value = '';
+      set('server-goal-add', { name, qty, kind: kindSel.value });
+    };
+    goalsPart = h('div', { class: 'server-goals-box' },
+      h('h4', {}, '🤝 Server Chasing (shared group goals)'),
+      goals.length
+        ? h('ul', { class: 'small server-goals-list' }, goals.map((g) => h('li', {},
+          h('span', { class: 'tag' }, g.kind), ' ',
+          h('b', {}, `${g.qty} × ${g.name}`),
+          g.addedBy ? h('span', { class: 'dim' }, ` · by ${g.addedBy}`) : null, ' ',
+          st.hasKey ? h('button', { class: 'small server-goal-remove', onclick: () => set('server-goal-remove', g.id) }, 'Remove') : null)))
+        : h('p', { class: 'dim small' }, 'No group goals yet.'),
+      st.hasKey
+        ? h('div', { class: 'row' }, nameIn, qtyIn, kindSel, h('button', { class: 'small server-goal-add', onclick: addGoal }, '+ Add goal'))
+        : h('p', { class: 'dim small' }, 'Read-only: anyone with the server upload key can add or remove group goals.'));
+  }
+
   const hostStatus = st.host
     ? (st.host.ok ? h('p', { class: 'small ok' }, `✓ Sharing ${st.host.server ? st.host.server.name : ''}: checked ${ago(st.host.at)}${st.host.uploaded ? ', uploaded changes' : ', no changes'}.`)
       : h('p', { class: 'small error' }, `Not sharing: ${st.host.error}`))
@@ -45,7 +74,8 @@ function render(box, refresh) {
       hostStatus) : null);
 
   clear(box).append(h('div', { class: 'card server-card' }, h('h3', {}, 'Server progress (shared)'), follow, servers,
-    d && st.marks ? h('p', { class: 'small' }, `${Object.keys(st.marks.blocks || {}).length} building blocks and ${Object.keys(st.marks.recipes || {}).length} recipes are known on the server.`) : null,
+    d && st.marks ? h('p', { class: 'small' }, `${Object.keys(st.marks.blocks || {}).length} building blocks, ${Object.keys(st.marks.recipes || {}).length} recipes, and ${Object.keys(st.marks.quests || {}).length} quests are tracked on the server.`) : null,
+    goalsPart,
     msg ? h('p', { class: 'error small' }, msg) : null, hostPart));
 }
 

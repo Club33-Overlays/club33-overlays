@@ -3,10 +3,15 @@
 // Quest tracker: filter by region / main / done, tick steps, see the next step.
 const state = { region: '', mainOnly: false, hideDone: false, q: '' };
 
-function questProgress(progress, q) {
-  const p = ((progress.quests || {})[q.id]) || {};
-  const steps = q.steps.map((_, i) => !!(p.steps || [])[i]);
-  return { done: !!p.done, steps };
+function questProgress(progress, q, server) {
+  const p = ((progress && progress.quests) || {})[q.id] || {};
+  const manualSteps = (q.steps || []).map((_, i) => !!(p.steps || [])[i]);
+  if (p.done) return { done: true, steps: manualSteps, source: 'manual' };
+  const serverMark = server && server.marks && server.marks.quests && server.marks.quests[q.id];
+  if (serverMark) return { done: true, steps: (q.steps || []).map(() => true), source: 'world' };
+  const gameMark = progress && progress.gameQuests && progress.gameQuests[q.id];
+  if (gameMark) return { done: true, steps: (q.steps || []).map(() => true), source: gameMark === 'world' ? 'world' : 'character' };
+  return { done: false, steps: manualSteps, source: null };
 }
 function nextStep(q, qp) {
   if (qp.done) return null;
@@ -21,11 +26,11 @@ function render(root, ctx) {
   const save = (q, qp) => ctx.setProgress({ quests: { [q.id]: { steps: qp.steps, done: qp.done } } }).then(() => render(root, ctx));
 
   const list = [...quests].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).filter((q) => {
-    const qp = questProgress(ctx.progress, q);
+    const qp = questProgress(ctx.progress, q, ctx.server);
     return (!state.region || q.region === state.region) && (!state.mainOnly || q.main) && (!state.hideDone || !qp.done)
       && (!state.q || q.name.toLowerCase().includes(state.q.toLowerCase()));
   });
-  const doneCount = quests.filter((q) => questProgress(ctx.progress, q).done).length;
+  const doneCount = quests.filter((q) => questProgress(ctx.progress, q, ctx.server).done).length;
 
   clear(root).append(
     h('div', { class: 'toolbar' },
@@ -36,13 +41,16 @@ function render(root, ctx) {
       h('label', {}, h('input', { type: 'checkbox', checked: state.hideDone, onchange: (e) => { state.hideDone = e.target.checked; render(root, ctx); } }), ' Hide done'),
       h('span', { class: 'dim' }, `${doneCount} / ${quests.length} done`)),
     h('div', { class: 'list' }, list.map((q) => {
-      const qp = questProgress(ctx.progress, q);
+      const qp = questProgress(ctx.progress, q, ctx.server);
       const nx = nextStep(q, qp);
       return h('div', { class: `card quest${qp.done ? ' done' : ''}`, 'data-quest': q.id },
         h('div', { class: 'row' },
           h('label', { class: 'title' }, h('input', { type: 'checkbox', class: 'quest-done', checked: qp.done,
             onchange: (e) => { qp.done = e.target.checked; if (qp.done) qp.steps = qp.steps.map(() => true); save(q, qp); } }), ' ', q.name),
-          q.main ? h('span', { class: 'tag' }, 'Main') : null, badge(q),
+          q.main ? h('span', { class: 'tag' }, 'Main') : null,
+          qp.source === 'world' ? h('span', { class: 'tag ok', title: 'Completed on the shared server world save' }, 'on the server') : null,
+          qp.source === 'character' ? h('span', { class: 'tag ok', title: 'Completed in your imported character save' }, 'from save') : null,
+          badge(q),
           h('span', { class: 'dim' }, [q.region, q.giver].filter(Boolean).join(' · '))),
         nx ? h('div', { class: 'next' }, '▸ Next: ', nx) : null,
         q.steps.length ? h('ol', { class: 'steps' }, q.steps.map((s, i) => h('li', {},

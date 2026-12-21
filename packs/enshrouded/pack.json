@@ -17,6 +17,21 @@
       "default": true
     },
     {
+      "id": "flame",
+      "name": "Next Flame upgrade & Shroud status",
+      "default": true
+    },
+    {
+      "id": "bosses",
+      "name": "Boss & biome quick-prep",
+      "default": false
+    },
+    {
+      "id": "serverChasing",
+      "name": "Server Chasing (shared Club 33 goals)",
+      "default": true
+    },
+    {
       "id": "search",
       "name": "Quick search",
       "default": true
@@ -68,6 +83,7 @@
     "items",
     "meta",
     "gameids",
-    "blocks"
+    "blocks",
+    "questids"
   ]
 }

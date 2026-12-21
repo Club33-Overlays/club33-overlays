@@ -6,6 +6,7 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const GEAR_POS = new Set([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
 const ARMOR_POS = new Set([5, 6, 7, 8, 9]);
 const norm = (s) => String(s || '').toLowerCase().replace(/\s*\(attribute\)\s*$/, '').trim();
+const getQuestSync = () => (typeof require === 'function' ? require('./questsync') : (globalThis.C33E || {}));
 
 // know: { saveIdHex: { known, crafted } } (or flag integers: 1 known, 2 crafted, 4 seen)
 function knowledgeMarks(know, data) {
@@ -20,10 +21,14 @@ function knowledgeMarks(know, data) {
     if (ks.some((x) => x.crafted)) recipes[r.id] = 'crafted';
     else if (ks.some((x) => x.known)) recipes[r.id] = 'known';
   }
-  return { blocks, recipes };
+  const qs = getQuestSync();
+  const quests = data.questids && qs.evaluateQuestCompletion
+    ? qs.evaluateQuestCompletion(data.questids, { worldKnowledge: know }).quests
+    : {};
+  return { blocks, recipes, quests };
 }
 
-function planImport(parsed, data, progress, now = new Date()) {
+function planImport(parsed, data, progress, now = new Date(), opts = {}) {
   const p = progress || {};
   const skills = data.skills || [], items = data.items || [], recipes = data.recipes || [];
 
@@ -82,6 +87,13 @@ function planImport(parsed, data, progress, now = new Date()) {
   for (const k of Object.keys(p.gameRecipes || {})) gameRecipes[k] = null;
   Object.assign(gameRecipes, marks.recipes);
   const count = (o, v) => Object.values(o).filter((x) => x === v).length;
+  const qs = getQuestSync();
+  const questSync = data.questids && qs.evaluateQuestCompletion
+    ? qs.evaluateQuestCompletion(data.questids, { worldKnowledge: opts.worldKnowledge || null, playerKnowledge: parsed.knowledge || {} })
+    : { quests: {}, counts: { total: 0, world: 0, character: 0 } };
+  const gameQuests = {};
+  for (const k of Object.keys(p.gameQuests || {})) gameQuests[k] = null;
+  Object.assign(gameQuests, questSync.quests);
 
   const build = {
     id: `fromgame-${now.getTime()}`, fromGame: true,
@@ -95,12 +107,12 @@ function planImport(parsed, data, progress, now = new Date()) {
       name: parsed.name, level: parsed.level, xp: parsed.xp,
       skills: parsed.skills.length, skillPoints: nodes.length, mappedSkills: mapped,
       gear: gear.length, itemKinds: Object.keys(carried).length, itemCount: parsed.items.reduce((a, i) => a + i.count, 0),
-      blocks: count(gameBlocks, true), recipesCrafted: count(gameRecipes, 'crafted'), recipesKnown: count(gameRecipes, 'known'),
+      blocks: count(gameBlocks, true), recipesCrafted: count(gameRecipes, 'crafted'), recipesKnown: count(gameRecipes, 'known'), quests: questSync.counts.total,
       warnings: parsed.warnings || [],
     },
     patch: {
       character: { name: parsed.name, level: parsed.level, xp: parsed.xp, importedAt: now.toISOString(), equipped: parsed.equipped },
-      gameBlocks, gameRecipes,
+      gameBlocks, gameRecipes, gameQuests,
       builds, activeBuildId: build.id,
       customItems: [...custom.values()],
       have, importedHave,
