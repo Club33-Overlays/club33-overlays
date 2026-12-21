@@ -63,7 +63,12 @@ function attach(ctx) {
     });
     await step('builds tab: import a build from a link (real hidden-window reader, local page)', async () => {
       const http = require('http');
-      const page = fs.readFileSync(require('path').join(__dirname, '../../tests/fixtures/pages/guide-sample.html'), 'utf8').replace(/<p>Plan it yourself.*?<\/p>/, '');
+      // a small guide page built in (the installed app has no test files)
+      const page = '<!doctype html><html><head><title>Smoke guide</title><meta name="author" content="Smoke Author"></head><body><main><article>'
+        + '<h1>Smoke Battlemage</h1><p>Latest Update: November 19, 2026</p><h2>Skills</h2><table><tr><th>Skill</th><th>Tree</th><th>Cost</th></tr>'
+        + [['Double Jump', 'Center', 2], ['Intelligence (first node)', 'Battlemage', 1], ['Eternal Spark 1', 'Battlemage', 1], ['Wand Specialization', 'Battlemage', 3], ['Made Up Skill', 'Healer', 1]]
+          .map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')
+        + '</table><h2>Gear</h2><ul><li>Weapon: Candlelight Wand</li><li>Head: Vorgoth\'s Soulbound Crown</li><li>Gem: Gem of Burning</li></ul></article></main></body></html>';
       const srv = http.createServer((_q, res) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(page); });
       await new Promise((r) => srv.listen(0, '127.0.0.1', r));
       const url = `http://127.0.0.1:${srv.address().port}/sample-battlemage`;
