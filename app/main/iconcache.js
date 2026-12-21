@@ -9,7 +9,7 @@ const crypto = require('crypto');
 
 const API = 'https://enshrouded.wiki.gg/api.php';
 const WIKI_HOST = 'enshrouded.wiki.gg';
-const USER_AGENT = 'Club33Overlays/0.2.6 (fan overlay icon cache; https://github.com/Club33-Overlays/club33-overlays-releases)';
+const USER_AGENT = `Club33Overlays/${(() => { try { return require('../../package.json').version; } catch { return 'dev'; } })()} (fan overlay icon cache; https://github.com/Club33-Overlays/club33-overlays-releases)`;
 const THUMB_SIZE = 64;
 const BATCH = 50;                 // MediaWiki allows up to 50 titles per query for anonymous clients
 const TIMEOUT_MS = 8000;

@@ -84,3 +84,18 @@ describe('item card', () => {
     window.close();
   });
 });
+
+describe('item card shows the item’s picture', () => {
+  it('has the item icon beside its name', async () => {
+    const { makeBridge, openPage } = require('./fakeBridge.js');
+    const c33 = makeBridge();
+    const { document, window } = await openPage('main.html', c33, '?tab=gear');
+    await new Promise((r) => setTimeout(r, 80));
+    window.C33Tools.itemCard.open({ slug: 'candlelight-wand' });
+    await new Promise((r) => setTimeout(r, 30));
+    const head = document.querySelector('.item-card .ic-head');
+    expect(head.querySelector('.item-icon')).toBeTruthy();
+    expect(head.querySelector('.ic-name').textContent).toContain('Candlelight Wand');
+    window.close();
+  });
+});

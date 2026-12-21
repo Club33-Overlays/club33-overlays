@@ -61,7 +61,9 @@ function render() {
   const rarColor = `rar-${rarity.toLowerCase()}`;
   const body = h('div', { class: `item-card ${rarColor}`, role: 'dialog', 'aria-label': item.name },
     h('button', { class: 'ic-close', 'aria-label': 'Close', onclick: close }, '✕'),
-    h('h2', { class: 'ic-name' }, item.name, item.variant ? h('span', { class: 'dim small' }, ` (${item.variant})`) : null),
+    h('div', { class: 'ic-head' },
+      globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon('gear', { name: item.name, slot: item.type || item.slot }) : null,
+      h('h2', { class: 'ic-name' }, item.name, item.variant ? h('span', { class: 'dim small' }, ` (${item.variant})`) : null)),
     h('div', { class: 'ic-sub' },
       h('select', { class: 'ic-rarity', 'aria-label': 'Rarity', onchange: (e) => { state.rarity = e.target.value; render(); } },
         rarities(item).map((r) => h('option', { value: r, selected: r === rarity }, r))),

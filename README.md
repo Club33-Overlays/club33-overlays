@@ -48,5 +48,4 @@ Create `packs/<id>/pack.json` (`id`, `name`, `version`, `panels[]`, `tools[]`, `
 
 ## Releasing
 
-1. Bump `version` in `package.json`.
-2. `npm run release` with `GH_TOKEN` set in your shell (a token for `Club33-Overlays/club33-overlays-releases`; never commit it). This uploads the installer to the public, installers-only releases repo; installed apps update from there.
+Never build, version or upload a release by hand (see `CLAUDE.md` and `docs/RELEASING.md`). Push a branch with green tests; the Ship robot merges it, tests the real installer on Windows and publishes the next version to `Club33-Overlays/club33-overlays-releases`. To start a new minor or major version, raise `version` in `package.json`.
