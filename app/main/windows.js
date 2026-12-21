@@ -30,7 +30,7 @@ function createOverlay({ packId, getOv, setOv, onEvent }) {
     win.setVisibleOnAllWorkspaces(o.pinned !== false, { visibleOnFullScreen: true });
     win.setIgnoreMouseEvents(!!o.locked, { forward: true });
     win.setFocusable(!o.locked);
-    win.webContents.send('overlay-state', { pinned: o.pinned !== false, locked: !!o.locked, visible: win.isVisible() });
+    win.webContents.send('overlay-state', { pinned: o.pinned !== false, locked: !!o.locked, visible: win.isVisible(), opacity: typeof o.opacity === 'number' ? o.opacity : 1, compact: !!o.compact });
   };
   win.once('ready-to-show', () => { apply(); if (ov.visible !== false) win.showInactive(); });
 

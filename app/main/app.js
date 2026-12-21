@@ -45,7 +45,7 @@ const primaryPack = () => store.get().packs.enabled.find((id) => overlays[id]) |
 const ovOf = (id) => {
   const pack = packs.find((p) => p.id === id);
   const defPanels = (pack ? pack.panels : []).filter((p) => p.default).map((p) => p.id);
-  return { pinned: true, locked: false, visible: true, panels: defPanels, bounds: null, ...(store.get().overlay[id] || {}) };
+  return { pinned: true, locked: false, visible: true, opacity: 1, compact: false, panels: defPanels, bounds: null, ...(store.get().overlay[id] || {}) };
 };
 
 function packData(id, name) {
@@ -178,6 +178,7 @@ app.whenReady().then(() => {
   require('./controllerattach').attach(module.exports.ctx);
   require('./charimport').attach(module.exports.ctx);
   require('./serverattach').attach(module.exports.ctx);
+  require('./iconcache').attach(module.exports.ctx);
   if (process.env.C33_SMOKE) require('./smoke').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();

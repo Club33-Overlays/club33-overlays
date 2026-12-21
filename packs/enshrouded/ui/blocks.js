@@ -3,6 +3,7 @@
 // Building blocks: the 7 regional sets (collect every block in a set for journal XP).
 // A block counts as yours if your save says you picked it up, or you ticked it.
 const state = { missingOnly: false, q: '' };
+const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 
 function render(root, ctx) {
   const { h, badge, clear } = globalThis.C33;
@@ -32,7 +33,7 @@ function render(root, ctx) {
           h('td', {}, h('input', { type: 'checkbox', class: 'block-have', checked: have(b),
             title: fromGame[b.id] ? 'Your save says you have this' : 'Tick when you have it',
             onchange: (e) => ctx.setProgress({ blocks: { [b.id]: e.target.checked } }).then(rr) })),
-          h('td', {}, h('b', {}, b.name), b.type !== 'Block' ? h('span', { class: 'dim small' }, ` ${b.type}`) : null, ' ', badge(b),
+          h('td', {}, icon('block', b), ' ', h('b', {}, b.name), b.type !== 'Block' ? h('span', { class: 'dim small' }, ` ${b.type}`) : null, ' ', badge(b),
             fromGame[b.id] ? h('span', { class: 'small ok' }, ' ✓ from your save') : null,
             onServer[b.id] && !fromGame[b.id] ? h('span', { class: 'small ok', title: 'Known on your server (shared by the host)' }, ' ✓ on the server') : null),
           h('td', {}, howTo(b), b.where ? h('span', { class: 'small' }, ` ${b.unlock === 'find' ? '' : 'from '}${b.where}`) : null,

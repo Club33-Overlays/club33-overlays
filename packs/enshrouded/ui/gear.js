@@ -2,6 +2,7 @@
 'use strict';
 // Gear: compare two items, keep a chasing list, add your own items, plan upgrade levels.
 const state = { a: '', b: '' };
+const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 
 function allItems(ctx) { return [...(ctx.data.items || []), ...((ctx.progress.customItems) || []).map((i) => ({ ...i, custom: true }))]; }
 
@@ -39,7 +40,7 @@ function render(root, ctx) {
       h('div', { class: 'col' },
         h('div', { class: 'card' }, h('h3', {}, 'Compare'),
           h('div', { class: 'row' }, pick('cmp-a', 'a'), h('span', {}, 'vs'), pick('cmp-b', 'b')),
-          a && b ? (rows.length ? h('table', { class: 'compare' }, h('tr', {}, h('th', {}, 'Stat'), h('th', {}, a.name), h('th', {}, b.name), h('th', {}, 'Δ')),
+          a && b ? (rows.length ? h('table', { class: 'compare' }, h('tr', {}, h('th', {}, 'Stat'), h('th', {}, icon('gear', a), ' ', a.name), h('th', {}, icon('gear', b), ' ', b.name), h('th', {}, 'Δ')),
             rows.map((r) => h('tr', { 'data-stat': r.stat, class: `better-${r.better}` }, h('td', {}, r.stat), h('td', { class: 'num' }, r.a), h('td', { class: 'num' }, r.b), h('td', { class: 'num' }, r.better === 'same' ? '=' : `${r.better === 'b' ? '▲' : '▼'} ${r.diff}`))))
             : h('div', { class: 'dim' }, 'No stats recorded for these items yet. Add your own item below with its stats.'))
             : h('div', { class: 'dim' }, 'Pick two items to compare.'),
@@ -56,13 +57,13 @@ function render(root, ctx) {
           } }, 'Add item'))),
       h('div', { class: 'col side' },
         h('div', { class: 'card' }, h('h3', {}, 'Chasing'),
-          chasing.length ? h('ul', {}, chasing.map((id) => { const it = byId(id); return h('li', {}, it ? it.name : id, ' ', h('button', { class: 'small', onclick: () => ctx.setProgress({ chasing: chasing.filter((x) => x !== id) }).then(rr) }, '✕')); }))
+          chasing.length ? h('ul', {}, chasing.map((id) => { const it = byId(id); return h('li', {}, it ? icon('gear', it) : null, ' ', it ? it.name : id, ' ', h('button', { class: 'small', onclick: () => ctx.setProgress({ chasing: chasing.filter((x) => x !== id) }).then(rr) }, '✕')); }))
             : h('div', { class: 'dim' }, 'Compare items and press "Chase" to add one.')),
         h('div', { class: 'card' }, h('h3', {}, 'Upgrade plans'),
           upgrades.map((u, idx) => {
             const t = tracks.find((x) => x.id === u.itemId);
             let cost = []; try { cost = ctx.lib.upgradeCost(t ? t.levels : [], +u.from, +u.to); } catch { cost = null; }
-            return h('div', { class: 'upgrade' }, h('b', {}, t ? t.name : u.itemId), ` ${u.from} → ${u.to}: `,
+            return h('div', { class: 'upgrade' }, t && byId(t.id) ? [icon('gear', t), ' '] : null, h('b', {}, t ? t.name : u.itemId), ` ${u.from} → ${u.to}: `,
               cost ? cost.map((c) => `${c.qty} × ${c.name}`).join(' · ') : h('span', { class: 'unverified' }, 'no data for those levels'),
               ' ', h('button', { class: 'small', onclick: () => ctx.setProgress({ upgrades: upgrades.filter((_, i) => i !== idx) }).then(rr) }, '✕'));
           }),
@@ -85,6 +86,11 @@ function render(root, ctx) {
             ctx.setProgress({ itemUpgrades: { [id]: levels } }).then(rr);
           } }, 'Save level'),
           Object.keys(mine).length ? h('ul', { class: 'small' }, Object.entries(mine).map(([id, lv]) => h('li', {}, `${(byId(id) || {}).name || id}: levels ${lv.map((l) => l.level).join(', ')}`))) : null))));
+  // Every gear item in the database, with its icon (compare picks two of these).
+  root.append(h('div', { class: 'card gear-list' }, h('h3', {}, `All gear (${items.length})`),
+    h('div', { class: 'gear-grid' }, [...items].sort((x, y) => x.name.localeCompare(y.name)).map((i) => h('div', { class: 'gear-item', 'data-item': i.id },
+      icon('gear', i), h('span', { class: 'gear-name' }, i.name), i.slot ? h('span', { class: 'small dim' }, i.slot) : null, i.custom ? h('span', { class: 'tag' }, 'yours') : null)))));
+
 }
 
 const api = { render, parseStats };

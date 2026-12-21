@@ -2,6 +2,7 @@
 'use strict';
 // Recipe tracker: mark unlocked, pin recipes with a craft count, and see what you still need.
 const state = { q: '', station: '', unlockedOnly: false, view: 'recipes' };
+const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 
 function needsBlock(ctx, rerender) {
   const { h } = globalThis.C33;
@@ -51,7 +52,7 @@ function render(root, ctx) {
           return h('div', { class: 'card recipe', 'data-recipe': r.id },
             h('div', { class: 'row' },
               h('label', { class: 'title' }, h('input', { type: 'checkbox', class: 'unlock', title: 'I have this recipe', checked: !!unlocked[r.id],
-                onchange: (e) => ctx.setProgress({ recipes: { unlocked: { [r.id]: e.target.checked } } }).then(rr) }), ' ', r.name),
+                onchange: (e) => ctx.setProgress({ recipes: { unlocked: { [r.id]: e.target.checked } } }).then(rr) }), ' ', icon('recipe', r), ' ', r.name),
               badge(r), h('span', { class: 'dim' }, `${r.station}${r.yield > 1 ? ` · makes ${r.yield}` : ''}`),
               game[r.id] === 'crafted' ? h('span', { class: 'small ok', title: 'Your save says you have crafted this' }, '✓ crafted')
                 : game[r.id] === 'known' ? h('span', { class: 'small unverified', title: 'Your save says you picked one up; that probably means the recipe is unlocked' }, 'picked up')

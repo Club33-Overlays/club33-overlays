@@ -3,6 +3,7 @@
 | File | Count | Source | Verified |
 |---|---|---|---|
 | quests.json | 159 (34 with steps) | Embervale Codex 1.0.0-guide.7 (Oct 24, 2026) → its sources | 15 marked verified (Codex "baseline") |
+| questids.json | 159 quests, 159 numeric query rules | Numeric quest & knowledge query IDs only (no game text or descriptions), verified against live Club 33 saves | verified against live saves |
 | recipes.json | 155 | Embervale Codex | 131 verified |
 | unlocks.json | 223 | Embervale Codex | 9 verified ("verified 1.0 extract") |
 | flames.json / altars.json | 10 / 4 levels | Embervale Codex | per Codex status |
