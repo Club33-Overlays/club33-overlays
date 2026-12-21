@@ -45,12 +45,28 @@ function attach(ctx) {
       ctx.padMode.nav('B'); await wait(300);
       if (ctx.padMode.active) throw new Error('B did not leave');
     });
+    await step('builds tab: skill tree with a planned path', async () => {
+      const tree = ctx.packData('enshrouded', 'tree');
+      const T = require('../../packs/enshrouded/logic/tree.js');
+      let alloc = {};
+      const want = ['Spirit', 'Mage Apprentice', 'Mage Apprentice', 'Mana Currents', 'Intelligence', 'Wizard'];
+      for (const nm of want) { const n = tree.nodes.find((x) => x.name === nm && T.canAdd(tree, alloc, x.id)); if (n) alloc = T.add(tree, alloc, n.id); }
+      ctx.store.setProgress('enshrouded', { builds: [{ id: 'smoke-tree', name: 'Smoke mage', nodes: [], gear: [], tree: alloc }], activeBuildId: 'smoke-tree' });
+      ctx.broadcast({ type: 'progress-changed', packId: 'enshrouded' });
+      const w = ctx.openMain('builds'); await wait(1500);
+      const n = await w.webContents.executeJavaScript("[document.querySelectorAll('.tnode').length, document.querySelectorAll('.tnode.taken').length, (document.querySelector('.tree-points')||{}).textContent]");
+      report.tree = n;
+      report.treeDebug = await w.webContents.executeJavaScript("JSON.stringify({tools:Object.keys(window.C33Tools||{}), lib: !!(window.C33E&&window.C33E.tree), content:(document.getElementById('content')||{}).innerText.slice(0,400)})");
+      if (n[0] !== tree.nodes.length) throw new Error(`tree drew ${n[0]} nodes`);
+      if (!n[1]) throw new Error('no taken nodes drawn');
+      if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/builds-tree.png`, (await w.webContents.capturePage()).toPNG());
+    });
     await step('import character save', async () => {
       if (!process.env.C33_SMOKE_STEAM) return;
       const list = ctx.charImport.list();
       const r = ctx.charImport.apply(list[0].path);
       if (!r.ok) throw new Error(r.error);
-      report.imported = { list: list.map((x) => `${x.name} L${x.level}`), summary: r.summary, character: ctx.store.progress('enshrouded').character };
+      report.imported = { list: list.map((x) => `${x.name} L${x.level}`), summary: r.summary, equipped: (ctx.store.progress('enshrouded').character || {}).equipped };
       ctx.openMain('builds'); await wait(800);
       if (process.env.C33_SHOTS) {
         const w = ctx.openMain('import'); await wait(1500);
@@ -58,6 +74,15 @@ function attach(ctx) {
         fs.writeFileSync(`${process.env.C33_SHOTS}/import.png`, (await w.webContents.capturePage()).toPNG());
         ctx.openMain('gear'); await wait(1200);
         fs.writeFileSync(`${process.env.C33_SHOTS}/gear.png`, (await w.webContents.capturePage()).toPNG());
+        report.gearSwap = await w.webContents.executeJavaScript(`(async () => {
+          const c = () => document.querySelector('[data-section="swap"]');
+          const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+          set(c().querySelector('select.slot'), 'chest'); await new Promise(r => setTimeout(r, 200));
+          set(c().querySelector('input.item'), 'Radiant Paladin Chestplate'); await new Promise(r => setTimeout(r, 300));
+          c().scrollIntoView();
+          return { worn: c().querySelectorAll('.worn tr').length, rows: c().querySelectorAll('.swap-table tr').length - 1, db: document.querySelector('[data-section="gear-db"] h3').textContent };
+        })()`); await wait(500);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/gear-swap.png`, (await w.webContents.capturePage()).toPNG());
         ctx.openMain('recipes'); await wait(1200);
         await w.webContents.executeJavaScript("[...document.querySelectorAll('.view-switch button')].find(b=>b.textContent==='Building blocks').click()"); await wait(800);
         fs.writeFileSync(`${process.env.C33_SHOTS}/blocks.png`, (await w.webContents.capturePage()).toPNG());

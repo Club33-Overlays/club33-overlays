@@ -14,7 +14,7 @@ let update = null;
 
 async function loadData() {
   const pack = state.packs.find((p) => p.id === PACK);
-  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks', 'itemstats'];
+  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks', 'itemstats', 'tree', 'gear'];
   const out = {};
   for (const n of names) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
   data = out; return pack;
