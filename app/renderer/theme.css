@@ -350,3 +350,4 @@ button.here.active { border-color: var(--ember); color: var(--ember); }
 .nav-arrow { font-size: 30px; line-height: 1; color: var(--ember); width: 34px; text-align: center; transition: transform .25s ease; text-shadow: 0 0 10px rgba(232, 145, 58, .6); }
 .nav-dist { font-family: var(--serif); font-size: 16px; color: #ffe2b8; }
 @media (prefers-reduced-motion: reduce) { .nav-arrow { transition: none; } }
+.cs-food select { max-width: 250px; margin: 2px 4px 2px 0; }

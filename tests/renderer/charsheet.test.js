@@ -15,6 +15,20 @@ async function tab(name, progress = {}) {
 const sheet = (doc) => doc.querySelector('[data-section="sheet"]');
 const val = (doc, k) => sheet(doc).querySelector(`[data-stat="${k}"] .v`).textContent;
 
+describe('character sheet: food', () => {
+  it('three food slots: Beef Stew adds 240 Health, remembered, and its other buffs are listed', async () => {
+    const { document, window, c33 } = await tab('gear', { character: char });
+    const s = sheet(document);
+    const slots = s.querySelectorAll('select.food');
+    expect(slots.length).toBe(3);
+    set(slots[0], 'beef-stew'); await tick(80);
+    expect(val(document, 'health')).toBe(String(550 + 240));
+    expect((await c33.getProgress('enshrouded')).sheetFood).toEqual(['beef-stew', '', '']);
+    expect(sheet(document).querySelector('.cs-food').textContent).toContain('Health Regeneration');
+    window.close();
+  });
+});
+
 describe('character sheet on the Gear tab', () => {
   it('works out Health, Mana, Stamina and armor from your skills and gear', async () => {
     const { document, window, errors } = await tab('gear', { character: char });

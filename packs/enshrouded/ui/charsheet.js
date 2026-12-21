@@ -48,7 +48,10 @@ function render(ctx, { tree: allocOverride, loadout = null, title = 'Character s
   const witem = sw ? (sw.slug && weapons.find((g) => g.slug === sw.slug)) || lib().gearstats.matchItem(weapons, sw.name, sw.level) : null;
   const held = witem ? { item: witem, rarity: sw.rarity || witem.rarity, level: Number.isFinite(sw.level) ? sw.level : witem.level[1] } : null;
   const tgt = p.sheetTarget ? enemies.find((e) => e.id === p.sheetTarget || e.name === p.sheetTarget) : null;
-  const s = lib().charstats.sheet({ tree: T, alloc, flame, worn, held, damage: ctx.data.damage, target: tgt });
+  const foods = ((ctx.data.consumables && ctx.data.consumables.items) || []).filter((f) => f.kind === 'food' && f.duration).sort((a, b) => a.name.localeCompare(b.name));
+  const foodIds = [0, 1, 2].map((i) => (Array.isArray(p.sheetFood) ? p.sheetFood[i] : '') || '');
+  const eaten = foodIds.map((id) => foods.find((f) => f.id === id)).filter(Boolean);
+  const s = lib().charstats.sheet({ tree: T, alloc, flame, worn, held, damage: ctx.data.damage, target: tgt, food: eaten });
 
   const save = (patch) => ctx.setProgress(patch).then((np) => { if (np) ctx.progress = np; if (rr) rr(); });
   const stat = (key, label, v, sub) => h('div', { class: 'cs-stat', 'data-stat': key }, h('span', { class: 'k' }, label), h('b', { class: 'v' }, v), sub ? h('span', { class: 'small dim' }, ` ${sub}`) : null);
@@ -58,6 +61,10 @@ function render(ctx, { tree: allocOverride, loadout = null, title = 'Character s
   const vitals = h('div', { class: 'cs-row' },
     stat('health', 'Health', r0(s.vitals.health.value)), stat('mana', 'Mana', r0(s.vitals.mana.value)), stat('stamina', 'Stamina', r0(s.vitals.stamina.value)),
     stat('armor-physical', 'Physical armor', r0(s.armor.physical)), stat('armor-magical', 'Magical armor', r0(s.armor.magical)));
+  const foodRow = foods.length ? h('div', { class: 'cs-food small' }, 'Food ',
+    foodIds.map((id, i) => h('select', { class: 'food', title: `Food slot ${i + 1}`, onchange: (e) => { const next = [...foodIds]; next[i] = e.target.value; save({ sheetFood: next }); } },
+      h('option', { value: '' }, '— none —'), foods.map((f) => h('option', { value: f.id, selected: f.id === id }, `${f.name} (${(f.stats || []).map((x) => `${x.stat} ${x.value}`).join(', ')})`)))),
+    s.food.other.length ? h('div', { class: 'dim' }, `Also from food (not in the numbers above): ${s.food.other.map((o) => `${o.stat} ${o.value > 0 ? '+' : ''}${o.value}`).join(' · ')}`) : null) : null;
   const armorNote = h('div', { class: 'small dim' }, `Armor takes 1 damage per point off a hit, at most 60%: a 100-damage physical hit becomes ${100 - lib().charstats.blocked(s.armor.physical, 100)}.`);
 
   const wl = 'sheet-weapons';
@@ -104,7 +111,7 @@ function render(ctx, { tree: allocOverride, loadout = null, title = 'Character s
   return h('div', { class: 'card char-sheet', 'data-section': 'sheet' },
     h('h3', {}, title),
     !ch ? h('div', { class: 'small dim' }, 'Import your character (Import tab) to fill this from your save; until then it uses only what you pick here.') : null,
-    pick, quick, attrRow, vitals, armorNote, weaponBlock, cond,
+    pick, quick, attrRow, vitals, foodRow, armorNote, weaponBlock, cond,
     h('details', { class: 'small dim' }, h('summary', {}, `How this is worked out (${allNotes.length} notes)`), h('ul', {}, allNotes.map((n) => h('li', {}, n))),
       h('div', {}, 'Rules: enshrouded.tools (attributes, Flame, crit, armor, enemies). Weapon damage per item level: wikily.gg.')));
 }
