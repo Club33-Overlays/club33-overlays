@@ -78,25 +78,32 @@ function renderDb(ctx) {
   const { h, clear } = globalThis.C33;
   const all = gearItems(ctx);
   const types = [...new Set(all.map((x) => x.type))].sort();
-  const list = h('div', { class: 'db-list' });
+  const body = h('tbody');
+  const more = h('div', { class: 'dim small' });
+  const MAX = 300;
+  const lv = (x) => (x.level[0] === x.level[1] ? String(x.level[0]) : `${x.level[0]}–${x.level[1]}`);
   const draw = () => {
     const q = st.q.trim().toLowerCase();
     const hits = all.filter((x) => (!st.type || x.type === st.type) && (!q || x.name.toLowerCase().includes(q) || (x.set || '').toLowerCase().includes(q)));
-    clear(list).append(...hits.slice(0, 60).map((x) => h('div', { class: 'db-item', 'data-gear': x.slug, 'data-rarity': x.rarity },
-      h('b', {}, x.name), x.variant ? h('span', { class: 'dim' }, ` (${x.variant})`) : null,
-      h('span', { class: 'small dim' }, ` ${x.rarity} ${x.type}${x.cls ? ` · ${x.cls}` : ''} · level ${x.level[0] === x.level[1] ? x.level[0] : `${x.level[0]}–${x.level[1]}`}`), ' ',
-      h('a', { class: 'src small', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal(x.url); } }, 'page'),
-      h('div', { class: 'small' }, statLine(x)))),
-      hits.length > 60 ? h('div', { class: 'dim small' }, `${hits.length - 60} more — type more of the name.`) : null,
-      !hits.length ? h('div', { class: 'dim small' }, 'Nothing matches.') : null);
+    clear(body).append(...hits.slice(0, MAX).map((x) => {
+      const stats = statLine(x);
+      return h('tr', { class: 'db-item', 'data-gear': x.slug, 'data-rarity': x.rarity, title: 'Click for its card' },
+        h('td', { class: 'name' }, h('b', {}, x.name), x.variant ? h('span', { class: 'dim' }, ` (${x.variant})`) : null, ' ',
+          h('a', { class: 'src small', href: '#', title: 'Open the item page', onclick: (e) => { e.preventDefault(); e.stopPropagation(); ctx.openExternal(x.url); } }, '↗')),
+        h('td', { class: `rar ${String(x.rarity).toLowerCase()}` }, x.rarity), h('td', {}, x.type), h('td', {}, x.cls || ''), h('td', { class: 'num' }, lv(x)),
+        h('td', { class: 'stats', title: stats }, stats));
+    }));
+    more.textContent = hits.length > MAX ? `${hits.length - MAX} more — type more of the name.` : !hits.length ? 'Nothing matches.' : `${hits.length.toLocaleString('en-US')} shown`;
   };
+  const list = h('div', { class: 'db-scroll' }, h('table', { class: 'db-table' },
+    h('thead', {}, h('tr', {}, ['Item', 'Rarity', 'Type', 'Class', 'Level', 'Stats (hover for all)'].map((t) => h('th', {}, t)))), body));
   draw();
   return h('div', { class: 'card gear-db', 'data-section': 'gear-db' },
     h('h3', {}, `Item database (${all.length.toLocaleString('en-US')} weapons, armor pieces, shields, rings and tools)`),
     h('div', { class: 'row' },
       h('input', { class: 'search', placeholder: 'Search by name or set…', value: st.q, oninput: (e) => { st.q = e.target.value; draw(); } }),
       h('select', { class: 'type', onchange: (e) => { st.type = e.target.value; draw(); } }, h('option', { value: '' }, 'All types'), types.map((t) => h('option', { value: t, selected: t === st.type }, t)))),
-    list,
+    list, more,
     h('div', { class: 'small dim' }, 'From enshrouded.tools item pages. Shown at each item\'s top rarity and level; rarity bonuses stack.'));
 }
 

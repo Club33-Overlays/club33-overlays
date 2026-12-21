@@ -196,3 +196,15 @@ table.blocks td .item-icon { margin-right: 4px; }
 .char-sheet input.weapon, .char-sheet input.target { min-width: 220px; }
 .char-sheet input.weapon-level { width: 64px; }
 @media (max-width: 700px) { .char-sheet .cs-attrs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Item database: compact one-line table in a scrolling box */
+.gear-db .db-scroll { max-height: 340px; overflow: auto; border: 1px solid var(--line, #2a2a33); border-radius: 6px; margin: 6px 0; }
+.gear-db .db-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.gear-db .db-table th { position: sticky; top: 0; background: var(--card, #17171d); text-align: left; font-weight: 600; padding: 4px 6px; color: var(--dim, #9a9aa8); }
+.gear-db .db-table td { padding: 2px 6px; white-space: nowrap; border-top: 1px solid rgba(255,255,255,.04); }
+.gear-db .db-table td.stats { max-width: 420px; overflow: hidden; text-overflow: ellipsis; color: var(--dim, #9a9aa8); }
+.gear-db .db-table td.num { text-align: right; }
+.gear-db .db-table tr.db-item { cursor: pointer; }
+.gear-db .db-table tr.db-item:hover { background: rgba(255,255,255,.05); }
+.gear-db .db-table .rar.uncommon { color: #6fbf73; } .gear-db .db-table .rar.rare { color: #5aa0e6; }
+.gear-db .db-table .rar.epic { color: #b07ce8; } .gear-db .db-table .rar.legendary { color: #e6a23c; }

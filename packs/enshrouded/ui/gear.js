@@ -320,8 +320,8 @@ function render(root, ctx) {
           } }, 'Save level'),
           Object.keys(mine).length ? h('ul', { class: 'small' }, Object.entries(mine).map(([id, lv]) => h('li', {}, `${(byId(id) || {}).name || id}: levels ${lv.map((l) => l.level).join(', ')}`))) : null))));
   // Every gear item in the database, with its icon (compare picks two of these).
-  if (gs) root.append(gs.renderDb(ctx));
   root.append(renderAllGear(ctx));
+  if (gs) root.append(gs.renderDb(ctx));   // compact reference table, last on the tab
 
 }
 
@@ -341,11 +341,11 @@ function renderAllGear(ctx) {
       .filter((x) => !q || x.name.toLowerCase().includes(q) || String(x.type || x.slot || '').toLowerCase().includes(q) || String(x.set || '').toLowerCase().includes(q))
       .sort((a, b) => a.name.localeCompare(b.name));
     const shown = hits.slice(0, PAGE * (allSt.more + 1));
-    clear(grid).append(...shown.map((i) => h('div', { class: 'gear-item', ...(i.custom ? { 'data-item': i.id, 'data-gear-name': i.name } : { 'data-gear': i.slug, 'data-rarity': i.rarity }), title: 'Click for its stats' },
+    clear(grid).append(...[...shown.map((i) => h('div', { class: 'gear-item', ...(i.custom ? { 'data-item': i.id, 'data-gear-name': i.name } : { 'data-gear': i.slug, 'data-rarity': i.rarity }), title: 'Click for its stats' },
       icon('gear', { name: i.name, slot: i.slot || i.type }), h('span', { class: 'gear-name' }, i.name),
       h('span', { class: 'small dim' }, i.custom ? (i.slot || '') : `${i.rarity || ''} ${i.type || ''}`.trim()), i.custom ? h('span', { class: 'tag' }, 'yours') : null)),
       hits.length > shown.length ? h('button', { class: 'small more', onclick: () => { allSt.more++; draw(); } }, `Show ${Math.min(PAGE, hits.length - shown.length)} more of ${hits.length - shown.length}`) : null,
-      !hits.length ? h('div', { class: 'dim small' }, 'Nothing matches.') : null);
+      !hits.length ? h('div', { class: 'dim small' }, 'Nothing matches.') : null].filter(Boolean));
   };
   draw();
   return h('div', { class: 'card gear-list', 'data-section': 'all-gear' },
