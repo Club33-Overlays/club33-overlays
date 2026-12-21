@@ -89,6 +89,8 @@
     "tree",
     "gear",
     "damage",
-    "enemies"
+    "enemies",
+    "names",
+    "linkcodes"
   ]
 }

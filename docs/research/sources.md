@@ -32,3 +32,14 @@ for what the app can use. Facts only (names, numbers); no code, images or long t
 - 1,048 pages re-fetched slowly (no 429s). damage.json now covers 352 weapons (303 with their own found range); every published value still fits one shared curve, now pinned at item levels 1, 3, 5, 6, 46–51 and 55.
 - Pages in the 1.0 layout give the found range as "Item level 46; 1-55 (found)" plus "Damage 16 to 138" under Versions; build_combat.js reads both layouts.
 - **Armor: unresolved disagreement.** wikily lists one armor value per item level and adds the next value with each upgrade (Soldier Chestplate: 52 at level 20, then 54, 56, 59). enshrouded.tools lists armor per rarity at the same level (54 Common, 56 Uncommon, …), which looks like the upgrade steps counted as rarities. Ranged items differ by 1 (Eagle Eye Boots 14–25 vs 15–26). The app keeps enshrouded.tools' numbers and marks in-between levels ≈. Not verified in game.
+
+## 2026-12-21: build links (Import from a link)
+- **enshrouded.tools** planner links (read from its own page code, facts only):
+  - `/skill-tree#t=`: `-`-separated `index36[.level]`. The index is the node's position in the site's tree data, which is our tree.json order (checked: all 243).
+  - `/build-planner#g=`: `~`-separated `slot.slug.rarityIndex.perks36`, plus `st.<tree code>`.
+- **metabot.gg** `/en/enshrouded/skill-tree?b=`: 2 bits per node (level 0–3) in metabot's node order, packed 6 bits per character (URL-safe base64), trailing `A`s dropped; optional `lvl` and `fl`.
+  - metabot's node order is in `tools/input/c33-metabot-nodes.json`, matched to our nodes by position: all 243 within 3 units.
+  - Verified: re-encoding metabot's own Battlemage build gave its link exactly.
+- **hacktheminotaur.com** guides: a Skill / Tree / Cost table in the order to take them. On the real Battlemage page, 118 of 119 steps were placed; the miss is a step asking for more Intelligence nodes than the tree has. Repeated attribute nodes are placed by area: angle from the tree centre, using enshrouded.tools' 12 area labels. "Center" = inside the Spark ring.
+- **mobalytics.gg** guides are drawn by the page's own scripts (the plain download is a 25 KB shell), hence the hidden-window reader. They name key skills and gear but list no order; imports plot the cheapest path to the named skills and mark every node estimated.
+- Gear named on a page is assumed to be the item's top rarity, and is marked that way. A page names an item, not its rarity or ticked bonuses.

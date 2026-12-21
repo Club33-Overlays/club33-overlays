@@ -24,5 +24,6 @@ contextBridge.exposeInMainWorld('c33', {
   },
   openMain: (tab, focus) => ipcRenderer.send('open-main', tab, focus),
   icons: (items) => ipcRenderer.invoke('icons:get', items),
+  readPage: (url) => ipcRenderer.invoke('web:read-page', url),
   openExternal: (url) => ipcRenderer.send('open-external', url),
 });

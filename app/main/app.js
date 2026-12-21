@@ -179,6 +179,7 @@ app.whenReady().then(() => {
   require('./charimport').attach(module.exports.ctx);
   require('./serverattach').attach(module.exports.ctx);
   require('./iconcache').attach(module.exports.ctx);
+  require('./pagereader').attach(module.exports.ctx);
   if (process.env.C33_SMOKE) require('./smoke').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();
