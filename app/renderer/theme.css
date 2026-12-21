@@ -293,3 +293,10 @@ table.blocks td .item-icon { margin-right: 4px; }
 .build-notes details { border-top: 1px solid var(--line); padding: 6px 0; }
 .build-notes details p { max-width: 78ch; }
 .build-notes .li-table td, .build-notes .li-table th { font-size: 12px; padding: 3px 6px; }
+
+/* Quests: facts line, step places, survivors */
+.quest-facts { color: var(--ember2); margin: 2px 0 4px; }
+.steps .step-at { color: var(--dim); }
+.survivor .sv-row { font-size: 13px; margin: 2px 0; }
+.survivor .sv-row .dim { display: inline-block; min-width: 96px; }
+.survivor details { margin-top: 4px; }

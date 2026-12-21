@@ -1,0 +1,115 @@
+import { describe, it, expect } from 'vitest';
+const path = require('path');
+const fs = require('fs');
+const { parseQuest, parseSurvivor, parseNear, buildQuests, buildSurvivors } = require('../../tools/build_world.js');
+
+const sample = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'pages', 'et-world-sample.json'), 'utf8')).items;
+const page = (end) => sample.find((p) => p.url.endsWith(end));
+
+describe('build_world: quests from enshrouded.tools quest pages', () => {
+  it('reads giver, XP, steps with their place, and rewards', () => {
+    const q = parseQuest(page('/quests/a-beehive-smoker'));
+    expect(q.id).toBe('a-beehive-smoker');
+    expect(q.name).toBe('A Beehive Smoker');
+    expect(q.giver).toBe('Farmer');
+    expect(q.survivor).toBe('Emily Fray');
+    expect(q.xp).toBe(300);
+    expect(q.steps.map((s) => s.title)).toEqual(['Investigate Emily Fray\'s Tavern In Brittlebush', 'Investigate The Honey Shipment Route', 'Defeat The Vukah Honey Thief', 'Place The Beehive Smoker']);
+    expect(q.steps[0].at).toBe('"Far Away Fray" Tavern');
+    expect(q.steps[0].near[0]).toEqual({ m: 90, dir: 'W', of: 'Brittlebush' });
+    expect(q.steps[3].at).toBeUndefined();
+    expect(q.rewards).toEqual([{ name: 'Beehive Smoker', qty: 1 }]);
+    expect(q.unlocks).toEqual(['Honey Beehive']);
+  });
+  it('reads the survivor a Flame quest rescues', () => {
+    const q = parseQuest(page('/quests/find-the-sleeping-survivor'));
+    expect(q.giver).toBe('The Flame');
+    expect(q.rescues).toBe('Oswald Anders');
+    expect(q.xp).toBe(800);
+    expect(q.steps).toHaveLength(3);
+    expect(q.steps[0].at).toBe('Ancient Vault — Blacksmith');
+  });
+  it('keeps no journal or description prose, only facts', () => {
+    const q = parseQuest(page('/quests/a-beehive-smoker'));
+    expect(JSON.stringify(q)).not.toMatch(/ordered a|Ages ago|route marker is/);
+  });
+  it('parses distances and directions', () => {
+    expect(parseNear('about 100 m east of the Ancient Vault - Blacksmith, 150 m south of the Springlands Ancient Spire and 180 m north-east of Rookmore.'))
+      .toEqual([{ m: 100, dir: 'E', of: 'Ancient Vault - Blacksmith' }, { m: 150, dir: 'S', of: 'Springlands Ancient Spire' }, { m: 180, dir: 'NE', of: 'Rookmore' }]);
+  });
+});
+
+describe('build_world: survivors', () => {
+  it('reads role, rescue, assistants, schedule, stations and quest levels', () => {
+    const s = parseSurvivor(page('/survivors/oswald-anders'));
+    expect(s).toMatchObject({ id: 'oswald-anders', name: 'Oswald Anders', role: 'Blacksmith', type: 'Craftspeople', region: 'Springlands',
+      rescuedAt: 'Ancient Vault (Blacksmith)', rescueQuest: 'Find the Sleeping Survivor', assistants: ['Rochelle Anders'],
+      bed: '21:30 to 23:00', up: '6:30 to 8:00', recipes: 223 });
+    expect(s.stations).toEqual(['Blast Furnace', 'Charcoal Kiln', 'Forge', 'Smelter']);
+    expect(s.quests).toHaveLength(16);
+    expect(s.quests[1]).toEqual({ name: 'Forge Weaponry or Armor', level: 3, xp: 75 });
+    expect(s.quests[0]).toEqual({ name: 'The Blacksmith Needs A Shop', level: 1 });
+    expect(s.quests.find((q) => q.name === 'The Blacksmith\'s Family')).toEqual({ name: 'The Blacksmith\'s Family', xp: 250, rescues: 'Rochelle Anders' });
+  });
+});
+
+describe('build_world: merging into the app data', () => {
+  const pages = sample;
+  const old = [{ id: 'a-beehive-smoker', order: 65, name: 'A Beehive Smoker', giver: 'Farmer', region: 'Various / see journal', main: true, steps: [], reward: '', prereq: '', url: 'x', note: 'old', source: ['wiki-quests'], verified: false }];
+  const qs = buildQuests(pages, old);
+  it('keeps id and order, fills facts, marks the source and verified', () => {
+    const q = qs.find((x) => x.id === 'a-beehive-smoker');
+    expect(q.order).toBe(65);
+    expect(q.steps).toHaveLength(4);
+    expect(q.reward).toBe('Beehive Smoker; unlocks Honey Beehive');
+    expect(q.url).toBe('https://www.enshrouded.tools/quests/a-beehive-smoker');
+    expect(q.source).toEqual(['enshrouded.tools']);
+    expect(q.verified).toBe(true);
+  });
+  it('takes the region from where the steps happen', () => {
+    const r = buildQuests(pages, old, [], { 'far away fray tavern': 'Springlands', brittlebush: 'Springlands' });
+    expect(r.find((x) => x.id === 'a-beehive-smoker').region).toBe('Springlands');
+  });
+  it('does not repeat a reward that the quest also unlocks', () => {
+    const p = { url: 'https://www.enshrouded.tools/quests/claim', lines: ['Quests', '/', 'The Flame', '/', 'Claim', 'Claim', 'You unlocks the', 'Flame Altar', '.', 'Steps', '1', '1', 'Talk', 'Done', 'Given by', 'The Flame', 'Rewards', '1', 'Flame Altar'] };
+    expect(buildQuests([p], [])[0].reward).toBe('Flame Altar');
+  });
+  it('adds quests that were missing, after the old ones', () => {
+    const q = qs.find((x) => x.id === 'find-the-sleeping-survivor');
+    expect(q.order).toBeGreaterThan(65);
+    expect(q.level).toBeUndefined();
+  });
+  it('takes quest levels from survivor pages', () => {
+    const withLv = buildQuests(pages, [{ id: 'forge-weaponry-or-armor', order: 1, name: 'Forge Weaponry or Armor', steps: [] }], [parseSurvivor(page('/survivors/oswald-anders'))]);
+    expect(withLv.find((x) => x.id === 'forge-weaponry-or-armor').level).toBe(3);
+    const sv = buildSurvivors(pages, [{ id: 'npc-oswald-anders', name: 'Oswald Anders', where: 'old where', why: 'old why', source: ['survivors'], verified: true }]);
+    expect(sv[0]).toMatchObject({ id: 'npc-oswald-anders', name: 'Oswald Anders', why: 'old why', role: 'Blacksmith', source: ['enshrouded.tools'], verified: true });
+  });
+});
+
+describe('build_world: Flame Altar levels', () => {
+  const { parseFlames, buildFlames, buildAltars } = require('../../tools/build_world.js');
+  const L = ['Flame Altar', 'Flame Altar upgrades', 'Each upgrade widens the building area around that altar.', 'Claim', '40', 'm', 'Shroud Core', '1', 'Upgrade 1', '80', 'm', 'Shroud Core', '1',
+    'Upgrade 2', '120', 'm', 'Shroud Core', '5', 'Needs Flame Level 2', 'Upgrade 3', '160', 'm', 'Shroud Nexus', '5', 'Needs Flame Level 3',
+    'Every Flame level', '2', 'Level', 'Opens', 'Survivors', 'Time in the Shroud', 'Offering',
+    '2', 'Springlands', '0', '6:00', '5', 'Resin', ',', '1', 'Spark',
+    '3', 'Revelwood', '2', '7:00', '10', 'Wax', ',', '5', 'Spark', ',', '1', 'Scavenger Matron Helmet',
+    'Time in the Shroud starts at 5:00 at Flame level 1 and each level adds 60 seconds. Every level past the first also gives 1 attribute point.'];
+  const page = { url: 'https://www.enshrouded.tools/flame-altar', lines: L };
+  it('reads each level: region, survivors, Shroud time, offering and attribute points', () => {
+    const f = parseFlames(page);
+    expect(f.levels).toHaveLength(2);
+    expect(f.levels[1]).toEqual({ level: 3, opens: 'Revelwood', survivors: 2, shroudTime: '7:00', attributePoints: 2,
+      ingredients: [{ name: 'Wax', qty: 10 }, { name: 'Spark', qty: 5 }, { name: 'Scavenger Matron Helmet', qty: 1 }] });
+    expect(f.altars[3]).toEqual({ size: 160, ingredients: [{ name: 'Shroud Nexus', qty: 5 }], flame: 3 });
+  });
+  it('replaces the community numbers and keeps the altar count', () => {
+    const out = buildFlames(page, [{ level: 2, altars: 4, ingredients: [], note: 'old', source: ['launch'], verified: false }]);
+    expect(out[0]).toMatchObject({ level: 2, altars: 4, opens: 'Springlands', survivors: 0, shroudTime: '6:00', attributePoints: 1, source: ['enshrouded.tools'], verified: true });
+    expect(out[0].note).toBeUndefined();
+    const alt = buildAltars(page, [{ level: 1, size: 40, flame: 1, label: 'Craft + claim', ingredients: [{ name: 'Stone (any stone type)', qty: 5 }, { name: 'Shroud Core', qty: 1 }], source: ['altar-1-0'], verified: false },
+      { level: 4, size: 160, flame: 3, label: 'Altar 3 → 4', ingredients: [{ name: 'Shroud Nexus', qty: 5 }], source: ['altar-1-0'], verified: false }]);
+    expect(alt[1]).toMatchObject({ size: 160, flame: 3, verified: true, source: ['altar-1-0', 'enshrouded.tools'] });
+    expect(alt[0].verified).toBe(true);
+  });
+});

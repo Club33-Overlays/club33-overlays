@@ -16,9 +16,60 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Hollow Halls",
+    "rescueQuest": "Explore The Hollow Halls",
+    "assistants": [
+      "Nameless One"
+    ],
+    "bed": "23:30 to 23:59",
+    "up": "3:00 to 4:00",
+    "wanders": "10 m",
+    "recipes": 81,
+    "stations": [
+      "Ectoplasm Press"
+    ],
+    "quests": [
+      {
+        "name": "Collector Needs Shelter",
+        "level": 1
+      },
+      {
+        "name": "Ectoplasm Press For The Collector",
+        "level": 17,
+        "xp": 200
+      },
+      {
+        "name": "The Nomad Highlands Hollow Halls",
+        "level": 22,
+        "xp": 250
+      },
+      {
+        "name": "The Kindlewastes Hollow Halls",
+        "level": 27,
+        "xp": 300
+      },
+      {
+        "name": "The Albaneve Summits Hollow Halls",
+        "level": 32,
+        "xp": 350
+      },
+      {
+        "name": "The Veilwater Basin Hollow Halls",
+        "level": 32,
+        "xp": 400
+      },
+      {
+        "name": "A Fellow Shepherd",
+        "level": 32,
+        "xp": 400,
+        "rescues": "Nameless One"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/alden-crowley"
   },
   {
     "id": "npc-anton-godwin",
@@ -37,9 +88,16 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Gateway Outpost \"Drifa\"",
+    "rescueQuest": "Oscar Godwin's Cousin",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "url": "https://www.enshrouded.tools/survivors/anton-godwin"
   },
   {
     "id": "npc-athalan-skree",
@@ -60,14 +118,102 @@
       "change-16"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Ancient Vault (Hunter)",
+    "rescueQuest": "Hunter Becomes The Hunted",
+    "assistants": [
+      "Galen Yager"
+    ],
+    "bed": "19:00 to 20:30",
+    "up": "4:00 to 6:00",
+    "wanders": "10 m",
+    "recipes": 275,
+    "stations": [
+      "Drying Rack",
+      "Hand Spindle",
+      "Loom",
+      "Spinning Machine",
+      "Spinning Wheel",
+      "Tanning Station"
+    ],
+    "quests": [
+      {
+        "name": "Hunter Needs Shelter",
+        "level": 1
+      },
+      {
+        "name": "The Hunter's Hand Spindle",
+        "xp": 200
+      },
+      {
+        "name": "Growing Stronger Together",
+        "xp": 800,
+        "rescues": "Emily Fray"
+      },
+      {
+        "name": "Salt Mine Location",
+        "xp": 75
+      },
+      {
+        "name": "Using The Spinning Wheel",
+        "level": 20,
+        "xp": 150
+      },
+      {
+        "name": "A Spinning Machine For The Hunter",
+        "level": 25,
+        "xp": 350
+      },
+      {
+        "name": "A Test Of Skill",
+        "xp": 75
+      },
+      {
+        "name": "In Need Of A Tanning Station",
+        "xp": 250
+      },
+      {
+        "name": "Dog Search",
+        "xp": 200
+      },
+      {
+        "name": "Unknown Waters",
+        "level": 5,
+        "xp": 150
+      },
+      {
+        "name": "The Greatest Game",
+        "xp": 150
+      },
+      {
+        "name": "Loom For The Hunter",
+        "xp": 250
+      },
+      {
+        "name": "Enveloping Blood",
+        "level": 30,
+        "xp": 200
+      },
+      {
+        "name": "Diving Gear",
+        "xp": 400
+      },
+      {
+        "name": "Magically Empowered Equipment",
+        "level": 40,
+        "xp": 225,
+        "rescues": "In the journal"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/athalan-skree"
   },
   {
     "id": "npc-aunt-braelyn",
     "name": "Aunt Braelyn",
-    "role": "Assistant",
+    "role": "Carpenter Assistant",
     "region": "Revelwood",
     "where": "Hidden Temple",
     "why": "Settlement assistant.",
@@ -81,9 +227,26 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Assistants",
+    "rescuedAt": "Hidden Temple",
+    "rescueQuest": "Helping Hands",
+    "assistants": [
+      "/"
+    ],
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 338,
+    "stations": [
+      "Decoration Workbench",
+      "Kiln",
+      "Sparkworks Workbench",
+      "Table Saw"
+    ],
+    "url": "https://www.enshrouded.tools/survivors/aunt-braelyn"
   },
   {
     "id": "npc-balthazar",
@@ -104,9 +267,108 @@
       "change-16"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Ancient Vault (Alchemist)",
+    "rescueQuest": "Powerful Alchemy",
+    "assistants": [
+      "Lady Leclair"
+    ],
+    "bed": "23:00 to 23:45",
+    "up": "4:00 to 6:00",
+    "wanders": "10 m",
+    "recipes": 247,
+    "stations": [
+      "Alchemy Station",
+      "Coloring Station",
+      "Grinding Stones",
+      "Laboratory",
+      "Mill"
+    ],
+    "quests": [
+      {
+        "name": "Alchemist Needs Shelter",
+        "level": 1
+      },
+      {
+        "name": "A Cure For Hemotoxin",
+        "level": 10,
+        "xp": 100
+      },
+      {
+        "name": "A Cure For The Fell Curse",
+        "level": 10,
+        "xp": 100
+      },
+      {
+        "name": "Craft The Improved Grappling Hook",
+        "xp": 100
+      },
+      {
+        "name": "Staves And Spells",
+        "level": 1,
+        "xp": 75
+      },
+      {
+        "name": "Carpentry Assistance",
+        "xp": 800,
+        "rescues": "Cade Hawthorn"
+      },
+      {
+        "name": "The Alchemist's Rumors",
+        "xp": 100
+      },
+      {
+        "name": "The Alchemist's Mortar",
+        "xp": 200
+      },
+      {
+        "name": "An Eternal Spell",
+        "xp": 75
+      },
+      {
+        "name": "Explore The Hollow Halls",
+        "level": 13,
+        "xp": 800,
+        "rescues": "Alden Crowley"
+      },
+      {
+        "name": "Alchemic Wisdom",
+        "xp": 350
+      },
+      {
+        "name": "A Black Cauldron For The Alchemist",
+        "xp": 250
+      },
+      {
+        "name": "Among The Bluejays",
+        "xp": 150
+      },
+      {
+        "name": "Scientific Instruments For A Laboratory",
+        "xp": 300
+      },
+      {
+        "name": "Cat Search",
+        "xp": 150
+      },
+      {
+        "name": "Finding And Using A Gem Forge",
+        "xp": 150
+      },
+      {
+        "name": "Obtaining A Mill",
+        "xp": 400
+      },
+      {
+        "name": "A Glimpse Of Eternity",
+        "xp": 200,
+        "rescues": "In the journal"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/balthazar"
   },
   {
     "id": "npc-cade-hawthorn",
@@ -125,9 +387,82 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Ancient Vault (Carpenter)",
+    "rescueQuest": "Carpentry Assistance",
+    "assistants": [
+      "Aunt Braelyn"
+    ],
+    "bed": "19:00 to 21:00",
+    "up": "7:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 338,
+    "stations": [
+      "Decoration Workbench",
+      "Kiln",
+      "Sparkworks Workbench",
+      "Table Saw"
+    ],
+    "quests": [
+      {
+        "name": "Carpenter Needs Shelter",
+        "level": 1
+      },
+      {
+        "name": "Sun Temple Stories",
+        "xp": 300
+      },
+      {
+        "name": "A Graceful Flight",
+        "level": 5,
+        "xp": 100
+      },
+      {
+        "name": "Bridge Construction Report"
+      },
+      {
+        "name": "Vukah Ceremony",
+        "xp": 75
+      },
+      {
+        "name": "Table Saw For The Carpenter",
+        "xp": 200
+      },
+      {
+        "name": "Contraptions And Mechanisms",
+        "xp": 100
+      },
+      {
+        "name": "Finding Masonry Tools",
+        "xp": 250
+      },
+      {
+        "name": "Helping Hands",
+        "xp": 200,
+        "rescues": "Aunt Braelyn"
+      },
+      {
+        "name": "Ringing In The New Year",
+        "xp": 800,
+        "rescues": "Mei-Yin Chen"
+      },
+      {
+        "name": "Logistics Management",
+        "xp": 125
+      },
+      {
+        "name": "Finding Gold Coins",
+        "xp": 200
+      },
+      {
+        "name": "Colorful Lights",
+        "xp": 200
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/cade-hawthorn"
   },
   {
     "id": "npc-captain-melville-fontane",
@@ -148,14 +483,44 @@
       "p10-seafood-grill"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Ol' Captain's Rest",
+    "rescueQuest": "Emerald Shores And Sanguine Seas",
+    "bed": "21:00 to 22:00",
+    "up": "5:00 to 6:30",
+    "wanders": "10 m",
+    "recipes": 17,
+    "quests": [
+      {
+        "name": "Vengeance",
+        "xp": 400
+      },
+      {
+        "name": "Born Swimmer",
+        "xp": 400
+      },
+      {
+        "name": "Nice Day For Fishing",
+        "xp": 400
+      },
+      {
+        "name": "Lucky Catch",
+        "xp": 400
+      },
+      {
+        "name": "The Good Old Days",
+        "xp": 225
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/captain-melville-fontane"
   },
   {
     "id": "npc-chester-loft",
     "name": "Chester Loft",
-    "role": "Assistant",
+    "role": "Bard Assistant",
     "region": "Veilwater Basin",
     "where": "Cromville",
     "why": "Settlement assistant.",
@@ -169,9 +534,20 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Assistants",
+    "rescuedAt": "Cromville",
+    "rescueQuest": "Finding A Bard Assistant",
+    "assistants": [
+      "/"
+    ],
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 99,
+    "url": "https://www.enshrouded.tools/survivors/chester-loft"
   },
   {
     "id": "npc-elio-ricci",
@@ -191,9 +567,34 @@
       "p10-appearance"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Night Sanctum",
+    "rescueQuest": "Illuminate The Night",
+    "bed": "19:00 to 20:30",
+    "up": "4:00 to 6:00",
+    "wanders": "10 m",
+    "quests": [
+      {
+        "name": "Barber Needs Shelter",
+        "level": 1
+      },
+      {
+        "name": "Not So Scary After All",
+        "xp": 100
+      },
+      {
+        "name": "Coffee, The Greatest Good",
+        "xp": 200
+      },
+      {
+        "name": "Star Signs",
+        "xp": 225
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/elio-ricci"
   },
   {
     "id": "npc-emily-fray",
@@ -212,14 +613,104 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Ancient Vault (Farmer)",
+    "rescueQuest": "Growing Stronger Together",
+    "assistants": [
+      "Fenrig Mills, Jr."
+    ],
+    "bed": "21:00 to 22:00",
+    "up": "5:00 to 6:30",
+    "wanders": "10 m",
+    "recipes": 135,
+    "stations": [
+      "Beehive",
+      "Butter Churn",
+      "Coffee Brewer",
+      "Cooking Station",
+      "Kitchen",
+      "Oven",
+      "Roaster",
+      "Seafood Grill",
+      "Seedbed"
+    ],
+    "quests": [
+      {
+        "name": "Farmer Needs Shelter",
+        "level": 1
+      },
+      {
+        "name": "Animal Farming",
+        "level": 5,
+        "xp": 150
+      },
+      {
+        "name": "Reclaim The Wilderness",
+        "xp": 200
+      },
+      {
+        "name": "Know Your Crops",
+        "xp": 225
+      },
+      {
+        "name": "A Time For Harvest",
+        "level": 11,
+        "xp": 100
+      },
+      {
+        "name": "Farmer's Advice",
+        "xp": 75
+      },
+      {
+        "name": "Cooking Equipment For The Farmer",
+        "xp": 200
+      },
+      {
+        "name": "Almanac of Plants and Seedlings For The Farmer",
+        "xp": 250
+      },
+      {
+        "name": "A Beehive Smoker",
+        "xp": 300
+      },
+      {
+        "name": "Gathering Wool In The Albaneve Summits",
+        "level": 25,
+        "xp": 350
+      },
+      {
+        "name": "Cooking Warm Food",
+        "level": 25,
+        "xp": 175
+      },
+      {
+        "name": "Seafood Grill For The Farmer",
+        "xp": 400
+      },
+      {
+        "name": "Treacherous Waters",
+        "level": 30,
+        "xp": 200
+      },
+      {
+        "name": "Gathering Capybara Bristles",
+        "xp": 400
+      },
+      {
+        "name": "Crops Of Cinder's Cradle",
+        "xp": 225,
+        "rescues": "In the journal"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/emily-fray"
   },
   {
     "id": "npc-fenrig-mills-jr",
     "name": "Fenrig Mills, Jr.",
-    "role": "Assistant",
+    "role": "Farmer Assistant",
     "region": "Springlands",
     "where": "Wolf Cave",
     "why": "Farmer assistant.",
@@ -233,9 +724,47 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Assistants",
+    "rescuedAt": "Wolf Cave",
+    "rescueQuest": "Bring Back The Pure Souls",
+    "assistants": [
+      "/"
+    ],
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 135,
+    "stations": [
+      "Beehive",
+      "Butter Churn",
+      "Coffee Brewer",
+      "Cooking Station",
+      "Kitchen",
+      "Oven",
+      "Roaster",
+      "Seafood Grill",
+      "Seedbed"
+    ],
+    "quests": [
+      {
+        "name": "Beds And Shelter",
+        "level": 1,
+        "xp": 75
+      },
+      {
+        "name": "We, The Only Ones",
+        "xp": 150,
+        "rescues": "Hannah Reed"
+      },
+      {
+        "name": "Finding A Garden Gnome",
+        "xp": 75
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/fenrig-mills-jr"
   },
   {
     "id": "npc-gabrielle-fairburn",
@@ -254,14 +783,21 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Surat's Rest",
+    "rescueQuest": "Pit Fights",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "url": "https://www.enshrouded.tools/survivors/gabrielle-fairburn"
   },
   {
     "id": "npc-galen-yager",
     "name": "Galen Yager",
-    "role": "Assistant",
+    "role": "Hunter Assistant",
     "region": "Kindlewastes",
     "where": "Draconian Vulture Nest",
     "why": "Settlement assistant.",
@@ -275,9 +811,34 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Assistants",
+    "rescuedAt": "Draconian Vulture Nest",
+    "rescueQuest": "Tracing The Footsteps",
+    "assistants": [
+      "/"
+    ],
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 275,
+    "stations": [
+      "Drying Rack",
+      "Hand Spindle",
+      "Loom",
+      "Spinning Machine",
+      "Spinning Wheel",
+      "Tanning Station"
+    ],
+    "quests": [
+      {
+        "name": "Climbing The Kindlewastes Spire",
+        "xp": 300
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/galen-yager"
   },
   {
     "id": "npc-gunther-galeforth",
@@ -296,9 +857,15 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Balefire Garrison \"Windward\"",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "url": "https://www.enshrouded.tools/survivors/gunther-galeforth"
   },
   {
     "id": "npc-hannah-reed",
@@ -317,9 +884,23 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Fort Kelvin",
+    "rescueQuest": "We, The Only Ones",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "quests": [
+      {
+        "name": "Hannah Reed Needs Help",
+        "xp": 75,
+        "rescues": "Marianne Reed"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/hannah-reed"
   },
   {
     "id": "npc-hugo-vanderhall",
@@ -338,9 +919,15 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Sun Temple",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "url": "https://www.enshrouded.tools/survivors/hugo-vanderhall"
   },
   {
     "id": "npc-kaori-conway",
@@ -359,14 +946,21 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "East Lapis",
+    "rescueQuest": "Robert Gibson Needs Help",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "url": "https://www.enshrouded.tools/survivors/kaori-conway"
   },
   {
     "id": "npc-lady-leclair",
     "name": "Lady Leclair",
-    "role": "Assistant",
+    "role": "Alchemist Assistant",
     "region": "Revelwood",
     "where": "Glenwood's End",
     "why": "Settlement assistant.",
@@ -380,9 +974,34 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Assistants",
+    "rescuedAt": "Glennwood's End",
+    "rescueQuest": "Dark Rites",
+    "assistants": [
+      "/"
+    ],
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 247,
+    "stations": [
+      "Alchemy Station",
+      "Coloring Station",
+      "Grinding Stones",
+      "Laboratory",
+      "Mill"
+    ],
+    "quests": [
+      {
+        "name": "Hollow's Eve Decor",
+        "xp": 175,
+        "rescues": "In the journal"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/lady-leclair"
   },
   {
     "id": "npc-loraine-crim",
@@ -401,9 +1020,39 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "researcher"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Cinder's Ascent",
+    "rescueQuest": "Land Of The Sky Islands",
+    "bed": "21:00 to 22:00",
+    "up": "5:00 to 6:30",
+    "wanders": "10 m",
+    "recipes": 15,
+    "stations": [
+      "Infusion Altar"
+    ],
+    "quests": [
+      {
+        "name": "Activating The Gate To The Stars",
+        "xp": 450
+      },
+      {
+        "name": "A Gem Forge Of Our Own",
+        "xp": 450
+      },
+      {
+        "name": "Crafting An Infusion Altar",
+        "xp": 450
+      },
+      {
+        "name": "Cinders Of The End",
+        "xp": 3200,
+        "rescues": "In the journal"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/loraine-crim"
   },
   {
     "id": "npc-marianne-reed",
@@ -422,9 +1071,22 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Vukah Ceremony Hill",
+    "rescueQuest": "Hannah Reed Needs Help",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "quests": [
+      {
+        "name": "Vukah Rituals Uncovered",
+        "xp": 75
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/marianne-reed"
   },
   {
     "id": "npc-mei-yin-chen",
@@ -444,9 +1106,26 @@
       "p10-cosmetic-coins"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescueQuest": "Ringing In The New Year",
+    "bed": "21:00 to 22:00",
+    "up": "5:00 to 6:30",
+    "wanders": "10 m",
+    "recipes": 157,
+    "quests": [
+      {
+        "name": "A Lantern For Mei",
+        "xp": 75
+      },
+      {
+        "name": "Lunar New Year Plants",
+        "xp": 75
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/mei-yin-chen"
   },
   {
     "id": "npc-oscar-godwin",
@@ -465,9 +1144,23 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Rothstep",
+    "rescueQuest": "Escaping From The Quarry",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "quests": [
+      {
+        "name": "Oscar Godwin's Cousin",
+        "xp": 175,
+        "rescues": "Anton Godwin"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/oscar-godwin"
   },
   {
     "id": "npc-oswald-anders",
@@ -488,9 +1181,98 @@
       "change-16"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Ancient Vault (Blacksmith)",
+    "rescueQuest": "Find the Sleeping Survivor",
+    "assistants": [
+      "Rochelle Anders"
+    ],
+    "bed": "21:30 to 23:00",
+    "up": "6:30 to 8:00",
+    "wanders": "10 m",
+    "recipes": 223,
+    "stations": [
+      "Blast Furnace",
+      "Charcoal Kiln",
+      "Forge",
+      "Smelter"
+    ],
+    "quests": [
+      {
+        "name": "The Blacksmith Needs A Shop",
+        "level": 1
+      },
+      {
+        "name": "Forge Weaponry or Armor",
+        "level": 3,
+        "xp": 75
+      },
+      {
+        "name": "Clear The Elixir Well",
+        "xp": 150
+      },
+      {
+        "name": "Grappling Hook",
+        "level": 3,
+        "xp": 75
+      },
+      {
+        "name": "Salvage And Enhance",
+        "level": 3,
+        "xp": 75
+      },
+      {
+        "name": "Hearts Of Iron",
+        "xp": 150
+      },
+      {
+        "name": "Reach The Capital, Pikemead's Reach",
+        "level": 16,
+        "xp": 200
+      },
+      {
+        "name": "The Ancient Spires",
+        "xp": 150
+      },
+      {
+        "name": "Glider",
+        "level": 3,
+        "xp": 75
+      },
+      {
+        "name": "Oswald Anders' Chest",
+        "xp": 125
+      },
+      {
+        "name": "Crucible Needed For A Smelter",
+        "xp": 200
+      },
+      {
+        "name": "The Blacksmith's Request",
+        "xp": 250
+      },
+      {
+        "name": "The Blacksmith's Family",
+        "xp": 250,
+        "rescues": "Rochelle Anders"
+      },
+      {
+        "name": "A Blast Furnace For The Blacksmith",
+        "xp": 350
+      },
+      {
+        "name": "A Tool For Underwater Mining",
+        "xp": 400
+      },
+      {
+        "name": "Gathering Celestium",
+        "xp": 225
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/oswald-anders"
   },
   {
     "id": "npc-ramone-jones",
@@ -509,9 +1291,16 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Shanty Shacks",
+    "rescueQuest": "Ramone's Writing",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "url": "https://www.enshrouded.tools/survivors/ramone-jones"
   },
   {
     "id": "npc-robert-gibson",
@@ -530,14 +1319,31 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Villagers",
+    "rescuedAt": "Lupa's Lair",
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 9:00",
+    "wanders": "30 m",
+    "quests": [
+      {
+        "name": "Robert Gibson Needs Help",
+        "xp": 150,
+        "rescues": "Kaori Conway"
+      },
+      {
+        "name": "A Cursed Catch",
+        "xp": 125
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/robert-gibson"
   },
   {
     "id": "npc-rochelle-anders",
     "name": "Rochelle Anders",
-    "role": "Assistant",
+    "role": "Blacksmith Assistant",
     "region": "Nomad Highlands",
     "where": "Fanning Ranch",
     "why": "Settlement assistant.",
@@ -551,14 +1357,38 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Assistants",
+    "rescuedAt": "Fanning Ranch",
+    "rescueQuest": "The Blacksmith's Family",
+    "assistants": [
+      "/"
+    ],
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 223,
+    "stations": [
+      "Blast Furnace",
+      "Charcoal Kiln",
+      "Forge",
+      "Smelter"
+    ],
+    "quests": [
+      {
+        "name": "Tracing The Footsteps",
+        "xp": 300,
+        "rescues": "Galen Yager"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/rochelle-anders"
   },
   {
     "id": "npc-the-nameless-one",
-    "name": "The Nameless One",
-    "role": "Assistant",
+    "name": "Nameless One",
+    "role": "Collector Assistant",
     "region": "Veilwater Basin",
     "where": "Drak'Dal Temple",
     "why": "Settlement assistant.",
@@ -572,15 +1402,29 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Assistants",
+    "rescuedAt": "Drak'Dal Temple",
+    "rescueQuest": "A Fellow Shepherd",
+    "assistants": [
+      "/"
+    ],
+    "bed": "20:00 to 23:00",
+    "up": "6:00 to 8:00",
+    "wanders": "10 m",
+    "recipes": 81,
+    "stations": [
+      "Ectoplasm Press"
+    ],
+    "url": "https://www.enshrouded.tools/survivors/nameless-one"
   },
   {
     "id": "npc-valory",
     "name": "Valory",
     "role": "Bard",
-    "region": "Blackmire",
+    "region": "Revelwood",
     "where": "Sunken Ancient City",
     "why": "Music, instruments and related progression.",
     "sources": [
@@ -593,8 +1437,42 @@
       "p10-survivor-navigation"
     ],
     "source": [
-      "survivors"
+      "enshrouded.tools"
     ],
-    "verified": true
+    "verified": true,
+    "type": "Craftspeople",
+    "rescuedAt": "Sunken Ancient City",
+    "rescueQuest": "Follow The Melody",
+    "assistants": [
+      "Chester Loft"
+    ],
+    "bed": "22:30 to 23:30",
+    "up": "8:00 to 11:00",
+    "wanders": "10 m",
+    "recipes": 99,
+    "quests": [
+      {
+        "name": "Bard Needs Shelter",
+        "level": 1
+      },
+      {
+        "name": "Daggers For The Bard",
+        "xp": 100
+      },
+      {
+        "name": "Hand Drum For The Bard",
+        "xp": 100
+      },
+      {
+        "name": "Eternally Piercing",
+        "xp": 200
+      },
+      {
+        "name": "Finding A Bard Assistant",
+        "xp": 200,
+        "rescues": "Chester Loft"
+      }
+    ],
+    "url": "https://www.enshrouded.tools/survivors/valory"
   }
 ]

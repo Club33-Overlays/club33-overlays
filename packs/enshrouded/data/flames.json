@@ -4,10 +4,6 @@
     "altars": 4,
     "ingredients": [
       {
-        "name": "Spark",
-        "qty": 1
-      },
-      {
         "name": "Resin",
         "qty": 5
       },
@@ -24,27 +20,28 @@
         "qty": 5
       },
       {
+        "name": "Spark",
+        "qty": 1
+      },
+      {
         "name": "Animal Fur",
         "qty": 5
       }
     ],
-    "note": "1.0 community-reported quantities; matches old tier data",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Springlands",
+    "survivors": 0,
+    "shroudTime": "6:00",
+    "attributePoints": 1,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 3,
     "altars": 6,
     "ingredients": [
-      {
-        "name": "Spark",
-        "qty": 5
-      },
       {
         "name": "Wax",
         "qty": 10
@@ -52,6 +49,10 @@
       {
         "name": "Salt",
         "qty": 10
+      },
+      {
+        "name": "Spark",
+        "qty": 5
       },
       {
         "name": "Shroud Wood",
@@ -70,23 +71,20 @@
         "qty": 1
       }
     ],
-    "note": "1.0 community-reported quantities; matches old tier data",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Revelwood",
+    "survivors": 2,
+    "shroudTime": "7:00",
+    "attributePoints": 2,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 4,
     "altars": 8,
     "ingredients": [
-      {
-        "name": "Spark",
-        "qty": 10
-      },
       {
         "name": "Goo",
         "qty": 15
@@ -94,6 +92,10 @@
       {
         "name": "Corrupted Boar Tusk",
         "qty": 15
+      },
+      {
+        "name": "Spark",
+        "qty": 10
       },
       {
         "name": "Indigo Plant",
@@ -112,29 +114,30 @@
         "qty": 1
       }
     ],
-    "note": "1.0 community-reported quantities; matches old tier data",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Nomad Highlands",
+    "survivors": 4,
+    "shroudTime": "8:00",
+    "attributePoints": 3,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 5,
     "altars": 10,
     "ingredients": [
       {
-        "name": "Spark",
-        "qty": 20
-      },
-      {
         "name": "Mint Mushroom Meat",
         "qty": 20
       },
       {
         "name": "Fossilized Bone",
+        "qty": 20
+      },
+      {
+        "name": "Spark",
         "qty": 20
       },
       {
@@ -154,29 +157,30 @@
         "qty": 1
       }
     ],
-    "note": "1.0 community-reported quantities; matches old tier data",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Kindlewastes",
+    "survivors": 6,
+    "shroudTime": "9:00",
+    "attributePoints": 4,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 6,
     "altars": 11,
     "ingredients": [
       {
-        "name": "Spark",
-        "qty": 30
-      },
-      {
         "name": "Enshrouded Vulture Talon",
         "qty": 30
       },
       {
         "name": "Saffron",
+        "qty": 30
+      },
+      {
+        "name": "Spark",
         "qty": 30
       },
       {
@@ -196,14 +200,15 @@
         "qty": 1
       }
     ],
-    "note": "1.0 community-reported rebalance; check the live offering screen",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Albaneve Summits",
+    "survivors": 8,
+    "shroudTime": "10:00",
+    "attributePoints": 5,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 7,
@@ -216,6 +221,10 @@
       {
         "name": "Wool",
         "qty": 30
+      },
+      {
+        "name": "Fell Cyclops Head",
+        "qty": 1
       },
       {
         "name": "Gentian",
@@ -232,20 +241,17 @@
       {
         "name": "Flammable Goo",
         "qty": 30
-      },
-      {
-        "name": "Fell Cyclops Head",
-        "qty": 1
       }
     ],
-    "note": "1.0 community-reported rebalance; check the live offering screen",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Albaneve Summits",
+    "survivors": 10,
+    "shroudTime": "11:00",
+    "attributePoints": 6,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 8,
@@ -264,6 +270,10 @@
         "qty": 40
       },
       {
+        "name": "Fell Dragon Youngling Head",
+        "qty": 1
+      },
+      {
         "name": "Mauveine",
         "qty": 40
       },
@@ -274,20 +284,17 @@
       {
         "name": "Amethyst",
         "qty": 40
-      },
-      {
-        "name": "Fell Dragon Youngling Head",
-        "qty": 1
       }
     ],
-    "note": "1.0 community-reported rebalance; check the live offering screen",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Veilwater Basin",
+    "survivors": 12,
+    "shroudTime": "12:00",
+    "attributePoints": 7,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 9,
@@ -322,14 +329,15 @@
         "qty": 1
       }
     ],
-    "note": "1.0 community-reported rebalance; check the live offering screen",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Veilwater Basin",
+    "survivors": 14,
+    "shroudTime": "13:00",
+    "attributePoints": 8,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 10,
@@ -364,14 +372,15 @@
         "qty": 30
       }
     ],
-    "note": "Community-reported by two post-launch guides; not Keen-published. Check the live altar.",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Cinder's Cradle",
+    "survivors": 16,
+    "shroudTime": "14:00",
+    "attributePoints": 9,
+    "url": "https://www.enshrouded.tools/flame-altar"
   },
   {
     "level": 11,
@@ -406,13 +415,14 @@
         "qty": 1
       }
     ],
-    "note": "Community-reported by two post-launch guides; not Keen-published. Check the live altar.",
     "source": [
-      "launch",
-      "flame-1-0-guide",
-      "flame-1-0-alt",
-      "pindrop-base"
+      "enshrouded.tools"
     ],
-    "verified": false
+    "verified": true,
+    "opens": "Cinder's Cradle",
+    "survivors": 18,
+    "shroudTime": "15:00",
+    "attributePoints": 10,
+    "url": "https://www.enshrouded.tools/flame-altar"
   }
 ]

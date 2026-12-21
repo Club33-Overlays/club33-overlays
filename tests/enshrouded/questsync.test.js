@@ -33,11 +33,14 @@ const EXPECTED_WORLD_QUESTS = [
 ];
 
 describe('questids.json bundled numeric map', () => {
-  it('maps every single one of the 159 quests in quests.json with valid numeric IDs', () => {
+  // 11 base-building tutorial quests came later from enshrouded.tools; they have no save mapping and are ticked by hand.
+  const TUTORIAL = ['collector-needs-shelter', 'bard-needs-shelter', 'spend-a-skill-point', 'barber-needs-shelter', 'alchemist-needs-shelter', 'building-shelter',
+    'carpenter-needs-shelter', 'farmer-needs-shelter', 'making-a-home', 'hunter-needs-shelter', 'use-fast-travel'];
+  it('maps every one of the 159 save-tracked quests in quests.json with valid numeric IDs', () => {
     expect(questids.schema).toBe(1);
-    expect(quests).toHaveLength(159);
+    expect(quests).toHaveLength(170);
     expect(Object.keys(questids.quests)).toHaveLength(159);
-    for (const q of quests) {
+    for (const q of quests.filter((x) => !TUTORIAL.includes(x.id))) {
       const entry = questids.quests[q.id];
       expect(entry, `missing mapping for ${q.id}`).toBeTruthy();
       expect(Array.isArray(entry.ids) && entry.ids.length > 0, `empty ids for ${q.id}`).toBe(true);
