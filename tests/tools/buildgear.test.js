@@ -24,6 +24,18 @@ describe.skipIf(!HAVE)('gear pages from enshrouded.tools', () => {
       { rarity: 'Legendary', name: 'Veteran', value: 1, skill: true },
     ]);
   });
+  it('in-game text, the summary, where it drops and how it is crafted', () => {
+    const gs = parsePage(page('shroud-vessels-greatsword'), tree);
+    expect(gs.inGameText).toMatch(/^A tainted blade\./);
+    expect(gs.about).toMatch(/dropped by Vorgoth/);
+    expect(gs.droppedBy).toEqual([{ name: 'Vorgoth', kind: 'Boss' }]);
+    const ch = parsePage(page('adventurer-chest-crafted'), tree);
+    expect(ch.craft).toEqual({ at: 'Blacksmith', needs: 'Forge', materials: [['Bones', 2], ['Dried Fur', 2], ['Copper Bars', 4], ['Amber', 4], ['Giant Critter Scales', 3]] });
+  });
+  it('page labels are never taken for perks', () => {
+    const bad = buildGear(pages, tree).items.flatMap((i) => i.perksByRarity.map((p) => p.name)).filter((n) => /^(Item level|Upgrade tiers|Tier \d+)$/.test(n));
+    expect(bad).toEqual([]);
+  });
   it('weapons: damage mix, multiplier, attack speed, parry power', () => {
     const it = parsePage(page('abyssal-wing-axe'), tree);
     expect(it).toMatchObject({ category: 'Weapons', type: 'Two-Handed Axe', level: [1, 55] });

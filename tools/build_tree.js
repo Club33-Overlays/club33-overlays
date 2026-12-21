@@ -38,6 +38,42 @@ function fillPerLevel(n) {
   return plain(String(n.perLevel).replace(/%k/g, () => { const a = (n.perLevelArgs || [])[i++] || {}; return a.k === 'input' ? `[${a.label}]` : fmtVal(+a.scale || +a.base || 0, a.fmt); }));
 }
 
+// Skills that add a plain stat: [stat, index of the site's number for it, condition]. Read by hand from each
+// skill's text; the numbers per level come from the site data. A condition ('target', 'backstab', ...) means
+// the bonus only counts when that situation is picked on the character sheet.
+const EFFECTS = {
+  'Mage Apprentice': [['dmg:Wand', 0], ['dmg:Staff', 0]], 'Marksman': [['dmg:Bow', 0]], 'Dagger Mastery': [['dmg:Dagger', 0]],
+  "Warrior's Path": [['dmg:OneHanded', 0]], "Barbarian's Path": [['dmg:TwoHandedBlunt', 0]], 'Titan Edge': [['dmg:Greatsword', 0]],
+  'Spellslinger': [['dmg:Staff', 0]], 'Wand Mastery': [['dmg:Wand', 0]], 'Vile Concoction': [['dmg:Throwable', 0]], 'Sleight of Hand': [['dmg:Unarmed', 0]],
+  'Arsonist': [['dmgType:Fire', 0]], 'Dark Arts': [['dmgType:Shroud', 0]], 'Iceman': [['dmgType:Ice', 0]], 'Thunder': [['dmgType:Shock', 0]],
+  'Slasher': [['meleeType:Cutting', 0]], 'Brute': [['meleeType:Blunt', 0]], 'Thrust': [['meleeType:Piercing', 0]], 'Puncture': [['rangedType:Piercing', 0]],
+  'Wizard': [['crit:Wand', 0], ['crit:Staff', 0]], 'Sniper': [['crit:Bow', 0]], 'Veteran': [['crit:Melee', 0]],
+  'Fatal Precision': [['crit', 0], ['critDmg', 1]],
+  'Heavy Plates': [['armorPct:physical', 0]], 'Shiny Plates': [['armorPct:magical', 0]],
+  'Ranger': [['attr:Dexterity', 0], ['attr:Endurance', 0], ['staminaRegen', 1]], 'Rebound': [['staminaRegenPct', 0]], 'Mana Currents': [['manaRegen', 0]],
+  'Power Parry': [['parryPct', 0]], 'Inner Fires': [['shroudTime', 0]], 'Runner': [['sprintPct', 0]],
+  'Shroud Resistance': [['res:Shroud', 0]], 'Fire Resistance': [['res:Fire', 0]], 'Ice Resistance': [['res:Ice', 0]], 'Shock Resistance': [['res:Shock', 0]], 'Snake Eater': [['res:Poison', 0]],
+  'Bone to Ash': [['vs:Hollow', 0, 'target']], 'Cull the Herd': [['vs:Wildlife', 0, 'target']], 'Primal Force': [['vs:Vukah', 0, 'target']],
+  'Counter Battery': [['vs:Ranged', 0, 'target']], "Eagle's Bane": [['vs:Flying', 0, 'target']],
+  'Backstab Mastery': [['backstab', 0, 'backstab']], 'Skill Shot': [['skillshot', 0, 'skillshot']], 'Cutthroat': [['sneak', 0, 'sneak']], 'Opportunity': [['merciless', 0, 'merciless']],
+};
+const FLAME_SKILLS = { 'Thick Skin': 'Constitution', 'Barbarian': 'Strength', 'Graceful Stride': 'Dexterity', 'Exalted': 'Intelligence', 'Arcane Concentration': 'Spirit', 'Endurance of the Flame': 'Endurance' };
+const ATTRS = ['Constitution', 'Strength', 'Dexterity', 'Intelligence', 'Spirit', 'Endurance'];
+function effectsOf(s) {
+  if (s.type === 'Attribute') {
+    if (FLAME_SKILLS[s.name]) return [{ stat: `attr:${FLAME_SKILLS[s.name]}`, flameHalf: true }];
+    if (ATTRS.includes(s.name)) return [{ stat: `attr:${s.name}`, per: [1] }];
+  }
+  const spec = EFFECTS[s.name];
+  if (!spec) return undefined;
+  const levels = Math.max(1, s.max || 0);
+  return spec.map(([stat, i, when]) => {
+    const a = (s.descArgs || [])[i] || {};
+    const per = Array.from({ length: levels }, (_, l) => +Math.abs((+a.base || 0) + (+a.scale || 0) * (l + 1)).toFixed(4));
+    return when ? { stat, per, when } : { stat, per };
+  });
+}
+
 function buildTreeFromSite({ site }) {
   const names = {};
   site.nodes.forEach((s) => { names[s.name] = (names[s.name] || 0) + 1; });
@@ -50,7 +86,7 @@ function buildTreeFromSite({ site }) {
       id, name: s.name, kind: KIND[s.type] || 'passive', group: s.cls,
       maxRank: Math.max(1, s.max || 0), cost: s.cost,
       x: s.x, y: s.y,
-      text: fillDesc(s), perLevel: fillPerLevel(s), textSource: 'enshrouded.tools',
+      text: fillDesc(s), perLevel: fillPerLevel(s), effects: effectsOf(s), textSource: 'enshrouded.tools',
       saveIds: [sid], url: `https://www.enshrouded.tools/skills/${s.slug}`,
     };
   });

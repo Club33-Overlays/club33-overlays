@@ -88,6 +88,18 @@ describe.skipIf(!HAVE)('skill tree built from the site data', () => {
     expect(one('Well Rested').text).toMatch(/2 \/ 4 \/ 6 minutes/);
     expect(one('Counterstrike').text).toMatch(/8% \/ 16% \/ 24% chance to reflect 20% \/ 40% \/ 60%/);
   });
+  it('skills that add a plain stat carry it per level, from the site data', () => {
+    expect(one('Mage Apprentice').effects).toEqual([{ stat: 'dmg:Wand', per: [0.05, 0.1, 0.15] }, { stat: 'dmg:Staff', per: [0.05, 0.1, 0.15] }]);
+    expect(one('Fatal Precision').effects).toEqual([{ stat: 'crit', per: [0.01, 0.02, 0.03] }, { stat: 'critDmg', per: [0.05, 0.1, 0.15] }]);
+    expect(one('Ranger').effects).toEqual([{ stat: 'attr:Dexterity', per: [1, 2, 3] }, { stat: 'attr:Endurance', per: [1, 2, 3] }, { stat: 'staminaRegen', per: [5, 10, 15] }]);
+    expect(one('Slasher').effects).toEqual([{ stat: 'meleeType:Cutting', per: [0.1, 0.2, 0.3] }]);
+    expect(one('Bone to Ash').effects).toEqual([{ stat: 'vs:Hollow', per: [0.05, 0.1, 0.15], when: 'target' }]);
+    expect(one('Backstab Mastery').effects[0]).toMatchObject({ stat: 'backstab', when: 'backstab' });
+  });
+  it('attribute nodes and Flame skills give their attribute', () => {
+    const str = byName('Strength')[0];
+    expect(str.effects).toEqual([{ stat: 'attr:Strength', per: [1] }]);
+  });
   it('the per-level line is kept for nodes with levels', () => {
     expect(one('Well Rested').perLevel).toBe('2 minutes per level');
     expect(one('Mage Apprentice').perLevel).toBe('5% damage per level');
