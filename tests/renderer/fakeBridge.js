@@ -32,6 +32,7 @@ function makeBridge(over = {}) {
     overlay: { toggle() { calls.push(['overlay', 'toggle']); }, hide() { calls.push(['overlay', 'hide']); }, lock() { calls.push(['overlay', 'lock']); }, pin() { calls.push(['overlay', 'pin']); } },
     openMain: (tab, opts) => calls.push(['openMain', tab, opts]),
     openExternal: (u) => calls.push(['openExternal', u]),
+    readPage: async (u) => { calls.push(['readPage', u]); const html = (over.pages || {})[u]; return html ? { ok: true, url: u, html } : { ok: false, error: 'The app couldn’t open that page (test).' }; },
   };
   return c33;
 }

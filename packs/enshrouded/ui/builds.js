@@ -49,12 +49,13 @@ function render(root, ctx) {
         h('div', { class: 'row' }, h('input', { class: 'build-name', value: active.name, onchange: (e) => saveBuild({ ...active, name: e.target.value || 'Build' }) }),
           h('button', { class: 'danger small', onclick: () => ctx.setProgress({ builds: list.filter((b) => b.id !== active.id), activeBuildId: null }).then(rr) }, 'Delete')),
         h('div', { class: 'card tree-card' }, h('h3', {}, 'Skill tree'), treeEl),
+        ...((globalThis.C33Tools || {}).buildImport ? globalThis.C33Tools.buildImport.renderBuildExtras(ctx, active) : []),
         h('div', { class: 'card' }, h('h3', {}, 'Gear'),
           h('select', { class: 'add-gear', onchange: (e) => { if (e.target.value) saveBuild({ ...active, gear: [...(active.gear || []), { id: e.target.value }] }); } },
             h('option', { value: '' }, '+ add gear…'), items.map((it) => h('option', { value: it.id }, `${it.name}${it.slot ? ` (${it.slot})` : ''}`))),
           h('ul', {}, r.gear.map((g, i) => h('li', {}, h('b', {}, g.name || g.id), ' ', badge(g), ' ', h('button', { class: 'small', onclick: () => saveBuild({ ...active, gear: active.gear.filter((_, j) => j !== i) }) }, '✕')))))),
       h('div', { class: 'col side' },
-        (globalThis.C33Tools || {}).charSheet ? globalThis.C33Tools.charSheet.render(ctx, { tree: active.tree || {}, title: `${active.name}: character sheet`, rr }) : null,
+        (globalThis.C33Tools || {}).charSheet ? globalThis.C33Tools.charSheet.render(ctx, { tree: active.tree || {}, loadout: active.loadout || null, title: `${active.name}: character sheet`, rr }) : null,
         h('div', { class: 'card totals' }, h('h3', {}, 'Gear totals (listed bonuses)'),
           tKeys.length ? h('table', {}, tKeys.map((k) => h('tr', {}, h('td', {}, k), h('td', { class: 'num' }, String(totals[k])))))
             : h('div', { class: 'dim' }, 'Add nodes or gear with bonuses to see totals.'),
@@ -63,10 +64,14 @@ function render(root, ctx) {
           h('button', { class: 'copy', onclick: () => { const code = ctx.lib.encodeBuild({ name: active.name, nodes: active.nodes, gear: active.gear, tree: active.tree || {}, treeEstimated: active.treeEstimated || [] }); if (navigator.clipboard) navigator.clipboard.writeText(code); root.querySelector('textarea.paste').value = code; } }, 'Copy code'))));
   }
 
-  clear(root).append(
+  clear(root).append(...[
     h('div', { class: 'toolbar' },
       h('select', { onchange: (e) => ctx.setProgress({ activeBuildId: e.target.value }).then(rr) }, list.map((b) => h('option', { value: b.id, selected: active && b.id === active.id }, b.name))),
       h('button', { onclick: () => { const b = { id: uid(), name: `Build ${list.length + 1}`, nodes: [], gear: [] }; ctx.setProgress({ builds: [...list, b], activeBuildId: b.id }).then(rr); } }, 'New build')),
+    (globalThis.C33Tools || {}).buildImport ? globalThis.C33Tools.buildImport.renderImportCard(ctx, { rr, onAdd: (r) => {
+      const nb = globalThis.C33Tools.buildImport.toBuild(r, uid());
+      ctx.setProgress({ builds: [...list, nb], activeBuildId: nb.id }).then((p) => { if (p) ctx.progress = p; rr(); });
+    } }) : null,
     body,
     h('div', { class: 'card' }, h('h3', {}, 'Paste a build code'),
       h('textarea', { class: 'paste', rows: '2', placeholder: 'C33E1:…' }),
@@ -76,9 +81,9 @@ function render(root, ctx) {
           const b = sanitizeBuild(ctx.lib.decodeBuild(root.querySelector('textarea.paste').value));
           const nb = { id: uid(), ...b };
           ctx.setProgress({ builds: [...list, nb], activeBuildId: nb.id }).then(rr);
-        } catch (e) { state.error = e.message; root.querySelector('.error').textContent = state.error; }
+        } catch (e) { state.error = e.message; root.querySelector('.paste-error').textContent = state.error; }
       } }, 'Import'),
-      h('div', { class: 'error' }, state.error)));
+      h('div', { class: 'error paste-error' }, state.error))].filter(Boolean));
 }
 
 const api = { render, resolve, sanitizeBuild };

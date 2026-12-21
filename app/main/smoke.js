@@ -61,6 +61,33 @@ function attach(ctx) {
       if (!n[1]) throw new Error('no taken nodes drawn');
       if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/builds-tree.png`, (await w.webContents.capturePage()).toPNG());
     });
+    await step('builds tab: import a build from a link (real hidden-window reader, local page)', async () => {
+      const http = require('http');
+      // a small guide page built in (the installed app has no test files)
+      const page = '<!doctype html><html><head><title>Smoke guide</title><meta name="author" content="Smoke Author"></head><body><main><article>'
+        + '<h1>Smoke Battlemage</h1><p>Latest Update: November 19, 2026</p><h2>Skills</h2><table><tr><th>Skill</th><th>Tree</th><th>Cost</th></tr>'
+        + [['Double Jump', 'Center', 2], ['Intelligence (first node)', 'Battlemage', 1], ['Eternal Spark 1', 'Battlemage', 1], ['Wand Specialization', 'Battlemage', 3], ['Made Up Skill', 'Healer', 1]]
+          .map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')
+        + '</table><h2>Gear</h2><ul><li>Weapon: Candlelight Wand</li><li>Head: Vorgoth\'s Soulbound Crown</li><li>Gem: Gem of Burning</li></ul></article></main></body></html>';
+      const srv = http.createServer((_q, res) => { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(page); });
+      await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+      const url = `http://127.0.0.1:${srv.address().port}/sample-battlemage`;
+      try {
+        const w = ctx.openMain('builds'); await wait(1200);
+        await w.webContents.executeJavaScript(`(() => { const c = document.querySelector('[data-section="link-import"]'); c.querySelector('input.link').value = ${JSON.stringify(url)}; c.querySelector('button.read').click(); })()`);
+        await wait(5000);
+        const pv = await w.webContents.executeJavaScript("(document.querySelector('.li-preview')||{}).innerText || (document.querySelector('[data-section=\"link-import\"] .error')||{}).textContent || ''");
+        report.linkImport = pv.slice(0, 300);
+        if (!/skill order table/.test(pv)) throw new Error(`no preview: ${pv.slice(0, 200)}`);
+        if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/link-preview.png`, (await w.webContents.capturePage()).toPNG());
+        await w.webContents.executeJavaScript("document.querySelector('.li-preview button.add').click()"); await wait(1500);
+        const got = await w.webContents.executeJavaScript("[!!document.querySelector('[data-section=\"build-notes\"]'), !!document.querySelector('[data-section=\"loadout\"]'), document.querySelectorAll('.tnode.taken').length]");
+        report.linkImportBuild = got;
+        if (!got[0] || !got[1] || !got[2]) throw new Error(`imported build not shown: ${got}`);
+        await w.webContents.executeJavaScript("(document.querySelector('[data-section=\"build-notes\"]')).scrollIntoView()"); await wait(300);
+        if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/link-build.png`, (await w.webContents.capturePage()).toPNG());
+      } finally { srv.close(); }
+    });
     await step('import character save', async () => {
       if (!process.env.C33_SMOKE_STEAM) return;
       const list = ctx.charImport.list();

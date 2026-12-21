@@ -8,7 +8,7 @@ const lib = () => globalThis.C33E;
 const pct = (v) => `${Math.round(v * 1000) / 10}%`;
 const r0 = (v) => String(Math.round(v));
 
-function render(ctx, { tree: allocOverride, title = 'Character sheet', rr } = {}) {
+function render(ctx, { tree: allocOverride, loadout = null, title = 'Character sheet', rr } = {}) {
   const { h } = globalThis.C33;
   const T = ctx.data.tree, gear = (ctx.data.gear && ctx.data.gear.items) || [], enemies = (ctx.data.enemies && ctx.data.enemies.enemies) || [];
   const p = ctx.progress || {}, ch = p.character || null;
@@ -29,14 +29,22 @@ function render(ctx, { tree: allocOverride, title = 'Character sheet', rr } = {}
   }
   // worn armor, rings and shield from the save
   const SLOTS = new Set(['helmet', 'chest', 'hands', 'legs', 'boots', 'ring 1', 'ring 2', 'shield']);
-  const worn = ((ch && ch.equipped) || []).filter((e) => SLOTS.has(e.slot)).map((e) => {
+  // a build with its own loadout (imported from a link) wears that instead of the save's gear
+  const LOADOUT_SLOT = { head: 'helmet', chest: 'chest', hands: 'hands', legs: 'legs', feet: 'boots', ring1: 'ring 1', ring2: 'ring 2', shield: 'shield' };
+  const bySlug = (slug) => gear.find((g) => g.slug === slug);
+  const lo = Array.isArray(loadout) && loadout.length ? loadout : null;
+  const fromLoadout = lo ? lo.filter((x) => LOADOUT_SLOT[x.slot] && bySlug(x.slug)).map((x) => ({ slot: LOADOUT_SLOT[x.slot], item: bySlug(x.slug), rarity: x.rarity })) : null;
+  const worn = fromLoadout || ((ch && ch.equipped) || []).filter((e) => SLOTS.has(e.slot)).map((e) => {
     const item = lib().gearstats.matchItem(gear, e.name, e.level);
     if (!item) notes.push(`${e.name}: not in the item list, so it isn't counted.`);
     return item ? { slot: e.slot, item, rarity: e.rarity || item.rarity, level: Number.isFinite(e.level) ? e.level : undefined } : null;
   }).filter(Boolean);
   // weapon in hand: the one picked here
   const weapons = gear.filter((g) => g.weapon && !g.cosmetic);
-  const sw = p.sheetWeapon || null;
+  const loWeapons = lo ? lo.filter((x) => ['melee', 'ranged', 'wand'].includes(x.slot)).map((x) => ({ x, g: weapons.find((g) => g.slug === x.slug) })).filter((w) => w.g) : [];
+  // a build's sheet holds the picked weapon if it's one of the build's, else the build's first weapon
+  const picked = p.sheetWeapon || null;
+  const sw = lo ? ((picked && loWeapons.some((w) => w.g.slug === picked.slug)) ? picked : loWeapons[0] ? { slug: loWeapons[0].g.slug, name: loWeapons[0].g.name, rarity: loWeapons[0].x.rarity, level: loWeapons[0].g.level[1] } : null) : picked;
   const witem = sw ? (sw.slug && weapons.find((g) => g.slug === sw.slug)) || lib().gearstats.matchItem(weapons, sw.name, sw.level) : null;
   const held = witem ? { item: witem, rarity: sw.rarity || witem.rarity, level: Number.isFinite(sw.level) ? sw.level : witem.level[1] } : null;
   const tgt = p.sheetTarget ? enemies.find((e) => e.id === p.sheetTarget || e.name === p.sheetTarget) : null;
@@ -71,7 +79,9 @@ function render(ctx, { tree: allocOverride, title = 'Character sheet', rr } = {}
   // action-bar weapons from the save, one click to hold
   const bar = ((ch && ch.items) || []).filter((i) => i.section === 'actionbar1' || i.section === 'actionbar2')
     .map((i) => ({ i, g: lib().gearstats.matchItem(weapons, i.name, i.level) })).filter((x) => x.g);
-  const quick = bar.length ? h('div', { class: 'row small' }, 'Your weapons: ', bar.map(({ i, g }) => h('button', { class: 'small',
+  const quick = lo ? (loWeapons.length ? h('div', { class: 'row small loadout-weapons' }, 'This build’s weapons: ', loWeapons.map(({ x, g }) => h('button', { class: 'small',
+    onclick: () => save({ sheetWeapon: { slug: g.slug, name: g.name, rarity: x.rarity, level: g.level[1] } }) }, g.name))) : null)
+    : bar.length ? h('div', { class: 'row small' }, 'Your weapons: ', bar.map(({ i, g }) => h('button', { class: 'small',
     onclick: () => save({ sheetWeapon: { slug: g.slug, name: g.name, rarity: i.rarity || g.rarity, level: Number.isFinite(i.level) ? i.level : g.level[1] } }) }, i.name))) : null;
 
   let weaponBlock = h('div', { class: 'small dim' }, 'Pick the weapon in your hand to see its damage.');
