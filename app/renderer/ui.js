@@ -34,7 +34,17 @@ function deepMerge(base, patch) {
   return out;
 }
 
-function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+// Empties an element and returns it. Its append() then skips empty slots (null, undefined, false), so a section
+// that has nothing to show never prints "null" on the page.
+function clear(el) {
+  while (el.firstChild) el.removeChild(el.firstChild);
+  if (!el.__c33SafeAppend) {
+    const raw = el.append.bind(el);
+    el.append = (...kids) => raw(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false));
+    el.__c33SafeAppend = true;
+  }
+  return el;
+}
 function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); const h2 = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60; return (h2 ? `${h2}:${String(m).padStart(2, '0')}` : `${m}`) + `:${String(r).padStart(2, '0')}`; }
 const uid = () => Math.random().toString(36).slice(2, 10);
 

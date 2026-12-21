@@ -22,7 +22,7 @@ Your browser may also say the file "isn't commonly downloaded". Choose **Keep** 
 
 Double-click the Setup file. It installs for your Windows user (no admin), adds **Club 33 Overlays** shortcuts on your desktop and in the Start menu, and starts the app. Coming from the old zip version? Install this, then delete the old folder: your progress is kept.
 
-**Updates are automatic from now on.** The app checks about every minute, downloads new versions in the background and shows **Restart to update**. If a new version ever fails to start, the app goes back to the last working version by itself and the main window shows **Update failed — Download report**: give that .md file to Claude.
+**Updates are automatic from now on.** The app checks about every minute, downloads new versions in the background and shows **Restart to update**. If a new version ever fails to start, run the previous Setup.exe from the downloads page to go back; the next release will fix it. The main window shows **Update failed — Download report** when it can: give that .md file to Claude.
 
 ## 4. First launch: setup
 
@@ -91,7 +91,7 @@ From then on the app reads a copy of the server's world save every 5 minutes and
 
 ## Updates
 
-When a new version is out, the app shows **⬆ Update** in the main window and on the overlay. Press it, then follow the steps it shows (quit, replace the folder, start again). Your progress is kept.
+The app updates itself: it checks about every minute, downloads in the background and shows **Restart to update** in the main window and on the overlay. Press it and the app restarts on the new version. Your progress is kept.
 
 ## Your progress
 

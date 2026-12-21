@@ -41,20 +41,26 @@ function cheatsheet(root) {
 
 function about(root) {
   const m = data.meta || {};
-  clear(root).append(h('div', { class: 'card' }, h('h3', {}, 'About Club 33 Overlays'),
-    h('p', {}, `Version ${state.version}. Club 33 Overlays never changes game files and never touches game memory. It reads Enshrouded's own text log, its display setting, and — only when you press Import — a temporary copy of your character save.`),
-    h('h3', {}, 'Enshrouded data'),
-    h('p', {}, `From the Embervale Codex ${m.version || ''} (${m.date || ''}), plus public community sources. Entries marked `, h('span', { class: 'unverified' }, 'unverified'), ' are not confirmed for the current game version.'),
-    h('details', {}, h('summary', {}, `Sources (${Object.keys(m.sources || {}).length})`),
-      h('ul', { class: 'small' }, Object.values(m.sources || {}).map((s) => h('li', {}, s.title || s.id, s.url ? [' — ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); window.c33.openExternal(s.url); } }, s.url)] : null)))),
-    (m.credits || []).length ? h('div', { class: 'small' }, h('h3', {}, 'Credits'), m.credits.map((c) => h('div', {}, c))) : null,
-    h('div', { class: 'small' }, h('h3', {}, 'Character import'),
-      h('div', {}, 'Save container reading: shroud-reader by ClairLibre (MIT).'),
-      h('div', {}, 'Item and skill-tree ids: Kimikozi\'s Enshrouded Save Editor reference data (MIT). Game names belong to Keen Games.'),
-      h('div', {}, 'Extended item ids & per-upgrade item stats: Enshrouded Save Editor by Nicolas Ferreira (MIT).'),
-      h('div', {}, 'Mapping save ids to this app\'s items and skills is ', h('span', { class: 'unverified' }, 'unverified'), ' after game patches.')),
-    h('div', { class: 'small' }, h('h3', {}, 'Building blocks'),
-      h('div', {}, 'Block list, tiers and recipes: enshrouded.tools (unofficial fan site, data read from the game). Where to find blocks: the Enshrouded Wiki (wiki.gg). Set XP: pindrop.gg.'))));
+  const link = (url, text) => h('a', { href: '#', onclick: (e) => { e.preventDefault(); window.c33.openExternal(url); } }, text || url);
+  const credit = (what, ...who) => h('div', { class: 'credit' }, h('span', { class: 'credit-what' }, what), h('span', { class: 'credit-who' }, ...who));
+  clear(root).append(h('div', { class: 'card about' }, h('h3', {}, 'About Club 33 Overlays'),
+    h('p', {}, `Version ${state.version}. An unofficial fan tool for Enshrouded, made by Club 33. It is not made by or affiliated with Keen Games; Enshrouded, its names and its item icons belong to Keen Games.`),
+    h('p', {}, 'It never changes game files and never touches game memory. It reads Enshrouded\'s own text log, its display setting, and — only when you press Import — a temporary copy of your character save.'),
+    h('p', {}, 'Entries marked ', h('span', { class: 'unverified' }, 'unverified'), ' are not confirmed for the current game version.')),
+  h('div', { class: 'card about' }, h('h3', {}, 'Where the data comes from'),
+    credit('Skill tree, gear catalog, enemies, gems, food and spell names', link('https://www.enshrouded.tools', 'enshrouded.tools'), ' (fan site, data read from the game)'),
+    credit('Weapon damage per item level', link('https://wikily.gg/enshrouded', 'wikily.gg')),
+    credit('Build links', link('https://www.enshrouded.tools/skill-tree', 'enshrouded.tools'), ' and ', link('https://metabot.gg/en/enshrouded/skill-tree', 'metabot.gg'), ' planner link formats'),
+    credit('Item icons', link('https://enshrouded.wiki.gg', 'Enshrouded Wiki'), ' (fetched on your PC and cached there)'),
+    credit('Quests, recipes, unlocks, Flame and altar levels, locations, survivors, bosses', `The Embervale Codex ${m.version || ''} (${m.date || ''}) and its listed sources`),
+    credit('Building blocks', link('https://www.enshrouded.tools', 'enshrouded.tools'), '; where to find them: ', link('https://enshrouded.wiki.gg', 'Enshrouded Wiki'), '; set XP: pindrop.gg'),
+    h('details', {}, h('summary', {}, `Embervale Codex sources (${Object.keys(m.sources || {}).length})`),
+      h('ul', { class: 'small' }, Object.values(m.sources || {}).map((s) => h('li', {}, s.title || s.id, s.url ? [' — ', link(s.url)] : null))))),
+  h('div', { class: 'card about' }, h('h3', {}, 'Character import'),
+    credit('Save container reading', 'shroud-reader by ClairLibre (MIT)'),
+    credit('Item and skill-tree ids', 'Kimikozi\'s Enshrouded Save Editor reference data (MIT)'),
+    credit('Extended item ids and per-upgrade stats', 'Enshrouded Save Editor by Nicolas Ferreira (MIT)'),
+    h('p', { class: 'small dim' }, 'Matching save ids to this app\'s items and skills is ', h('span', { class: 'unverified' }, 'unverified'), ' after game patches.')));
 }
 
 function renderUpdate() {

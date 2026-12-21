@@ -63,7 +63,8 @@ describe('Builds tab: import from a link', () => {
     expect(notes.textContent).toContain('Sample Author');
     expect(notes.textContent).toContain('TLDR Build');
     expect(notes.querySelector('a.src')).toBeTruthy();
-    expect(document.querySelector('[data-section="loadout"] [data-gear="candlelight-wand"]')).toBeTruthy();
+    expect(document.querySelector('[data-section="loadout"] [data-gear="candlelight-wand"] .item-icon')).toBeTruthy();
+    expect(document.querySelector('select.add-gear')).toBeNull();   // the old Codex picker doesn't sit beside a loadout
     await tick(80);
     const tc = document.querySelector('.tree-card').textContent;
     expect(tc).toMatch(/placed by area or along the cheapest path/);

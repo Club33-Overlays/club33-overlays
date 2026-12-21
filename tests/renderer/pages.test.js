@@ -9,6 +9,7 @@ describe('overlay page (real data)', () => {
     const ids = [...document.querySelectorAll('[data-panel]')].map((e) => e.dataset.panel);
     expect(ids).toEqual(['chasing', 'nextQuest', 'search']);
     expect(document.getElementById('prof').textContent).toContain('Main');
+    expect(document.querySelector('.bar .mark').textContent).toBe('33');   // the brand mark can't be cut off like a long title
     document.getElementById('lock').click();
     expect(c33.calls).toContainEqual(['overlay', 'lock']);
     window.close();
@@ -99,6 +100,45 @@ describe('automatic updates', () => {
     expect(document.querySelector('.update-failed')).toBeNull();
     c33.emit({ type: 'update', status: 'failed', failure: { from: '0.3.0', to: '0.3.1', stage: 'install', error: 'x' } }); await tick();
     expect(document.querySelector('.update-failed').textContent).toMatch(/0\.3\.1/);
+    window.close();
+  });
+});
+
+describe('no page ever shows "null" or "undefined"', () => {
+  it('every tab of the main window, with and without a character, prints no stray values', async () => {
+    for (const progress of [{}, { character: { name: 'Avaline', level: 15, skills: [], items: [], equipped: [{ slot: 'shield', name: 'Ethereal Plane', rarity: 'Rare', level: 21 }] } }]) {
+      const c33 = makeBridge();
+      await c33.setProgress('enshrouded', progress);
+      const { document, window } = await openPage('main.html', c33);
+      for (const b of document.querySelectorAll('#tabs button')) {
+        b.click(); await new Promise((r) => setTimeout(r, 80));
+        const text = document.getElementById('content').textContent;
+        expect(text, `tab ${b.textContent}`).not.toMatch(/\bnull\b|\bundefined\b|NaN|\[object Object\]/);
+      }
+      window.close();
+    }
+  });
+});
+
+describe('clear() + append: empty slots never become text', () => {
+  it('drops null, undefined and false, keeps text and elements', async () => {
+    const { window } = await openPage('main.html', makeBridge());
+    const el = window.document.createElement('div');
+    window.C33.clear(el).append(null, 'a', undefined, false, window.document.createElement('b'), 'c');
+    expect(el.textContent).toBe('ac');
+    expect(el.querySelector('b')).toBeTruthy();
+    window.close();
+  });
+});
+
+describe('About tab', () => {
+  it('credits every source the app uses now, and says it is unofficial', async () => {
+    const { document, window } = await openPage('main.html', makeBridge(), '?tab=about');
+    await new Promise((r) => setTimeout(r, 80));
+    const t = document.getElementById('content').textContent;
+    for (const s of ['enshrouded.tools', 'wikily.gg', 'metabot.gg', 'Enshrouded Wiki', 'Embervale Codex', 'Keen Games']) expect(t).toContain(s);
+    expect(t).toMatch(/unofficial fan tool/i);
+    expect(t).not.toMatch(/Skill tree \(1\.0\): allthings\.how/);
     window.close();
   });
 });

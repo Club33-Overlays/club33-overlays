@@ -45,7 +45,8 @@ function pickChoice(ctx, rr, choice) {
 }
 
 function gearTile(h, x) {
-  return h('div', { class: 'li-gear', 'data-gear': x.slug, 'data-rarity': x.rarity, title: 'Click for its card' },
+  const ic = globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon('gear', { name: x.name, slot: x.slot }) : null;
+  return h('div', { class: 'li-gear', 'data-gear': x.slug, 'data-rarity': x.rarity, title: 'Click for its card' }, ic,
     h('span', { class: 'small dim' }, `${SLOT_LABEL[x.slot] || x.slot} `), h('b', {}, x.name), h('span', { class: 'small dim' }, ` ${x.rarity}`),
     x.assumed ? h('span', { class: 'small unverified' }, ' · top rarity assumed: the page names the item, not its rarity or bonuses')
       : x.perks && x.perks.length ? h('span', { class: 'small dim' }, ` · bonuses: ${x.perks.join(', ')}`) : null);

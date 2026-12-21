@@ -27,7 +27,10 @@ function attach(ctx) {
     await step('pin off', () => ctx.act('pin'));
     await step('pin on', () => ctx.act('pin'));
     await step('reset', () => ctx.act('reset'));
-    for (const tab of ['quests', 'recipes', 'farming', 'gear', 'builds', 'import', 'cheatsheet', 'about']) await step(`main tab ${tab}`, () => ctx.openMain(tab));
+    for (const tab of ['quests', 'recipes', 'farming', 'gear', 'builds', 'import', 'cheatsheet', 'about']) await step(`main tab ${tab}`, async () => {
+      const w = ctx.openMain(tab);
+      if (process.env.C33_SHOTS && w && w.webContents) { await wait(900); fs.writeFileSync(`${process.env.C33_SHOTS}/tab-${tab}.png`, (await w.webContents.capturePage()).toPNG()); }
+    });
     await step('shots', async () => {
       if (!process.env.C33_SHOTS) return;
       ctx.openMain('recipes'); await wait(800);
@@ -60,6 +63,8 @@ function attach(ctx) {
       if (n[0] !== tree.nodes.length) throw new Error(`tree drew ${n[0]} nodes`);
       if (!n[1]) throw new Error('no taken nodes drawn');
       if (process.env.C33_SHOTS) fs.writeFileSync(`${process.env.C33_SHOTS}/builds-tree.png`, (await w.webContents.capturePage()).toPNG());
+      const wide = await w.webContents.executeJavaScript(`(() => { const c = document.getElementById('content'); const W = c.getBoundingClientRect().left + c.clientWidth; const out = []; for (const e of c.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (r.right > W + 1 && e.parentElement && e.parentElement.getBoundingClientRect().right <= W + 1) out.push(e.tagName + '.' + String(e.className).slice(0, 40)); } for (const col of c.querySelectorAll('.side')) { const R = col.getBoundingClientRect().right; for (const e of col.querySelectorAll('*')) if (e.getBoundingClientRect().right > R + 1) { out.push('side:' + e.tagName + '.' + String(e.className).slice(0, 30)); break; } } return out.slice(0, 8); })()`);
+      if (wide.length) throw new Error(`Builds tab wider than its space: ${wide.join(', ')}`);
     });
     await step('builds tab: import a build from a link (real hidden-window reader, local page)', async () => {
       const http = require('http');
@@ -101,6 +106,8 @@ function attach(ctx) {
         fs.writeFileSync(`${process.env.C33_SHOTS}/import.png`, (await w.webContents.capturePage()).toPNG());
         ctx.openMain('gear'); await wait(1200);
         fs.writeFileSync(`${process.env.C33_SHOTS}/gear.png`, (await w.webContents.capturePage()).toPNG());
+        report.overflow = await w.webContents.executeJavaScript(`(() => { const c = document.getElementById('content'); const W = c.getBoundingClientRect().left + c.clientWidth; const out = []; for (const e of c.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (r.right > W + 1 && e.parentElement && e.parentElement.getBoundingClientRect().right <= W + 1) out.push(e.tagName + '.' + String(e.className).slice(0, 40) + ' ' + Math.round(r.width) + 'px'); } return { W, out: out.slice(0, 12) }; })()`);
+        if (report.overflow.out.length) throw new Error(`Gear tab wider than the window: ${report.overflow.out.join(', ')}`);
         await w.webContents.executeJavaScript("(document.querySelector('[data-section=\"gear-db\"]')||document.body).scrollIntoView()"); await wait(300);
         fs.writeFileSync(`${process.env.C33_SHOTS}/gear-db.png`, (await w.webContents.capturePage()).toPNG());
         report.gearSwap = await w.webContents.executeJavaScript(`(async () => {
