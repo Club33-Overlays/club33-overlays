@@ -27,3 +27,8 @@ for what the app can use. Facts only (names, numbers); no code, images or long t
 - Enemy damage taken per type (1.0): enshrouded.tools enemy pages, e.g. G.A.R.D. Dozer Blunt 120%, Ice 120%, Poison 50%, Shock 50%.
 - Heavy attack ×2 and weak points: companion site (Early Access) — unverified for 1.0.
 - Order of bonuses: additive % bonuses (attribute + skills + gear of the matching kind) then multiplied; reported by community testing, not official.
+
+## 2026-12-21: wikily.gg refetch
+- 1,048 pages re-fetched slowly (no 429s). damage.json now covers 352 weapons (303 with their own found range); every published value still fits one shared curve, now pinned at item levels 1, 3, 5, 6, 46–51 and 55.
+- Pages in the 1.0 layout give the found range as "Item level 46; 1-55 (found)" plus "Damage 16 to 138" under Versions; build_combat.js reads both layouts.
+- **Armor: unresolved disagreement.** wikily lists one armor value per item level and adds the next value with each upgrade (Soldier Chestplate: 52 at level 20, then 54, 56, 59). enshrouded.tools lists armor per rarity at the same level (54 Common, 56 Uncommon, …), which looks like the upgrade steps counted as rarities. Ranged items differ by 1 (Eagle Eye Boots 14–25 vs 15–26). The app keeps enshrouded.tools' numbers and marks in-between levels ≈. Not verified in game.

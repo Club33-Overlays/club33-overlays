@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-const { parseEnemy, buildWeaponDamage, damageAt } = require('../../tools/build_combat.js');
+const { parseEnemy, parseWeaponPage, buildWeaponDamage, damageAt } = require('../../tools/build_combat.js');
 
 const IN = path.join(__dirname, '..', '..', 'tools', 'input');
 const load = (f) => (fs.existsSync(path.join(IN, f)) ? JSON.parse(fs.readFileSync(path.join(IN, f), 'utf8')) : null);
@@ -48,5 +48,21 @@ describe('weapon damage (wikily.gg: the number the game shows)', () => {
     expect(mid.exact).toBe(false);
     expect(mid.value).toBeGreaterThan(damageAt(t, 138, 20).value - 1);
     expect(mid.value).toBeLessThan(damageAt(t, 138, 35).value + 1);
+  });
+});
+
+describe('weapon page with "Item level 46; 1-55 (found)" (wikily 1.0 layout)', () => {
+  const text = ['Legendary Two-Handed Greatsword', "Shroud Vessel's Greatsword", 'At item level 46', 'Damage', '118',
+    'Upgrades', 'Item level', 'Enhancement', 'Cost', 'Values', 'Versions', 'Rarity', 'Legendary', 'Values',
+    'Damage 16 to 138, Durability 325 to 567', 'Item', 'Type', 'Two-Handed Greatsword', 'Item level', '46; 1-55 (found)'].join('\n');
+  it('reads the found range 1 to 55 from the Versions block', () => {
+    const w = parseWeaponPage({ path: '/enshrouded/weapons/shroud-vessels-greatsword', text, tables: [[['Damage', '118']]] });
+    expect(w.from).toEqual([1, 16]);
+    expect(w.to).toEqual([55, 138]);
+    expect(w.exact[46]).toBe(118);
+  });
+  it('leaves a weapon without a damage range alone', () => {
+    const w = parseWeaponPage({ path: '/x', text: 'Rare Shield\nX\nItem level\n1-55', tables: [] });
+    expect(w.to).toBeUndefined();
   });
 });

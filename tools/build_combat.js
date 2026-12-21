@@ -48,6 +48,10 @@ function parseWeaponPage(p) {
   // "Versions" block lists the found (drop) range of a crafted weapon
   const v = /ITEM LEVEL\n(\d+)-(\d+)\nRarity\n[^\n]+\nValues\nDamage (\d+) to (\d+)/.exec(p.text || '');
   if (v && !w.to) { w.from = [+v[1], +v[3]]; w.to = [+v[2], +v[4]]; }
+  // 1.0 layout: "Item level\n46; 1-55 (found)" plus "Damage 16 to 138" under Versions
+  const f = /\nItem level\n\d+; (\d+)-(\d+) \(found\)/.exec(p.text || '');
+  const r = /\nDamage (\d+) to (\d+)/.exec(p.text || '');
+  if (f && r && !w.to) { w.from = [+f[1], +r[1]]; w.to = [+f[2], +r[2]]; }
   return w;
 }
 
