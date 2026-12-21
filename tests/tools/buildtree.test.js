@@ -1,81 +1,101 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-const { buildTree, parseMeta } = require('../../tools/build_tree.js');
+const { buildTreeFromSite, fillDesc } = require('../../tools/build_tree.js');
 
+// The tree comes straight from the data enshrouded.tools/skill-tree draws from (c33-tree-site.json):
+// every node's game id, type, class, position, levels and cost, and every link as a pair of game ids.
 const IN = path.join(__dirname, '..', '..', 'tools', 'input');
-const load = (f) => JSON.parse(fs.readFileSync(path.join(IN, f), 'utf8'));
-const HAVE = fs.existsSync(path.join(IN, 'c33-tree-nodes.json'));   // tools/input is not in the installed app's source copy
-const tree = HAVE && buildTree({ nodes: load('c33-tree-nodes.json'), skills: load('c33-tree-skills.json'), lines: load('c33-tree-lines.json'),
-  extraLines: load('c33-tree-lines-extra.json'), groups: load('c33-tree-groups.json'), entries: load('c33-tree-entries.json'), gameids: JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data', 'gameids.json'), 'utf8')) });
+const HAVE = fs.existsSync(path.join(IN, 'c33-tree-site.json'));   // tools/input is not in the installed app's source copy
+const site = HAVE && JSON.parse(fs.readFileSync(path.join(IN, 'c33-tree-site.json'), 'utf8'));
+const tree = HAVE && buildTreeFromSite({ site });
+const byName = (nm) => tree.nodes.filter((n) => n.name === nm);
+const one = (nm) => { const l = byName(nm); expect(l.length).toBe(1); return l[0]; };
+const linked = (a, b) => tree.edges.some(([x, y]) => (x === a.id && y === b.id) || (x === b.id && y === a.id));
 
-describe('skill tree meta line', () => {
-  it('reads type, levels and point cost', () => {
-    expect(parseMeta('Passive, 3 levels, 1 point')).toEqual({ kind: 'passive', maxRank: 3, cost: 1 });
-    expect(parseMeta('Active, 3 levels, 2 points')).toEqual({ kind: 'active', maxRank: 3, cost: 2 });
-    expect(parseMeta('Passive, 4 points')).toEqual({ kind: 'passive', maxRank: 1, cost: 4 });
+describe('effect text from the site data', () => {
+  const node = (desc, args, max = 3) => ({ desc, descArgs: args, max });
+  it('shows every level: percentages as %, durations in seconds, plain numbers as they are', () => {
+    expect(fillDesc(node('Damage up by <b>%k</b>.', [{ k: 'num', fmt: 'Percentage', base: 0, scale: 0.05000000074505806 }]))).toBe('Damage up by 5% / 10% / 15%.');
+    expect(fillDesc(node('Slowed for <b>%k</b>.', [{ k: 'num', fmt: 'Duration', base: 0, scale: 3 }]))).toBe('Slowed for 3s / 6s / 9s.');
+    expect(fillDesc(node('Lasts <b>%k</b> minutes.', [{ k: 'num', fmt: 'Normal', base: 0, scale: 2 }]))).toBe('Lasts 2 / 4 / 6 minutes.');
+  });
+  it('one-level nodes show their single value; reductions show as positive numbers, like the site', () => {
+    expect(fillDesc(node('Deal <b>%k</b> damage.', [{ k: 'num', fmt: 'Percentage', base: 5, scale: 0 }], 0))).toBe('Deal 500% damage.');
+    expect(fillDesc(node('Reduced by <b>%k</b>.', [{ k: 'num', fmt: 'Percentage', base: 0, scale: -0.1 }]))).toBe('Reduced by 10% / 20% / 30%.');
+  });
+  it('keys show their action name, %% becomes %, and line breaks are kept', () => {
+    expect(fillDesc(node('Hold %k.', [{ k: 'input', label: 'Action' }], 0))).toBe('Hold [Action].');
+    expect(fillDesc(node('Default is <b>10%%</b>.\n\nSecond line.', [], 0))).toBe('Default is 10%.\n\nSecond line.');
   });
 });
 
-describe.skipIf(!HAVE)('skill tree data (enshrouded.tools, game build 25988036)', () => {
-  it('has all 231 drawn nodes: 43 active, 123 passive, 65 attribute', () => {
-    expect(tree.nodes.length).toBe(231);
+describe.skipIf(!HAVE)('skill tree built from the site data', () => {
+  it('has all 243 nodes: 43 active, 123 passive, 65 attribute and the 12 Spark roots', () => {
+    expect(tree.nodes.length).toBe(243);
     const k = {}; tree.nodes.forEach((n) => { k[n.kind] = (k[n.kind] || 0) + 1; });
-    expect(k).toEqual({ active: 43, passive: 123, attribute: 65 });
+    expect(k).toEqual({ active: 43, passive: 123, attribute: 65, root: 12 });
   });
-  it('every node has a unique id, a position, a max rank and a cost; skills have their effect text', () => {
-    expect(new Set(tree.nodes.map((n) => n.id)).size).toBe(231);
-    for (const n of tree.nodes) {
-      expect(Number.isFinite(n.x) && Number.isFinite(n.y)).toBe(true);
-      expect(n.maxRank).toBeGreaterThanOrEqual(1);
-      expect(n.cost).toBeGreaterThanOrEqual(1);
-      if (n.kind !== 'attribute') expect(n.text.length).toBeGreaterThan(10);
+  it('every node is exactly where the site puts it, with its own single game id', () => {
+    expect(new Set(tree.nodes.map((n) => n.id)).size).toBe(243);
+    const bySave = new Map(tree.nodes.map((n) => [n.saveIds[0], n]));
+    for (const s of site.nodes) {
+      const n = bySave.get(String(s.id));
+      expect(n, s.name).toBeTruthy();
+      expect(n.saveIds).toEqual([String(s.id)]);
+      expect([n.x, n.y, n.name]).toEqual([s.x, s.y, s.name]);
     }
   });
-  it('starts at Airborne Architect and every node can be reached from it', () => {
-    expect(tree.start).toBe(tree.nodes.find((n) => n.name === 'Airborne Architect').id);
+  it('has exactly the site’s 312 links, no more and no fewer', () => {
+    const idOf = new Map(tree.nodes.map((n) => [n.saveIds[0], n.id]));
+    const want = new Set(site.links.map(([a, b]) => [idOf.get(String(a)), idOf.get(String(b))].sort().join('|')));
+    const have = new Set(tree.edges.map(([a, b]) => [a, b].sort().join('|')));
+    expect(tree.edges.length).toBe(312);
+    expect([...have].sort()).toEqual([...want].sort());
+  });
+  it('levels and cost per level match the site (max 0 means one level)', () => {
+    expect([one('Well Rested').maxRank, one('Well Rested').cost]).toEqual([3, 1]);
+    expect([one('Arcane Concentration').maxRank, one('Arcane Concentration').cost]).toEqual([1, 5]);
+    expect([one('Airborne Architect').maxRank, one('Airborne Architect').cost]).toEqual([1, 3]);
+    expect(byName('Spark').every((n) => n.cost === 0 && n.kind === 'root')).toBe(true);
+  });
+  it('the 12 Sparks are the starting points and every node can be reached from them', () => {
+    expect(tree.roots.length).toBe(12);
+    expect(tree.roots.every((id) => tree.nodes.find((n) => n.id === id).name === 'Spark')).toBe(true);
     const adj = {}; tree.edges.forEach(([a, b]) => { (adj[a] = adj[a] || []).push(b); (adj[b] = adj[b] || []).push(a); });
-    const seen = new Set([tree.start]); const q = [tree.start];
+    const seen = new Set(tree.roots); const q = [...tree.roots];
     while (q.length) for (const m of adj[q.shift()] || []) if (!seen.has(m)) { seen.add(m); q.push(m); }
-    expect(seen.size).toBe(231);
+    expect(seen.size).toBe(243);
   });
-  it('connections: no duplicates, no line that runs through another node', () => {
-    const keys = tree.edges.map(([a, b]) => [a, b].sort().join('|'));
-    expect(new Set(keys).size).toBe(keys.length);
-    expect(tree.edges.length).toBeGreaterThan(280);
-    expect(tree.edges.length).toBeLessThan(320);
+  it('links that were missing before are there', () => {
+    expect(linked(one('Splash Dash'), one('Strategic Maneuver'))).toBe(true);
+    expect(byName('Spark').some((s) => linked(s, one('Well Rested')))).toBe(true);
+    expect(linked(one('Airborne Architect'), one('Miner'))).toBe(true);
+    expect(linked(one('Totem Mastery'), one('Iceman'))).toBe(true);
   });
-  it('known connections are there', () => {
-    const id = (nm) => tree.nodes.find((n) => n.name === nm).id;
-    const has = (a, b) => tree.edges.some(([x, y]) => (x === id(a) && y === id(b)) || (x === id(b) && y === id(a)));
-    expect(has('Totem Mastery', 'Iceman')).toBe(true);
-    expect(has('Totem Mastery', 'Arsonist')).toBe(true);
-    expect(has('Pickaxe Specialization', 'Airborne Architect')).toBe(true);
+  it('classes are the site’s own: Warrior 64, Ranger 74, Mage 74, Neutral 31', () => {
+    const c = {}; tree.nodes.forEach((n) => { c[n.group] = (c[n.group] || 0) + 1; });
+    expect(c).toEqual({ Warrior: 64, Ranger: 74, Mage: 74, Neutral: 31 });
   });
-  it('save ids: every one of the 243 game ids is mapped, renamed nodes included', () => {
-    const ids = new Set(); tree.nodes.forEach((n) => n.saveIds.forEach((s) => ids.add(s)));
-    tree.hidden.forEach((h) => ids.add(h.saveId));
-    expect(ids.size).toBe(243);
-    const byName = (nm) => tree.nodes.find((n) => n.name === nm);
-    expect(byName('Shrapnel Blast').saveIds).toEqual(['2757603307']);      // was Ricochets
-    expect(byName('Echoing Explosives').saveIds).toEqual(['530860338']);   // was Chain Reaction
-    expect(byName('Shroud Mitigation').saveIds).toEqual(['1569371409']);   // was Shroud Filter
-    expect(tree.hidden.filter((h) => h.name === 'Spark').length).toBe(12);
-    expect(byName('Strength').saveIds.length).toBeGreaterThan(1);           // attribute names repeat
+  it('every node has the site’s full effect text, numbers filled in', () => {
+    for (const n of tree.nodes) {
+      expect(n.text.length, n.name).toBeGreaterThan(10);
+      expect(n.text, n.name).not.toMatch(/%k|<b>|%%/);
+    }
+    expect(one('Good Metabolism').text).toMatch(/Health and Mana Potions restore 20% more/);
+    expect(one('Sneak Attack').text).toMatch(/\+900% increased damage/);
+    expect(one('Blood Magic').text).toMatch(/Cooldown: 2 minutes/);
+    expect(one('Well Rested').text).toMatch(/2 \/ 4 \/ 6 minutes/);
+    expect(one('Counterstrike').text).toMatch(/8% \/ 16% \/ 24% chance to reflect 20% \/ 40% \/ 60%/);
   });
-  it('the 12 ring spokes lead to attribute nodes (2 of each attribute), open from the start', () => {
-    expect(tree.entries.length).toBe(12);
-    const names = tree.entries.map((id) => tree.nodes.find((n) => n.id === id)).map((n) => n.kind === 'attribute' && n.name).sort();
-    expect(names).toEqual(['Constitution', 'Constitution', 'Dexterity', 'Dexterity', 'Endurance', 'Endurance', 'Intelligence', 'Intelligence', 'Spirit', 'Spirit', 'Strength', 'Strength']);
+  it('the per-level line is kept for nodes with levels', () => {
+    expect(one('Well Rested').perLevel).toBe('2 minutes per level');
+    expect(one('Mage Apprentice').perLevel).toBe('5% damage per level');
   });
-  it('every skill belongs to one of the 4 trees (Warrior 40, Ranger 57, Mage 50, Survival 19)', () => {
-    const c = {}; tree.nodes.filter((n) => n.kind !== 'attribute').forEach((n) => { c[n.group] = (c[n.group] || 0) + 1; });
-    expect(c).toEqual({ Mage: 50, Ranger: 57, Survival: 19, Warrior: 40 });
-  });
-  it('is sourced and marked for its game build', () => {
+  it('is sourced, verified and says how the links were taken', () => {
     expect(tree.source).toMatch(/enshrouded\.tools\/skill-tree/);
-    expect(tree.gameBuild).toBe('25988036');
     expect(tree.verified).toBe(true);
-    expect(tree.edgeMethod).toMatch(/read from the drawn tree/);
+    expect(tree.edgeMethod).toMatch(/site’s own tree data/);
+    expect(tree.hidden).toBeUndefined();
   });
 });

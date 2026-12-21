@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 const { makeBridge, openPage } = require('./fakeBridge.js');
 const tree = require('../../packs/enshrouded/data/tree.json');
 const byName = (nm) => tree.nodes.find((n) => n.name === nm);
+// An attribute node right next to a Spark root: open from the start.
+const ENTRY = tree.edges.map(([a, b]) => (tree.roots.includes(a) ? b : tree.roots.includes(b) ? a : null))
+  .find((id) => id && tree.nodes.find((n) => n.id === id).kind === 'attribute');
 const tick = () => new Promise((r) => setTimeout(r, 30));
 const node = (doc, id) => doc.querySelector(`.tnode[data-id="${id}"]`);
 const fire = (el, type) => el.dispatchEvent(new el.ownerDocument.defaultView.MouseEvent(type, { bubbles: true, cancelable: true }));
@@ -15,10 +18,11 @@ async function builds(progress = {}) {
 }
 
 describe('Builds tab: the skill tree', () => {
-  it('draws all 231 nodes and 300 connections', async () => {
+  it('draws all 243 nodes (the 12 Spark roots lit) and all 312 links', async () => {
     const { document, window, errors } = await builds();
-    expect(document.querySelectorAll('.tnode').length).toBe(231);
-    expect(document.querySelectorAll('.tedge').length).toBe(300);
+    expect(document.querySelectorAll('.tnode').length).toBe(243);
+    expect(document.querySelectorAll('.tnode.root').length).toBe(12);
+    expect(document.querySelectorAll('.tedge').length).toBe(312);
     expect(document.querySelector('.tree-points').textContent).toContain('0 / 212');
     expect(document.querySelector('.tree-view').textContent).not.toMatch(/\bnull\b|undefined/);
     expect(errors).toEqual([]);
@@ -26,7 +30,7 @@ describe('Builds tab: the skill tree', () => {
   });
   it('click takes a point where the tree allows it, right-click gives it back, and it is saved', async () => {
     const { document, window, c33 } = await builds();
-    const entry = tree.entries[0];
+    const entry = ENTRY;
     const far = byName('Mass Destruction').id;
     fire(node(document, far), 'click'); await tick();
     expect(document.querySelector('.tree-points').textContent).toContain('0 / 212');       // not reachable yet
@@ -47,9 +51,11 @@ describe('Builds tab: the skill tree', () => {
     expect(info).toContain('Mage Apprentice');
     expect(info).toContain('0 / 3');
     expect(info).toContain(ma.text.slice(0, 30));
+    expect(info).toContain('5% damage per level');
+    expect(info).toContain('links to');
     window.close();
   });
-  it('"From my character" puts your imported points on the tree, estimated attribute nodes marked', async () => {
+  it('"From my character" puts every imported point exactly on its node, nothing estimated', async () => {
     const ma = byName('Mage Apprentice');
     const spirit = tree.nodes.find((n) => n.name === 'Spirit');
     const { document, window } = await builds({ character: { name: 'Avaline', level: 15, skills: [{ id: ma.saveIds[0], rank: 2 }, { id: spirit.saveIds[0], rank: 1 }] } });
@@ -57,12 +63,13 @@ describe('Builds tab: the skill tree', () => {
     btn.click(); await tick();
     expect(document.querySelector('.tree-points').textContent).toContain('3 / 212');
     expect(node(document, ma.id).classList.contains('taken')).toBe(true);
-    expect(document.querySelectorAll('.tnode.estimated').length).toBe(1);
-    expect(document.body.textContent).toMatch(/estimated/i);
+    expect(node(document, spirit.id).classList.contains('taken')).toBe(true);
+    expect(document.querySelectorAll('.tnode.estimated').length).toBe(0);
+    expect(document.body.textContent).not.toMatch(/estimated/i);
     window.close();
   });
   it('attribute totals and the list of taken skills are shown', async () => {
-    const entry = tree.nodes.find((n) => n.id === tree.entries[0]);
+    const entry = tree.nodes.find((n) => n.id === ENTRY);
     const { document, window } = await builds({ builds: [{ id: 'b1', name: 'T', nodes: [], gear: [], tree: { [entry.id]: 1 } }] });
     expect(document.querySelector('.tree-attrs').textContent).toContain(`${entry.name} +1`);
     window.close();
@@ -70,7 +77,7 @@ describe('Builds tab: the skill tree', () => {
   it('share codes carry the tree', async () => {
     const lib = require('../../packs/enshrouded/logic/builds.js');
     const { sanitizeBuild } = require('../../packs/enshrouded/ui/builds.js');
-    const code = lib.encodeBuild({ name: 'x', nodes: [], gear: [], tree: { [tree.entries[0]]: 1, bogus: 'x' } });
-    expect(sanitizeBuild(lib.decodeBuild(code)).tree).toEqual({ [tree.entries[0]]: 1 });
+    const code = lib.encodeBuild({ name: 'x', nodes: [], gear: [], tree: { [ENTRY]: 1, bogus: 'x' } });
+    expect(sanitizeBuild(lib.decodeBuild(code)).tree).toEqual({ [ENTRY]: 1 });
   });
 });

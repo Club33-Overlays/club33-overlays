@@ -154,6 +154,8 @@ table.blocks td .item-icon { margin-right: 4px; }
 .tnode.estimated circle { stroke-dasharray: 14 10; }
 .tnode.locked { opacity: 0.55; }
 .tnode.start circle { stroke: #7fd0ff; }
+.tnode.lit circle { fill: #3d5a6b; stroke: #7fd0ff; }
 .tnode text { fill: #e8e2f0; font-size: 34px; font-family: system-ui, sans-serif; pointer-events: none; }
 .tree-info { min-height: 3.2em; margin: 6px 0; }
+.tree-info .tree-text { white-space: pre-line; }
 .tree-points { font-weight: 600; margin-right: 8px; }
