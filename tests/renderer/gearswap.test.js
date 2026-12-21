@@ -61,10 +61,10 @@ describe('Gear tab: nothing worn', () => {
 });
 
 describe('Gear tab: item database', () => {
-  it('searches every item with stats (1,229 pages minus 192 stat-less outfits) by name and shows stats with a link to the item page', async () => {
+  it('searches every item with stats (1,295 pages minus stat-less outfits and instruments) by name and shows stats with a link to the item page', async () => {
     const { document, window, c33 } = await gear({});
     const c = card(document, 'gear-db');
-    expect(c.textContent).toMatch(/1,037/);
+    expect(c.textContent).toMatch(/1,082/);
     const q = c.querySelector('input.search');
     q.value = 'radiant paladin'; q.dispatchEvent(new window.Event('input', { bubbles: true })); await tick(80);
     const rows = card(document, 'gear-db').querySelectorAll('.db-item');

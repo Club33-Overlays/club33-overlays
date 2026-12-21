@@ -301,10 +301,40 @@ function render(root, ctx) {
           Object.keys(mine).length ? h('ul', { class: 'small' }, Object.entries(mine).map(([id, lv]) => h('li', {}, `${(byId(id) || {}).name || id}: levels ${lv.map((l) => l.level).join(', ')}`))) : null))));
   // Every gear item in the database, with its icon (compare picks two of these).
   if (gs) root.append(gs.renderDb(ctx));
-  root.append(h('div', { class: 'card gear-list' }, h('h3', {}, `Codex gear (${items.length})`),
-    h('div', { class: 'gear-grid' }, [...items].sort((x, y) => x.name.localeCompare(y.name)).map((i) => h('div', { class: 'gear-item', 'data-item': i.id },
-      icon('gear', i), h('span', { class: 'gear-name' }, i.name), i.slot ? h('span', { class: 'small dim' }, i.slot) : null, i.custom ? h('span', { class: 'tag' }, 'yours') : null)))));
+  root.append(renderAllGear(ctx));
 
+}
+
+// Every item in the catalog (enshrouded.tools: weapons, armor, shields, rings, tools and gear) as icon tiles,
+// plus your own custom items. Each tile opens its item card.
+const allSt = { q: '', cat: '', more: 0 };
+function renderAllGear(ctx) {
+  const { h, clear } = globalThis.C33;
+  const cat = ((ctx.data.gear && ctx.data.gear.items) || []).filter((x) => x.variant !== 'outdated');
+  const own = ((ctx.progress && ctx.progress.customItems) || []).map((i) => ({ ...i, custom: true }));
+  const cats = [...new Set(cat.map((x) => x.category))].sort();
+  const PAGE = 120;
+  const grid = h('div', { class: 'gear-grid' });
+  const draw = () => {
+    const q = allSt.q.trim().toLowerCase();
+    const hits = [...cat.filter((x) => !allSt.cat || x.category === allSt.cat), ...(allSt.cat ? [] : own)]
+      .filter((x) => !q || x.name.toLowerCase().includes(q) || String(x.type || x.slot || '').toLowerCase().includes(q) || String(x.set || '').toLowerCase().includes(q))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const shown = hits.slice(0, PAGE * (allSt.more + 1));
+    clear(grid).append(...shown.map((i) => h('div', { class: 'gear-item', ...(i.custom ? { 'data-item': i.id, 'data-gear-name': i.name } : { 'data-gear': i.slug, 'data-rarity': i.rarity }), title: 'Click for its stats' },
+      icon('gear', { name: i.name, slot: i.slot || i.type }), h('span', { class: 'gear-name' }, i.name),
+      h('span', { class: 'small dim' }, i.custom ? (i.slot || '') : `${i.rarity || ''} ${i.type || ''}`.trim()), i.custom ? h('span', { class: 'tag' }, 'yours') : null)),
+      hits.length > shown.length ? h('button', { class: 'small more', onclick: () => { allSt.more++; draw(); } }, `Show ${Math.min(PAGE, hits.length - shown.length)} more of ${hits.length - shown.length}`) : null,
+      !hits.length ? h('div', { class: 'dim small' }, 'Nothing matches.') : null);
+  };
+  draw();
+  return h('div', { class: 'card gear-list', 'data-section': 'all-gear' },
+    h('h3', {}, `All gear (${(cat.length + own.length).toLocaleString('en-US')})`),
+    h('div', { class: 'row' },
+      h('input', { class: 'search', placeholder: 'Search by name, type or set…', value: allSt.q, oninput: (e) => { allSt.q = e.target.value; allSt.more = 0; draw(); } }),
+      h('select', { class: 'cat', onchange: (e) => { allSt.cat = e.target.value; allSt.more = 0; draw(); } }, h('option', { value: '' }, 'All categories'), cats.map((c) => h('option', { value: c, selected: c === allSt.cat }, c)))),
+    grid,
+    h('div', { class: 'small dim' }, 'Every weapon, armor piece, shield, ring and tool on enshrouded.tools. Click any one for its card.'));
 }
 
 const api = { render, parseStats };

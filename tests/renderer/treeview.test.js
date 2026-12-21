@@ -91,3 +91,16 @@ describe('Builds tab: the skill tree', () => {
     expect(sanitizeBuild(lib.decodeBuild(code)).tree).toEqual({ [ENTRY]: 1 });
   });
 });
+
+describe('Builds tab: the character sheet follows the tree', () => {
+  it('taking an attribute point raises that attribute on the sheet beside the tree', async () => {
+    const { document, window } = await builds();
+    const n = tree.nodes.find((x) => x.id === ENTRY);
+    const attr = n.name; // e.g. Constitution
+    const v = () => +document.querySelector(`[data-section="sheet"] [data-stat="attr-${attr}"] .v`).textContent;
+    const before = v();
+    fire(node(document, ENTRY), 'click'); await tick(); await tick();
+    expect(v()).toBe(before + 1);
+    window.close();
+  });
+});

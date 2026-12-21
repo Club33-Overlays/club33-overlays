@@ -20,6 +20,11 @@ const data = {
     { id: 'b3', name: 'Ivy', type: 'Overgrowth', set: 1, ingredients: [], yield: 100 }] },
   items: [{ id: 'i1', name: 'Adorned Drakling Daggers', slot: 'Daggers' }, { id: 'i2', name: 'Lunar Tides Bow', slot: 'Bow' },
     { id: 'i3', name: 'Adventurer set', slot: 'Armor set (5 pieces)' }, { id: 'i4', name: 'Ring of the Mother Flame', slot: 'Ring' }],
+  // the All gear list draws from the item catalog
+  gear: { items: [{ slug: 'i1', name: 'Adorned Drakling Daggers', type: 'Daggers', category: 'Weapons', rarity: 'Epic', level: [1, 1] },
+    { slug: 'i2', name: 'Lunar Tides Bow', type: 'Bow', category: 'Weapons', rarity: 'Rare', level: [1, 1] },
+    { slug: 'i3', name: 'Adventurer Chest', type: 'Chest', category: 'Armor', rarity: 'Common', level: [1, 1] },
+    { slug: 'i4', name: 'Ring of the Mother Flame', type: 'Ring', category: 'Rings', rarity: 'Legendary', level: [1, 1] }] },
   flames: [], altars: [],
 };
 let root, progress;
@@ -102,7 +107,7 @@ describe('icons on the tabs (no bridge)', () => {
     const rows = [...root.querySelectorAll('.gear-item')];
     expect(rows.length).toBe(4);
     for (const r of rows) expect(r.querySelector('.item-icon svg')).not.toBeNull();
-    expect(root.querySelector('.gear-item[data-item="i1"] .item-icon').dataset.iconFallback).toBe('daggers');
+    expect(root.querySelector('.gear-item[data-gear="i1"] .item-icon').dataset.iconFallback).toBe('daggers');
     expect(root.querySelector('.slot[data-slot="helmet"] .item-icon').dataset.iconFallback).toBe('helmet');
     expect(charscreen).toBeTruthy();
   });

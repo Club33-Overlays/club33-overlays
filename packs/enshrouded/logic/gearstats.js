@@ -73,8 +73,11 @@ function swapDelta(worn, slot, next) {
 const norm = (s) => String(s || '').toLowerCase().replace(/[’']/g, "'").trim();
 // The gear entry for a worn piece: by name; when there are several versions, the one nearest the level.
 function matchItem(gear, name, level) {
-  const all = (gear || []).filter((g) => norm(g.name) === norm(name));
-  if (!all.length) return null;
+  const named = (gear || []).filter((g) => norm(g.name) === norm(name));
+  if (!named.length) return null;
+  // the site keeps old copies of some items ("…-outdated"); your save holds the current one
+  const current = named.filter((g) => g.variant !== 'outdated');
+  const all = current.length ? current : named;
   if (all.length === 1 || !Number.isFinite(level)) return all[0];
   return all.reduce((best, g) => {
     const d = (x) => Math.min(...(x.level || [0]).map((l) => Math.abs(l - level)));

@@ -68,3 +68,18 @@ describe.skipIf(!HAVE)('gear pages from enshrouded.tools', () => {
     expect(g.source).toMatch(/enshrouded\.tools/);
   });
 });
+
+describe('tool pages (Tools and gear)', () => {
+  const tree = require('../../packs/enshrouded/data/tree.json');
+  it('reads a pickaxe perk list where the sign and number are separate lines', () => {
+    const lines = ['Items', '/', 'Tools and gear', '/', 'Iron Pickaxe', 'Iron Pickaxe', 'Rare', 'Pickaxes', 'Item level', '20', 'Stamina Cost', '2',
+      'Perks', 'Stamina Regeneration', '+', '12', 'Stamina', '+', '16', 'Mason', '+', '1', 'Increases the skill level of Mason', 'How to craft'];
+    const it = require('../../tools/build_gear.js').parsePage({ url: 'https://www.enshrouded.tools/items/iron-pickaxe', lines }, tree);
+    expect(it.category).toBe('Tools and gear');
+    expect(it.perksByRarity).toEqual([
+      { rarity: 'Rare', name: 'Stamina Regeneration', value: 12 },
+      { rarity: 'Rare', name: 'Stamina', value: 16 },
+      { rarity: 'Rare', name: 'Mason', value: 1, skill: true },
+    ]);
+  });
+});
