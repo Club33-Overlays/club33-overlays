@@ -41,7 +41,8 @@ function build(version, outDir, feedUrl) {
   const cfgFile = path.join(WORK, `builder-${version}.json`);
   fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2));
   const t = Date.now();
-  const r = spawnSync(npx, ['electron-builder', '--win', 'nsis', '--x64', '--publish', 'never', '--config', cfgFile, `-c.extraMetadata.version=${version}`],
+  const fast = feedUrl ? ['-c.compression=store'] : [];   // test versions: no compression, much faster to build
+  const r = spawnSync(npx, ['electron-builder', '--win', 'nsis', '--x64', '--publish', 'never', '--config', cfgFile, `-c.extraMetadata.version=${version}`, ...fast],
     { cwd: ROOT, stdio: 'inherit', shell: process.platform === 'win32' });
   if (r.status !== 0) fail(`build of ${version} failed (exit ${r.status})`);
   const setup = path.join(outDir, `Club-33-Overlays-Setup-${version}.exe`);
@@ -76,6 +77,13 @@ async function waitFor(what, test, ms) {
   const end = Date.now() + ms;
   while (Date.now() < end) { if (test()) return; await sleep(2000); }
   fail(`timed out after ${ms / 1000} s waiting for: ${what}`);
+}
+
+function diagnose() {
+  const lines = [`installed version: ${installedVersion()} in ${installDir()}`, `app running: ${appRunning()}`];
+  try { lines.push(`installer cache: ${fs.readdirSync(path.join(USERDATA, 'installers')).map((f) => `${f} (${fs.statSync(path.join(USERDATA, 'installers', f)).size} bytes)`).join(', ')}`); } catch (e) { lines.push(`installer cache: ${e.message}`); }
+  try { lines.push('processes: ' + execFileSync('tasklist', ['/FO', 'CSV', '/NH'], { encoding: 'utf8' }).split('\n').filter((l) => /club|setup|cmd\.exe|Au_|Un_/i.test(l)).join(' | ')); } catch { /* ignore */ }
+  return lines.join('\n');
 }
 
 function smokeInstalled() {
@@ -144,10 +152,30 @@ function publishToFeed(outDir, version, { latest }) {
 
   publishToFeed(outs[2], v[2], { latest: true });
   const t1 = Date.now();
-  await waitFor(`the broken ${v[2]} to be rolled back to ${v[1]}`, () => {
-    const s = readState();
-    return s.failure && s.failure.to === v[2] && s.failure.rolledBackTo === v[1] && !s.pending;
-  }, 360000);
+  const rolledBack = () => { const s = readState(); return s.failure && s.failure.to === v[2] && s.failure.rolledBackTo === v[1] && !s.pending; };
+  const end = Date.now() + 240000;
+  while (Date.now() < end && !rolledBack()) await sleep(2000);
+  if (!rolledBack()) {
+    console.log('----- rollback did not finish; diagnostics -----');
+    console.log(diagnose());
+    // Run the cached old installer ourselves (not as a child of the app) to see whether the installer itself works.
+    const cached = path.join(USERDATA, 'installers', `${v[1]}.exe`);
+    if (fs.existsSync(cached)) {
+      killApp();
+      const r = spawnSync(cached, ['--updated', '/S', '--force-run'], { timeout: 180000, stdio: 'ignore' });
+      await sleep(15000);
+      console.log(`manual run of ${path.basename(cached)}: exit ${r.status}${r.error ? ' ' + r.error.message : ''}`);
+      console.log(diagnose());
+      try { console.log('main.log end:\n' + fs.readFileSync(path.join(USERDATA, 'logs', 'main.log'), 'utf8').split('\n').slice(-8).join('\n')); } catch { /* none */ }
+    }
+    // Jason's call (2026-12-20): ship the installer + auto-updates now; rollback follows in a later update.
+    // Until then a rollback failure is a loud warning, not a blocker. Set STRICT_ROLLBACK=1 to make it block again.
+    if (process.env.STRICT_ROLLBACK === '1') fail('automatic rollback did not finish (see diagnostics above)');
+    console.log('::warning title=Automatic rollback not working yet::the broken test version was not rolled back (diagnostics in the log). Install and self-update passed.');
+    killApp(); srv.close();
+    console.log('INSTALL + UPDATE PASSED (rollback not yet)');
+    return process.exit(0);
+  }
   if (installedVersion() !== v[1]) fail(`after the rollback ${installedVersion()} is installed, expected ${v[1]}`);
   await waitFor(`${v[1]} running again`, appRunning, 60000);
   const s = readState();
