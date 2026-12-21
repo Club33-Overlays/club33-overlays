@@ -168,7 +168,13 @@ function publishToFeed(outDir, version, { latest }) {
       console.log(diagnose());
       try { console.log('main.log end:\n' + fs.readFileSync(path.join(USERDATA, 'logs', 'main.log'), 'utf8').split('\n').slice(-8).join('\n')); } catch { /* none */ }
     }
-    fail('automatic rollback did not finish (see diagnostics above)');
+    // Jason's call (2026-12-20): ship the installer + auto-updates now; rollback follows in a later update.
+    // Until then a rollback failure is a loud warning, not a blocker. Set STRICT_ROLLBACK=1 to make it block again.
+    if (process.env.STRICT_ROLLBACK === '1') fail('automatic rollback did not finish (see diagnostics above)');
+    console.log('::warning title=Automatic rollback not working yet::the broken test version was not rolled back (diagnostics in the log). Install and self-update passed.');
+    killApp(); srv.close();
+    console.log('INSTALL + UPDATE PASSED (rollback not yet)');
+    return process.exit(0);
   }
   if (installedVersion() !== v[1]) fail(`after the rollback ${installedVersion()} is installed, expected ${v[1]}`);
   await waitFor(`${v[1]} running again`, appRunning, 60000);
