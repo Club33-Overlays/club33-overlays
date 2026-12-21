@@ -7,6 +7,7 @@ const recipes = require('../../packs/enshrouded/ui/recipes.js');
 const builds = require('../../packs/enshrouded/ui/builds.js');
 const gear = require('../../packs/enshrouded/ui/gear.js');
 const farming = require('../../packs/enshrouded/ui/farming.js');
+const consumables = require('../../packs/enshrouded/ui/consumables.js');
 
 const data = {
   quests: [{ id: 'q1', name: 'First Steps', region: 'Springlands', main: true, steps: ['Light the Flame', 'Find the Blacksmith'], source: ['s'], verified: true },
@@ -79,6 +80,38 @@ describe('quests tab: survivors view', () => {
     root.querySelector('button.view-quests').click();
     expect(root.querySelector('[data-survivor]')).toBeNull();
     expect(root.querySelector('[data-quest="q1"]')).not.toBeNull();
+  });
+});
+
+describe('recipes tab: many recipes', () => {
+  it('shows 120 at a time with a Show more button, plus time, tools and level', () => {
+    const many = Array.from({ length: 300 }, (_, i) => ({ id: `x${i}`, name: `Thing ${i}`, station: 'Kitchen', yield: 5, seconds: 90, needs: ['Cooking Station'], water: 5, level: 20,
+      ingredients: [{ name: 'Salt', qty: 1 }], source: ['enshrouded.tools'], verified: true }));
+    recipes.render(root, { ...ctx(), data: { ...data, recipes: many } });
+    expect(root.querySelectorAll('[data-recipe]').length).toBe(120);
+    const t = root.querySelector('[data-recipe="x0"]').textContent;
+    expect(t).toContain('1 min 30s'); expect(t).toContain('needs Cooking Station'); expect(t).toContain('5 water'); expect(t).toContain('Lv 20');
+    root.querySelector('button.more').click();
+    expect(root.querySelectorAll('[data-recipe]').length).toBe(240);
+  });
+});
+
+describe('food, potions, gems and spells', () => {
+  const items = [
+    { id: 'beef-stew', name: 'Beef Stew', kind: 'food', rarity: 'Uncommon', foodType: 'Meat', duration: '50 min', stats: [{ stat: 'Health', value: '240' }],
+      recipe: { station: 'Kitchen', needs: ['Cooking Station'], seconds: 360, makes: 5, ingredients: [{ name: 'Eggs', qty: 2 }] }, unlock: 'start the quest Cooking Warm Food',
+      url: 'https://www.enshrouded.tools/items/beef-stew', source: ['enshrouded.tools'], verified: true },
+    { id: 'gem-of-burning', name: 'Gem of Burning', kind: 'gem', rarity: 'Common', itemLevel: '1 to 105', stats: [{ stat: 'Fire Damage per Second', value: '6' }],
+      found: { places: 1, firstPlace: "Moth's Grove" }, chests: 12, droppedBy: ['Hollow Reaper'], source: ['enshrouded.tools'], verified: true }];
+  it('lists them with buffs, recipe, unlock and where to find them, filtered by kind', () => {
+    consumables.render(root, { ...ctx(), data: { ...data, consumables: { items } } });
+    const stew = root.querySelector('[data-consumable="beef-stew"]').textContent;
+    for (const x of ['Beef Stew', 'Meat', '50 min', 'Health 240', 'Kitchen', 'needs Cooking Station', 'makes 5', '2 × Eggs', 'Unlocks: start the quest Cooking Warm Food']) expect(stew).toContain(x);
+    const gem = root.querySelector('[data-consumable="gem-of-burning"]').textContent;
+    for (const x of ['Fire Damage per Second 6', "Moth's Grove", '12 chests', 'Hollow Reaper', 'item level 1 to 105']) expect(gem).toContain(x);
+    const sel = root.querySelector('select.kind'); sel.value = 'gem'; sel.dispatchEvent(new window.Event('change'));
+    expect(root.querySelector('[data-consumable="beef-stew"]')).toBeNull();
+    expect(root.querySelector('[data-consumable="gem-of-burning"]')).not.toBeNull();
   });
 });
 

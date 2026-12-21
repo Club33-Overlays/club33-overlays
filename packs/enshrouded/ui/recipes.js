@@ -1,7 +1,9 @@
 (function () {
 'use strict';
 // Recipe tracker: mark unlocked, pin recipes with a craft count, and see what you still need.
-const state = { q: '', station: '', unlockedOnly: false, view: 'recipes' };
+const state = { q: '', station: '', unlockedOnly: false, view: 'recipes', limit: 120 };
+const PAGE = 120;
+const fmtTime = (s) => (!s ? 'instant' : s < 60 ? `${s}s` : s % 60 ? `${Math.floor(s / 60)} min ${s % 60}s` : `${s / 60} min`);
 const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 
 function needsBlock(ctx, rerender) {
@@ -21,8 +23,15 @@ function needsBlock(ctx, rerender) {
 function render(root, ctx) {
   const { h, badge, clear } = globalThis.C33;
   const rr = () => render(root, ctx);
-  const views = h('div', { class: 'view-switch' }, [['recipes', 'Recipes'], ['blocks', 'Building blocks']].map(([id, label]) =>
-    h('button', { class: state.view === id ? 'active' : '', onclick: () => { state.view = id; rr(); } }, label)));
+  const views = h('div', { class: 'view-switch' }, [['recipes', 'Recipes'], ['items', 'Food, gems & spells'], ['blocks', 'Building blocks']].map(([id, label]) =>
+    h('button', { class: `view-${id}${state.view === id ? ' active' : ''}`, onclick: () => { state.view = id; rr(); } }, label)));
+  const cons = (typeof require === 'function' ? (() => { try { return require('./consumables.js'); } catch (e) { return null; } })() : null) || (globalThis.C33Tools && globalThis.C33Tools.consumables);
+  if (state.view === 'items' && cons) {
+    const box = h('div', {});
+    clear(root).append(views, box);
+    cons.render(box, ctx);
+    return;
+  }
   if (state.view === 'blocks' && globalThis.C33Tools && globalThis.C33Tools.blocks) {
     const box = h('div', {});
     clear(root).append(views, box);
@@ -44,10 +53,11 @@ function render(root, ctx) {
     h('div', { class: 'split' },
       h('div', { class: 'col' },
         h('div', { class: 'toolbar' },
-          h('input', { type: 'search', placeholder: 'Recipe or ingredient…', value: state.q, oninput: (e) => { state.q = e.target.value; rr(); } }),
-          h('select', { onchange: (e) => { state.station = e.target.value; rr(); } }, h('option', { value: '' }, 'All stations'), stations.map((s) => h('option', { value: s, selected: s === state.station }, s))),
-          h('label', {}, h('input', { type: 'checkbox', checked: state.unlockedOnly, onchange: (e) => { state.unlockedOnly = e.target.checked; rr(); } }), ' Unlocked only')),
-        h('div', { class: 'list' }, list.map((r) => {
+          h('input', { type: 'search', placeholder: 'Recipe or ingredient…', value: state.q, oninput: (e) => { state.q = e.target.value; state.limit = PAGE; rr(); } }),
+          h('select', { onchange: (e) => { state.station = e.target.value; state.limit = PAGE; rr(); } }, h('option', { value: '' }, 'All stations'), stations.map((s) => h('option', { value: s, selected: s === state.station }, s))),
+          h('label', {}, h('input', { type: 'checkbox', checked: state.unlockedOnly, onchange: (e) => { state.unlockedOnly = e.target.checked; rr(); } }), ' Unlocked only'),
+          h('span', { class: 'dim' }, `${list.length} recipes`)),
+        h('div', { class: 'list' }, list.slice(0, state.limit).map((r) => {
           const pin = pinned.find((p) => p.id === r.id);
           return h('div', { class: 'card recipe', 'data-recipe': r.id },
             h('div', { class: 'row' },
@@ -62,8 +72,12 @@ function render(root, ctx) {
                   onchange: (e) => setPins(pinned.map((p) => (p.id === r.id ? { id: r.id, crafts: Math.max(1, Math.floor(+e.target.value || 1)) } : p))) }),
                 h('button', { class: 'unpin', onclick: () => setPins(pinned.filter((p) => p.id !== r.id)) }, 'Unpin'))
                 : h('button', { class: 'pin', onclick: () => setPins([...pinned, { id: r.id, crafts: 1 }]) }, '📌 Pin')),
-            h('div', { class: 'small' }, r.ingredients.map((i) => `${i.qty ?? '?'} × ${i.name}`).join(' · ')));
-        }))),
+            h('div', { class: 'small' }, r.ingredients.map((i) => `${i.qty ?? '?'} × ${i.name}`).join(' · ')),
+            (r.seconds !== undefined || r.needs || r.water || r.level) ? h('div', { class: 'small dim recipe-facts' }, [
+              r.seconds !== undefined ? fmtTime(r.seconds) : null, (r.needs || []).length ? `needs ${r.needs.join(' and ')}` : null,
+              r.water ? `${r.water} water` : null, r.level ? `Lv ${r.level}` : null, r.category || null].filter(Boolean).join(' · ')) : null);
+        })),
+        list.length > state.limit ? h('button', { class: 'more', onclick: () => { state.limit += PAGE; rr(); } }, `Show more (${list.length - state.limit} left)`) : null),
       h('div', { class: 'col side' }, needsBlock(ctx, rr))));
 }
 
