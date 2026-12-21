@@ -5,6 +5,8 @@
 // Positions: map u/v from enshrouded.tools (see logic/navmap.js). The overlay's nav panel points from you to the target.
 const SVGNS = 'http://www.w3.org/2000/svg';
 const state = { q: '', pick: null, hereMode: false, zoom: { x: 0, y: 0, w: 1000 }, regionsHl: null, layers: { places: true, bosses: true, survivors: true } };
+const LIVE_FRESH_MS = 5000;
+const liveMe = (ctx) => (ctx.live && Date.now() - ctx.live.at < LIVE_FRESH_MS ? { u: ctx.live.u, v: ctx.live.v, how: 'live', heading: ctx.live.heading } : null);
 const fmtM = (m) => `${Math.round(m).toLocaleString('en-US')} m`;
 const nav = () => (globalThis.C33E && globalThis.C33E.navmap) || (typeof require === 'function' ? require('../logic/navmap.js') : null);
 
@@ -70,6 +72,26 @@ function readout(me, target) {
   return `${N.compass(b)} · ${fmtM(N.distance(me, target))} to ${target.label}${target.estimated ? ' (spot estimated)' : ''}`;
 }
 
+// Live position: off until the player turns it on. Reads the game's memory, read-only (agreed exception, see CLAUDE.md).
+function liveCard(ctx, live, rr) {
+  const { h } = globalThis.C33;
+  const on = !!(ctx.settings && ctx.settings.livePosition && ctx.settings.livePosition.enabled);
+  const set = (enabled) => ctx.setSettings && ctx.setSettings({ livePosition: { enabled } }).then(rr);
+  if (!on) return h('div', { class: 'card live-card small' },
+    h('b', {}, 'Live position (off)'),
+    h('div', { class: 'dim' }, 'Lets the map and the overlay arrow follow you as you play. While the game runs, the app reads only your position and the camera direction from the game\'s memory. It never writes anything, never injects and never sends input. A game update can stop it until we update the app. Windows only.'),
+    h('button', { class: 'live-on', onclick: () => set(true) }, 'Turn on Live position'));
+  const st = ctx.liveStatus && ctx.liveStatus.state;
+  const msg = live ? `tracking · grid ${nav().gridRef(live)} · heading ${Math.round(live.heading)}°`
+    : st === 'no-game' ? 'waiting for Enshrouded to start' : st === 'searching' ? 'looking for your position in the game (load into the world and move a little)'
+      : st === 'unavailable' ? 'not available on this computer' : 'starting…';
+  return h('div', { class: 'card live-card small' },
+    h('b', {}, 'Live position is on'), h('span', { class: 'dim' }, ` · ${msg}`),
+    h('div', { class: 'row' },
+      live ? h('button', { class: 'live-north', title: 'Face north using the compass at the top of the game screen, then press', onclick: () => window.c33 && window.c33.livePosition && window.c33.livePosition.calibrateNorth().then(rr) }, 'Set north (face north in game first)') : null,
+      h('button', { class: 'live-off', onclick: () => set(false) }, 'Turn off')));
+}
+
 function render(root, ctx) {
   const { h, clear } = globalThis.C33;
   const N = nav();
@@ -127,7 +149,8 @@ function render(root, ctx) {
     const t = N.survivorTarget(idx, sv, ctx.data.quests);
     if (t) map.append(svg('circle', { cx: t.u * 1000, cy: t.v * 1000, r: pinR * 1.2, class: 'pin pin-survivor' }, svg('title', {}, t.label)));
   }
-  const me = navState.me, target = navState.target;
+  const live = liveMe(ctx);
+  const me = live || navState.me, target = navState.target;
   if (me && target) map.append(svg('line', { x1: me.u * 1000, y1: me.v * 1000, x2: target.u * 1000, y2: target.v * 1000, class: 'map-route' }));
   if (target) map.append(svg('circle', { cx: target.u * 1000, cy: target.v * 1000, r: pinR * 2.2, class: 'map-target' }, svg('title', {}, target.label)));
   if (me) map.append(svg('circle', { cx: me.u * 1000, cy: me.v * 1000, r: pinR * 1.8, class: 'map-me' }, svg('title', {}, 'You')));
@@ -163,7 +186,8 @@ function render(root, ctx) {
     results.length ? h('div', { class: 'map-results' }, results.map((r) => h('div', { class: 'map-result row' },
       h('span', { class: 'tag' }, r.kind), h('span', {}, r.name), r.note ? h('span', { class: 'dim small' }, r.note) : null,
       (r.target || r.regions) ? h('button', { class: 'go', onclick: () => goTo(r) }, r.regions ? 'Show where' : 'Navigate here') : null))) : null,
-    h('div', { class: 'nav-readout card small' }, readout(me, target)),
+    h('div', { class: 'nav-readout card small' }, readout(me, target), live ? h('span', { class: 'dim' }, ' · from your live position') : null),
+    liveCard(ctx, live, rr),
     h('div', { class: 'map-wrap' }, map,
       p ? h('div', { class: 'card map-pick' }, h('b', {}, p.name), h('div', { class: 'small dim' }, [p.type, p.region, p.level ? `Lv ${p.level}` : null, `grid ${N.gridRef(p)}`, p.estimated ? 'position estimated' : null].filter(Boolean).join(' · ')),
         h('button', { class: 'go', onclick: () => { state.pick = null; setNav({ target: { u: p.u, v: p.v, label: p.name, estimated: !!p.estimated } }); } }, 'Navigate here'),
