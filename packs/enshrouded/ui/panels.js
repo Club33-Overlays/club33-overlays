@@ -12,7 +12,7 @@ const state = {
   goalError: '',
 };
 const KIND_TAB = { quest: 'quests', recipe: 'recipes', item: 'gear', location: 'farming', unlock: 'farming' };
-const ACTIONABLE_FARM_KINDS = new Set(['Location', 'How to get / unlock', 'Boss', 'Survivor / vendor', 'Craft it']);
+const ACTIONABLE_FARM_KINDS = new Set(['Found at', 'Drops and chests', 'Location', 'How to get / unlock', 'Boss', 'Survivor / vendor', 'Craft it']);
 
 function getQuestsMod() {
   return (typeof require === 'function') ? require('./quests.js') : globalThis.C33Tools.quests;

@@ -15,6 +15,13 @@ describe('enemy pages (enshrouded.tools)', () => {
     expect(e.taken).toEqual({ Cutting: 0.8, Piercing: 0.8, Blunt: 1.2, Poison: 0.5, Fire: 0.8, Ice: 1.2, Shroud: 1, Shock: 0.5 });
     expect(e.url).toBe('https://www.enshrouded.tools/enemies/x');
   });
+  it('stops the faction at the next field when a page has no Regions line, and reads the boss flag', () => {
+    const e = parseEnemy({ path: '/enemies/y', text: 'Enemies/The Fell/Fell ThunderbruteFactionThe FellBossYesXP multiplierx3Health per extra player+48%Fell Thunderbrute...Damage takenCutting100%DropsX' });
+    expect(e).toMatchObject({ faction: 'The Fell', boss: true, xp: 3, regions: [] });
+    const d = parseEnemy({ path: '/enemies/z', text: 'Enemies/Drak/Drak WarriorFactionDrakEarly Access nameDrak WarriorBehaviorHostileRegionsKindlewastesXP multiplierx1Damage takenCutting100%' });
+    expect(d).toMatchObject({ faction: 'Drak', regions: ['Kindlewastes'] });
+    expect(d.boss).toBeUndefined();
+  });
   it.skipIf(!EN)('reads every enemy page with all eight damage types', () => {
     const all = EN.pages.map(parseEnemy).filter(Boolean);
     expect(all.length).toBeGreaterThanOrEqual(140);

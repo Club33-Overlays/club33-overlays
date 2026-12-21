@@ -14,6 +14,17 @@ function sourcesFor(data, material) {
   for (const l of data.locations || []) if (mentions(l)) hits.push({ kind: 'Location', title: `${l.name}${l.region ? ` (${l.region})` : ''}`, text: l.why || l.where || '', x: l });
   for (const s of data.survivors || []) if (mentions(s)) hits.push({ kind: 'Survivor / vendor', title: `${s.name} — ${s.role || ''}`, text: s.where || s.why || '', x: s });
   for (const b of data.bosses || []) if (mentions(b)) hits.push({ kind: 'Boss', title: `${b.name}${b.region ? ` (${b.region})` : ''}`, text: b.why || '', x: b });
+  const places = ((data.world && data.world.places) || []).filter((p) => [...(p.ores || []), ...(p.plants || [])].some((x) => String(x).toLowerCase() === m))
+    .sort((a, b) => (a.level || 99) - (b.level || 99) || a.name.localeCompare(b.name));
+  for (const p of places.slice(0, 15)) hits.push({ kind: 'Found at', title: `${p.name} (${[p.region, p.level ? `Lv ${p.level}` : null].filter(Boolean).join(', ')})`,
+    text: `${(p.ores || []).some((x) => String(x).toLowerCase() === m) ? 'Ore deposits' : 'Grows or lies'} within 300 m${p.type ? ` · ${p.type}` : ''}`, x: p });
+  if (places.length > 15) hits.push({ kind: 'Found at', title: `…and ${places.length - 15} more places`, text: 'Search the World tab for the full list.', x: {} });
+  for (const c of (data.consumables && data.consumables.items) || []) {
+    if (c.name.toLowerCase() !== m) continue;
+    const t = [c.found ? `${c.found.places} place${c.found.places > 1 ? 's' : ''} in the world${c.found.firstPlace ? ` (e.g. ${c.found.firstPlace})` : ''}` : null, c.chests ? `${c.chests} chests can roll it` : null,
+      (c.droppedBy || []).length ? `dropped by ${c.droppedBy.join(', ')}` : null, c.fishing ? 'caught while fishing' : null].filter(Boolean).join(' · ');
+    if (t) hits.push({ kind: 'Drops and chests', title: c.name, text: t, x: c });
+  }
   for (const r of data.recipes || []) if (r.name.toLowerCase() !== m && r.ingredients.some((i) => i.name.toLowerCase() === m)) hits.push({ kind: 'Used in', title: r.name, text: r.station, x: r });
   return hits;
 }
