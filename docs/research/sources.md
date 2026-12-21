@@ -1,0 +1,29 @@
+# Game data sources (checked 2026-12-21)
+
+Every site below was crawled page by page (text, tables, links, buttons, form fields), saved under
+`tools/input/c33-crawl-*.json` (git-ignored: large; re-crawl script in the conversation notes), and read
+for what the app can use. Facts only (names, numbers); no code, images or long text copied.
+
+| Source | Pages | Game version | Use it for | Trust |
+|---|---|---|---|---|
+| enshrouded.tools | 3,869 (whole sitemap + linked) | 1.0 | Skill tree, items, perks per rarity, enemies (damage taken per type), gems, status effects, Flame altar, attributes | Primary. Verified = matches the page. |
+| wikily.gg/enshrouded | ~4,100 (in progress) | 1.0 | **The damage number the game shows, per item level**, durability, rune upgrade costs and values, crafting | Secondary; cross-check against enshrouded.tools where both have a value. |
+| enshrouded.wiki.gg | 4,533 articles (API) | mixed; much is Early Access | Enemy resistance table (partly ???), lore. Weapon pages lack damage; some 1.0 values outdated (e.g. Shroud Vessel's Greatsword speed 0.7 vs 0.77) | Use only where nothing better; mark unverified. CC BY-SA. |
+| enshroudedcompanion.com | 137 | Early Access v0.9.1.2, says "not yet verified for 1.0" | Damage-calculator shape only | Low for numbers. |
+| shrouded.tools | not reachable from Chrome today | datamined | Per-weapon "Damage (Power)", enemy susceptibilities "exact"; armor curve / crit roll are placeholders by its own note | Retry; facts only. |
+
+## Character rules (enshrouded.tools /attributes, 1.0)
+- Base Health 100, Mana 100, Stamina 100. Stamina regen 8/s after 0.5 s.
+- Per attribute point: Constitution +50 Health, Spirit +20 Mana, Endurance +10 Stamina,
+  Strength +5% melee damage, Dexterity +5% bow and dagger damage, Intelligence +5% magic damage.
+- Flame level L (1–11) adds L−1 to every attribute. Flame skills (5 points) add 1 per 2 Flame levels.
+- Base crit chance 10%, crit deals +80% (enshrouded.tools). Companion calculator assumes 150% total — conflict; use enshrouded.tools.
+- Armor subtracts 1 damage per point from incoming hits, up to 60% reduction; some skills raise the cap.
+- Server settings scale player Health/Mana/Stamina ×0.25–×4.
+
+## Damage (what is and isn't known)
+- In-game weapon damage per item level: wikily.gg (e.g. Shroud Vessel's Greatsword drop: 16 at level 1, 138 at 55; crafted 118 at 46, +1 level per rune upgrade: 120, 123, 124, 127, 129).
+- Damage split by type and multiplier: enshrouded.tools item pages.
+- Enemy damage taken per type (1.0): enshrouded.tools enemy pages, e.g. G.A.R.D. Dozer Blunt 120%, Ice 120%, Poison 50%, Shock 50%.
+- Heavy attack ×2 and weak points: companion site (Early Access) — unverified for 1.0.
+- Order of bonuses: additive % bonuses (attribute + skills + gear of the matching kind) then multiplied; reported by community testing, not official.

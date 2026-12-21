@@ -61,7 +61,7 @@ function renderRecommendations(ctx, rr) {
     const dmg = w.stats && w.stats.weaponDamage ? `${w.stats.weaponDamage} dmg` : '';
     const sub = [w.level ? `Lv ${w.level}` : '', up, dmg].filter(Boolean).join(' · ');
     const gem = w.gem ? `💎 ${w.gem.name || w.gem.id}${w.gem.level ? ` Lv ${w.gem.level}` : ''}` : '';
-    return h('div', { class: `gear-weapon ${rar}`, 'data-bar': `${w.bar}-${w.barSlot}` },
+    return h('div', { class: `gear-weapon ${rar}`, 'data-bar': `${w.bar}-${w.barSlot}`, ...((globalThis.C33Tools || {}).itemCard ? globalThis.C33Tools.itemCard.attrs(w) : {}) },
       h('div', { class: 'slot-label' }, `Bar ${w.bar} · #${w.barSlot}`),
       h('div', { class: 'slot-name' }, icon('gear', w), ' ', w.name),
       sub ? h('div', { class: 'slot-level' }, sub) : null,
@@ -265,6 +265,7 @@ function render(root, ctx) {
   const gs = typeof require === 'function' ? require('./gearswap.js') : globalThis.C33Tools.gearSwap;
   clear(root).append(
     cs ? cs.render(ctx) : null,
+    (globalThis.C33Tools || {}).charSheet ? globalThis.C33Tools.charSheet.render(ctx, { rr }) : null,
     gs ? gs.renderSwap(ctx, rr) : null,
     renderRecommendations(ctx, rr),
     renderBaseStorage(ctx, rr),

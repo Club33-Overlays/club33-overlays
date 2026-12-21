@@ -50,7 +50,7 @@ function renderSwap(ctx, rr) {
   return h('div', { class: 'card gear-swap', 'data-section': 'swap' },
     h('h3', {}, 'Swap and compare'),
     ch && !worn.length ? h('div', { class: 'worn dim small' }, `${ch.name || 'Your character'} has no armor, shield or rings on in the imported save, so swaps start from empty slots.`) :
-    ch ? h('table', { class: 'worn small' }, worn.map((w) => h('tr', {}, h('td', { class: 'dim' }, w.slot), h('td', {}, w.name), h('td', {}, w.rarity),
+    ch ? h('table', { class: 'worn small' }, worn.map((w) => h('tr', w.item ? { 'data-gear': w.item.slug, 'data-rarity': w.rarity, 'data-level': Number.isFinite(w.level) ? w.level : '' } : {}, h('td', { class: 'dim' }, w.slot), h('td', {}, w.name), h('td', {}, w.rarity),
       h('td', {}, w.item ? '' : h('span', { class: 'unverified' }, 'not in the item database'))))) :
       h('div', { class: 'dim small' }, 'Import your character (Import tab) to compare against what you wear. Without it, swaps start from empty slots.'),
     h('div', { class: 'row' },
@@ -82,7 +82,7 @@ function renderDb(ctx) {
   const draw = () => {
     const q = st.q.trim().toLowerCase();
     const hits = all.filter((x) => (!st.type || x.type === st.type) && (!q || x.name.toLowerCase().includes(q) || (x.set || '').toLowerCase().includes(q)));
-    clear(list).append(...hits.slice(0, 60).map((x) => h('div', { class: 'db-item' },
+    clear(list).append(...hits.slice(0, 60).map((x) => h('div', { class: 'db-item', 'data-gear': x.slug, 'data-rarity': x.rarity },
       h('b', {}, x.name), x.variant ? h('span', { class: 'dim' }, ` (${x.variant})`) : null,
       h('span', { class: 'small dim' }, ` ${x.rarity} ${x.type}${x.cls ? ` · ${x.cls}` : ''} · level ${x.level[0] === x.level[1] ? x.level[0] : `${x.level[0]}–${x.level[1]}`}`), ' ',
       h('a', { class: 'src small', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal(x.url); } }, 'page'),

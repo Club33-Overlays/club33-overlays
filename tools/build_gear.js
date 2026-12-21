@@ -20,6 +20,7 @@ function readPerks(L, from, fallbackRarity, skillNames) {
   for (let i = from; i < L.length && i < from + 80; i++) {
     const t = L[i];
     if (STOP.has(t)) break;
+    if (/^(Item level|Upgrade tiers|Tier \d+|Level \d+)$/.test(t)) break;   // upgrade tables follow the perk list
     if (RARITIES.includes(t)) { rarity = t; last = null; continue; }
     if (VALUE.test(t) && last) { last.value = (last.value || 0) + num(t); if (/%$/.test(t)) last.unit = '%'; continue; }
     if (isSentence(t)) { if (last && /skill level/i.test(t)) last.skill = true; continue; }
@@ -85,6 +86,20 @@ function parsePage(page, tree) {
   if (at('Bonus per rarity') >= 0) item.perksByRarity = readPerks(L, at('Bonus per rarity') + 1, item.rarity, skillNames);
   else if (at('Perks') >= 0) item.perksByRarity = readPerks(L, at('Perks') + 1, item.rarity, skillNames);
   else item.perksByRarity = [];
+  if (at('In-game text') >= 0) item.inGameText = L[at('In-game text') + 1];
+  if (at('About') >= 0) item.about = L[at('About') + 1];
+  if (at('Dropped by') >= 0) {
+    item.droppedBy = [];
+    for (let j = at('Dropped by') + 2; j + 1 < L.length && !STOP.has(L[j]) && !['Perks', 'How to craft', 'Bonus per rarity', 'Found in'].includes(L[j]); j += 2) item.droppedBy.push({ name: L[j], kind: L[j + 1] });
+  }
+  if (at('How to craft') >= 0) {
+    let j = at('How to craft') + 1;
+    const craft = { at: L[j++], materials: [] };
+    if (/^Needs /.test(L[j] || '')) craft.needs = L[j++].replace(/^Needs /, '');
+    if (/^(Instant|\d+(\.\d+)?\s*s|\d+m)/.test(L[j] || '')) j++;
+    for (; j + 1 < L.length && /^x\d+$/.test(L[j + 1]); j += 2) craft.materials.push([L[j], +L[j + 1].slice(1)]);
+    item.craft = craft;
+  }
   // clothes with no stats at all (outfits): kept for completeness, hidden from comparisons
   if (!item.level[1] && !Object.keys(item.base).length && !item.armorByRarity && !item.perksByRarity.length && !item.weapon) item.cosmetic = true;
   return item;

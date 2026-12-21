@@ -83,6 +83,14 @@ function attach(ctx) {
           return { worn: c().querySelectorAll('.worn tr').length, rows: c().querySelectorAll('.swap-table tr').length - 1, db: document.querySelector('[data-section="gear-db"] h3').textContent };
         })()`); await wait(500);
         fs.writeFileSync(`${process.env.C33_SHOTS}/gear-swap.png`, (await w.webContents.capturePage()).toPNG());
+        ctx.store.setProgress('enshrouded', { flameLevel: 9, sheetWeapon: { slug: 'abysswalker', name: 'Abysswalker', rarity: 'Legendary', level: 55 }, sheetTarget: 'ancient-b-l-d-r-construct' });
+        ctx.broadcast({ type: 'progress-changed', packId: 'enshrouded' }); await wait(900);
+        report.sheet = await w.webContents.executeJavaScript(`(() => { const s = document.querySelector('[data-section="sheet"]'); s.scrollIntoView(); const v = (k) => (s.querySelector('[data-stat="' + k + '"] .v') || {}).textContent; return { health: v('health'), shown: v('shown'), hit: v('hit'), dps: v('dps'), vs: v('vs') }; })()`);
+        await wait(300);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/sheet.png`, (await w.webContents.capturePage()).toPNG());
+        report.card = await w.webContents.executeJavaScript(`(async () => { document.querySelector('[data-section="sheet"] [data-gear]').click(); await new Promise(r => setTimeout(r, 300)); const c = document.querySelector('.item-card'); return c ? c.querySelector('.ic-name').textContent + ' | ' + c.querySelector('.ic-damage').textContent : null; })()`);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/item-card.png`, (await w.webContents.capturePage()).toPNG());
+        await w.webContents.executeJavaScript(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))`);
         ctx.openMain('recipes'); await wait(1200);
         await w.webContents.executeJavaScript("[...document.querySelectorAll('.view-switch button')].find(b=>b.textContent==='Building blocks').click()"); await wait(800);
         fs.writeFileSync(`${process.env.C33_SHOTS}/blocks.png`, (await w.webContents.capturePage()).toPNG());

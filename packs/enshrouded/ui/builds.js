@@ -54,10 +54,11 @@ function render(root, ctx) {
             h('option', { value: '' }, '+ add gear…'), items.map((it) => h('option', { value: it.id }, `${it.name}${it.slot ? ` (${it.slot})` : ''}`))),
           h('ul', {}, r.gear.map((g, i) => h('li', {}, h('b', {}, g.name || g.id), ' ', badge(g), ' ', h('button', { class: 'small', onclick: () => saveBuild({ ...active, gear: active.gear.filter((_, j) => j !== i) }) }, '✕')))))),
       h('div', { class: 'col side' },
+        (globalThis.C33Tools || {}).charSheet ? globalThis.C33Tools.charSheet.render(ctx, { tree: active.tree || {}, title: `${active.name}: character sheet`, rr }) : null,
         h('div', { class: 'card totals' }, h('h3', {}, 'Gear totals (listed bonuses)'),
           tKeys.length ? h('table', {}, tKeys.map((k) => h('tr', {}, h('td', {}, k), h('td', { class: 'num' }, String(totals[k])))))
             : h('div', { class: 'dim' }, 'Add nodes or gear with bonuses to see totals.'),
-          h('div', { class: 'small dim' }, 'Sums of the bonuses written on nodes and gear. Enshrouded doesn\'t publish its damage formulas, so no derived numbers.')),
+          h('div', { class: 'small dim' }, 'Sums of the bonuses written on nodes and gear. The character sheet above turns them into Health, armor and damage.')),
         h('div', { class: 'card' }, h('h3', {}, 'Share'),
           h('button', { class: 'copy', onclick: () => { const code = ctx.lib.encodeBuild({ name: active.name, nodes: active.nodes, gear: active.gear, tree: active.tree || {}, treeEstimated: active.treeEstimated || [] }); if (navigator.clipboard) navigator.clipboard.writeText(code); root.querySelector('textarea.paste').value = code; } }, 'Copy code'))));
   }
