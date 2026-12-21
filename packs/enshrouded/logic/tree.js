@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 // Skill tree rules (pure): which nodes can be taken or emptied, points used, attribute totals, and placing an
-// imported character's points on the tree. Allocation = { nodeId: rank }.
+// imported character's points on the tree. Allocation = { nodeId: level }. Layout and links: enshrouded.tools.
 const ATTRIBUTES = ['Strength', 'Constitution', 'Dexterity', 'Endurance', 'Intelligence', 'Spirit'];
 const cache = new WeakMap();
 
@@ -15,22 +15,20 @@ function graph(tree) {
 const nodeOf = (tree, id) => tree.nodes.find((n) => n.id === id);
 const taken = (alloc, id) => (alloc[id] || 0) > 0;
 
-// Nodes with points that connect back to the start. The start itself is open from the beginning: you never
-// have to take it, its neighbours are available to everyone (checked against real saves).
+// The 12 Spark roots on the inner ring are always on (saves never list them, every real save connects back to
+// them). Points count as connected when they link back to any root.
+const isRoot = (tree, id) => (tree.roots || []).includes(id);
 function reachable(tree, alloc) {
-  const adj = graph(tree), seen = new Set();
-  const seeds = openNodes(tree).filter((id) => taken(alloc, id));
-  const q = [...seeds]; seeds.forEach((s) => seen.add(s));
-  while (q.length) for (const m of adj.get(q.shift()) || []) if (taken(alloc, m) && !seen.has(m)) { seen.add(m); q.push(m); }
+  const adj = graph(tree), seen = new Set(), q = [];
+  for (const r of tree.roots || []) for (const m of adj.get(r) || []) if (taken(alloc, m) && !isRoot(tree, m) && !seen.has(m)) { seen.add(m); q.push(m); }
+  while (q.length) for (const m of adj.get(q.shift()) || []) if (taken(alloc, m) && !isRoot(tree, m) && !seen.has(m)) { seen.add(m); q.push(m); }
   return seen;
 }
-// Open from the beginning: the start, its neighbours, and the ends of the ring spokes (tree.entries).
-function openNodes(tree) { return [tree.start, ...(graph(tree).get(tree.start) || []), ...(tree.entries || [])]; }
-const openFromStart = (tree, id) => openNodes(tree).includes(id);
+const openFromStart = (tree, id) => (graph(tree).get(id) || []).some((m) => isRoot(tree, m));
 
 function canAdd(tree, alloc, id) {
   const n = nodeOf(tree, id);
-  if (!n || (alloc[id] || 0) >= n.maxRank) return false;
+  if (!n || isRoot(tree, id) || (alloc[id] || 0) >= n.maxRank) return false;
   if (taken(alloc, id) || openFromStart(tree, id)) return true;
   return (graph(tree).get(id) || []).some((m) => taken(alloc, m));
 }
@@ -38,7 +36,7 @@ function canRemove(tree, alloc, id) {
   if (!taken(alloc, id)) return false;
   if (alloc[id] > 1) return true;
   const rest = { ...alloc }; delete rest[id];
-  const left = Object.keys(rest).filter((k) => taken(rest, k));
+  const left = Object.keys(rest).filter((k) => taken(rest, k) && !isRoot(tree, k));
   if (!left.length) return true;
   return reachable(tree, rest).size === left.length;
 }
@@ -51,7 +49,7 @@ function remove(tree, alloc, id) {
 }
 function pointsUsed(tree, alloc) {
   let p = 0;
-  for (const [id, r] of Object.entries(alloc)) { const n = nodeOf(tree, id); if (n) p += r * (n.cost || 1); }
+  for (const [id, r] of Object.entries(alloc)) { const n = nodeOf(tree, id); if (n && !isRoot(tree, id)) p += r * (n.cost ?? 1); }
   return p;
 }
 function attributeTotals(tree, alloc) {
@@ -60,63 +58,22 @@ function attributeTotals(tree, alloc) {
   return out;
 }
 
-// Shortest path (fewest nodes) from the current group to target, through any nodes.
-function pathTo(tree, fromSet, target) {
-  const adj = graph(tree), prev = new Map(), q = [...fromSet];
-  for (const f of fromSet) prev.set(f, null);
-  while (q.length) {
-    const c = q.shift();
-    if (c === target) { const p = []; let x = c; while (x !== null) { p.push(x); x = prev.get(x); } return p.reverse(); }
-    for (const m of adj.get(c) || []) if (!prev.has(m)) { prev.set(m, c); q.push(m); }
-  }
-  return null;
-}
-
-// Save files list skills by id. Named nodes have their own id. Attribute nodes do too, but nothing says
-// which "Strength" sits where, so those are placed where they connect your other points to the start
-// (then next to what you have), and reported as estimated.
+// Save files list every point by game id, and every node on the tree has its own id (attribute nodes too),
+// so each point goes exactly where it is. Spark ids are skipped: the roots are always on.
 function placeImported(tree, skills) {
   const bySave = new Map();
-  tree.nodes.forEach((n) => (n.saveIds || []).forEach((s) => { if (!bySave.has(s)) bySave.set(s, []); bySave.get(s).push(n); }));
-  const alloc = {}, unplaced = [], attrLeft = {};
+  tree.nodes.forEach((n) => (n.saveIds || []).forEach((s) => bySave.set(String(s), n)));
+  const alloc = {}, unplaced = [];
   for (const s of skills || []) {
-    const ns = bySave.get(String(s.id));
-    if (!ns) { unplaced.push(String(s.id)); continue; }
-    if (ns.length === 1) alloc[ns[0].id] = Math.min(ns[0].maxRank, Math.max(1, s.rank || 1));
-    else attrLeft[ns[0].name] = (attrLeft[ns[0].name] || 0) + 1;
+    const n = bySave.get(String(s.id));
+    if (!n) { unplaced.push(String(s.id)); continue; }
+    if (isRoot(tree, n.id)) continue;
+    alloc[n.id] = Math.min(n.maxRank, Math.max(1, s.rank || 1));
   }
-  const estimated = [];
-  const take = (n) => { alloc[n.id] = 1; attrLeft[n.name] -= 1; estimated.push(n.id); };
-  const fits = (id) => { const n = nodeOf(tree, id); return n && attrLeft[n.name] > 0 && !taken(alloc, id); };
-  const attrFree = (id) => (tree.entries || []).includes(id) && fits(id);   // a spoke end you have a point for
-  // 1) connect stranded points through attribute nodes you have points in
-  for (let guard = 0; guard < 300; guard++) {
-    const reach = reachable(tree, alloc);
-    const stranded = Object.keys(alloc).filter((k) => !reach.has(k));
-    if (!stranded.length) break;
-    let done = false;
-    for (const t of stranded) {
-      const p = pathTo(tree, new Set([...reach, tree.start, ...(tree.entries || [])].filter((id) => taken(alloc, id) || id === tree.start || attrFree(id))), t);
-      if (!p) continue;
-      const mid = p.slice(p[0] === tree.start ? 1 : 0, -1).filter((id) => !taken(alloc, id) && id !== tree.start);
-      if (mid.length && mid.every(fits)) { mid.forEach((id) => take(nodeOf(tree, id))); done = true; break; }
-    }
-    if (!done) break;
-  }
-  // 2) the rest next to what you already have
-  for (let guard = 0; guard < 300; guard++) {
-    const want = Object.entries(attrLeft).filter(([, c]) => c > 0);
-    if (!want.length) break;
-    const reach = reachable(tree, alloc);
-    const cand = tree.nodes.find((n) => attrLeft[n.name] > 0 && !taken(alloc, n.id) && (openFromStart(tree, n.id) || (graph(tree).get(n.id) || []).some((m) => reach.has(m))));
-    if (!cand) break;
-    take(cand);
-  }
-  for (const [name, c] of Object.entries(attrLeft)) for (let i = 0; i < c; i++) unplaced.push(name);
-  return { alloc, estimated, unplaced };
+  return { alloc, estimated: [], unplaced };
 }
 
-const api = { ATTRIBUTES, graph, reachable, canAdd, canRemove, add, remove, pointsUsed, attributeTotals, placeImported };
+const api = { ATTRIBUTES, graph, isRoot, reachable, canAdd, canRemove, add, remove, pointsUsed, attributeTotals, placeImported };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else Object.assign((globalThis.C33E = globalThis.C33E || {}), { tree: api });
 })();

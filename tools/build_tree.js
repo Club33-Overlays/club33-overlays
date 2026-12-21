@@ -1,109 +1,79 @@
 'use strict';
-// Builds packs/enshrouded/data/tree.json: the full skill tree from enshrouded.tools (primary source, game build
-// 25988036): node names, kinds, ranks, costs, positions and effect text read from its skill-tree page, and
-// connections read from the drawn tree (canvas line sampling, see tools/input/c33-tree-lines*.json).
-// Save-file ids come from gameids.json (MIT save-editor tables) so imports can place your points.
+// Builds packs/enshrouded/data/tree.json from the data the enshrouded.tools skill-tree page draws its tree
+// from (tools/input/c33-tree-site.json, saved from https://www.enshrouded.tools/skill-tree): every node's
+// game id, type, class, exact position, levels, cost and full effect text, and every link as a pair of game
+// ids. Nothing is read off pictures.
 // Usage: node tools/build_tree.js
 const fs = require('fs');
 const path = require('path');
 
-const ATTRIBUTES = new Set(['Strength', 'Constitution', 'Dexterity', 'Endurance', 'Intelligence', 'Spirit']);
-// Renamed in the current game build (old save-editor name -> enshrouded.tools name).
-const RENAMED = { Ricochets: 'Shrapnel Blast', 'Chain Reaction': 'Echoing Explosives', 'Shroud Filter': 'Shroud Mitigation' };
-const LINE_SCORE = 0.75;
-const RAD = { active: 77, passive: 45, attribute: 25 };
-
-function parseMeta(meta) {
-  const kind = /^active/i.test(meta) ? 'active' : 'passive';
-  const lv = /(\d+) levels?/i.exec(meta);
-  const pt = /(\d+) points?/i.exec(meta);
-  return { kind, maxRank: lv ? +lv[1] : 1, cost: pt ? +pt[1] : 1 };
-}
+const KIND = { ActiveSkill: 'active', PassiveSkill: 'passive', Attribute: 'attribute', Root: 'root' };
 const slug = (s) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const norm = (s) => s.replace(/’/g, "'");
-
-// A straight line from a to b that passes over another node is that node's two lines, not a direct one.
-function passesThrough(nodes, i, j) {
-  const a = nodes[i], b = nodes[j];
-  const D = Math.hypot(b.x - a.x, b.y - a.y), ux = (b.x - a.x) / D, uy = (b.y - a.y) / D;
-  return nodes.some((c, k) => {
-    if (k === i || k === j) return false;
-    const t = (c.x - a.x) * ux + (c.y - a.y) * uy;
-    if (t <= 0 || t >= D) return false;
-    return Math.abs(-(c.x - a.x) * uy + (c.y - a.y) * ux) < RAD[c.kind] * 0.9;
-  });
+const plain = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/%%/g, '%').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+const round = (v) => +v.toFixed(2);
+// One value as the site shows it: 0.1 -> 10%, 3 (Duration) -> 3s. Reductions are shown as positive numbers.
+function fmtVal(v, fmt) {
+  const x = Math.abs(v);
+  if (fmt === 'Percentage') return `${round(x * 100)}%`;
+  if (fmt === 'Duration') return `${round(x)}s`;
+  return String(round(x));
+}
+// A placeholder at every level ("5% / 10% / 15%"), or its one value for a one-level node.
+function argText(a, levels) {
+  if (!a || a.k === 'input') return `[${(a && a.label) || 'key'}]`;
+  const base = +a.base || 0, scale = +a.scale || 0;
+  if (levels <= 1 || !scale) return fmtVal(base + scale, a.fmt);
+  return Array.from({ length: levels }, (_, l) => fmtVal(base + scale * (l + 1), a.fmt)).join(' / ');
+}
+// The site's description with its placeholders filled in.
+function fillDesc(n) {
+  const levels = Math.max(1, n.max || 0);
+  let i = 0;
+  return plain(String(n.desc || '').replace(/%k/g, () => argText((n.descArgs || [])[i++], levels)));
+}
+// "<b>%k</b> damage per level" -> "5% damage per level"
+function fillPerLevel(n) {
+  if (!n.perLevel) return undefined;
+  let i = 0;
+  return plain(String(n.perLevel).replace(/%k/g, () => { const a = (n.perLevelArgs || [])[i++] || {}; return a.k === 'input' ? `[${a.label}]` : fmtVal(+a.scale || +a.base || 0, a.fmt); }));
 }
 
-function buildTree({ nodes: nodeFile, skills: skillFile, lines, extraLines, groups, entries, gameids }) {
-  const groupOf = {}; for (const [g, list] of Object.entries((groups && groups.groups) || {})) for (const nm of list.split('|')) groupOf[norm(nm)] = g;
-  const text = Object.fromEntries(skillFile.skills.map((s) => [norm(s.name), s]));
-  const raw = nodeFile.nodes;
-  // ids: name slug, numbered for repeated names (attribute nodes) in a stable order (top to bottom, left to right)
-  const order = raw.map((n, i) => i).sort((p, q) => raw[p].y - raw[q].y || raw[p].x - raw[q].x);
-  const seen = {}; const ids = [];
-  for (const i of order) { const s = slug(raw[i].name); seen[s] = (seen[s] || 0) + 1; ids[i] = seen[s] > 1 || raw.filter((n) => slug(n.name) === s).length > 1 ? `${s}-${seen[s]}` : s; }
-
-  const saveByName = {}; const hidden = [];
-  for (const [sid, v] of Object.entries(gameids.skills)) {
-    const name = norm(RENAMED[v[0]] || v[0]);
-    if (name === 'Spark') { hidden.push({ saveId: sid, name: 'Spark', text: v[2], note: 'Granted by Flame levels, not drawn on the tree' }); continue; }
-    (saveByName[name] = saveByName[name] || []).push(sid);
-  }
-
-  const nodes = raw.map((n, i) => {
-    const name = norm(n.name);
-    const t = text[name];
-    const meta = t ? parseMeta(t.meta) : { kind: 'attribute', maxRank: n.max, cost: 1 };
-    const kind = n.kind;   // by drawn size: active (large), passive (medium), attribute (small)
-    const save = saveByName[name] || [];
-    const attrText = save.length ? gameids.skills[save[0]][2].replace(/\s+/g, ' ').trim() : '';
+function buildTreeFromSite({ site }) {
+  const names = {};
+  site.nodes.forEach((s) => { names[s.name] = (names[s.name] || 0) + 1; });
+  const idOf = new Map();
+  const nodes = site.nodes.map((s) => {
+    const sid = String(s.id);
+    const id = names[s.name] > 1 ? `${slug(s.name)}-${sid}` : slug(s.name);   // repeated names (attributes, Spark) keep their game id
+    idOf.set(sid, id);
     return {
-      id: ids[i], name, kind, group: groupOf[name] || null, maxRank: n.max, cost: meta.cost, x: n.x, y: n.y,
-      text: t ? t.text.split('\n\n')[0] : attrText, detail: t ? t.text : attrText,
-      textSource: t ? 'enshrouded.tools' : 'save-editor (unverified)',
-      saveIds: [...save].sort(),
+      id, name: s.name, kind: KIND[s.type] || 'passive', group: s.cls,
+      maxRank: Math.max(1, s.max || 0), cost: s.cost,
+      x: s.x, y: s.y,
+      text: fillDesc(s), perLevel: fillPerLevel(s), textSource: 'enshrouded.tools',
+      saveIds: [sid], url: `https://www.enshrouded.tools/skills/${s.slug}`,
     };
   });
-
-  const byName = (nm) => nodes.findIndex((n) => n.name === nm);
-  const edges = new Map();
-  const add = (i, j, how) => { const k = [ids[i], ids[j]].sort().join('|'); if (!edges.has(k)) edges.set(k, { a: ids[i], b: ids[j], how }); };
-  for (const [k, v] of Object.entries(lines.scores)) {
-    if (v < LINE_SCORE) continue;
-    const [i, j] = k.split('-').map(Number);
-    if (!passesThrough(raw, i, j)) add(i, j, 'line');
-  }
-  for (const [p, q, v] of extraLines.pairs) {
-    const i = byName(p), j = byName(q);
-    if (i < 0 || j < 0) throw new Error(`unknown node in extra lines: ${p} / ${q}`);
-    add(i, j, v === 'touching' ? 'touching' : 'line');
-  }
-  const start = nodes[byName('Airborne Architect')].id;
-  // Ends of the 12 ring spokes: the nearest node to each spoke end read from the drawn tree.
-  const entryIds = ((entries && entries.points) || []).map(([x, y]) => nodes.reduce((best, n) => (Math.hypot(n.x - x, n.y - y) < Math.hypot(best.x - x, best.y - y) ? n : best)).id);
+  const edges = site.links.map(([a, b]) => [idOf.get(String(a)), idOf.get(String(b))]);
   return {
     source: 'https://www.enshrouded.tools/skill-tree',
-    gameBuild: nodeFile.gameBuildStated,
-    captured: nodeFile.captured,
+    fetchedAt: site.fetchedAt,
+    levelCap: site.levelCap,
     verified: true,
-    credits: 'Skill tree layout, ranks, costs and effect text from enshrouded.tools (fan site; Enshrouded and its assets belong to Keen Games GmbH). Save ids from MIT save-editor tables.',
-    edgeMethod: 'Connections read from the drawn tree on enshrouded.tools (canvas line sampling); lines through another node removed. "touching" = nodes drawn touching (unverified).',
-    start,
-    entries: entryIds,
+    credits: 'Skill tree layout, links, levels, costs and effect text from enshrouded.tools (fan site; Enshrouded and its assets belong to Keen Games GmbH).',
+    edgeMethod: 'Links taken from the site’s own tree data (pairs of game ids), not read off the picture.',
+    roots: nodes.filter((n) => n.kind === 'root').map((n) => n.id),
     totalPoints: 212,
     nodes,
-    edges: [...edges.values()].map((e) => (e.how === 'touching' ? [e.a, e.b, 'touching'] : [e.a, e.b])),
-    hidden,
+    edges,
   };
 }
 
 if (require.main === module) {
   const IN = path.join(__dirname, 'input');
   const load = (f) => JSON.parse(fs.readFileSync(path.join(IN, f), 'utf8'));
-  const data = path.join(__dirname, '..', 'packs', 'enshrouded', 'data');
-  const tree = buildTree({ nodes: load('c33-tree-nodes.json'), skills: load('c33-tree-skills.json'), lines: load('c33-tree-lines.json'),
-    extraLines: load('c33-tree-lines-extra.json'), groups: load('c33-tree-groups.json'), entries: load('c33-tree-entries.json'), gameids: JSON.parse(fs.readFileSync(path.join(data, 'gameids.json'), 'utf8')) });
-  fs.writeFileSync(path.join(data, 'tree.json'), JSON.stringify(tree));
-  console.log(`tree.json: ${tree.nodes.length} nodes, ${tree.edges.length} connections, ${tree.hidden.length} hidden`);
+  const tree = buildTreeFromSite({ site: load('c33-tree-site.json') });
+  fs.writeFileSync(path.join(__dirname, '..', 'packs', 'enshrouded', 'data', 'tree.json'), JSON.stringify(tree));
+  console.log(`tree.json: ${tree.nodes.length} nodes, ${tree.edges.length} links, ${tree.roots.length} roots`);
 }
-module.exports = { buildTree, parseMeta };
+module.exports = { buildTreeFromSite, fillDesc, fillPerLevel };

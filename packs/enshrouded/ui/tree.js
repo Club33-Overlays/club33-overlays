@@ -1,9 +1,9 @@
 (function () {
 'use strict';
-// Skill tree view for the Builds tab: the full tree from enshrouded.tools (game build in tree.json), drawn as SVG.
+// Skill tree view for the Builds tab: the full tree from enshrouded.tools (its own layout and link data), drawn as SVG.
 // Click = take a point, right-click = give one back, drag = move, wheel = zoom. Hover shows the node.
 const SVGNS = 'http://www.w3.org/2000/svg';
-const R = { active: 70, passive: 42, attribute: 24 };
+const R = { active: 70, passive: 42, attribute: 24, root: 30 };
 const lib = () => (typeof require === 'function' ? require('../logic/tree.js') : globalThis.C33E.tree);
 const view = { x: 0, y: 0, k: 1, ready: false };
 
@@ -26,7 +26,9 @@ function render(el, ctx, build, save) {
   const show = (n) => {
     clear(info).append(h('b', {}, n.name), ` — ${n.kind}, ${alloc[n.id] || 0} / ${n.maxRank}`, n.cost > 1 ? `, ${n.cost} points per rank` : '',
       n.group ? h('span', { class: 'dim' }, ` · ${n.group}`) : null, estimated.has(n.id) ? h('span', { class: 'unverified' }, ' · position estimated') : null,
-      h('div', {}, n.text || ''), n.textSource && n.textSource !== 'enshrouded.tools' ? h('div', { class: 'unverified small' }, `Text from ${n.textSource}`) : null);
+      h('div', { class: 'tree-text' }, n.text || ''), n.perLevel ? h('div', { class: 'dim' }, n.perLevel) : null,
+      h('div', { class: 'dim' }, 'links to: ', (T.graph(tree).get(n.id) || []).map((m) => byId.get(m).name).join(', ')),
+      n.textSource && n.textSource !== 'enshrouded.tools' ? h('div', { class: 'unverified small' }, `Text from ${n.textSource}`) : null);
   };
 
   const xs = tree.nodes.map((n) => n.x), ys = tree.nodes.map((n) => n.y);
@@ -37,11 +39,11 @@ function render(el, ctx, build, save) {
   for (const e of tree.edges) {
     const a = byId.get(e[0]), b = byId.get(e[1]);
     if (!a || !b) continue;
-    gE.append(svgEl('line', { class: `tedge${alloc[a.id] && alloc[b.id] ? ' on' : ''}${e[2] ? ' unsure' : ''}`, x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
+    gE.append(svgEl('line', { class: `tedge${(alloc[a.id] || T.isRoot(tree, a.id)) && (alloc[b.id] || T.isRoot(tree, b.id)) ? ' on' : ''}${e[2] ? ' unsure' : ''}`, x1: a.x, y1: a.y, x2: b.x, y2: b.y }));
   }
   for (const n of tree.nodes) {
     const r = alloc[n.id] || 0;
-    const cls = ['tnode', n.kind, r ? 'taken' : T.canAdd(tree, alloc, n.id) ? 'open' : 'locked', estimated.has(n.id) ? 'estimated' : '', n.id === tree.start ? 'start' : ''].filter(Boolean).join(' ');
+    const cls = ['tnode', n.kind, T.isRoot(tree, n.id) ? 'lit' : r ? 'taken' : T.canAdd(tree, alloc, n.id) ? 'open' : 'locked', estimated.has(n.id) ? 'estimated' : '', T.isRoot(tree, n.id) ? 'start' : ''].filter(Boolean).join(' ');
     const g = svgEl('g', { class: cls, 'data-id': n.id, transform: `translate(${n.x} ${n.y})` });
     g.append(svgEl('circle', { r: R[n.kind] }));
     if (n.maxRank > 1 || r) { const t = svgEl('text', { y: R[n.kind] + 34, 'text-anchor': 'middle' }); t.textContent = `${r}/${n.maxRank}`; g.append(t); }
@@ -96,7 +98,7 @@ function render(el, ctx, build, save) {
     h('div', { class: 'tree-attrs small' }, 'Attributes: ', Object.keys(attrs).length ? Object.entries(attrs).map(([k, v]) => `${k} +${v}`).join(' · ') : 'none yet'),
     taken.length ? h('details', { class: 'tree-taken small' }, h('summary', {}, `Skills taken (${taken.length})`),
       h('ul', {}, taken.map((n) => h('li', {}, h('b', {}, n.name), ` ${alloc[n.id]}/${n.maxRank} — ${n.text}`)))) : null,
-    h('div', { class: 'small dim' }, `Tree from enshrouded.tools (game build ${tree.gameBuild}). Connections read from its drawn tree; dashed = unconfirmed.`)].filter(Boolean));
+    h('div', { class: 'small dim' }, `Tree layout, links and effects from enshrouded.tools${tree.fetchedAt ? ` (taken ${tree.fetchedAt.slice(0, 10)})` : ''}. The 12 Sparks on the inner ring are where every path starts.`)].filter(Boolean));
 }
 
 const api = { render };
