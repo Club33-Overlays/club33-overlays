@@ -139,3 +139,36 @@ describe('overlay navigation panel', () => {
     expect(root.textContent).toContain('Pick a target on the World map');
   });
 });
+
+describe('Live position on the map and in the overlay', () => {
+  const map = require('../../packs/enshrouded/ui/map.js');
+  const { PANELS } = require('../../packs/enshrouded/ui/panels.js');
+  const world = { regions: [], places: [{ id: 'rookmore', name: 'Rookmore', region: 'Springlands', u: 0.5, v: 0.4 }] };
+  it('uses a fresh live position as "you" and says so', () => {
+    const c = { data: { world, quests: [], survivors: [] }, progress: { nav: { target: { u: 0.5, v: 0.4, label: 'Rookmore' } } }, live: { u: 0.5, v: 0.5, heading: 0, at: Date.now() },
+      setProgress: () => Promise.resolve({}), settings: { livePosition: { enabled: true } } };
+    map.render(root, c);
+    expect(root.querySelector('.nav-readout').textContent).toContain('N · 1,024 m to Rookmore');
+    expect(root.querySelector('.live-card').textContent).toContain('Live position is on');
+  });
+  it('the live card turns it on only when pressed, and explains what it reads', () => {
+    const calls = [];
+    const c = { data: { world, quests: [], survivors: [] }, progress: {}, setProgress: () => Promise.resolve({}), settings: { livePosition: { enabled: false } }, setSettings: (p) => { calls.push(p); return Promise.resolve({}); } };
+    map.render(root, c);
+    const t = root.querySelector('.live-card').textContent;
+    expect(t).toContain('reads only your position and the camera direction'); expect(t).toContain('never writes');
+    root.querySelector('.live-card button.live-on').click();
+    expect(calls).toEqual([{ livePosition: { enabled: true } }]);
+  });
+  it('overlay arrow turns with your camera: target north, facing east, arrow points left', () => {
+    const out = PANELS.nav({ data: {}, progress: { nav: { target: { u: 0.5, v: 0.4, label: 'Rookmore' } } }, live: { u: 0.5, v: 0.5, heading: 90, at: Date.now() } });
+    root.append(...[].concat(out).filter(Boolean));
+    expect(root.querySelector('.nav-arrow').style.transform).toBe('rotate(270deg)');
+    expect(root.textContent).toContain('from your live position');
+  });
+  it('an old live reading is ignored', () => {
+    const out = PANELS.nav({ data: {}, progress: { nav: { target: { u: 0.5, v: 0.4, label: 'Rookmore' } } }, live: { u: 0.5, v: 0.5, heading: 90, at: Date.now() - 60000 } });
+    root.append(...[].concat(out).filter(Boolean));
+    expect(root.textContent).toContain('Mark where you are');
+  });
+});

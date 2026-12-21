@@ -5,6 +5,7 @@ const PACK = new URLSearchParams(location.search).get('pack') || 'enshrouded';
 const COMPACT_PANELS = ['chasing', 'nextQuest'];
 const $ = (id) => document.getElementById(id);
 let data = null, progress = {}, st = null, game = { sessionStart: null, screen: null }, update = null;
+let live = null, liveDrawn = 0;
 
 function clampOpacity(v) {
   const n = Number(v);
@@ -35,7 +36,7 @@ function render() {
   );
   if (typingInPanel) return;   // don't yank an input box while typing
   window.C33Tools.panels.renderPanels($('body'), {
-    data, lib: window.C33E, progress, panels: activePanels(ov), events: game, server: st.server || null,
+    data, lib: window.C33E, progress, panels: activePanels(ov), events: game, server: st.server || null, live,
     openMain: (tab, opts) => window.c33.openMain(tab, opts),
     setProgress: async (patch) => {
       progress = await window.c33.setProgress(PACK, patch);
@@ -142,6 +143,7 @@ window.c33.onOverlayState((s) => {
 window.c33.onEvent((ev) => {
   if (ev.type === 'pad-mode') { setPad(ev.on); return; }
   if (ev.type === 'pad') { pad.press(ev.button); return; }
+  if (ev.type === 'live-pos') { live = ev; if (Date.now() - liveDrawn > 400) { liveDrawn = Date.now(); render(); } return; }
   if (ev.type === 'game' && ev.packId === PACK) { game = Object.assign(game, ev.state); render(); }
   else if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { update = window.C33.applyUpdateEvent(update, ev); renderUpdate(); }
   else if (['progress-changed', 'profile-changed', 'settings-changed', 'server-changed'].includes(ev.type)) refresh();

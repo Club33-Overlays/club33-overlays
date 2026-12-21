@@ -37,7 +37,7 @@ SOFTWARE.
 
 ## Miguel Oppermann, Enshrouded Minimap (MIT)
 - Source: https://github.com/elxokker/Enshrouded-minimap, (c) 2024 Miguel Oppermann.
-- Used (facts only, no code copied yet): Embervale is 10,240 m square and map u = x / 10240, v = 1 − z / 10240 (`packs/enshrouded/logic/navmap.js`). Its map pictures are not used.
+- Used (facts only, no code copied): Embervale is 10,240 m square and map u = x / 10240, v = 1 − z / 10240 (`packs/enshrouded/logic/navmap.js`); the layout of the game's camera record (32.32 fixed-point position, orientation quaternion, then distance, field of view, aspect, near and far planes) that Live position recognises (`app/core/livecam.js`). The mod injects into the game; Club 33 does not, it only reads. Its map pictures are not used.
 
 ## koffi (MIT)
 - Source: https://koffi.dev, used to call Windows `xinput1_4.dll` (read controller buttons).
