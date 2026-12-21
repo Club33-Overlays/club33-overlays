@@ -136,7 +136,7 @@ describe('icons with the app bridge', () => {
     const asked = [];
     window.c33 = { icons: async (items) => { asked.push(...items); return {}; } };
     recipes.render(root, ctx());
-    root.querySelectorAll('.view-switch button')[1].click();
+    root.querySelector('.view-switch button.view-blocks').click();
     gear.render(document.body.appendChild(document.createElement('div')), ctx());
     await tick(120);
     expect(asked).toContainEqual({ name: 'Copper Block', kind: 'block' });

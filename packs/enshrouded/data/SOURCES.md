@@ -17,6 +17,10 @@ Not covered yet: per-weapon damage (it varies by drop and level; players add the
 
 `tools/build_world.js` reads text captured from enshrouded.tools pages (`tools/input/c33-et-world.json`): 170 quests (steps with the place and distances, giver, rescued survivor, XP, recommended level where shown, rewards), 28 survivors (role, rescue, assistants, daily schedule, recipes, stations, their quests with levels) and the Flame Altar table (levels 2 to 11: region, survivors needed, Shroud time, offering; attribute points = level − 1 as the page states). Only facts are kept; journal text and the site's descriptions are not copied. The Flame offerings match the two community guides used before exactly, so they are cross-confirmed. Quests and survivors come from this one site, which builds its pages from the game's data; they are marked `verified: true` on that basis. 11 base-building tutorial quests are new and have no save-game mapping (ticked by hand). Quest levels exist for 45 quests; the rest show none.
 
+## Recipes and consumables (enshrouded.tools, Dec 2026)
+
+`tools/build_crafting.js` reads all 42 crafting-station pages: 2,279 recipes (each station's own list; recipes borrowed from other crafters are skipped, item-level variants kept apart), with yield, time, tools needed, water charges, item level and ingredients. Per-station counts equal the counts the site states. Old recipe ids are kept where the name and station match, so pins still work; one old recipe the site doesn't show (Tiny Backpack) stays unverified. `tools/build_consumables.js` reads 399 item pages into `consumables.json`: 164 food, 47 potions, 29 weapon gems, 102 spells, 44 arrows, 13 fishing baits, with numbers, recipe, unlock and where found. 18 items (mostly fish, 3 gems) have no source on their page beyond the site's write-up, which is not copied.
+
 Rule: nothing here comes from extracting game files. A value becomes `verified: true` only when confirmed by two independent sources or official notes.
 
 Refresh: `npm run data` (re-extracts the Codex, then merges `tools/public/*.json`).

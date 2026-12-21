@@ -14,7 +14,7 @@ let update = null;
 
 async function loadData() {
   const pack = state.packs.find((p) => p.id === PACK);
-  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks', 'itemstats', 'tree', 'gear', 'damage', 'enemies', 'names', 'linkcodes'];
+  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks', 'itemstats', 'tree', 'gear', 'damage', 'enemies', 'names', 'linkcodes', 'consumables'];
   const out = {};
   for (const n of names) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
   data = out; return pack;
@@ -52,8 +52,8 @@ function about(root) {
     credit('Weapon damage per item level', link('https://wikily.gg/enshrouded', 'wikily.gg')),
     credit('Build links', link('https://www.enshrouded.tools/skill-tree', 'enshrouded.tools'), ' and ', link('https://metabot.gg/en/enshrouded/skill-tree', 'metabot.gg'), ' planner link formats'),
     credit('Item icons', link('https://enshrouded.wiki.gg', 'Enshrouded Wiki'), ' (fetched on your PC and cached there)'),
-    credit('Quest steps, survivors and Flame Altar levels', 'enshrouded.tools (facts only: names, places, distances, levels, XP, rewards)'),
-    credit('Recipes, unlocks, locations, bosses', `The Embervale Codex ${m.version || ''} (${m.date || ''}) and its listed sources`),
+    credit('Quest steps, survivors, Flame Altar levels, recipes, food, gems and spells', 'enshrouded.tools (facts only: names, places, distances, levels, XP, rewards)'),
+    credit('Unlocks, locations, bosses', `The Embervale Codex ${m.version || ''} (${m.date || ''}) and its listed sources`),
     credit('Building blocks', link('https://www.enshrouded.tools', 'enshrouded.tools'), '; where to find them: ', link('https://enshrouded.wiki.gg', 'Enshrouded Wiki'), '; set XP: pindrop.gg'),
     h('details', {}, h('summary', {}, `Embervale Codex sources (${Object.keys(m.sources || {}).length})`),
       h('ul', { class: 'small' }, Object.values(m.sources || {}).map((s) => h('li', {}, s.title || s.id, s.url ? [' — ', link(s.url)] : null))))),
