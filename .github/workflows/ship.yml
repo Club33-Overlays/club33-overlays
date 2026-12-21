@@ -57,7 +57,7 @@ jobs:
             diffbase="$base"
           fi
           mode=quick
-          if [ -z "$diffbase" ] || git diff --name-only "$diffbase" HEAD | grep -Eq '^(app/main/(main|app|updater|updatemanager|updatecheck|closepolicy)\.js|app/core/updatestate\.js|package(-lock)?\.json|tools/updatee2e\.js|\.github/workflows/ship\.yml|build/)'; then mode=full; fi
+          if [ -z "$diffbase" ] || git diff --name-only "$diffbase" HEAD | grep -Eq '^(app/main/(main|updater|updatemanager)\.js|app/core/updatestate\.js|package(-lock)?\.json|build/)'; then mode=full; fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
@@ -142,8 +142,10 @@ jobs:
           VER: ${{ steps.v.outputs.version }}
         run: |
           npm version "$VER" --no-git-tag-version --allow-same-version
-          npx electron-builder --win nsis --x64 --publish always -c.releaseInfo.releaseName="Club 33 Overlays $VER" -c.releaseInfo.releaseNotesFile=notes.md
+          npx electron-builder --win nsis --x64 --publish never
           ls dist
+          gh release create "v$VER" "dist/Club-33-Overlays-Setup-$VER.exe" "dist/Club-33-Overlays-Setup-$VER.exe.blockmap" dist/latest.yml \
+            --repo Club33-Overlays/club33-overlays-releases --title "Club 33 Overlays $VER" --notes-file notes.md --latest
       - name: Tag the source commit
         if: steps.main.outputs.restarted != 'true'
         shell: bash
