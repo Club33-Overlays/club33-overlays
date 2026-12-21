@@ -111,7 +111,7 @@ function planImport(parsed, data, progress, now = new Date(), opts = {}) {
       warnings: parsed.warnings || [],
     },
     patch: {
-      character: { name: parsed.name, level: parsed.level, xp: parsed.xp, importedAt: now.toISOString(), equipped: parsed.equipped },
+      character: { name: parsed.name, level: parsed.level, xp: parsed.xp, importedAt: now.toISOString(), equipped: parsed.equipped, items: parsed.items || [], skills: (parsed.skills || []).map((s) => ({ id: s.id, name: s.name, rank: s.rank })) },
       gameBlocks, gameRecipes, gameQuests,
       builds, activeBuildId: build.id,
       customItems: [...custom.values()],

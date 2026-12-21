@@ -17,11 +17,18 @@ function render(ctx) {
   const tile = ([slot, label]) => {
     const e = bySlot[slot];
     const rarity = e && e.rarity ? `rarity-${e.rarity.toLowerCase()}` : '';
-    return h('div', { class: `slot ${e ? rarity : 'empty'}`, 'data-slot': slot, title: e ? `${e.name}${e.rarity ? ` (${e.rarity})` : ''}` : `${label}: empty`,
+    const up = e && e.upgrades ? `${e.upgrades.applied}/${e.upgrades.unlocked}` : '';
+    const meta = [e && e.level ? `Lv ${e.level}` : '', up].filter(Boolean).join(' · ');
+    const gemText = e && e.gem ? `💎 ${e.gem.name || e.gem.id}${e.gem.level ? ` Lv ${e.gem.level}` : ''}` : '';
+    const title = e
+      ? [e.name + (e.rarity ? ` (${e.rarity})` : ''), meta, gemText].filter(Boolean).join(' — ')
+      : `${label}: empty`;
+    return h('div', { class: `slot ${e ? rarity : 'empty'}`, 'data-slot': slot, title,
       onclick: e ? () => ctx.openTool('gear', { compare: e.name }) : null },
     h('div', { class: 'slot-label' }, e ? [icon('gear', e), ' '] : null, label),
     e ? h('div', { class: 'slot-name' }, e.name) : h('div', { class: 'slot-name dim' }, '—'),
-    e && e.level ? h('div', { class: 'slot-level' }, `Lv ${e.level}`) : null);
+    meta ? h('div', { class: 'slot-level' }, meta) : null,
+    gemText ? h('div', { class: 'slot-gem' }, gemText) : null);
   };
   const when = c.importedAt ? new Date(c.importedAt) : null;
   return h('div', { class: 'card char-screen' },

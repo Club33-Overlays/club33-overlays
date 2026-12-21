@@ -1,7 +1,7 @@
 (function () {
 'use strict';
-// Gear: compare two items, keep a chasing list, add your own items, plan upgrade levels.
-const state = { a: '', b: '' };
+// Gear: your gear & upgrade recommendations, compare two items, chasing list, custom items, upgrade plans.
+const state = { a: '', b: '', archetype: '', storageQuery: '', storageBase: '', storageGearOnly: true, editingChest: '', storageMsg: '' };
 const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 
 function allItems(ctx) { return [...(ctx.data.items || []), ...((ctx.progress.customItems) || []).map((i) => ({ ...i, custom: true }))]; }
@@ -13,6 +13,214 @@ function parseStats(text) {
     if (m) stats[m[1].trim()] = +m[2];
   }
   return stats;
+}
+
+function renderRecommendations(ctx, rr) {
+  const { h } = globalThis.C33;
+  const c = ctx.progress.character;
+  const lib = ctx.lib || globalThis.C33E || {};
+  if (!c || !Array.isArray(c.equipped) || !lib.recommendGear) return null;
+
+  const selectedArch = state.archetype || ctx.progress.gearArchetype || 'auto';
+  const rec = lib.recommendGear(c, ctx.data, { archetype: selectedArch, storage: ctx.progress.worldStorage || null, chestLabels: ctx.progress.chestLabels || {} });
+  const archetypes = lib.ARCHETYPES || [
+    { id: 'auto', label: 'Auto (from skills)' },
+    { id: 'warrior', label: 'Warrior / Tank' },
+    { id: 'ranger', label: 'Ranger / Assassin' },
+    { id: 'mage', label: 'Mage / Healer' },
+    { id: 'balanced', label: 'Balanced / Hybrid' },
+  ];
+
+  const kindMeta = {
+    'equip-now': { label: 'Equip now', cls: 'sug-equip' },
+    'upgrade-candidate': { label: 'Upgrade & equip', cls: 'sug-upgrade-cand' },
+    'upgrade-equipped': { label: 'Upgrade equipped', cls: 'sug-upgrade-eq' },
+  };
+
+  const weaponTile = (w) => {
+    const rar = w.rarity ? `rarity-${w.rarity.toLowerCase()}` : '';
+    const up = w.upgrades ? `${w.upgrades.applied}/${w.upgrades.unlocked}` : '';
+    const dmg = w.stats && w.stats.weaponDamage ? `${w.stats.weaponDamage} dmg` : '';
+    const sub = [w.level ? `Lv ${w.level}` : '', up, dmg].filter(Boolean).join(' · ');
+    const gem = w.gem ? `💎 ${w.gem.name || w.gem.id}${w.gem.level ? ` Lv ${w.gem.level}` : ''}` : '';
+    return h('div', { class: `gear-weapon ${rar}`, 'data-bar': `${w.bar}-${w.barSlot}` },
+      h('div', { class: 'slot-label' }, `Bar ${w.bar} · #${w.barSlot}`),
+      h('div', { class: 'slot-name' }, icon('gear', w), ' ', w.name),
+      sub ? h('div', { class: 'slot-level' }, sub) : null,
+      gem ? h('div', { class: 'slot-gem' }, gem) : null);
+  };
+
+  const sugRow = (s) => {
+    const km = kindMeta[s.kind] || { label: s.kind, cls: '' };
+    const candMeta = [
+      s.candidate.level ? `Lv ${s.candidate.level}` : '',
+      s.candidate.upgrades ? `${s.candidate.upgrades.applied}/${s.candidate.upgrades.unlocked}` : '',
+    ].filter(Boolean).join(' · ');
+    const vs = s.kind !== 'upgrade-equipped' && s.current ? ` (over ${s.current.name})` : '';
+    return h('li', { class: 'gear-sug', 'data-sug-kind': s.kind, 'data-sug-slot': s.slot },
+      h('span', { class: `tag sug-tag ${km.cls}` }, km.label), ' ',
+      h('span', { class: 'small dim' }, `[${s.slot}]`), ' ',
+      h('b', {}, s.candidate.name),
+      candMeta ? h('span', { class: 'small dim' }, ` (${candMeta})`) : null,
+      vs ? h('span', { class: 'small dim' }, vs) : null,
+      s.source === 'storage' && s.location ? [' ', h('span', { class: 'tag sug-loc' }, '📦 ' + s.location)] : null,
+      h('div', { class: 'small dim sug-reason' }, s.reason));
+  };
+
+  return h('div', { class: 'card gear-rec', 'data-section': 'gear-rec' },
+    h('div', { class: 'row gear-rec-head' },
+      h('h3', {}, 'Your Gear & Upgrade Suggestions'),
+      h('span', { class: 'spacer' }),
+      h('label', { class: 'small dim' }, 'Playstyle '),
+      h('select', {
+        class: 'gear-archetype',
+        onchange: (e) => {
+          state.archetype = e.target.value;
+          if (ctx.setProgress) ctx.setProgress({ gearArchetype: state.archetype }).then(rr);
+          else rr();
+        },
+      }, archetypes.map((a) => h('option', { value: a.id, selected: selectedArch === a.id }, a.label)))),
+    h('div', { class: 'small dim gear-arch-reason' },
+      rec.archetypeReason, ' · ',
+      h('span', { class: 'unverified', title: 'Item stats come from community save-editor data (MIT) and may drift after game patches.' }, 'unverified stats')),
+    rec.yourGear.actionBar.length
+      ? h('div', { class: 'gear-weapons-wrap' },
+          h('div', { class: 'small dim gear-subhead' }, `Action Bar Weapons & Tools (${rec.yourGear.actionBar.length})`),
+          h('div', { class: 'gear-weapons' }, rec.yourGear.actionBar.map(weaponTile)))
+      : null,
+    h('div', { class: 'gear-sugs-wrap' },
+      h('div', { class: 'small dim gear-subhead' }, 'Upgrade Suggestions'),
+      rec.suggestions.length
+        ? h('ul', { class: 'gear-sugs' }, rec.suggestions.map(sugRow))
+        : h('div', { class: 'dim small' }, 'Your equipped gear is already the strongest on your character for this playstyle.')));
+}
+
+
+function isGearItem(it, itemstats) {
+  const meta = itemstats && itemstats.items && itemstats.items[it.id];
+  if (!meta || !meta.s) return !!(it.level || it.upgrades || it.gem);
+  return meta.s !== 'consumable' && meta.s !== 'ammo' && meta.s !== 'spell';
+}
+
+function renderBaseStorage(ctx, rr) {
+  const { h } = globalThis.C33;
+  const storage = ctx.progress.worldStorage;
+  const labels = ctx.progress.chestLabels || {};
+  const itemstats = ctx.data && ctx.data.itemstats;
+  const hasBridge = typeof window !== 'undefined' && window.c33 && typeof window.c33.setup === 'function';
+
+  const doRefresh = async (action) => {
+    if (!hasBridge) return;
+    state.storageMsg = 'Reading world0.ksd…';
+    rr();
+    const r = await window.c33.setup(action);
+    if (r && r.ok) {
+      state.storageMsg = '';
+      if (ctx.setProgress) await ctx.setProgress({ worldStorage: r.worldStorage });
+    } else if (r && !r.canceled) {
+      state.storageMsg = r.error || 'Could not read world0.ksd.';
+    } else {
+      state.storageMsg = '';
+    }
+    rr();
+  };
+
+  if (!storage || !Array.isArray(storage.chests) || !storage.chests.length) {
+    return h('div', { class: 'card base-storage', 'data-section': 'base-storage' },
+      h('div', { class: 'row gear-rec-head' },
+        h('h3', {}, 'Base Storage'),
+        h('span', { class: 'spacer' }),
+        hasBridge ? h('button', { class: 'small', onclick: () => doRefresh('storage-pick') }, 'Load world0.ksd') : null),
+      h('div', { class: 'small dim' }, 'Load your synced world0.ksd save to browse base storage chests and include stored gear in upgrade recommendations.'),
+      state.storageMsg ? h('div', { class: 'small dim' }, state.storageMsg) : null);
+  }
+
+  const baseNames = [...new Set(storage.chests.map((c) => c.base || 'Unassigned'))].sort();
+  const q = state.storageQuery.trim().toLowerCase();
+  const filteredChests = storage.chests.map((ch) => {
+    const displayLabel = (labels[ch.id] && labels[ch.id].trim()) || ch.label || ch.type;
+    const baseKey = ch.base || 'Unassigned';
+    if (state.storageBase && baseKey !== state.storageBase) return null;
+    const chestMatch = q && displayLabel.toLowerCase().includes(q);
+    const items = (ch.items || []).filter((it) => {
+      if (state.storageGearOnly && !isGearItem(it, itemstats)) return false;
+      if (!q || chestMatch) return true;
+      return String(it.name || '').toLowerCase().includes(q) || (it.gem && String(it.gem.name || '').toLowerCase().includes(q));
+    });
+    if (!items.length && (q || state.storageGearOnly)) return null;
+    return { ...ch, displayLabel, items };
+  }).filter(Boolean);
+
+  const savedLabel = storage.savedAt ? new Date(storage.savedAt).toLocaleString() : 'latest snapshot';
+
+  return h('div', { class: 'card base-storage', 'data-section': 'base-storage' },
+    h('div', { class: 'row gear-rec-head' },
+      h('h3', {}, `Base Storage (${storage.chests.length} chests)`),
+      h('span', { class: 'spacer' }),
+      hasBridge ? h('button', { class: 'small', onclick: () => doRefresh('storage-refresh') }, 'Refresh') : null,
+      hasBridge ? h('button', { class: 'small', onclick: () => doRefresh('storage-pick') }, 'Pick world0.ksd') : null),
+    h('div', { class: 'small dim storage-note' },
+      `Synced world0.ksd (${savedLabel}) · ${storage.gearItems || 0} gear pieces across ${storage.chests.length} chests. OneDrive copies may lag ~30 min behind live moves.`),
+    state.storageMsg ? h('div', { class: 'small dim' }, state.storageMsg) : null,
+    h('div', { class: 'row storage-filters' },
+      h('input', {
+        class: 'storage-search',
+        placeholder: 'Search stored items or chests…',
+        value: state.storageQuery,
+        oninput: (e) => { state.storageQuery = e.target.value; rr(); },
+      }),
+      h('select', {
+        class: 'storage-base-filter',
+        onchange: (e) => { state.storageBase = e.target.value; rr(); },
+      },
+      h('option', { value: '', selected: !state.storageBase }, 'All bases'),
+      baseNames.map((bn) => h('option', { value: bn, selected: state.storageBase === bn }, bn))),
+      h('label', { class: 'small' },
+        h('input', {
+          type: 'checkbox',
+          class: 'storage-gear-only',
+          checked: state.storageGearOnly,
+          onchange: (e) => { state.storageGearOnly = e.target.checked; rr(); },
+        }), ' Gear only')),
+    filteredChests.length
+      ? h('div', { class: 'storage-chests' }, filteredChests.map((ch) => {
+          const isEditing = state.editingChest === ch.id;
+          return h('div', { class: 'storage-chest', 'data-chest': ch.id },
+            h('div', { class: 'row storage-chest-head' },
+              isEditing
+                ? [
+                    h('input', { class: 'chest-label-input', value: labels[ch.id] || ch.label || '', placeholder: ch.label }),
+                    h('button', { class: 'small', onclick: (ev) => {
+                      const inp = ev.target.parentNode.querySelector('.chest-label-input');
+                      const next = { ...(ctx.progress.chestLabels || {}), [ch.id]: inp ? inp.value.trim() : '' };
+                      if (!next[ch.id]) delete next[ch.id];
+                      state.editingChest = '';
+                      ctx.setProgress({ chestLabels: next }).then(rr);
+                    } }, 'Save'),
+                    h('button', { class: 'small', onclick: () => { state.editingChest = ''; rr(); } }, 'Cancel'),
+                  ]
+                : [
+                    h('b', {}, ch.displayLabel),
+                    ch.isMagic ? h('span', { class: 'tag magic-tag' }, '✨ Magic') : null,
+                    h('span', { class: 'small dim' }, `${ch.items.length} shown`),
+                    h('span', { class: 'spacer' }),
+                    h('button', { class: 'small chest-edit-btn', onclick: () => { state.editingChest = ch.id; rr(); } }, 'Label'),
+                  ]),
+            h('div', { class: 'storage-items' }, ch.items.map((it) => {
+              const rar = it.rarity ? `rarity-${it.rarity.toLowerCase()}` : '';
+              const meta = [
+                it.count > 1 ? `×${it.count}` : '',
+                it.level ? `Lv ${it.level}` : '',
+                it.upgrades ? `${it.upgrades.applied}/${it.upgrades.unlocked}` : '',
+              ].filter(Boolean).join(' · ');
+              const gem = it.gem ? ` 💎 ${it.gem.name || it.gem.id}${it.gem.level ? ` L${it.gem.level}` : ''}` : '';
+              return h('span', { class: `storage-item ${rar}`, title: `${it.name}${meta ? ' (' + meta + ')' : ''}${gem}` },
+                it.name,
+                meta ? h('span', { class: 'small dim' }, ` ${meta}`) : null,
+                gem ? h('span', { class: 'slot-gem' }, gem) : null);
+            })));
+        }))
+      : h('div', { class: 'small dim' }, 'No stored items match the current filter.'));
 }
 
 function render(root, ctx) {
@@ -36,6 +244,8 @@ function render(root, ctx) {
   const cs = globalThis.C33Tools && globalThis.C33Tools.charscreen;
   clear(root).append(
     cs ? cs.render(ctx) : null,
+    renderRecommendations(ctx, rr),
+    renderBaseStorage(ctx, rr),
     h('div', { class: 'split' },
       h('div', { class: 'col' },
         h('div', { class: 'card' }, h('h3', {}, 'Compare'),
