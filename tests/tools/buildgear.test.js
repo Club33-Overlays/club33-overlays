@@ -24,10 +24,10 @@ describe.skipIf(!HAVE)('gear pages from enshrouded.tools', () => {
       { rarity: 'Legendary', name: 'Veteran', value: 1, skill: true },
     ]);
   });
-  it('in-game text, the summary, where it drops and how it is crafted', () => {
+  it('in-game text, where it drops and how it is crafted (no site write-up)', () => {
     const gs = parsePage(page('shroud-vessels-greatsword'), tree);
     expect(gs.inGameText).toMatch(/^A tainted blade\./);
-    expect(gs.about).toMatch(/dropped by Vorgoth/);
+    expect(gs.about).toBeUndefined();
     expect(gs.droppedBy).toEqual([{ name: 'Vorgoth', kind: 'Boss' }]);
     const ch = parsePage(page('adventurer-chest-crafted'), tree);
     expect(ch.craft).toEqual({ at: 'Blacksmith', needs: 'Forge', materials: [['Bones', 2], ['Dried Fur', 2], ['Copper Bars', 4], ['Amber', 4], ['Giant Critter Scales', 3]] });
@@ -82,4 +82,15 @@ describe('tool pages (Tools and gear)', () => {
       { rarity: 'Rare', name: 'Mason', value: 1, skill: true },
     ]);
   });
+});
+
+describe('gear: where it drops from chests, and no copied write-ups', () => {
+  const tree = require('../../packs/enshrouded/data/tree.json');
+  const lines = ['Items', '/', 'Two-Handed Axes', '/', 'Abyssal Wing Axe', 'Abyssal Wing Axe', 'Common', 'Two-Handed Axe', 'About', 'A long write-up by the site.',
+    'Found in chests', '347 chests can roll it', "120 gold, 227 silver; 195 in the Veilwater Basin, 117 in Cinder's Cradle, 7 in the Kindlewastes, 6 in the Revelwood; 13 inside the Hollow Halls.", 'Bonus per rarity'];
+  const item = parsePage({ url: 'https://www.enshrouded.tools/items/abyssal-wing-axe', lines }, tree);
+  it('reads the chest count, gold/silver split and the regions', () => {
+    expect(item.chests).toEqual({ total: 347, gold: 120, silver: 227, regions: { 'Veilwater Basin': 195, "Cinder's Cradle": 117, Kindlewastes: 7, Revelwood: 6 }, hollowHalls: 13 });
+  });
+  it('keeps no site write-up', () => { expect(item.about).toBeUndefined(); });
 });

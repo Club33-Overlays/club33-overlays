@@ -42,8 +42,11 @@ const state = { updateReady: false };
 
 const broadcast = (ev) => { for (const w of BrowserWindow.getAllWindows()) if (!w.isDestroyed()) w.webContents.send('c33-event', ev); };
 const primaryPack = () => store.get().packs.enabled.find((id) => overlays[id]) || null;
+const { offerNewPanels } = require('../core/newpanels.js');
 const ovOf = (id) => {
   const pack = packs.find((p) => p.id === id);
+  const offer = pack && offerNewPanels(store.get().overlay[id], pack.panels || []);
+  if (offer) store.set({ overlay: { [id]: offer } });
   const defPanels = (pack ? pack.panels : []).filter((p) => p.default).map((p) => p.id);
   return { pinned: true, locked: false, visible: true, opacity: 1, compact: false, panels: defPanels, bounds: null, ...(store.get().overlay[id] || {}) };
 };

@@ -321,3 +321,32 @@ button.more { margin: 10px 0; }
 .tabs button { padding: 0 11px; white-space: nowrap; flex: 0 0 auto; }
 @media (max-width: 1320px) { .brand .brand-sub, .brand .app-version, #profile { display: none; } .topbar { gap: 10px; padding: 0 12px; } }
 .toolbar select { width: auto; max-width: 320px; }
+
+/* World map (our own drawing; no game or site art) */
+.map-wrap { position: relative; max-width: 860px; }
+.world-map { width: 100%; aspect-ratio: 1; display: block; border: 1px solid var(--line2); border-radius: var(--radius); cursor: crosshair;
+  background: radial-gradient(circle at 50% 45%, #3a3022, #231c15 75%); box-shadow: inset 0 0 60px rgba(0, 0, 0, .6); }
+.world-map .map-ground { fill: transparent; }
+.world-map .map-grid { stroke: rgba(235, 225, 205, .07); stroke-width: .8; }
+.world-map .map-grid-label { fill: rgba(216, 180, 106, .45); font: 12px var(--serif); text-anchor: middle; }
+.world-map .map-region { fill: rgba(122, 160, 90, .12); stroke: rgba(216, 180, 106, .45); stroke-width: 1.2; stroke-linejoin: round; }
+.world-map .map-region.region-hl { fill: rgba(232, 145, 58, .28); stroke: var(--ember); stroke-width: 2.5; }
+.world-map .map-region-label { fill: #ead7ad; font: italic 17px var(--serif); text-anchor: middle; paint-order: stroke; stroke: #1b1713; stroke-width: 3px; pointer-events: none; }
+.world-map .pin-place { fill: #d8c9a6; stroke: #1b1713; stroke-width: .6; }
+.world-map .pin-place.est { fill: none; stroke: #d8c9a6; }
+.world-map .pin-boss { fill: #c0503c; stroke: #1b1713; stroke-width: .6; }
+.world-map .pin-survivor { fill: #f0c45a; stroke: #1b1713; stroke-width: .6; }
+.world-map .map-route { stroke: var(--ember); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.world-map .map-target { fill: none; stroke: var(--ember); stroke-width: 3; }
+.world-map .map-me { fill: #5a9be6; stroke: #fff; stroke-width: 1.5; }
+.map-results { display: grid; gap: 4px; margin-bottom: 10px; max-width: 860px; }
+.map-result { gap: 8px; align-items: center; }
+.map-pick { position: absolute; top: 10px; right: 10px; max-width: 280px; display: grid; gap: 6px; }
+.nav-readout { max-width: 860px; color: var(--ember2); }
+button.here.active { border-color: var(--ember); color: var(--ember); }
+
+/* Overlay navigation arrow */
+.nav-row { display: flex; gap: 10px; align-items: center; }
+.nav-arrow { font-size: 30px; line-height: 1; color: var(--ember); width: 34px; text-align: center; transition: transform .25s ease; text-shadow: 0 0 10px rgba(232, 145, 58, .6); }
+.nav-dist { font-family: var(--serif); font-size: 16px; color: #ffe2b8; }
+@media (prefers-reduced-motion: reduce) { .nav-arrow { transition: none; } }
