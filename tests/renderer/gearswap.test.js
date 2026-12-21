@@ -76,3 +76,22 @@ describe('Gear tab: item database', () => {
     window.close();
   });
 });
+
+describe('Gear tab: item database is compact and at the bottom', () => {
+  it('is the last card on the Gear tab', async () => {
+    const { document, window } = await gear({});
+    const cards = [...document.querySelectorAll('.card')];
+    expect(cards[cards.length - 1].dataset.section).toBe('gear-db');
+    window.close();
+  });
+  it('shows one table row per item, with the full stat line on hover, in a scrolling box', async () => {
+    const { document, window } = await gear({});
+    const c = card(document, 'gear-db');
+    expect(c.querySelector('.db-scroll table.db-table')).toBeTruthy();
+    const row = c.querySelector('tr.db-item');
+    expect(row.querySelectorAll('td').length).toBe(6);   // name · rarity · type · class · level · stats
+    expect(row.querySelector('td.stats').title.length).toBeGreaterThan(0);
+    expect(row.querySelector('div')).toBeNull();          // no second line
+    window.close();
+  });
+});

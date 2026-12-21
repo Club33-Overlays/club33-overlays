@@ -74,6 +74,8 @@ function attach(ctx) {
         fs.writeFileSync(`${process.env.C33_SHOTS}/import.png`, (await w.webContents.capturePage()).toPNG());
         ctx.openMain('gear'); await wait(1200);
         fs.writeFileSync(`${process.env.C33_SHOTS}/gear.png`, (await w.webContents.capturePage()).toPNG());
+        await w.webContents.executeJavaScript("(document.querySelector('[data-section=\"gear-db\"]')||document.body).scrollIntoView()"); await wait(300);
+        fs.writeFileSync(`${process.env.C33_SHOTS}/gear-db.png`, (await w.webContents.capturePage()).toPNG());
         report.gearSwap = await w.webContents.executeJavaScript(`(async () => {
           const c = () => document.querySelector('[data-section="swap"]');
           const set = (el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };

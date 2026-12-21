@@ -23,6 +23,7 @@ describe('Gear tab: All gear (the whole catalog, clickable)', () => {
     const { document, window, errors } = await tab('gear');
     const sec = document.querySelector('[data-section="all-gear"]');
     expect(sec.querySelector('h3').textContent).toMatch(/1,292/);
+    expect(sec.textContent).not.toMatch(/null|undefined/);
     set(sec.querySelector('select.cat'), 'Tools and gear'); await tick();
     typeIn(sec.querySelector('input.search'), 'large backpack'); await tick();
     const tile = sec.querySelector('[data-gear="large-backpack"]');
