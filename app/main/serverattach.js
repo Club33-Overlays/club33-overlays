@@ -13,6 +13,7 @@ const { findServerDirs, findWorldFiles, worldIdOf, readWorldSave } = require('..
 const { githubClient, sanitizeGoals, updateSharedGoals } = require('../core/sharedprogress');
 const { createHostSync, createFollower } = require('./serversync');
 const { knowledgeMarks } = require('../../packs/enshrouded/logic/importchar');
+const { readWorldChests, summarizeStorage } = require('../../packs/enshrouded/logic/worldchests');
 
 const PACK = 'enshrouded';
 const zstd = (f) => new Uint8Array(zlib.zstdDecompressSync(f));
@@ -69,7 +70,15 @@ function attach(ctx) {
     try {
       fs.copyFileSync(files[0].path, tmp);   // read a copy; the server's file is never opened for writing
       const bytes = fs.readFileSync(tmp);
-      return { server: { id: worldIdOf(files[0], bytes), name: loc.name }, world: readWorldSave(bytes, zstd) };
+      const gameids = ctx.packData(PACK, 'gameids');
+      let itemstats = null; try { itemstats = ctx.packData(PACK, 'itemstats'); } catch { /* optional */ }
+      const world = readWorldSave(bytes, zstd, gameids);
+      if (world.storage) {
+        const worldStorage = summarizeStorage(world.storage, itemstats);
+        ctx.store.setProgress(PACK, { worldStorage });
+        ctx.broadcast({ type: 'progress-changed', packId: PACK });
+      }
+      return { server: { id: worldIdOf(files[0], bytes), name: loc.name }, world };
     } finally { try { fs.unlinkSync(tmp); } catch { /* gone */ } }
   };
   const startHost = () => {
@@ -149,6 +158,44 @@ function attach(ctx) {
     const id = String(goalId || '').trim();
     if (!id) return publicState();
     return mutateGoals((goals) => goals.filter((g) => g.id !== id), 'Group goal removed');
+  });
+
+
+  // ---- local base storage chests (read-only from a temp copy of world0.ksd; never uploaded publicly)
+  const loadStorageFromFile = (filePath) => {
+    const tmp = path.join(os.tmpdir(), `c33-storage-${crypto.randomBytes(6).toString('hex')}.ksd`);
+    try {
+      fs.copyFileSync(filePath, tmp);
+      const bytes = fs.readFileSync(tmp);
+      const gameids = ctx.packData(PACK, 'gameids');
+      let itemstats = null; try { itemstats = ctx.packData(PACK, 'itemstats'); } catch { /* optional */ }
+      const parsed = readWorldChests(bytes, gameids, zstd);
+      const worldStorage = summarizeStorage(parsed, itemstats);
+      ctx.store.setProgress(PACK, { worldStorage });
+      ctx.broadcast({ type: 'progress-changed', packId: PACK });
+      return { ok: true, worldStorage };
+    } catch (e) {
+      return { ok: false, error: e.message };
+    } finally { try { fs.unlinkSync(tmp); } catch { /* gone */ } }
+  };
+  ipcMain.handle('setup:storage-refresh', () => {
+    try {
+      const loc = locate();
+      const files = findWorldFiles(loc.saveDir);
+      if (!files.length) return { ok: false, error: `No world save found in ${loc.saveDir}` };
+      return loadStorageFromFile(files[0].path);
+    } catch (e) {
+      return { ok: false, error: e.message };
+    }
+  });
+  ipcMain.handle('setup:storage-pick', async (e) => {
+    const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), {
+      title: 'Pick an Enshrouded world save (world0.ksd)',
+      properties: ['openFile'],
+      filters: [{ name: 'Enshrouded world save', extensions: ['ksd'] }],
+    });
+    if (r.canceled || !r.filePaths.length) return { ok: false, canceled: true };
+    return loadStorageFromFile(r.filePaths[0]);
   });
 
   ctx.hooks.afterReady.push(() => { startFollower(); startHost(); });

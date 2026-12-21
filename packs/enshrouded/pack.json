@@ -84,6 +84,7 @@
     "meta",
     "gameids",
     "blocks",
-    "questids"
+    "questids",
+    "itemstats"
   ]
 }
