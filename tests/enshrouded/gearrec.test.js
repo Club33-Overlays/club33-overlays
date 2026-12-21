@@ -9,7 +9,7 @@ const { planImport } = require('../../packs/enshrouded/logic/importchar.js');
 const { ARCHETYPES, inferArchetype, computeItemStats, scoreItem, recommendGear } = require('../../packs/enshrouded/logic/gearrec.js');
 const gameids = require('../../packs/enshrouded/data/gameids.json');
 const itemstats = require('../../packs/enshrouded/data/itemstats.json');
-const skillsData = require('../../packs/enshrouded/data/skills.json');
+const skillsData = require('../../packs/enshrouded/data/tree.json').nodes; // the skill tree (the old Codex skills.json is retired)
 
 // Helper: build a synthetic item record in Enshrouded's binary format
 function buildItemRecord({ slot, idHex, count = 1, level, upgrades, gem }) {

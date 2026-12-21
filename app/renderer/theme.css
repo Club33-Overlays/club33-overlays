@@ -351,3 +351,7 @@ button.here.active { border-color: var(--ember); color: var(--ember); }
 .nav-dist { font-family: var(--serif); font-size: 16px; color: #ffe2b8; }
 @media (prefers-reduced-motion: reduce) { .nav-arrow { transition: none; } }
 .cs-food select { max-width: 250px; margin: 2px 4px 2px 0; }
+.lo-grid { display: grid; gap: 4px; margin-top: 6px; }
+.lo-row { gap: 6px; flex-wrap: nowrap; }
+.lo-row .lo-slot { width: 92px; flex: 0 0 auto; }
+.lo-row input { flex: 1; min-width: 0; }

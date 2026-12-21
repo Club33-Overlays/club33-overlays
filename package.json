@@ -11,7 +11,7 @@
     "extract": "node tools/extract_codex.js",
     "dist": "electron-builder --win nsis --x64 --publish never",
     "release": "electron-builder --win nsis --x64 --publish always",
-    "data": "node tools/extract_codex.js tools/input/Embervale_Codex_1_0_BUILDS_EDITION.html packs/enshrouded/data && node tools/merge_public.js"
+    "data": "node tools/extract_codex.js tools/input/Embervale_Codex_1_0_BUILDS_EDITION.html packs/enshrouded/data && node tools/merge_public.js && node tools/build_world.js && node tools/build_crafting.js && node tools/build_gear.js && node tools/build_consumables.js && node tools/build_combat.js"
   },
   "author": "Batch Digital Studio",
   "license": "UNLICENSED",

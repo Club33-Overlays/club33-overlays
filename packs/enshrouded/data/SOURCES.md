@@ -8,8 +8,8 @@
 | unlocks.json | 223 | Embervale Codex | 9 verified ("verified 1.0 extract") |
 | flames.json / altars.json | 10 / 4 levels | Embervale Codex | per Codex status |
 | locations, survivors, bosses, builds | 32 / 28 / 6 / 9 | Embervale Codex | per Codex status |
-| skills.json | 192 nodes (59 with numeric per-rank bonuses) | Codex + allthings.how 1.0 skill guides (Core, Warrior, Ranger, Mage) | all public-source values unverified (single source) |
-| items.json | 81 (50 craftable armor sets with base armor totals + item level) | Codex build gear + allthings.how 1.0 craftable armor sets | unverified (single source) |
+| ~~skills.json~~ | retired Dec 2026: the skill tree (`tree.json`, enshrouded.tools) is used everywhere | | |
+| ~~items.json~~ | retired Dec 2026: the gear catalog (`gear.json`, enshrouded.tools) is used everywhere | | |
 
 Not covered yet: per-weapon damage (it varies by drop and level; players add their own items with tooltip stats on the Gear tab), per-item upgrade levels, loot-only armor sets, skill-tree prerequisites (`requires` empty).
 

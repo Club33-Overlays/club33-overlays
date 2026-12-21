@@ -73,9 +73,12 @@ function extractCodex(html) {
   };
 }
 
+// skills and items are retired (the skill tree and gear catalog come from enshrouded.tools); quests, recipes, survivors,
+// Flame and altar levels are rebuilt on top of the Codex by tools/build_world.js and tools/build_crafting.js (npm run data).
+const RETIRED = new Set(['skills', 'items']);
 function writeAll(data, outDir) {
   fs.mkdirSync(outDir, { recursive: true });
-  for (const [k, v] of Object.entries(data)) fs.writeFileSync(path.join(outDir, `${k}.json`), JSON.stringify(v, null, 2));
+  for (const [k, v] of Object.entries(data)) if (!RETIRED.has(k)) fs.writeFileSync(path.join(outDir, `${k}.json`), JSON.stringify(v, null, 2));
 }
 
 if (require.main === module) {

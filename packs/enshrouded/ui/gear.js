@@ -4,7 +4,14 @@
 const state = { a: '', b: '', archetype: '', storageQuery: '', storageBase: '', storageGearOnly: true, editingChest: '', storageMsg: '' };
 const icon = (kind, e) => (globalThis.C33Tools && globalThis.C33Tools.icons ? globalThis.C33Tools.icons.icon(kind, e) : null);
 
-function allItems(ctx) { return [...(ctx.data.items || []), ...((ctx.progress.customItems) || []).map((i) => ({ ...i, custom: true }))]; }
+// Items to compare and chase: the gear catalog (enshrouded.tools) at each piece's own rarity and top level, plus your own items.
+function catalogItems(ctx) {
+  const G = (globalThis.C33E && globalThis.C33E.gearstats) || (typeof require === 'function' ? require('../logic/gearstats.js') : null);
+  const list = ((ctx.data.gear && ctx.data.gear.items) || []).filter((g) => !g.cosmetic && g.variant !== 'outdated' && /^(Weapons|Armor|Rings|Shields)$/.test(g.category));
+  return list.map((g) => ({ id: `gear:${g.slug}`, name: g.name, slot: g.type, rarity: g.rarity, stats: G ? G.itemStatsAt(g, { rarity: g.rarity }).stats : { ...(g.base || {}) },
+    source: ['enshrouded.tools'], verified: true }));
+}
+function allItems(ctx) { return [...(ctx.data.items || []), ...catalogItems(ctx), ...((ctx.progress.customItems) || []).map((i) => ({ ...i, custom: true }))]; }
 
 function parseStats(text) {
   const stats = {};

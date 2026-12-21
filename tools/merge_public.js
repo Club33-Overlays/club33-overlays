@@ -1,5 +1,5 @@
 'use strict';
-// Adds the public-source data (tools/public/*.json) into the Enshrouded pack data.
+// Writes the pack credits into meta.json. (The old skills/items merge is retired with skills.json and items.json.)
 // Run after extract_codex.js. Every entry keeps its source URL; nothing comes from game files.
 const fs = require('fs');
 const path = require('path');
@@ -18,18 +18,13 @@ function mergeById(base, extra) {
 
 function mergePublic(dataDir, publicDir) {
   const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-  const skills = mergeById(read(path.join(dataDir, 'skills.json')), read(path.join(publicDir, 'skills_1_0.json')));
-  const items = mergeById(read(path.join(dataDir, 'items.json')), read(path.join(publicDir, 'armor_sets_1_0.json')));
   const meta = read(path.join(dataDir, 'meta.json'));
   meta.credits = [
     'Quests, recipes, unlocks, Flame/Altar levels, locations, NPCs, bosses and builds: The Embervale Codex (Jason), from its listed sources.',
-    'Skill tree (1.0): allthings.how — every Core, Warrior, Ranger and Mage skill guides.',
-    'Craftable armor sets (1.0): allthings.how — craftable armor sets and the Flame level that unlocks each one.',
+    'Skill tree, gear, quests, survivors, recipes, regions and places: enshrouded.tools (facts only).',
   ];
-  fs.writeFileSync(path.join(dataDir, 'skills.json'), JSON.stringify(skills, null, 2));
-  fs.writeFileSync(path.join(dataDir, 'items.json'), JSON.stringify(items, null, 2));
   fs.writeFileSync(path.join(dataDir, 'meta.json'), JSON.stringify(meta, null, 2));
-  return { skills: skills.length, items: items.length };
+  return { meta: true };
 }
 
 if (require.main === module) console.log(mergePublic(path.join(__dirname, '..', 'packs', 'enshrouded', 'data'), path.join(__dirname, 'public')));

@@ -134,11 +134,39 @@ describe('builds tab', () => {
     expect(() => root.querySelector('button.import').click()).not.toThrow();
     expect(root.querySelector('.error').textContent).toBe('not a Club 33 build code');
   });
-  it('new build with a node shows totals from listed bonuses', () => {
+  it('a shared code carries the build\'s gear, and only well-formed pieces', () => {
+    const code = lib.encodeBuild({ name: 'Tank', nodes: [], gear: [], tree: {}, loadout: [{ slot: 'feet', slug: 'hawk-boots', name: 'Hawk Boots', rarity: 'Rare' }, { slot: 'bogus', name: 1 }, null] });
+    builds.render(root, ctx());
+    root.querySelector('textarea.paste').value = code;
+    root.querySelector('button.import').click();
+    const added = calls.at(-1).builds.at(-1);
+    expect(added.loadout).toEqual([{ slot: 'feet', slug: 'hawk-boots', name: 'Hawk Boots', rarity: 'Rare' }]);
+  });
+  it('the old Codex gear list and its totals are gone', () => {
     progress = { builds: [{ id: 'b1', name: 'Mage', nodes: [{ id: 'n1' }], gear: [] }], activeBuildId: 'b1' };
     builds.render(root, ctx());
-    expect(root.querySelector('.totals').textContent).toContain('mana');
-    expect(root.querySelector('.totals').textContent).toContain('5');
+    expect(root.querySelector('.totals')).toBeNull();
+    expect(root.querySelector('select.add-gear')).toBeNull();
+  });
+  it('a build\'s gear: pick an item for a slot from the gear catalog, set its rarity, remove it', () => {
+    const gear = { items: [{ slug: 'hawk-boots', name: 'Hawk Boots', category: 'Armor', type: 'Feet', rarity: 'Rare', level: [15, 25] },
+      { slug: 'iron-sword', name: 'Iron Sword', category: 'Weapons', type: 'One-Handed Sword', rarity: 'Common', level: [10, 10] }] };
+    progress = { builds: [{ id: 'b1', name: 'Tank', nodes: [], gear: [] }], activeBuildId: 'b1' };
+    const c = { ...ctx(), data: { ...data, gear } };
+    builds.render(root, c);
+    const ed = root.querySelector('[data-section="loadout-edit"]');
+    const feet = ed.querySelector('input[data-slot="feet"]');
+    expect(ed.querySelector(`datalist#${feet.getAttribute('list')}`).textContent).toContain('Hawk Boots');
+    expect(ed.querySelector(`datalist#${feet.getAttribute('list')}`).textContent).not.toContain('Iron Sword');
+    feet.value = 'Hawk Boots'; feet.dispatchEvent(new window.Event('change'));
+    expect(calls.at(-1).builds[0].loadout).toEqual([{ slot: 'feet', slug: 'hawk-boots', name: 'Hawk Boots', rarity: 'Rare' }]);
+    builds.render(root, { ...c, progress });
+    const rar = root.querySelector('[data-section="loadout-edit"] select[data-rarity-slot="feet"]');
+    rar.value = 'Legendary'; rar.dispatchEvent(new window.Event('change'));
+    expect(calls.at(-1).builds[0].loadout[0].rarity).toBe('Legendary');
+    builds.render(root, { ...c, progress });
+    root.querySelector('[data-section="loadout-edit"] button[data-remove="feet"]').click();
+    expect(calls.at(-1).builds[0].loadout).toEqual([]);
   });
 });
 
@@ -151,6 +179,17 @@ describe('gear tab', () => {
     root.querySelector('select.cmp-b').dispatchEvent(new window.Event('change'));
     const row = root.querySelector('.compare tr[data-stat="damage"]');
     expect(row.className).toContain('better-b');
+  });
+  it('compares pieces from the gear catalog at their own rarity and top level', () => {
+    const g = { items: [
+      { slug: 'a-boots', name: 'A Boots', category: 'Armor', type: 'Feet', rarity: 'Rare', level: [20, 20], base: {}, armorByRarity: { Rare: { physical: [30, 30] } }, perksByRarity: [] },
+      { slug: 'b-boots', name: 'B Boots', category: 'Armor', type: 'Feet', rarity: 'Epic', level: [30, 30], base: {}, armorByRarity: { Epic: { physical: [45, 45] } }, perksByRarity: [] }] };
+    gear.render(root, { ...ctx(), data: { ...data, items: [], gear: g } });
+    const a = root.querySelector('select.cmp-a'); a.value = 'gear:a-boots'; a.dispatchEvent(new window.Event('change'));
+    const b = root.querySelector('select.cmp-b'); b.value = 'gear:b-boots'; b.dispatchEvent(new window.Event('change'));
+    const row = root.querySelector('.compare tr[data-stat="Physical Armor"]');
+    expect(row.className).toContain('better-b');
+    expect(row.textContent).toContain('45');
   });
 });
 
