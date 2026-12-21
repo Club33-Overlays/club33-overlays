@@ -842,6 +842,7 @@
   "credits": [
     "Quests, recipes, unlocks, Flame/Altar levels, locations, NPCs, bosses and builds: The Embervale Codex (Jason), from its listed sources.",
     "Skill tree (1.0): allthings.how — every Core, Warrior, Ranger and Mage skill guides.",
-    "Craftable armor sets (1.0): allthings.how — craftable armor sets and the Flame level that unlocks each one."
+    "Craftable armor sets (1.0): allthings.how — craftable armor sets and the Flame level that unlocks each one.",
+    "Extended item IDs and per-upgrade item stats: Enshrouded Save Editor by Nicolas Ferreira (MIT)."
   ]
 }
