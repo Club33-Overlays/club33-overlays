@@ -14,7 +14,7 @@ function clampOpacity(v) {
 
 async function loadData() {
   const out = {};
-  for (const n of ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'items']) out[n] = await window.c33.packData(PACK, n);
+  for (const n of ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'items', 'itemstats']) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
   data = out;
 }
 

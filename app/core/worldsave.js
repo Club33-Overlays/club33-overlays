@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { readKsd, readHeader } = require('../vendor/shroud-reader/ksd.js');
 const { parseKnowledge } = require('../../packs/enshrouded/logic/savechar');
+const { parseWorldChests } = require('../../packs/enshrouded/logic/worldchests');
 
 class WorldFormatError extends Error { constructor(m) { super(m); this.name = 'WorldFormatError'; } }
 
@@ -47,7 +48,7 @@ function worldIdOf(file, bytes) {
   return readHeader(bytes).guid.slice(0, 8).toLowerCase();
 }
 
-function readWorldSave(bytes, zstd) {
+function readWorldSave(bytes, zstd, gameids) {
   let ksd;
   try { ksd = readKsd(bytes, { zstd }); } catch (e) { throw new WorldFormatError(`not a readable save (${e.message})`); }
   const get = (n) => { const b = ksd.blocks.find((x) => x.name === n); return b && b.data ? b.data : null; };
@@ -57,7 +58,11 @@ function readWorldSave(bytes, zstd) {
   for (const b of ksd.blocks) if (b.data && b.name && RESEARCH.test(b.name)) research[b.name] = b.data;
   let savedAt = null;
   try { savedAt = readHeader(bytes).time.toISOString(); } catch { /* keep null */ }
-  return { savedAt, knowledge: parseKnowledge(wk), research };
+  let storage = null;
+  if (gameids) {
+    try { storage = { savedAt, ...parseWorldChests(ksd, gameids) }; } catch (e) { storage = { savedAt, chests: [], bases: [], warnings: [e.message] }; }
+  }
+  return { savedAt, knowledge: parseKnowledge(wk), research, ...(storage ? { storage } : {}) };
 }
 
 module.exports = { findServerDirs, findWorldFiles, worldIdOf, readWorldSave, WorldFormatError, RESEARCH };

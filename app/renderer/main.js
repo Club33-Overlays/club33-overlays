@@ -14,9 +14,9 @@ let update = null;
 
 async function loadData() {
   const pack = state.packs.find((p) => p.id === PACK);
-  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks'];
+  const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'skills', 'builds', 'items', 'meta', 'blocks', 'itemstats'];
   const out = {};
-  for (const n of names) out[n] = await window.c33.packData(PACK, n);
+  for (const n of names) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
   data = out; return pack;
 }
 
@@ -51,6 +51,7 @@ function about(root) {
     h('div', { class: 'small' }, h('h3', {}, 'Character import'),
       h('div', {}, 'Save container reading: shroud-reader by ClairLibre (MIT).'),
       h('div', {}, 'Item and skill-tree ids: Kimikozi\'s Enshrouded Save Editor reference data (MIT). Game names belong to Keen Games.'),
+      h('div', {}, 'Extended item ids & per-upgrade item stats: Enshrouded Save Editor by Nicolas Ferreira (MIT).'),
       h('div', {}, 'Mapping save ids to this app\'s items and skills is ', h('span', { class: 'unverified' }, 'unverified'), ' after game patches.')),
     h('div', { class: 'small' }, h('h3', {}, 'Building blocks'),
       h('div', {}, 'Block list, tiers and recipes: enshrouded.tools (unofficial fan site, data read from the game). Where to find blocks: the Enshrouded Wiki (wiki.gg). Set XP: pindrop.gg.'))));

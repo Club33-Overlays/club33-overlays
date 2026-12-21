@@ -30,6 +30,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+
+## Nicolas Ferreira, Enshrouded Save Editor reference data (MIT)
+- Source: https://github.com/nicolasferreiraxn/Enshrouded-Save-Editor, (c) 2026 Nicolas Ferreira.
+- Used: extended item ids merged into `packs/enshrouded/data/gameids.json` and item metadata + per-upgrade stats compiled into `packs/enshrouded/data/itemstats.json` by `tools/build_itemstats.js`. Game data belongs to Keen Games; the MIT license covers the compilation.
+
 ## koffi (MIT)
 - Source: https://koffi.dev, used to call Windows `xinput1_4.dll` (read controller buttons).
 
