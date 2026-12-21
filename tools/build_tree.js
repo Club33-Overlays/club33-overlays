@@ -34,7 +34,7 @@ function passesThrough(nodes, i, j) {
   });
 }
 
-function buildTree({ nodes: nodeFile, skills: skillFile, lines, extraLines, groups, gameids }) {
+function buildTree({ nodes: nodeFile, skills: skillFile, lines, extraLines, groups, entries, gameids }) {
   const groupOf = {}; for (const [g, list] of Object.entries((groups && groups.groups) || {})) for (const nm of list.split('|')) groupOf[norm(nm)] = g;
   const text = Object.fromEntries(skillFile.skills.map((s) => [norm(s.name), s]));
   const raw = nodeFile.nodes;
@@ -79,6 +79,8 @@ function buildTree({ nodes: nodeFile, skills: skillFile, lines, extraLines, grou
     add(i, j, v === 'touching' ? 'touching' : 'line');
   }
   const start = nodes[byName('Airborne Architect')].id;
+  // Ends of the 12 ring spokes: the nearest node to each spoke end read from the drawn tree.
+  const entryIds = ((entries && entries.points) || []).map(([x, y]) => nodes.reduce((best, n) => (Math.hypot(n.x - x, n.y - y) < Math.hypot(best.x - x, best.y - y) ? n : best)).id);
   return {
     source: 'https://www.enshrouded.tools/skill-tree',
     gameBuild: nodeFile.gameBuildStated,
@@ -87,6 +89,7 @@ function buildTree({ nodes: nodeFile, skills: skillFile, lines, extraLines, grou
     credits: 'Skill tree layout, ranks, costs and effect text from enshrouded.tools (fan site; Enshrouded and its assets belong to Keen Games GmbH). Save ids from MIT save-editor tables.',
     edgeMethod: 'Connections read from the drawn tree on enshrouded.tools (canvas line sampling); lines through another node removed. "touching" = nodes drawn touching (unverified).',
     start,
+    entries: entryIds,
     totalPoints: 212,
     nodes,
     edges: [...edges.values()].map((e) => (e.how === 'touching' ? [e.a, e.b, 'touching'] : [e.a, e.b])),
@@ -99,7 +102,7 @@ if (require.main === module) {
   const load = (f) => JSON.parse(fs.readFileSync(path.join(IN, f), 'utf8'));
   const data = path.join(__dirname, '..', 'packs', 'enshrouded', 'data');
   const tree = buildTree({ nodes: load('c33-tree-nodes.json'), skills: load('c33-tree-skills.json'), lines: load('c33-tree-lines.json'),
-    extraLines: load('c33-tree-lines-extra.json'), groups: load('c33-tree-groups.json'), gameids: JSON.parse(fs.readFileSync(path.join(data, 'gameids.json'), 'utf8')) });
+    extraLines: load('c33-tree-lines-extra.json'), groups: load('c33-tree-groups.json'), entries: load('c33-tree-entries.json'), gameids: JSON.parse(fs.readFileSync(path.join(data, 'gameids.json'), 'utf8')) });
   fs.writeFileSync(path.join(data, 'tree.json'), JSON.stringify(tree));
   console.log(`tree.json: ${tree.nodes.length} nodes, ${tree.edges.length} connections, ${tree.hidden.length} hidden`);
 }

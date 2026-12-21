@@ -85,6 +85,7 @@
     "gameids",
     "blocks",
     "questids",
-    "itemstats"
+    "itemstats",
+    "tree"
   ]
 }

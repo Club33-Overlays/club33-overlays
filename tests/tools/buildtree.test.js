@@ -7,7 +7,7 @@ const IN = path.join(__dirname, '..', '..', 'tools', 'input');
 const load = (f) => JSON.parse(fs.readFileSync(path.join(IN, f), 'utf8'));
 const HAVE = fs.existsSync(path.join(IN, 'c33-tree-nodes.json'));   // tools/input is not in the installed app's source copy
 const tree = HAVE && buildTree({ nodes: load('c33-tree-nodes.json'), skills: load('c33-tree-skills.json'), lines: load('c33-tree-lines.json'),
-  extraLines: load('c33-tree-lines-extra.json'), groups: load('c33-tree-groups.json'), gameids: JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data', 'gameids.json'), 'utf8')) });
+  extraLines: load('c33-tree-lines-extra.json'), groups: load('c33-tree-groups.json'), entries: load('c33-tree-entries.json'), gameids: JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'packs', 'enshrouded', 'data', 'gameids.json'), 'utf8')) });
 
 describe('skill tree meta line', () => {
   it('reads type, levels and point cost', () => {
@@ -62,6 +62,11 @@ describe.skipIf(!HAVE)('skill tree data (enshrouded.tools, game build 25988036)'
     expect(byName('Shroud Mitigation').saveIds).toEqual(['1569371409']);   // was Shroud Filter
     expect(tree.hidden.filter((h) => h.name === 'Spark').length).toBe(12);
     expect(byName('Strength').saveIds.length).toBeGreaterThan(1);           // attribute names repeat
+  });
+  it('the 12 ring spokes lead to attribute nodes (2 of each attribute), open from the start', () => {
+    expect(tree.entries.length).toBe(12);
+    const names = tree.entries.map((id) => tree.nodes.find((n) => n.id === id)).map((n) => n.kind === 'attribute' && n.name).sort();
+    expect(names).toEqual(['Constitution', 'Constitution', 'Dexterity', 'Dexterity', 'Endurance', 'Endurance', 'Intelligence', 'Intelligence', 'Spirit', 'Spirit', 'Strength', 'Strength']);
   });
   it('every skill belongs to one of the 4 trees (Warrior 40, Ranger 57, Mage 50, Survival 19)', () => {
     const c = {}; tree.nodes.filter((n) => n.kind !== 'attribute').forEach((n) => { c[n.group] = (c[n.group] || 0) + 1; });
