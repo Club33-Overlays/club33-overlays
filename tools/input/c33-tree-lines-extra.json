@@ -1,0 +1,13 @@
+{
+ "source": "https://www.enshrouded.tools/skill-tree (lines read from the drawn tree)",
+ "gameBuildStated": "25988036",
+ "method": "second pass for node pairs too close for the first pass (tighter margin); 'touching' = nodes drawn touching, line not visible",
+ "pairs": [
+  ["Heavy Hitter", "Whirlwind Crescendo", 0.90],
+  ["Felling Axe Specialization", "Airborne Architect", 0.90],
+  ["Pickaxe Specialization", "Airborne Architect", 0.95],
+  ["Iceman", "Totem Mastery", 0.90],
+  ["Arsonist", "Totem Mastery", 0.90],
+  ["Echoing Explosives", "Multi Shot Trigger", "touching"]
+ ]
+}
