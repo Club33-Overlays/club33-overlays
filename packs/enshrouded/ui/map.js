@@ -4,7 +4,7 @@
 // survivor rescue start, a search that sets a navigation target, and "I'm here" to mark where you stand.
 // Positions: map u/v from enshrouded.tools (see logic/navmap.js). The overlay's nav panel points from you to the target.
 const SVGNS = 'http://www.w3.org/2000/svg';
-const state = { q: '', pick: null, hereMode: false, zoom: { x: 0, y: 0, w: 1000 }, regionsHl: null, layers: { places: true, bosses: true, survivors: true } };
+const state = { q: '', pick: null, hereMode: false, zoom: { x: 0, y: 0, w: 1000 }, regionsHl: null, layers: { places: true, bosses: true, survivors: true, picture: true }, align: null };
 const LIVE_FRESH_MS = 5000;
 const liveMe = (ctx) => (ctx.live && Date.now() - ctx.live.at < LIVE_FRESH_MS ? { u: ctx.live.u, v: ctx.live.v, how: 'live', heading: ctx.live.heading } : null);
 const fmtM = (m) => `${Math.round(m).toLocaleString('en-US')} m`;
@@ -138,8 +138,17 @@ function render(root, ctx) {
     if (r.target) setNav({ target: { u: r.target.u, v: r.target.v, label: r.target.label || r.name, estimated: !!r.target.estimated } });
   };
 
+  const pic = ctx.mapPicture || null;
+  const frame = pic && pic.url ? N.pictureFrame(pic.align, pic.w, pic.h) : null;
+  if (pic && pic.url && (!frame || state.align)) return renderAlign(root, ctx, pic, world, rr);
   const map = svg('svg', { class: 'world-map', viewBox: `${z.x} ${z.y} ${z.w} ${z.w}`, role: 'img', 'aria-label': 'Map of Embervale' });
   map.append(svg('rect', { x: 0, y: 0, width: 1000, height: 1000, class: 'map-ground' }));
+  if (frame && state.layers.picture) {
+    const im = svg('image', { class: 'map-picture', x: frame.x, y: frame.y, width: frame.width, height: frame.height, preserveAspectRatio: 'none' });
+    im.setAttribute('href', pic.url);
+    map.append(im);
+    map.classList.add('has-picture');
+  }
   const shapes = regionShapes(world);
   for (const s of shapes) {
     const hl = state.regionsHl && state.regionsHl[s.name];
@@ -201,6 +210,8 @@ function render(root, ctx) {
       h('button', { class: `here${state.hereMode ? ' active' : ''}`, title: 'Then click the map where you stand', onclick: () => { state.hereMode = !state.hereMode; rr(); } }, state.hereMode ? 'Click the map where you are…' : "📍 I'm here"),
       h('button', { class: 'zoom-out', onclick: () => { state.zoom = { x: 0, y: 0, w: 1000 }; rr(); } }, 'Whole map'),
       ['places', 'bosses', 'survivors'].map((k) => h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: state.layers[k], onchange: (e) => { state.layers[k] = e.target.checked; rr(); } }), ` ${k[0].toUpperCase()}${k.slice(1)}`)),
+      frame ? h('label', { class: 'small' }, h('input', { type: 'checkbox', class: 'layer-picture', checked: state.layers.picture, onchange: (e) => { state.layers.picture = e.target.checked; rr(); } }), ' Game map') : null,
+      frame ? h('button', { class: 'small mappic-realign', onclick: () => { state.align = { step: 0 }; rr(); } }, 'Line up again') : null,
       target ? h('button', { class: 'clear-target', onclick: () => { state.regionsHl = null; state.spots = null; setNav({ target: null }); } }, 'Clear target') : null),
     results.length ? h('div', { class: 'map-results' }, results.map((r) => h('div', { class: 'map-result row' },
       h('span', { class: 'tag' }, r.kind), h('span', {}, r.name), r.note ? h('span', { class: 'dim small' }, r.note) : null,
@@ -212,7 +223,48 @@ function render(root, ctx) {
         h('button', { class: 'go', onclick: () => { state.pick = null; setNav({ target: { u: p.u, v: p.v, label: p.name, estimated: !!p.estimated } }); } }, 'Navigate here'),
         h('button', { class: 'small', onclick: () => { state.pick = null; setNav({ me: { u: p.u, v: p.v, at: Date.now(), how: 'place' } }); } }, "I'm here"),
         h('button', { class: 'small', onclick: () => { state.pick = null; rr(); } }, '✕')) : null),
+    !pic && ctx.pickMapPicture ? h('div', { class: 'card small mappic-offer' },
+      h('b', {}, 'Want the real game map under the pins? '),
+      'The app can\'t include the game\'s map: it belongs to Keen Games. Open the map in Enshrouded (M), zoom out, take a screenshot (Windows + Shift + S or the Steam screenshot key), then pick it here and click two places on it to line it up. The picture stays on this PC. ',
+      h('button', { class: 'mappic-pick', onclick: () => ctx.pickMapPicture() }, '🖼 Use my picture of the game map'),
+      ctx.mapPictureError ? h('div', { class: 'error' }, ctx.mapPictureError) : null) : null,
     h('div', { class: 'small dim' }, 'Scroll to zoom. Grid squares are 1 km. Pins: places (dots), bosses (diamonds), survivor rescue starts (gold). Positions from enshrouded.tools; hollow pins are estimated from nearby places.'));
+}
+
+// Lining up the player's own picture of the game map: name a place, click it on the picture; twice.
+function renderAlign(root, ctx, pic, world, rr) {
+  const { h, clear } = globalThis.C33;
+  const al = state.align || (state.align = { step: 0 });
+  const known = (world.places || []).filter((p) => typeof p.u === 'number' && !p.estimated && !p.shared);
+  const listId = 'align-places';
+  const chosen = al.place || null;
+  const img = h('img', { src: pic.url, alt: 'Your picture of the game map', draggable: 'false' });
+  img.addEventListener('click', (e) => {
+    if (!al.place) { al.msg = 'First type the name of a place you can see on your picture.'; rr(); return; }
+    const r = img.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const pt = { px: Math.round(((e.clientX - r.left) / r.width) * pic.w), py: Math.round(((e.clientY - r.top) / r.height) * pic.h), u: al.place.u, v: al.place.v, name: al.place.name };
+    if (al.step === 0) { state.align = { step: 1, a: pt }; rr(); return; }
+    const align = { a: al.a, b: pt };
+    if (!nav().pictureFrame(align, pic.w, pic.h)) { state.align = { step: 1, a: al.a, msg: 'Pick a second place further away from the first, up or down and left or right of it.' }; rr(); return; }
+    state.align = null;
+    Promise.resolve(ctx.setMapAlign && ctx.setMapAlign(align)).then(rr);
+  });
+  clear(root).append(h('div', { class: 'card mappic-align' },
+    h('h3', {}, `Line up your map picture: place ${al.step + 1} of 2`),
+    h('p', { class: 'small' }, al.step === 0 ? 'Type a place you can see on the picture (a town, an Ancient Spire, a Flame Altar), then click exactly where it is on the picture.'
+      : `Got ${al.a.name}. Now a second place far from it (another corner of the map works best), then click it on the picture.`),
+    h('div', { class: 'row' },
+      h('input', { class: 'align-place', list: listId, placeholder: 'Place name…', value: chosen ? chosen.name : '', onchange: (e) => {
+        const p = known.find((x) => x.name.toLowerCase() === e.target.value.trim().toLowerCase());
+        al.place = p || null; al.msg = p ? '' : 'That place has no known position. Pick one from the list.'; rr();
+      } }),
+      h('datalist', { id: listId }, known.map((p) => h('option', { value: p.name }))),
+      ctx.pickMapPicture ? h('button', { class: 'small', onclick: () => ctx.pickMapPicture() }, 'Use another picture') : null,
+      ctx.removeMapPicture ? h('button', { class: 'small danger', onclick: () => { state.align = null; ctx.removeMapPicture(); } }, 'Remove picture') : null,
+      pic.align ? h('button', { class: 'small', onclick: () => { state.align = null; rr(); } }, 'Cancel') : null),
+    al.msg ? h('div', { class: 'unverified small' }, al.msg) : null,
+    h('div', { class: 'mappic-frame' }, img)));
 }
 
 // Other tabs (item card, farming) point the map at something: regions to light up and/or pins to show.

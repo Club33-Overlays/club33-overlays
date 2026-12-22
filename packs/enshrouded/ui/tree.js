@@ -65,7 +65,8 @@ function render(el, ctx, build, save) {
     if (animate) requestAnimationFrame(() => card.classList.add('in'));
   };
 
-  const xs = tree.nodes.map((n) => n.x), ys = tree.nodes.map((n) => n.y);
+  const arch = tree.archetypes || [];
+  const xs = [...tree.nodes, ...arch].map((n) => n.x), ys = [...tree.nodes, ...arch].map((n) => n.y);
   const pad = 120, minX = Math.min(...xs) - pad, minY = Math.min(...ys) - pad, W = Math.max(...xs) + pad - minX, H = Math.max(...ys) + pad - minY;
   if (!view.ready) { Object.assign(view, { x: minX, y: minY, k: 1, ready: true }); }
   const svg = svgEl('svg', { class: 'tree-svg', viewBox: `${view.x} ${view.y} ${W / view.k} ${H / view.k}`, preserveAspectRatio: 'xMidYMid meet' });
@@ -92,7 +93,13 @@ function render(el, ctx, build, save) {
     g.addEventListener('contextmenu', (ev) => { ev.preventDefault(); if (T.canRemove(tree, alloc, n.id)) commit(T.remove(tree, alloc, n.id)); });
     gN.append(g);
   }
-  svg.append(gE, gN);
+  // archetype names where the game writes them (enshrouded.tools layout data), under the nodes
+  const gA = svgEl('g', { class: 'tree-archetypes' });
+  for (const a of arch) {
+    const t = svgEl('text', { class: `tree-arch g-${String(a.group).toLowerCase()}`, x: a.x, y: a.y, 'text-anchor': 'middle', 'dominant-baseline': 'middle' });
+    t.textContent = a.name; gA.append(t);
+  }
+  svg.append(gA, gE, gN);
   // zoom (wheel) and move (drag) without re-rendering
   const setVB = () => svg.setAttribute('viewBox', `${view.x} ${view.y} ${W / view.k} ${H / view.k}`);
   svg.addEventListener('wheel', (ev) => {
@@ -116,6 +123,22 @@ function render(el, ctx, build, save) {
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointerleave', () => { drag = null; });
 
+  // "Load points from…": undo a Clear, or take the points of any other saved build (this build's points are kept for undo).
+  const loadList = () => {
+    const pts = (t) => T.pointsUsed(tree, t || {});
+    const plural = (n) => `${n} point${n === 1 ? '' : 's'}`;
+    const opts = [];
+    if (build.treeBackup && pts(build.treeBackup.tree)) opts.push(['undo', `Before you cleared it (${plural(pts(build.treeBackup.tree))})`]);
+    for (const b of (ctx.progress.builds || [])) if (b.id !== build.id && pts(b.tree)) opts.push([`b:${b.id}`, `${b.name} (${plural(pts(b.tree))})`]);
+    if (!opts.length) return null;
+    return h('select', { class: 'tree-load small', 'aria-label': 'Load points from', onchange: (e) => {
+      const v = e.target.value; if (!v) return;
+      const keep = used ? { tree: alloc, treeEstimated: [...estimated], treeFrom: build.treeFrom || null } : null;
+      if (v === 'undo') { const b = build.treeBackup; save({ tree: { ...b.tree }, treeEstimated: b.treeEstimated || [], treeFrom: b.treeFrom || null, treeBackup: keep }); return; }
+      const src = (ctx.progress.builds || []).find((b) => `b:${b.id}` === v);
+      if (src) save({ tree: { ...src.tree }, treeEstimated: [...(src.treeEstimated || [])], treeFrom: null, treeBackup: keep || build.treeBackup || null });
+    } }, h('option', { value: '' }, 'Load points from…'), opts.map(([v, t]) => h('option', { value: v }, t)));
+  };
   const ch = ctx.progress.character;
   const fromChar = () => {
     const r = T.placeImported(tree, ch.skills || []);
@@ -128,9 +151,13 @@ function render(el, ctx, build, save) {
   clear(el).append(...[
     h('div', { class: 'toolbar' },
       h('span', { class: 'tree-points' }, `Points: ${used} / ${tree.totalPoints}`),
+      loadList(),
       ch && (ch.skills || []).length ? h('button', { onclick: fromChar }, `From my character (${ch.name || 'imported'}${ch.level ? `, level ${ch.level}` : ''})`) : null,
       h('button', { onclick: () => { view.ready = false; render(el, ctx, build, save); } }, 'Fit'),
-      h('button', { class: 'danger small', onclick: () => { estimated.clear(); commit({}, { treeFrom: null }); } }, 'Clear tree')),
+      h('button', { class: 'danger small', onclick: () => {
+        const backup = used ? { tree: alloc, treeEstimated: [...estimated], treeFrom: build.treeFrom || null } : build.treeBackup || null;
+        estimated.clear(); commit({}, { treeFrom: null, treeBackup: backup });
+      } }, 'Clear tree')),
     build.treeFrom ? h('div', { class: 'small dim' }, `From ${build.treeFrom.name || 'your character'}${build.treeFrom.level ? ` (level ${build.treeFrom.level})` : ''}. `,
       estimated.size ? h('span', { class: 'unverified' }, `${estimated.size} attribute node${estimated.size > 1 ? 's' : ''} estimated: the save says which attributes you took, not where — placed where they connect your skills.`) : null,
       (build.treeFrom.unplaced || []).length ? h('span', { class: 'error' }, ` Not on the tree: ${build.treeFrom.unplaced.join(', ')}.`) : null) : null,

@@ -129,3 +129,40 @@ describe('Builds tab: the character sheet follows the tree', () => {
     window.close();
   });
 });
+
+describe('skill tree: archetype names and bringing points back', () => {
+  it('names the 12 archetypes where they sit on the tree, coloured by their side', async () => {
+    const { document, window } = await builds();
+    const labels = [...document.querySelectorAll('.tree-arch')];
+    expect(labels.map((l) => l.textContent)).toEqual(['Survivor', 'Beastmaster', 'Ranger', 'Assassin', 'Trickster', 'Wizard', 'Healer', 'Battlemage', 'Guardian', 'Warrior', 'Barbarian', 'Athlete']);
+    expect(labels[2].getAttribute('class')).toContain('g-ranger');
+    expect(labels[5].getAttribute('class')).toContain('g-mage');
+    expect(labels[9].getAttribute('class')).toContain('g-warrior');
+    window.close();
+  });
+  it('Clear tree can be undone from the list next to the points', async () => {
+    const { document, window, c33 } = await builds({ builds: [{ id: 'b1', name: 'Test build', nodes: [], gear: [], tree: { [ENTRY]: 1 } }] });
+    expect(document.querySelector('.tree-points').textContent).toContain('1 / 212');
+    [...document.querySelectorAll('.tree-view button')].find((b) => /Clear tree/.test(b.textContent)).click(); await tick();
+    expect(document.querySelector('.tree-points').textContent).toContain('0 / 212');
+    const sel = document.querySelector('select.tree-load');
+    const opt = [...sel.options].find((o) => /Before you cleared it \(1 point\)/.test(o.textContent));
+    expect(opt).toBeTruthy();
+    sel.value = opt.value; sel.dispatchEvent(new window.Event('change', { bubbles: true })); await tick();
+    expect(document.querySelector('.tree-points').textContent).toContain('1 / 212');
+    const p = await c33.getProgress('enshrouded');
+    expect(p.builds[0].tree).toEqual({ [ENTRY]: 1 });
+    window.close();
+  });
+  it('loads the points of any other saved build into this one', async () => {
+    const { document, window, c33 } = await builds({ builds: [
+      { id: 'b1', name: 'Test build', nodes: [], gear: [], tree: {} },
+      { id: 'b2', name: 'Battlemage', nodes: [], gear: [], tree: { [ENTRY]: 1 } }] });
+    const sel = document.querySelector('select.tree-load');
+    const opt = [...sel.options].find((o) => /Battlemage \(1 point\)/.test(o.textContent));
+    sel.value = opt.value; sel.dispatchEvent(new window.Event('change', { bubbles: true })); await tick();
+    expect((await c33.getProgress('enshrouded')).builds[0].tree).toEqual({ [ENTRY]: 1 });
+    expect(document.querySelector('.tree-points').textContent).toContain('1 / 212');
+    window.close();
+  });
+});

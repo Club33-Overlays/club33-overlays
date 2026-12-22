@@ -111,3 +111,20 @@ describe.skipIf(!HAVE)('skill tree built from the site data', () => {
     expect(tree.hidden).toBeUndefined();
   });
 });
+
+describe('archetype markers', () => {
+  const { ARCHETYPES, archetypeSpots } = require('../../tools/build_tree.js');
+  it('places the 12 archetypes from the site\'s angles and distances around the tree centre', () => {
+    const a = archetypeSpots();
+    expect(a).toHaveLength(12);
+    expect(ARCHETYPES.map((x) => x.name)[0]).toBe('Survivor');
+    const wiz = a.find((x) => x.name === 'Wizard');
+    expect(wiz.group).toBe('Mage');
+    expect(Math.round(wiz.x)).toBe(Math.round(4000 + 1900 * Math.cos(15 * Math.PI / 180)));
+    expect(Math.round(wiz.y)).toBe(Math.round(4000 + 1900 * Math.sin(15 * Math.PI / 180)));
+  });
+  it('is in tree.json', () => {
+    const t = require('../../packs/enshrouded/data/tree.json');
+    expect(t.archetypes.map((x) => x.name)).toContain('Guardian');
+  });
+});

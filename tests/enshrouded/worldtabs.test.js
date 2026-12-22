@@ -257,3 +257,38 @@ describe('places: navigate, or share the spot once you get there', () => {
     expect(root.querySelector('.nav-coords').textContent).toMatch(/Live position/);
   });
 });
+
+describe('the game\'s own map picture', () => {
+  const map = require('../../packs/enshrouded/ui/map.js');
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  const world = { regions: [], places: [{ id: 'rookmore', name: 'Rookmore', region: 'Springlands', u: 0.1, v: 0.2 }, { id: 'kindlewastes-spire', name: 'Far Spire', region: 'Kindlewastes', u: 0.8, v: 0.9 }] };
+  const base = (over = {}) => ({ data: { world, survivors: [], quests: [] }, progress: {}, setProgress: () => Promise.resolve({}), ...over });
+  it('without a picture it offers to use one, saying the app cannot ship the game\'s map', () => {
+    map.render(root, base({ pickMapPicture: () => {} }));
+    expect(root.querySelector('button.mappic-pick')).not.toBeNull();
+    expect(root.textContent).toMatch(/Keen Games/);
+  });
+  it('a lined-up picture is drawn under the pins', () => {
+    map.render(root, base({ mapPicture: { url: 'data:image/png;base64,AAAA', w: 2000, h: 2000, align: { a: { px: 200, py: 400, u: 0.1, v: 0.2 }, b: { px: 1600, py: 1800, u: 0.8, v: 0.9 } } } }));
+    const img = root.querySelector('svg.world-map image.map-picture');
+    expect(img).not.toBeNull();
+    expect([img.getAttribute('x'), img.getAttribute('y'), img.getAttribute('width'), img.getAttribute('height')]).toEqual(['0', '0', '1000', '1000']);
+    root.querySelector('input.layer-picture').click();
+    expect(root.querySelector('image.map-picture')).toBeNull();
+    root.querySelector('input.layer-picture').click();
+  });
+  it('lining up: name a place, click it on the picture, twice; then it is saved', async () => {
+    let saved = null;
+    const c = base({ mapPicture: { url: 'data:image/png;base64,AAAA', w: 2000, h: 1000, align: null }, setMapAlign: (a) => { saved = a; return Promise.resolve(); } });
+    map.render(root, c);
+    const img = root.querySelector('.mappic-align img');
+    img.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 500 });
+    const choose = (name) => { const q = root.querySelector('input.align-place'); q.value = name; q.dispatchEvent(new Event('change', { bubbles: true })); };
+    const clickAt = (x, y) => { const im = root.querySelector('.mappic-align img'); im.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 500 }); im.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: x, clientY: y })); };
+    choose('Rookmore'); clickAt(100, 50);
+    root.querySelector('.mappic-align img').getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 500 });
+    choose('Far Spire'); clickAt(800, 450);
+    await tick();
+    expect(saved).toEqual({ a: { px: 200, py: 100, u: 0.1, v: 0.2, name: 'Rookmore' }, b: { px: 1600, py: 900, u: 0.8, v: 0.9, name: 'Far Spire' } });
+  });
+});

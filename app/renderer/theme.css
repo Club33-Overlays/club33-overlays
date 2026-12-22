@@ -429,3 +429,12 @@ button.here.active { border-color: var(--ember); color: var(--ember); }
 .danger.confirm, .del-build:hover { border-color: var(--bad); }
 .characters td.row, .build-library td.row, table.saves td.row { display: table-cell; text-align: right; }
 .characters td.row > *, .build-library td.row > *, table.saves td.row > * { margin-left: 6px; vertical-align: middle; }
+.tree-arch { font-family: var(--serif); font-size: 150px; font-weight: 700; letter-spacing: .06em; pointer-events: none; opacity: .75; paint-order: stroke; stroke: #0d0a07; stroke-width: 18px; }
+.tree-arch.g-ranger { fill: #7fbf4a; } .tree-arch.g-mage { fill: #5a9be6; } .tree-arch.g-warrior { fill: #d9605a; }
+select.tree-load { width: auto; }
+.world-map image.map-picture { opacity: .9; }
+.mappic-align .mappic-frame { margin-top: 8px; max-height: 70vh; overflow: auto; border: 1px solid var(--line); }
+.mappic-align .mappic-frame img { display: block; width: 100%; cursor: crosshair; }
+.mappic-offer { margin-top: 8px; }
+.world-map.has-picture .map-region { fill-opacity: .06; }
+.world-map.has-picture .map-grid { opacity: .35; }

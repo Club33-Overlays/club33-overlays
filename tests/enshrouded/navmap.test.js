@@ -81,3 +81,16 @@ describe('typed coordinates and shared spots', () => {
     expect(w.places[1].u).toBeUndefined();                   // the data itself is not changed
   });
 });
+
+describe('a picture of the game map, lined up by two places', () => {
+  const N = require('../../packs/enshrouded/logic/navmap.js');
+  it('works out where the picture sits on the map (0–1000 map units)', () => {
+    // picture 2000 px wide covering the whole map: place A at px (200, 400) is u .1 v .2, place B at px (1600, 1800) is u .8 v .9
+    const f = N.pictureFrame({ a: { px: 200, py: 400, u: 0.1, v: 0.2 }, b: { px: 1600, py: 1800, u: 0.8, v: 0.9 } }, 2000, 2000);
+    expect(f).toEqual({ x: 0, y: 0, width: 1000, height: 1000 });
+  });
+  it('refuses two points on the same line or the same place', () => {
+    expect(N.pictureFrame({ a: { px: 1, py: 1, u: 0.1, v: 0.1 }, b: { px: 1, py: 50, u: 0.5, v: 0.5 } }, 100, 100)).toBeNull();
+    expect(N.pictureFrame(null, 100, 100)).toBeNull();
+  });
+});

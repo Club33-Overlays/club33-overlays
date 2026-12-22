@@ -189,6 +189,7 @@ app.whenReady().then(() => {
   require('./pagereader').attach(module.exports.ctx);
   require('./liveattach').attach(module.exports.ctx);
   require('./spotsattach').attach(module.exports.ctx);
+  require('./mappicattach').attach(module.exports.ctx);
   if (process.env.C33_SMOKE) require('./smoke').attach(module.exports.ctx);
   applyHotkeys();
   syncOverlays();
