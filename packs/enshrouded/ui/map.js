@@ -4,7 +4,7 @@
 // survivor rescue start, a search that sets a navigation target, and "I'm here" to mark where you stand.
 // Positions: map u/v from enshrouded.tools (see logic/navmap.js). The overlay's nav panel points from you to the target.
 const SVGNS = 'http://www.w3.org/2000/svg';
-const state = { q: '', pick: null, hereMode: false, zoom: { x: 0, y: 0, w: 1000 }, regionsHl: null, layers: { places: true, bosses: true, survivors: true, picture: true }, align: null };
+const state = { q: '', pick: null, hereMode: false, zoom: { x: 0, y: 0, w: 1000 }, regionsHl: null, layers: { places: true, bosses: true, survivors: true, picture: true, markers: true }, align: null, markMode: false, newMarker: null, markMsg: '', delMarker: null };
 const LIVE_FRESH_MS = 5000;
 const liveMe = (ctx) => (ctx.live && Date.now() - ctx.live.at < LIVE_FRESH_MS ? { u: ctx.live.u, v: ctx.live.v, how: 'live', heading: ctx.live.heading } : null);
 const fmtM = (m) => `${Math.round(m).toLocaleString('en-US')} m`;
@@ -45,6 +45,7 @@ function searchTargets(ctx, q) {
   const s = q.trim().toLowerCase();
   if (!s) return [];
   const out = [];
+  for (const m of (ctx.progress && ctx.progress.markers) || []) if (String(m.name).toLowerCase().includes(s)) out.push({ kind: 'Marker', name: `${m.fav ? '⭐ ' : ''}${m.name}`, target: { u: m.u, v: m.v, label: m.name } });
   for (const sv of d.survivors || []) if (sv.name.toLowerCase().includes(s) || String(sv.role || '').toLowerCase().includes(s)) {
     const t = N.survivorTarget(idx, sv, d.quests);
     out.push({ kind: 'Survivor', name: `${sv.name}${sv.role ? ` (${sv.role})` : ''}`, target: t, note: t ? null : 'no map spot known' });
@@ -177,6 +178,13 @@ function render(root, ctx) {
     if (t) map.append(svg('circle', { cx: t.u * 1000, cy: t.v * 1000, r: pinR * 1.2, class: 'pin pin-survivor' }, svg('title', {}, t.label)));
   }
 
+  const markers = (ctx.progress && ctx.progress.markers) || [];
+  if (state.layers.markers) for (const m of markers) {
+    const x = m.u * 1000, y = m.v * 1000, r = pinR * 1.6;
+    map.append(svg('polygon', { points: `${x},${y - r * 1.4} ${x + r},${y + r} ${x - r},${y + r}`, class: `pin pin-marker${m.fav ? ' fav' : ''}`, 'data-marker': m.id }, svg('title', {}, m.name)),
+      svg('text', { x, y: y - r * 1.8, class: 'map-marker-label' }, m.name));
+  }
+  if (state.newMarker) map.append(svg('circle', { cx: state.newMarker.u * 1000, cy: state.newMarker.v * 1000, r: pinR * 2, class: 'pin pin-new-marker' }));
   for (const sp of state.spots || []) map.append(svg('circle', { cx: sp.u * 1000, cy: sp.v * 1000, r: pinR * 2, class: 'pin pin-spot' }, svg('title', {}, sp.label)));
   const me = live || navState.me, target = navState.target;
   if (me && target) map.append(svg('line', { x1: me.u * 1000, y1: me.v * 1000, x2: target.u * 1000, y2: target.v * 1000, class: 'map-route' }));
@@ -188,6 +196,7 @@ function render(root, ctx) {
     const r = map.getBoundingClientRect();
     if (!r.width) return;
     const u = (z.x + ((e.clientX - r.left) / r.width) * z.w) / 1000, v = (z.y + ((e.clientY - r.top) / r.height) * z.w) / 1000;
+    if (state.markMode) { state.newMarker = { u: Math.round(u * 1e5) / 1e5, v: Math.round(v * 1e5) / 1e5 }; state.markMsg = ''; rr(); return; }
     if (state.hereMode) { state.hereMode = false; setNav({ me: { u, v, at: Date.now(), how: 'clicked' } }); return; }
     const near = N.nearest({ u, v }, (world.places || []).filter((p) => typeof p.u === 'number'));
     if (near && N.distance({ u, v }, near) < 120 * (z.w / 1000) * 4) pick(near);
@@ -208,8 +217,9 @@ function render(root, ctx) {
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', class: 'map-q', placeholder: 'Find a survivor, quest, boss, place or weapon…', value: state.q, oninput: (e) => { state.q = e.target.value; rr(); } }),
       h('button', { class: `here${state.hereMode ? ' active' : ''}`, title: 'Then click the map where you stand', onclick: () => { state.hereMode = !state.hereMode; rr(); } }, state.hereMode ? 'Click the map where you are…' : "📍 I'm here"),
+      h('button', { class: `marker-add${state.markMode ? ' active' : ''}`, title: 'Your own marker: Home Base, a good ore spot…', onclick: () => { state.markMode = !state.markMode; state.newMarker = null; state.markMsg = ''; rr(); } }, '➕ Add marker'),
       h('button', { class: 'zoom-out', onclick: () => { state.zoom = { x: 0, y: 0, w: 1000 }; rr(); } }, 'Whole map'),
-      ['places', 'bosses', 'survivors'].map((k) => h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: state.layers[k], onchange: (e) => { state.layers[k] = e.target.checked; rr(); } }), ` ${k[0].toUpperCase()}${k.slice(1)}`)),
+      ['places', 'bosses', 'survivors', 'markers'].map((k) => h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: state.layers[k], onchange: (e) => { state.layers[k] = e.target.checked; rr(); } }), ` ${k[0].toUpperCase()}${k.slice(1)}`)),
       frame ? h('label', { class: 'small' }, h('input', { type: 'checkbox', class: 'layer-picture', checked: state.layers.picture, onchange: (e) => { state.layers.picture = e.target.checked; rr(); } }), ' Game map') : null,
       frame && !pic.bundled ? h('button', { class: 'small mappic-realign', onclick: () => { state.align = { step: 0 }; rr(); } }, 'Line up again') : null,
       target ? h('button', { class: 'clear-target', onclick: () => { state.regionsHl = null; state.spots = null; setNav({ target: null }); } }, 'Clear target') : null),
@@ -217,6 +227,7 @@ function render(root, ctx) {
       h('span', { class: 'tag' }, r.kind), h('span', {}, r.name), r.note ? h('span', { class: 'dim small' }, r.note) : null,
       (r.target || r.regions || r.spots) ? h('button', { class: 'go', onclick: () => goTo(r) }, r.regions ? 'Show where' : r.spots ? 'Show all, go to nearest' : 'Navigate here') : null))) : null,
     h('div', { class: 'nav-readout card small' }, readout(me, target), live ? h('span', { class: 'dim' }, ' · from your live position') : null),
+    state.markMode ? markerForm(ctx, N, live || navState.me, rr) : null,
     liveCard(ctx, live, rr),
     h('div', { class: 'map-wrap' }, map,
       p ? h('div', { class: 'card map-pick' }, h('b', {}, p.name), h('div', { class: 'small dim' }, [p.type, p.region, p.level ? `Lv ${p.level}` : null, `grid ${N.gridRef(p)}`, p.estimated ? 'position estimated' : null].filter(Boolean).join(' · ')),
@@ -226,12 +237,54 @@ function render(root, ctx) {
     pic && pic.bundled ? h('div', { class: 'small dim mappic-credit' }, 'Map picture: Embervale map by Keen Games, shared with modders for map mods. ',
       ctx.pickMapPicture ? h('button', { class: 'small mappic-pick', onclick: () => ctx.pickMapPicture() }, 'Use my own picture instead') : null,
       ctx.mapPictureError ? h('div', { class: 'error' }, ctx.mapPictureError) : null) : null,
+    markerList(ctx, N, rr),
     !pic && ctx.pickMapPicture ? h('div', { class: 'card small mappic-offer' },
       h('b', {}, 'Want the real game map under the pins? '),
       'The app can\'t include the game\'s map: it belongs to Keen Games. Open the map in Enshrouded (M), zoom out, take a screenshot (Windows + Shift + S or the Steam screenshot key), then pick it here and click two places on it to line it up. The picture stays on this PC. ',
       h('button', { class: 'mappic-pick', onclick: () => ctx.pickMapPicture() }, '🖼 Use my picture of the game map'),
       ctx.mapPictureError ? h('div', { class: 'error' }, ctx.mapPictureError) : null) : null,
     h('div', { class: 'small dim' }, 'Scroll to zoom. Grid squares are 1 km. Pins: places (dots), bosses (diamonds), survivor rescue starts (gold). Positions from enshrouded.tools; hollow pins are estimated from nearby places.'));
+}
+
+// Your own markers (progress.markers: { id, name, u, v, fav }): add by clicking the map, where you stand, or typed X/Z.
+function saveMarkers(ctx, list) { return ctx.setProgress({ markers: list }).then((np) => { if (np) ctx.progress = np; }); }
+function markerForm(ctx, N, me, rr) {
+  const { h } = globalThis.C33;
+  const name = h('input', { class: 'marker-name', placeholder: 'Name, e.g. Home Base' });
+  const xz = h('input', { class: 'marker-xz', placeholder: 'or type X 5,120 · Z 2,560' });
+  const nm = state.newMarker;
+  return h('div', { class: 'card small marker-form' },
+    h('b', {}, nm ? `New marker at ${N.coordsText(nm)}` : 'Click the map where the marker goes'),
+    h('div', { class: 'row' },
+      me ? h('button', { class: 'small marker-here', onclick: () => { state.newMarker = { u: me.u, v: me.v }; rr(); } }, "📍 Where I'm standing") : null,
+      nm ? null : xz, name,
+      h('button', { class: 'primary small marker-save', onclick: () => {
+        const pos = state.newMarker || N.parseCoords(xz.value);
+        const n = name.value.trim();
+        if (!pos) { state.markMsg = 'Click the map, press "Where I\'m standing", or type X and Z.'; rr(); return null; }
+        if (!n) { state.markMsg = 'Give the marker a name.'; rr(); return null; }
+        const m = { id: `m-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name: n.slice(0, 60), u: pos.u, v: pos.v, fav: false };
+        state.markMode = false; state.newMarker = null; state.markMsg = '';
+        return saveMarkers(ctx, [...((ctx.progress && ctx.progress.markers) || []), m]).then(rr);
+      } }, 'Save marker'),
+      h('button', { class: 'small', onclick: () => { state.markMode = false; state.newMarker = null; state.markMsg = ''; rr(); } }, 'Cancel')),
+    state.markMsg ? h('div', { class: 'unverified' }, state.markMsg) : null);
+}
+function markerList(ctx, N, rr) {
+  const { h } = globalThis.C33;
+  const list = (ctx.progress && ctx.progress.markers) || [];
+  if (!list.length) return null;
+  const upd = (id, patch) => saveMarkers(ctx, list.map((m) => (m.id === id ? { ...m, ...patch } : m))).then(rr);
+  return h('div', { class: 'card small marker-list' }, h('b', {}, 'Your markers'), h('span', { class: 'dim' }, ' · ⭐ favourites show on the overlay\'s Navigate panel'),
+    list.map((m) => h('div', { class: 'row', 'data-marker': m.id },
+      h('button', { class: `btn-mini marker-fav${m.fav ? ' on' : ''}`, title: m.fav ? 'Remove from favourites' : 'Favourite: one press on the overlay', onclick: () => upd(m.id, { fav: !m.fav }) }, m.fav ? '⭐' : '☆'),
+      h('input', { class: 'marker-rename', value: m.name, 'aria-label': 'Marker name', onchange: (e) => { if (e.target.value.trim()) upd(m.id, { name: e.target.value.trim().slice(0, 60) }); } }),
+      h('span', { class: 'dim' }, N.coordsText(m)),
+      h('button', { class: 'small marker-go', onclick: () => ctx.setProgress({ nav: { ...((ctx.progress && ctx.progress.nav) || {}), target: { u: m.u, v: m.v, label: m.name } } }).then((np) => { if (np) ctx.progress = np; rr(); }) }, '🧭 Navigate'),
+      h('button', { class: `small danger marker-del${state.delMarker === m.id ? ' confirm' : ''}`, onclick: () => {
+        if (state.delMarker !== m.id) { state.delMarker = m.id; rr(); return null; }
+        state.delMarker = null; return saveMarkers(ctx, list.filter((x) => x.id !== m.id)).then(rr);
+      } }, state.delMarker === m.id ? 'Sure? Delete' : 'Delete'))));
 }
 
 // Lining up the player's own picture of the game map: name a place, click it on the picture; twice.

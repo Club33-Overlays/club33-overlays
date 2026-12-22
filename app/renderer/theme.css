@@ -444,3 +444,10 @@ select.tree-load { width: auto; }
 .gear-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 10px; }
 .gear-filters select { width: auto; max-width: 260px; }
 .gear-filters .effect-chip { display: inline-flex; gap: 4px; align-items: center; }
+.world-map .pin-marker { fill: #e8c25a; stroke: #2a1d0e; stroke-width: 1; }
+.world-map .pin-marker.fav { fill: #ffd34d; }
+.world-map .pin-new-marker { fill: none; stroke: #ffd34d; stroke-width: 2; stroke-dasharray: 3 2; }
+.world-map .map-marker-label { font-size: 13px; fill: #fff1c9; text-anchor: middle; paint-order: stroke; stroke: #0d0a07; stroke-width: 3px; pointer-events: none; }
+.marker-form .row, .marker-list .row { gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
+.marker-list input.marker-rename { width: 200px; }
+.marker-list .marker-fav.on { border-color: var(--ember2); }
