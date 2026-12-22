@@ -292,3 +292,17 @@ describe('the game\'s own map picture', () => {
     expect(saved).toEqual({ a: { px: 200, py: 100, u: 0.1, v: 0.2, name: 'Rookmore' }, b: { px: 1600, py: 900, u: 0.8, v: 0.9, name: 'Far Spire' } });
   });
 });
+
+describe('a picture that shows the whole map edge to edge', () => {
+  const map = require('../../packs/enshrouded/ui/map.js');
+  it('lines up in one press, corners to corners', async () => {
+    let saved = null;
+    map.render(root, { data: { world: { regions: [], places: [] }, survivors: [], quests: [] }, progress: {}, setProgress: () => Promise.resolve({}),
+      mapPicture: { url: 'data:image/png;base64,AAAA', w: 700, h: 699, align: null }, setMapAlign: (a) => { saved = a; return Promise.resolve(); } });
+    if (!root.querySelector('button.mappic-whole')) throw new Error(root.innerHTML.slice(0, 600));
+    root.querySelector('button.mappic-whole').click();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(saved.a).toMatchObject({ px: 0, py: 0, u: 0, v: 0 });
+    expect(saved.b).toMatchObject({ px: 700, py: 699, u: 1, v: 1 });
+  });
+});

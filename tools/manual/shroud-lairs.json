@@ -1,0 +1,81 @@
+{
+ "about": "Shroud lair markers read off a map picture Jason shared in chat on 2026-12-21 (696 x 697 px, whole map edge to edge). Centre of each marker; about \u00b1100 m. Not checked in game.",
+ "source": "Jason (map picture, 2026-12-21)",
+ "places": [
+  {
+   "type": "Shroud Lair",
+   "u": 0.6042,
+   "v": 0.1749
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.7575,
+   "v": 0.2297
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.3899,
+   "v": 0.2709
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.7757,
+   "v": 0.336
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.4055,
+   "v": 0.4125
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.2705,
+   "v": 0.4846
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.7555,
+   "v": 0.5664
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.3782,
+   "v": 0.608
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.5026,
+   "v": 0.6336
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.7898,
+   "v": 0.6749
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.571,
+   "v": 0.6905
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.3014,
+   "v": 0.7551
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.4925,
+   "v": 0.8001
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.5612,
+   "v": 0.8108
+  },
+  {
+   "type": "Shroud Lair",
+   "u": 0.8356,
+   "v": 0.8268
+  }
+ ]
+}

@@ -32,3 +32,6 @@ Every place page on enshrouded.tools links to its spot on the site's map; `tools
 Rule: nothing here comes from extracting game files. A value becomes `verified: true` only when confirmed by two independent sources or official notes.
 
 Refresh: `npm run data` (re-extracts the Codex, then merges `tools/public/*.json`).
+
+## Shroud lairs (world.json, type "Shroud Lair")
+15 positions read off a map picture Jason shared on 2026-12-21 (`tools/manual/shroud-lairs.json`, added by `tools/build_world.js`). Marker centres, about ±100 m; region is the nearest known place's. `verified: false` until checked in game.
