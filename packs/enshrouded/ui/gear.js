@@ -335,34 +335,52 @@ function render(root, ctx) {
 
 // Every item in the catalog (enshrouded.tools: weapons, armor, shields, rings, tools and gear) as icon tiles,
 // plus your own custom items. Each tile opens its item card.
-const allSt = { q: '', cat: '', more: 0 };
+const allSt = { q: '', type: '', cls: '', rarity: '', effects: [], more: 0 };
 function renderAllGear(ctx) {
   const { h, clear } = globalThis.C33;
-  const cat = ((ctx.data.gear && ctx.data.gear.items) || []).filter((x) => x.variant !== 'outdated');
+  const F = (globalThis.C33E && globalThis.C33E.gearfilter) || (typeof require === 'function' ? require('../logic/gearfilter.js') : null);
+  const items = (ctx.data.gear && ctx.data.gear.items) || [];
   const own = ((ctx.progress && ctx.progress.customItems) || []).map((i) => ({ ...i, custom: true }));
-  const cats = [...new Set(cat.map((x) => x.category))].sort();
   const PAGE = 120;
   const grid = h('div', { class: 'gear-grid' });
+  const controls = h('div', { class: 'gear-filters' });
+  const count = h('span', { class: 'gear-count small dim' });
+  const filtered = () => !!(allSt.type || allSt.cls || allSt.rarity || allSt.effects.length);
   const draw = () => {
+    const f = { type: allSt.type, cls: allSt.cls, rarity: allSt.rarity, effects: allSt.effects, q: allSt.q };
     const q = allSt.q.trim().toLowerCase();
-    const hits = [...cat.filter((x) => !allSt.cat || x.category === allSt.cat), ...(allSt.cat ? [] : own)]
-      .filter((x) => !q || x.name.toLowerCase().includes(q) || String(x.type || x.slot || '').toLowerCase().includes(q) || String(x.set || '').toLowerCase().includes(q))
+    const hits = [...F.filter(items, f), ...(filtered() ? [] : own.filter((x) => !q || x.name.toLowerCase().includes(q) || String(x.slot || '').toLowerCase().includes(q)))]
       .sort((a, b) => a.name.localeCompare(b.name));
+    const fc = F.facets(items, f);
+    const set = (k, v) => { allSt[k] = v; allSt.more = 0; draw(); };
+    clear(controls).append(
+      h('select', { class: 'type', 'aria-label': 'Type', onchange: (e) => { allSt.type = e.target.value; allSt.effects = []; allSt.more = 0; draw(); } },
+        h('option', { value: '' }, 'All types'),
+        fc.types.map((c) => h('optgroup', { label: c.category }, c.types.map((t) => h('option', { value: t.key, selected: t.key === allSt.type }, `${t.type} (${t.count})`))))),
+      h('select', { class: 'effect-add', 'aria-label': 'Add an effect', onchange: (e) => { if (e.target.value && !allSt.effects.includes(e.target.value)) set('effects', [...allSt.effects, e.target.value]); } },
+        h('option', { value: '' }, allSt.effects.length ? 'And also has…' : 'Has effect…'),
+        F.GROUPS.map((g) => { const es = fc.effects.filter((x) => x.group === g && !allSt.effects.includes(x.name)); return es.length ? h('optgroup', { label: g }, es.map((x) => h('option', { value: x.name }, `${x.name} (${x.count})`))) : null; })),
+      h('select', { class: 'cls', 'aria-label': 'Class', onchange: (e) => set('cls', e.target.value) }, h('option', { value: '' }, 'Any class'), fc.classes.map((c) => h('option', { value: c, selected: c === allSt.cls }, c))),
+      h('select', { class: 'rarity', 'aria-label': 'Rarity', onchange: (e) => set('rarity', e.target.value) }, h('option', { value: '' }, 'Any rarity'),
+        ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary'].map((r) => h('option', { value: r, selected: r === allSt.rarity }, r))),
+      allSt.effects.map((x) => h('span', { class: 'effect-chip tag' }, x, ' ', h('button', { class: 'btn-mini', title: `Remove ${x}`, onclick: () => set('effects', allSt.effects.filter((y) => y !== x)) }, '✕'))),
+      filtered() ? h('button', { class: 'small clear-filters', onclick: () => { Object.assign(allSt, { type: '', cls: '', rarity: '', effects: [], more: 0 }); draw(); } }, 'Clear filters') : null);
+    count.textContent = `${hits.length.toLocaleString('en-US')} item${hits.length === 1 ? '' : 's'}`;
     const shown = hits.slice(0, PAGE * (allSt.more + 1));
     clear(grid).append(...[...shown.map((i) => h('div', { class: 'gear-item', ...(i.custom ? { 'data-item': i.id, 'data-gear-name': i.name } : { 'data-gear': i.slug, 'data-rarity': i.rarity }), title: 'Click for its stats' },
       icon('gear', { name: i.name, slot: i.slot || i.type }), h('span', { class: 'gear-name' }, i.name),
       h('span', { class: 'small dim' }, i.custom ? (i.slot || '') : `${i.rarity || ''} ${i.type || ''}`.trim()), i.custom ? h('span', { class: 'tag' }, 'yours') : null)),
       hits.length > shown.length ? h('button', { class: 'small more', onclick: () => { allSt.more++; draw(); } }, `Show ${Math.min(PAGE, hits.length - shown.length)} more of ${hits.length - shown.length}`) : null,
-      !hits.length ? h('div', { class: 'dim small' }, 'Nothing matches.') : null].filter(Boolean));
+      !hits.length ? h('div', { class: 'dim small' }, 'Nothing matches. Remove a filter.') : null].filter(Boolean));
   };
   draw();
   return h('div', { class: 'card gear-list', 'data-section': 'all-gear' },
-    h('h3', {}, `All gear (${(cat.length + own.length).toLocaleString('en-US')})`),
+    h('h3', {}, `All gear (${(items.filter((x) => x.variant !== 'outdated').length + own.length).toLocaleString('en-US')})`),
     h('div', { class: 'row' },
-      h('input', { class: 'search', placeholder: 'Search by name, type or set…', value: allSt.q, oninput: (e) => { allSt.q = e.target.value; allSt.more = 0; draw(); } }),
-      h('select', { class: 'cat', onchange: (e) => { allSt.cat = e.target.value; allSt.more = 0; draw(); } }, h('option', { value: '' }, 'All categories'), cats.map((c) => h('option', { value: c, selected: c === allSt.cat }, c)))),
+      h('input', { class: 'search', placeholder: 'Search by name or set…', value: allSt.q, oninput: (e) => { allSt.q = e.target.value; allSt.more = 0; draw(); } }), count),
+    controls,
     grid,
-    h('div', { class: 'small dim' }, 'Every weapon, armor piece, shield, ring and tool on enshrouded.tools. Click any one for its card.'));
+    h('div', { class: 'small dim' }, 'Every weapon, armor piece, shield, ring and tool on enshrouded.tools. Effects are the item\'s stats and the perks it gets at each rarity; Element is the damage the weapon deals (bows have none: the arrow decides). Click any item for its card.'));
 }
 
 const api = { render, parseStats };
