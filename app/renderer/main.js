@@ -23,10 +23,11 @@ async function loadData() {
 }
 // The player's own picture of the game map (World → Map), with its size so it can be lined up.
 let mapPicture = null, mapPictureError = '';
+const BUNDLED_MAP = { url: '../../packs/enshrouded/assets/embervale-map.png', w: 700, h: 699 };
 async function loadMapPicture() {
-  if (!window.c33.mapPicture) return;
-  let p = null; try { p = await window.c33.mapPicture.get(); } catch { p = null; }
-  if (!p || !p.url) { mapPicture = null; return; }
+  let p = null; try { p = window.c33.mapPicture ? await window.c33.mapPicture.get() : null; } catch { p = null; }
+  // no picture of their own: the Embervale map Keen Games shared with modders, which ships with the app (whole map, edge to edge)
+  if (!p || !p.url) { mapPicture = { url: BUNDLED_MAP.url, w: BUNDLED_MAP.w, h: BUNDLED_MAP.h, bundled: true, align: { a: { px: 0, py: 0, u: 0, v: 0 }, b: { px: BUNDLED_MAP.w, py: BUNDLED_MAP.h, u: 1, v: 1 } } }; return; }
   const size = await new Promise((res) => { const im = new Image(); im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res(null); im.src = p.url; });
   mapPicture = size && size.w ? { ...p, ...size } : null;
 }
@@ -84,6 +85,7 @@ function about(root) {
     h('details', {}, h('summary', {}, `Embervale Codex sources (${Object.keys(m.sources || {}).length})`),
       h('ul', { class: 'small' }, Object.values(m.sources || {}).map((s) => h('li', {}, s.title || s.id, s.url ? [' — ', link(s.url)] : null))))),
   h('div', { class: 'card about' }, h('h3', {}, 'Character import'),
+    credit('Embervale map picture', 'Keen Games (the map shared with modders for map mods; used with permission)'),
     credit('Map size and coordinates', 'Enshrouded Minimap by Miguel Oppermann (MIT); place positions from enshrouded.tools'),
     credit('Save container reading', 'shroud-reader by ClairLibre (MIT)'),
     credit('Item and skill-tree ids', 'Kimikozi\'s Enshrouded Save Editor reference data (MIT)'),

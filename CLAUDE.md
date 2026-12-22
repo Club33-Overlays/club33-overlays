@@ -8,7 +8,7 @@ Electron app (plain JS, no bundler) with one game pack so far: Enshrouded. Lives
 - Never write to any game file. Saves (`character*.ksd`, server world saves) are only ever read from a temporary **copy**, and only when the player imports or the host turns on sharing. Never read game archives (`*.dat`, `*.kfc`).
 - No keys, tokens or secrets in this repo or the app. The host's upload key is pasted by the user and stored encrypted (Electron safeStorage), never in settings.
 - Every data entry carries `source` and `verified`; unverified data is marked in the UI. Flag anything unverified when reporting to Jason or Zac.
-- Third-party code/data: MIT only, credited in `THIRD_PARTY.md` and the About tab. `MrAmadis/enshrouded-save-editor` has no license: read its docs for facts, never copy its code.
+- Third-party code/data: MIT only, credited in `THIRD_PARTY.md` and the About tab. One exception (Jason, 2026-12-21): the Embervale map picture Keen Games shared with modders (`packs/enshrouded/assets/embervale-map.png`), used with permission; see `THIRD_PARTY.md`. `MrAmadis/enshrouded-save-editor` has no license: read its docs for facts, never copy its code.
 - Test-first (vitest). `npm test` must be green before any commit; `npm start` runs the app.
 - Inside Electron, `fs` treats `*.asar` files as folders: wrap any file work on `.asar` paths in `process.noAsar = true`. Plain-Node tests don't catch this.
 
