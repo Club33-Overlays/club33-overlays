@@ -8,8 +8,7 @@ const lib = () => globalThis.C33E;
 const pct = (v) => `${Math.round(v * 1000) / 10}%`;
 const r0 = (v) => String(Math.round(v));
 
-function render(ctx, { tree: allocOverride, loadout = null, title = 'Character sheet', rr } = {}) {
-  const { h } = globalThis.C33;
+function compute(ctx, { tree: allocOverride, loadout = null } = {}) {
   const T = ctx.data.tree, gear = (ctx.data.gear && ctx.data.gear.items) || [], enemies = (ctx.data.enemies && ctx.data.enemies.enemies) || [];
   const p = ctx.progress || {}, ch = p.character || null;
   const flame = p.flameLevel || 1;
@@ -34,8 +33,13 @@ function render(ctx, { tree: allocOverride, loadout = null, title = 'Character s
   const bySlug = (slug) => gear.find((g) => g.slug === slug);
   const lo = Array.isArray(loadout) && loadout.length ? loadout : null;
   const fromLoadout = lo ? lo.filter((x) => LOADOUT_SLOT[x.slot] && bySlug(x.slug)).map((x) => ({ slot: LOADOUT_SLOT[x.slot], item: bySlug(x.slug), rarity: x.rarity })) : null;
-  const worn = fromLoadout || ((ch && ch.equipped) || []).filter((e) => SLOTS.has(e.slot)).map((e) => {
-    const item = lib().gearstats.matchItem(gear, e.name, e.level);
+  // gear planned on the character screen (progress.gearPlan) replaces the save's piece in that slot:
+  // { slot: { slug, name, rarity, level } } a planned piece, 'empty' nothing worn, null back to what the save says
+  const plan = p.gearPlan || {};
+  const savedWorn = ((ch && ch.equipped) || []).filter((e) => SLOTS.has(e.slot) && plan[e.slot] == null);
+  const planned = Object.entries(plan).filter(([slot, x]) => SLOTS.has(slot) && x && typeof x === 'object' && x.name).map(([slot, x]) => ({ slot, ...x }));
+  const worn = fromLoadout || [...savedWorn, ...planned].map((e) => {
+    const item = (e.slug && gear.find((g) => g.slug === e.slug)) || lib().gearstats.matchItem(gear, e.name, e.level);
     if (!item) notes.push(`${e.name}: not in the item list, so it isn't counted.`);
     return item ? { slot: e.slot, item, rarity: e.rarity || item.rarity, level: Number.isFinite(e.level) ? e.level : undefined } : null;
   }).filter(Boolean);
@@ -52,6 +56,12 @@ function render(ctx, { tree: allocOverride, loadout = null, title = 'Character s
   const foodIds = [0, 1, 2].map((i) => (Array.isArray(p.sheetFood) ? p.sheetFood[i] : '') || '');
   const eaten = foodIds.map((id) => foods.find((f) => f.id === id)).filter(Boolean);
   const s = lib().charstats.sheet({ tree: T, alloc, flame, worn, held, damage: ctx.data.damage, target: tgt, food: eaten });
+  return { s, T, gear, enemies, p, ch, flame, notes, alloc, skillsFrom, builds, pts, lo, worn, weapons, loWeapons, sw, witem, held, tgt, foods, foodIds };
+}
+
+function render(ctx, { tree: allocOverride, loadout = null, title = 'Character sheet', rr } = {}) {
+  const { h } = globalThis.C33;
+  const { s, T, gear, enemies, p, ch, flame, notes, alloc, skillsFrom, builds, pts, lo, worn, weapons, loWeapons, sw, witem, held, tgt, foods, foodIds } = compute(ctx, { tree: allocOverride, loadout });
 
   const save = (patch) => ctx.setProgress(patch).then((np) => { if (np) ctx.progress = np; if (rr) rr(); });
   const stat = (key, label, v, sub) => h('div', { class: 'cs-stat', 'data-stat': key }, h('span', { class: 'k' }, label), h('b', { class: 'v' }, v), sub ? h('span', { class: 'small dim' }, ` ${sub}`) : null);
@@ -116,5 +126,5 @@ function render(ctx, { tree: allocOverride, loadout = null, title = 'Character s
       h('div', {}, 'Rules: enshrouded.tools (attributes, Flame, crit, armor, enemies). Weapon damage per item level: wikily.gg.')));
 }
 
-(globalThis.C33Tools = globalThis.C33Tools || {}).charSheet = { render };
+(globalThis.C33Tools = globalThis.C33Tools || {}).charSheet = { render, compute };
 })();

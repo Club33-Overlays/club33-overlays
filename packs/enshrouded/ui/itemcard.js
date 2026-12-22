@@ -80,6 +80,9 @@ function render() {
     item.inGameText ? h('p', { class: 'ic-flavor' }, item.inGameText) : null,
     gsrc ? h('div', { class: 'ic-source small' }, h('b', { class: 'ic-where' }, 'Where to get it'), gsrc.lines.map((t) => h('div', {}, t)),
       (gsrc.targets.length || gsrc.regions.length) ? h('button', { class: 'ic-map', onclick: showOnMap }, gsrc.targets.length ? '🧭 Navigate there' : '🗺 Show the regions on the map') : null) : null,
+    state.equipSlot && globalThis.C33Tools && globalThis.C33Tools.charscreen
+      ? h('button', { class: 'ic-replace', onclick: () => { const slot = state.equipSlot; close(); globalThis.C33Tools.charscreen.openPicker(slot); } }, '⇄ Replace with something else')
+      : null,
     h('div', { class: 'ic-foot small dim' },
       item.url ? h('a', { class: 'ic-src', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal(item.url); } }, 'Open on enshrouded.tools') : null,
       item.weapon ? ' · damage per level: wikily.gg' : ''));
@@ -103,7 +106,7 @@ function open(ref) {
   const rs = rarities(item);
   const rarity = rs.includes(ref.rarity) ? ref.rarity : item.rarity;
   const [lo, hi] = item.level || [1, 1];
-  state = { item, rarity, level: Number.isFinite(ref.level) ? ref.level : hi || lo };
+  state = { item, rarity, level: Number.isFinite(ref.level) ? ref.level : hi || lo, equipSlot: ref.equipSlot || null };
   render();
 }
 
@@ -116,7 +119,7 @@ function install(ctxFn) {
     const el = e.target.closest('[data-gear],[data-gear-name]');
     if (!el || e.target.closest('button,select,input,a')) return;
     const num = (v) => (v != null && v !== '' && Number.isFinite(+v) ? +v : undefined);
-    open({ slug: el.dataset.gear, name: el.dataset.gearName, rarity: el.dataset.rarity, level: num(el.dataset.level) });
+    open({ slug: el.dataset.gear, name: el.dataset.gearName, rarity: el.dataset.rarity, level: num(el.dataset.level), equipSlot: el.dataset.equipSlot });
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.item-card-wrap')) close(); });
 }
