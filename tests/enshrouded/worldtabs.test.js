@@ -374,3 +374,65 @@ describe('overlay Next quest: navigate to it', () => {
     expect(prog.nav.target).toMatchObject({ u: 0.3, v: 0.7, label: 'The Blacksmith: Find the anvil' });
   });
 });
+
+describe('your own markers (Home Base and so on), favourites on the overlay', () => {
+  const map = require('../../packs/enshrouded/ui/map.js');
+  const { PANELS } = require('../../packs/enshrouded/ui/panels.js');
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  const world = { regions: [], places: [{ id: 'rookmore', name: 'Rookmore', region: 'Springlands', u: 0.3, v: 0.7 }] };
+  const mk = (prog = {}) => {
+    const c = { data: { world, survivors: [], quests: [] }, progress: prog,
+      setProgress: (p) => { c.progress = { ...c.progress, ...p }; return Promise.resolve(c.progress); } };
+    return c;
+  };
+  const rect = () => { const m = root.querySelector('svg.world-map'); m.getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 1000 }); return m; };
+  it('Add marker, click the map, name it: it is saved, drawn and listed', async () => {
+    const c = mk(); map.render(root, c);
+    root.querySelector('button.marker-add').click();
+    rect().dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 400, clientY: 600 }));
+    const name = root.querySelector('input.marker-name'); name.value = 'Home Base';
+    root.querySelector('button.marker-save').click(); await tick();
+    expect(c.progress.markers).toEqual([expect.objectContaining({ name: 'Home Base', u: 0.4, v: 0.6, fav: false })]);
+    map.render(root, c);
+    expect(root.querySelector('svg.world-map .pin-marker')).not.toBeNull();
+    expect(root.querySelector('.marker-list [data-marker] input.marker-rename').value).toBe('Home Base');
+  });
+  it('a marker can be added where you stand, by typed coordinates, favourited, navigated to and deleted', async () => {
+    const c = mk({ nav: { me: { u: 0.25, v: 0.5 } } }); c.live = null; map.render(root, c);
+    root.querySelector('button.marker-add').click();
+    root.querySelector('button.marker-here').click();
+    root.querySelector('input.marker-name').value = 'Copper vein';
+    root.querySelector('button.marker-save').click(); await tick();
+    expect(c.progress.markers[0]).toMatchObject({ name: 'Copper vein', u: 0.25, v: 0.5 });
+    map.render(root, c);
+    root.querySelector('button.marker-add').click();
+    root.querySelector('input.marker-xz').value = 'X 5,120 · Z 2,560';
+    root.querySelector('input.marker-name').value = 'Lake';
+    root.querySelector('button.marker-save').click(); await tick();
+    expect(c.progress.markers[1]).toMatchObject({ name: 'Lake', u: 0.5, v: 0.75 });
+    map.render(root, c);
+    const row = () => root.querySelector(`.marker-list [data-marker="${c.progress.markers[1].id}"]`);
+    row().querySelector('button.marker-fav').click(); await tick(); map.render(root, c);
+    expect(c.progress.markers[1].fav).toBe(true);
+    row().querySelector('button.marker-go').click(); await tick();
+    expect(c.progress.nav.target).toMatchObject({ u: 0.5, v: 0.75, label: 'Lake' });
+    map.render(root, c);
+    row().querySelector('button.marker-del').click(); await tick(); map.render(root, c);
+    expect(c.progress.markers).toHaveLength(2);           // asks first
+    row().querySelector('button.marker-del').click(); await tick();
+    expect(c.progress.markers.map((m) => m.name)).toEqual(['Copper vein']);
+  });
+  it('the overlay shows favourite markers as one-press buttons, and finds every marker in Go to…', async () => {
+    let prog = { markers: [{ id: 'm1', name: 'Home Base', u: 0.4, v: 0.6, fav: true }, { id: 'm2', name: 'Copper vein', u: 0.2, v: 0.2, fav: false }] };
+    const o = { data: { world, quests: [], survivors: [] }, progress: prog, setProgress: (p) => { prog = { ...prog, ...p }; o.progress = prog; return Promise.resolve(prog); } };
+    const draw = () => { root.innerHTML = ''; root.append(...[].concat(PANELS.nav(o)).filter(Boolean)); };
+    o._rerender = draw; draw();
+    const favs = [...root.querySelectorAll('button.nav-fav')];
+    expect(favs.map((b) => b.textContent)).toEqual(['⭐ Home Base']);
+    favs[0].click(); await tick();
+    expect(prog.nav.target).toMatchObject({ u: 0.4, v: 0.6, label: 'Home Base' });
+    draw();
+    const q = root.querySelector('input.nav-q'); q.value = 'copper'; q.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(root.querySelector('.nav-result').textContent).toMatch(/Marker.*Copper vein/);
+  });
+});

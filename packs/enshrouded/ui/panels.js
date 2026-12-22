@@ -124,13 +124,15 @@ const PANELS = {
       return setTarget({ u: t.u, v: t.v, label: `${t.label}${n.me ? ' (nearest)' : ''}` });
     };
     const fillResults = () => {
-      const list = mapMod && state.navQ.trim().length >= 2 ? mapMod.searchTargets({ data: o.data }, state.navQ).filter((r) => r.target || r.spots || r.regions).slice(0, 6) : [];
+      const list = mapMod && state.navQ.trim().length >= 2 ? mapMod.searchTargets({ data: o.data, progress: o.progress }, state.navQ).filter((r) => r.target || r.spots || r.regions).slice(0, 6) : [];
       results.replaceChildren(...list.map((r) => h('div', { class: 'nav-result' }, h('span', { class: 'dim' }, r.kind), ' ', h('span', {}, r.name), ' ',
         h('button', { type: 'button', class: 'btn-mini', onclick: () => pickResult(r) }, r.spots ? 'Nearest' : 'Go'))));
     };
     const box = h('input', { type: 'search', class: 'nav-q', placeholder: 'Go to… place, quest, survivor, boss, ore', value: state.navQ || '', oninput: (e) => { state.navQ = e.target.value; fillResults(); } });
     fillResults();
-    const head = [h('div', { class: 'ph' }, '🧭 Navigate'), coords, box, results];
+    const favs = ((o.progress && o.progress.markers) || []).filter((m) => m.fav);
+    const favRow = favs.length ? h('div', { class: 'nav-favs' }, favs.map((m) => h('button', { type: 'button', class: 'btn-mini nav-fav', title: `Navigate to ${m.name}`, onclick: () => setTarget({ u: m.u, v: m.v, label: m.name }) }, `⭐ ${m.name}`))) : null;
+    const head = [h('div', { class: 'ph' }, '🧭 Navigate'), coords, favRow, box, results].filter(Boolean);
     if (!n.target) return [...head, h('div', { class: 'dim small' }, 'Pick a target on the World map, or type above.')];
     if (!n.me || !N) return [...head, h('div', { class: 'small' }, n.target.label, ' ', clearBtn()), h('div', { class: 'dim small' }, "Mark where you are on the World map (I'm here) to get a direction.")];
     const deg = N.bearing(n.me, n.target);
