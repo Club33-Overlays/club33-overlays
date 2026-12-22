@@ -252,7 +252,7 @@ function renderAlign(root, ctx, pic, world, rr) {
   });
   clear(root).append(h('div', { class: 'card mappic-align' },
     h('h3', {}, `Line up your map picture: place ${al.step + 1} of 2`),
-    h('p', { class: 'small' }, al.step === 0 ? 'Type a place you can see on the picture (a town, an Ancient Spire, a Flame Altar), then click exactly where it is on the picture.'
+    h('p', { class: 'small' }, al.step === 0 ? 'If your picture is the whole map square with nothing around it, press "It shows the whole map, edge to edge". Otherwise type a place you can see on the picture (a town, an Ancient Spire, a Flame Altar), then click exactly where it is on the picture.'
       : `Got ${al.a.name}. Now a second place far from it (another corner of the map works best), then click it on the picture.`),
     h('div', { class: 'row' },
       h('input', { class: 'align-place', list: listId, placeholder: 'Place name…', value: chosen ? chosen.name : '', onchange: (e) => {
@@ -260,6 +260,10 @@ function renderAlign(root, ctx, pic, world, rr) {
         al.place = p || null; al.msg = p ? '' : 'That place has no known position. Pick one from the list.'; rr();
       } }),
       h('datalist', { id: listId }, known.map((p) => h('option', { value: p.name }))),
+      al.step === 0 ? h('button', { class: 'mappic-whole', title: 'The picture is the whole world square: its corners are the map\'s corners', onclick: () => {
+        state.align = null;
+        Promise.resolve(ctx.setMapAlign && ctx.setMapAlign({ a: { px: 0, py: 0, u: 0, v: 0, name: 'top-left corner' }, b: { px: pic.w, py: pic.h, u: 1, v: 1, name: 'bottom-right corner' } })).then(rr);
+      } }, 'It shows the whole map, edge to edge') : null,
       ctx.pickMapPicture ? h('button', { class: 'small', onclick: () => ctx.pickMapPicture() }, 'Use another picture') : null,
       ctx.removeMapPicture ? h('button', { class: 'small danger', onclick: () => { state.align = null; ctx.removeMapPicture(); } }, 'Remove picture') : null,
       pic.align ? h('button', { class: 'small', onclick: () => { state.align = null; rr(); } }, 'Cancel') : null),

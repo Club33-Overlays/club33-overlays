@@ -347,6 +347,24 @@ function fillFromNearby(world) {
   return world;
 }
 
+// Places added by hand (tools/manual/*.json): { source, places: [{ type, u, v }] }. Named "<type> (<region> <n>)",
+// region from the nearest place that has one; unverified and marked estimated (positions read off a picture).
+function addManualPlaces(world, file) {
+  const regions = new Set((world.regions || []).map((r) => r.name));
+  const known = world.places.filter((p) => typeof p.u === 'number' && p.region && (!regions.size || regions.has(p.region)));
+  const count = {};
+  for (const m of file.places || []) {
+    let best = null, bd = Infinity;
+    for (const p of known) { const d = (p.u - m.u) ** 2 + (p.v - m.v) ** 2; if (d < bd) { bd = d; best = p; } }
+    const region = best ? best.region : 'Embervale';
+    const n = (count[`${m.type}|${region}`] = (count[`${m.type}|${region}`] || 0) + 1);
+    const slug = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    world.places.push({ id: `${slug(m.type)}-${slug(region)}-${n}`, name: `${m.type} (${region} ${n})`, region, type: m.type, u: m.u, v: m.v,
+      estimated: true, source: [file.source], verified: false });
+  }
+  return world;
+}
+
 if (require.main === module) {
   const dir = path.join(__dirname, '..', 'packs', 'enshrouded', 'data');
   const pages = JSON.parse(fs.readFileSync(path.join(__dirname, 'input', 'c33-et-world.json'), 'utf8')).items;
@@ -362,10 +380,11 @@ if (require.main === module) {
   const world = buildWorld(pages);
   const pinFile = path.join(__dirname, 'input', 'c33-et-mappins.json');
   if (fs.existsSync(pinFile)) { addPins(world, JSON.parse(fs.readFileSync(pinFile, 'utf8'))); fillFromNearby(world); }
+  for (const f of fs.readdirSync(path.join(__dirname, 'manual')).filter((x) => x.endsWith('.json'))) addManualPlaces(world, JSON.parse(fs.readFileSync(path.join(__dirname, 'manual', f), 'utf8')));
   fs.writeFileSync(path.join(dir, 'world.json'), JSON.stringify(world));
   console.log(`world.json: ${world.regions.length} regions, ${world.places.length} places`);
   fs.writeFileSync(path.join(dir, 'survivors.json'), JSON.stringify(survivors, null, 2));
   fs.writeFileSync(path.join(dir, 'quests.json'), JSON.stringify(quests, null, 2));
   console.log(`quests.json: ${quests.length} (${quests.filter((q) => q.steps.length).length} with steps); survivors.json: ${survivors.length}`);
 }
-module.exports = { fillFromNearby, pinOf, addPins, parseRegion, parsePlace, buildWorld, parseFlames, buildFlames, buildAltars, parseQuest, parseSurvivor, parseNear, buildQuests, buildSurvivors, placeRegions, placeKey };
+module.exports = { addManualPlaces, fillFromNearby, pinOf, addPins, parseRegion, parsePlace, buildWorld, parseFlames, buildFlames, buildAltars, parseQuest, parseSurvivor, parseNear, buildQuests, buildSurvivors, placeRegions, placeKey };

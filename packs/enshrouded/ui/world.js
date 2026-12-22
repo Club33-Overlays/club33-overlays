@@ -37,7 +37,8 @@ function spotRow(p, ctx, rr) {
       h('button', { class: 'nav-go', onclick: go }, '🧭 Navigate there'),
       h('span', { class: 'dim' }, N() ? N().coordsText(p) : ''),
       p.shared ? h('span', { class: 'unverified' }, `Spot added by ${p.shared.by || 'a player'} · not checked`) : null,
-      p.estimated ? h('span', { class: 'unverified' }, 'Spot worked out from what is near · not exact') : null);
+      p.estimated && p.verified === false ? h('span', { class: 'unverified' }, `Spot from ${(p.source || [])[0] || 'a player'} · not checked`)
+        : p.estimated ? h('span', { class: 'unverified' }, 'Spot worked out from what is near · not exact') : null);
   }
   const save = (pos) => {
     if (!ctx.saveSpot) { state.spotMsg[p.id] = 'Saving spots needs the app.'; rr(); return null; }

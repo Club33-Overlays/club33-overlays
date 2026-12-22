@@ -184,3 +184,18 @@ describe('build_world: places with no pin of their own', () => {
     expect(l.estimated).toBe(true);
   });
 });
+
+describe('places added by hand (shroud lairs from Jason\'s map picture)', () => {
+  const { addManualPlaces } = require('../../tools/build_world.js');
+  it('adds them as unverified places named by region, with the region of the nearest known place', () => {
+    const world = { regions: [], places: [{ id: 'rookmore', name: 'Rookmore', region: 'Springlands', u: 0.3, v: 0.8 }, { id: 'x', name: 'X', region: 'Revelwood', u: 0.4, v: 0.6 }] };
+    addManualPlaces(world, { source: 'Jason (map picture, 2026-12-21)', places: [{ type: 'Shroud Lair', u: 0.31, v: 0.79 }, { type: 'Shroud Lair', u: 0.32, v: 0.78 }, { type: 'Shroud Lair', u: 0.41, v: 0.6 }] });
+    const lairs = world.places.filter((p) => p.type === 'Shroud Lair');
+    expect(lairs.map((p) => p.name)).toEqual(['Shroud Lair (Springlands 1)', 'Shroud Lair (Springlands 2)', 'Shroud Lair (Revelwood 1)']);
+    expect(lairs[0]).toMatchObject({ id: 'shroud-lair-springlands-1', region: 'Springlands', u: 0.31, v: 0.79, verified: false, source: ['Jason (map picture, 2026-12-21)'], estimated: true });
+  });
+  it('the 15 lairs are in world.json', () => {
+    const w = require('../../packs/enshrouded/data/world.json');
+    expect(w.places.filter((p) => p.type === 'Shroud Lair')).toHaveLength(15);
+  });
+});
