@@ -167,3 +167,22 @@ describe('shared place spots in the app', () => {
     window.close();
   });
 });
+
+describe('the Embervale map that ships with the app', () => {
+  const { makeBridge, openPage } = require('./fakeBridge');
+  it('is under the pins when the player has not picked their own picture, credited', async () => {
+    const fs = require('fs'), path = require('path');
+    expect(fs.existsSync(path.join(__dirname, '../../packs/enshrouded/assets/embervale-map.png'))).toBe(true);
+    const c33 = makeBridge();
+    c33.mapPicture = { get: async () => null };
+    const { document, window } = await openPage('main.html', c33, '?tab=world');
+    await new Promise((r) => setTimeout(r, 80));
+    const img = document.querySelector('svg.world-map image.map-picture');
+    expect(img).not.toBeNull();
+    expect(img.getAttribute('href')).toContain('packs/enshrouded/assets/embervale-map.png');
+    expect([img.getAttribute('width'), img.getAttribute('height')]).toEqual(['1000', '1000']);
+    expect(document.querySelector('.mappic-credit').textContent).toMatch(/Keen Games/);
+    expect(document.querySelector('button.mappic-pick')).not.toBeNull();     // can still use their own
+    window.close();
+  });
+});

@@ -140,7 +140,7 @@ function render(root, ctx) {
 
   const pic = ctx.mapPicture || null;
   const frame = pic && pic.url ? N.pictureFrame(pic.align, pic.w, pic.h) : null;
-  if (pic && pic.url && (!frame || state.align)) return renderAlign(root, ctx, pic, world, rr);
+  if (pic && pic.url && !pic.bundled && (!frame || state.align)) return renderAlign(root, ctx, pic, world, rr);
   const map = svg('svg', { class: 'world-map', viewBox: `${z.x} ${z.y} ${z.w} ${z.w}`, role: 'img', 'aria-label': 'Map of Embervale' });
   map.append(svg('rect', { x: 0, y: 0, width: 1000, height: 1000, class: 'map-ground' }));
   if (frame && state.layers.picture) {
@@ -211,7 +211,7 @@ function render(root, ctx) {
       h('button', { class: 'zoom-out', onclick: () => { state.zoom = { x: 0, y: 0, w: 1000 }; rr(); } }, 'Whole map'),
       ['places', 'bosses', 'survivors'].map((k) => h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: state.layers[k], onchange: (e) => { state.layers[k] = e.target.checked; rr(); } }), ` ${k[0].toUpperCase()}${k.slice(1)}`)),
       frame ? h('label', { class: 'small' }, h('input', { type: 'checkbox', class: 'layer-picture', checked: state.layers.picture, onchange: (e) => { state.layers.picture = e.target.checked; rr(); } }), ' Game map') : null,
-      frame ? h('button', { class: 'small mappic-realign', onclick: () => { state.align = { step: 0 }; rr(); } }, 'Line up again') : null,
+      frame && !pic.bundled ? h('button', { class: 'small mappic-realign', onclick: () => { state.align = { step: 0 }; rr(); } }, 'Line up again') : null,
       target ? h('button', { class: 'clear-target', onclick: () => { state.regionsHl = null; state.spots = null; setNav({ target: null }); } }, 'Clear target') : null),
     results.length ? h('div', { class: 'map-results' }, results.map((r) => h('div', { class: 'map-result row' },
       h('span', { class: 'tag' }, r.kind), h('span', {}, r.name), r.note ? h('span', { class: 'dim small' }, r.note) : null,
@@ -223,6 +223,9 @@ function render(root, ctx) {
         h('button', { class: 'go', onclick: () => { state.pick = null; setNav({ target: { u: p.u, v: p.v, label: p.name, estimated: !!p.estimated } }); } }, 'Navigate here'),
         h('button', { class: 'small', onclick: () => { state.pick = null; setNav({ me: { u: p.u, v: p.v, at: Date.now(), how: 'place' } }); } }, "I'm here"),
         h('button', { class: 'small', onclick: () => { state.pick = null; rr(); } }, '✕')) : null),
+    pic && pic.bundled ? h('div', { class: 'small dim mappic-credit' }, 'Map picture: Embervale map by Keen Games, shared with modders for map mods. ',
+      ctx.pickMapPicture ? h('button', { class: 'small mappic-pick', onclick: () => ctx.pickMapPicture() }, 'Use my own picture instead') : null,
+      ctx.mapPictureError ? h('div', { class: 'error' }, ctx.mapPictureError) : null) : null,
     !pic && ctx.pickMapPicture ? h('div', { class: 'card small mappic-offer' },
       h('b', {}, 'Want the real game map under the pins? '),
       'The app can\'t include the game\'s map: it belongs to Keen Games. Open the map in Enshrouded (M), zoom out, take a screenshot (Windows + Shift + S or the Steam screenshot key), then pick it here and click two places on it to line it up. The picture stays on this PC. ',

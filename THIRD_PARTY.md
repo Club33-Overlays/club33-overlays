@@ -44,3 +44,7 @@ SOFTWARE.
 
 ## Format notes
 The `player_character` layout (level, XP, skills, equipped gear, inventory) follows public research notes; the parser in `packs/enshrouded/logic/savechar.js` is our own code.
+
+## Keen Games, Embervale map picture
+- File: `packs/enshrouded/assets/embervale-map.png` (700 × 699, whole map edge to edge), the World map's background unless the player picks their own picture.
+- Jason (2026-12-21): this is the map Keen Games distributed to mod makers for map mods, and Club 33 has permission to use it. The written terms are not in this repo yet; add them here when we have them. Not MIT: an exception to the MIT-only rule, agreed by Jason as owner.

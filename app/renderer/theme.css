@@ -438,3 +438,4 @@ select.tree-load { width: auto; }
 .mappic-offer { margin-top: 8px; }
 .world-map.has-picture .map-region { fill-opacity: .06; }
 .world-map.has-picture .map-grid { opacity: .35; }
+.world-map.has-picture .map-region:not(.region-hl) { fill-opacity: 0; stroke-opacity: 0; }
