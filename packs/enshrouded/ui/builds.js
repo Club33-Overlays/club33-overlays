@@ -61,6 +61,44 @@ function loadoutEditor(ctx, active, saveBuild) {
     })));
 }
 
+const lib = { confirmDel: null };
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+function fromText(b) {
+  if (b.fromGame) return 'your save';
+  if (b.from) return b.from;
+  if (b.source) return hostOf(b.source) || 'a link';
+  return 'made here';
+}
+const when = (iso) => { const d = iso ? new Date(iso) : null; return d && !Number.isNaN(+d) ? d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''; };
+
+// Every build saved on this character: open one, keep a copy, copy it to another character, delete.
+function library(ctx, list, active, rr) {
+  const { h, uid } = globalThis.C33;
+  if (!list.length) return null;
+  const others = (ctx.profiles || []).filter((p) => !ctx.profile || p.id !== ctx.profile.id);
+  const set = (patch) => ctx.setProgress(patch).then((p) => { if (p) ctx.progress = p; rr(); });
+  return h('div', { class: 'card build-library' }, h('h3', {}, `Saved builds (${list.length})`),
+    h('table', {}, list.map((b) => h('tr', { 'data-build': b.id, class: active && b.id === active.id ? 'open' : '' },
+      h('td', {}, h('b', {}, b.name)),
+      h('td', { class: 'small dim' }, `from ${fromText(b)}${when(b.savedAt) ? ` · saved ${when(b.savedAt)}` : ''}`),
+      h('td', { class: 'row' },
+        active && b.id === active.id ? h('span', { class: 'tag' }, 'open') : h('button', { class: 'open-build small', onclick: () => set({ activeBuildId: b.id }) }, 'Open'),
+        h('button', { class: 'dup-build small', title: 'Keep a copy you can change; importing from your save again never replaces it', onclick: () => {
+          const copy = { ...JSON.parse(JSON.stringify(b)), id: uid(), name: `${b.name} (copy)`, from: fromText(b), savedAt: new Date().toISOString() };
+          delete copy.fromGame;
+          set({ builds: [...list, copy], activeBuildId: copy.id });
+        } }, 'Duplicate'),
+        others.length && ctx.copyBuild ? h('select', { class: 'copy-to small', 'aria-label': 'Copy to another character', onchange: (e) => {
+          const id = e.target.value; if (!id) return;
+          Promise.resolve(ctx.copyBuild(id, b)).then(() => { e.target.value = ''; });
+        } }, h('option', { value: '' }, 'Copy to…'), others.map((p) => h('option', { value: p.id }, p.name))) : null,
+        h('button', { class: 'del-build danger small', onclick: () => {
+          if (lib.confirmDel !== b.id) { lib.confirmDel = b.id; rr(); return; }
+          lib.confirmDel = null;
+          set({ builds: list.filter((x) => x.id !== b.id), activeBuildId: active && active.id === b.id ? null : ctx.progress.activeBuildId });
+        } }, lib.confirmDel === b.id ? 'Sure? Delete' : 'Delete'))))));
+}
+
 function render(root, ctx) {
   const { h, badge, clear, uid } = globalThis.C33;
   const rr = () => render(root, ctx);
@@ -83,7 +121,7 @@ function render(root, ctx) {
     body = h('div', { class: 'split' },
       h('div', { class: 'col' },
         h('div', { class: 'row' }, h('input', { class: 'build-name', value: active.name, onchange: (e) => saveBuild({ ...active, name: e.target.value || 'Build' }) }),
-          h('button', { class: 'danger small', onclick: () => ctx.setProgress({ builds: list.filter((b) => b.id !== active.id), activeBuildId: null }).then(rr) }, 'Delete')),
+          null),
         h('div', { class: 'card tree-card' }, h('h3', {}, 'Skill tree'), treeEl),
         ...((globalThis.C33Tools || {}).buildImport ? globalThis.C33Tools.buildImport.renderBuildExtras(ctx, active) : []),
         loadoutEditor(ctx, active, saveBuild)),
@@ -96,9 +134,10 @@ function render(root, ctx) {
   clear(root).append(...[
     h('div', { class: 'toolbar' },
       h('select', { onchange: (e) => ctx.setProgress({ activeBuildId: e.target.value }).then(rr) }, list.map((b) => h('option', { value: b.id, selected: active && b.id === active.id }, b.name))),
-      h('button', { onclick: () => { const b = { id: uid(), name: `Build ${list.length + 1}`, nodes: [], gear: [] }; ctx.setProgress({ builds: [...list, b], activeBuildId: b.id }).then(rr); } }, 'New build')),
+      h('button', { onclick: () => { const b = { id: uid(), name: `Build ${list.length + 1}`, nodes: [], gear: [], from: 'made here', savedAt: new Date().toISOString() }; ctx.setProgress({ builds: [...list, b], activeBuildId: b.id }).then(rr); } }, 'New build')),
+    library(ctx, list, active, rr),
     (globalThis.C33Tools || {}).buildImport ? globalThis.C33Tools.buildImport.renderImportCard(ctx, { rr, onAdd: (r) => {
-      const nb = globalThis.C33Tools.buildImport.toBuild(r, uid());
+      const nb = { ...globalThis.C33Tools.buildImport.toBuild(r, uid()), savedAt: new Date().toISOString() };
       ctx.setProgress({ builds: [...list, nb], activeBuildId: nb.id }).then((p) => { if (p) ctx.progress = p; rr(); });
     } }) : null,
     body,
@@ -108,7 +147,7 @@ function render(root, ctx) {
         state.error = '';
         try {
           const b = sanitizeBuild(ctx.lib.decodeBuild(root.querySelector('textarea.paste').value));
-          const nb = { id: uid(), ...b };
+          const nb = { id: uid(), ...b, from: 'a build code', savedAt: new Date().toISOString() };
           ctx.setProgress({ builds: [...list, nb], activeBuildId: nb.id }).then(rr);
         } catch (e) { state.error = e.message; root.querySelector('.paste-error').textContent = state.error; }
       } }, 'Import'),

@@ -58,3 +58,64 @@ describe('Import tab', () => {
     window.close();
   });
 });
+
+describe('several characters', () => {
+  const setup = { 'char-list': () => SAVES, 'char-preview': () => ({ ok: true, summary: SUMMARY }), 'char-apply': () => ({ ok: true, summary: SUMMARY }) };
+  it('each save can become its own character in one press, and the app switches to it', async () => {
+    const c33 = makeBridge({ setup });
+    c33.store.setProgress('enshrouded', { saveFile: SAVES[0].path, character: { name: 'Avaline', level: 15 } });
+    c33.store.renameProfile(c33.store.activeProfile().id, 'Avaline');
+    const { document, window } = await openPage('main.html', c33, '?tab=import');
+    await tick();
+    const rows = [...document.querySelectorAll('[data-save]')];
+    expect(rows[0].textContent).toMatch(/Avaline/);
+    expect(rows[0].querySelector('button.as-new')).toBeNull();          // already a character here
+    rows[1].querySelector('button.as-new').click(); await tick(80);
+    expect(c33.store.profiles().map((p) => p.name)).toEqual(['Avaline', 'Yomama']);
+    expect(c33.store.activeProfile().name).toBe('Yomama');
+    expect(c33.calls).toContainEqual(['setup', 'char-apply', { path: SAVES[1].path }]);
+    window.close();
+  });
+  it('a save linked to another character switches to it and updates it', async () => {
+    const c33 = makeBridge({ setup });
+    const main = c33.store.activeProfile();
+    const y = c33.store.addProfile('Yomama');
+    c33.store.setActiveProfile(y.id); c33.store.setProgress('enshrouded', { saveFile: SAVES[1].path }); c33.store.setActiveProfile(main.id);
+    const { document, window } = await openPage('main.html', c33, '?tab=import');
+    await tick();
+    document.querySelectorAll('[data-save]')[1].querySelector('button.switch-update').click(); await tick(80);
+    expect(c33.store.activeProfile().id).toBe(y.id);
+    expect(c33.calls).toContainEqual(['setup', 'char-apply', { path: SAVES[1].path }]);
+    window.close();
+  });
+  it('Your characters: switch, rename, delete (asks twice), with level and linked save', async () => {
+    const c33 = makeBridge({ setup });
+    c33.store.setProgress('enshrouded', { saveFile: SAVES[0].path, character: { name: 'Avaline', level: 15 } });
+    const alt = c33.store.addProfile('Alt');
+    const { document, window } = await openPage('main.html', c33, '?tab=import');
+    await tick();
+    const card = () => document.querySelector('.characters');
+    expect(card().querySelector(`[data-profile="${c33.store.profiles()[0].id}"]`).textContent).toMatch(/Level 15.*character1\.ksd/);
+    card().querySelector(`[data-profile="${alt.id}"] button.switch`).click(); await tick(60);
+    expect(c33.store.activeProfile().id).toBe(alt.id);
+    const row = () => card().querySelector(`[data-profile="${alt.id}"]`);
+    row().querySelector('input.rename').value = 'Battlemage alt';
+    row().querySelector('input.rename').dispatchEvent(new window.Event('change', { bubbles: true })); await tick(60);
+    expect(c33.store.profiles()[1].name).toBe('Battlemage alt');
+    row().querySelector('button.delete').click(); await tick();
+    expect(c33.store.profiles()).toHaveLength(2);
+    expect(row().querySelector('button.delete').textContent).toMatch(/sure/i);
+    row().querySelector('button.delete').click(); await tick(60);
+    expect(c33.store.profiles()).toHaveLength(1);
+    window.close();
+  });
+  it('importing links the save to the character', async () => {
+    const c33 = makeBridge({ setup });
+    const { document, window } = await openPage('main.html', c33, '?tab=import');
+    await tick();
+    document.querySelector('[data-save] button.preview').click(); await tick();
+    document.querySelector('button.apply-import').click(); await tick(60);
+    expect(c33.store.progress('enshrouded').saveFile).toBe(SAVES[0].path);
+    window.close();
+  });
+});

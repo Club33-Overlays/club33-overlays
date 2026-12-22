@@ -36,6 +36,8 @@ function ctx() {
     openExternal: (url) => window.c33.openExternal(url),
     live, liveStatus, settings: (state && state.settings) || {},
     setSettings: (patch) => window.c33.setSettings(patch),
+    profiles: (state && state.profiles) || [], profile: (state && state.profile) || null,
+    copyBuild: window.c33.copyBuild ? (id, b) => window.c33.copyBuild(id, PACK, b) : null,
     saveSpot: window.c33.spots ? (sp) => window.c33.spots.save(sp) : null,
   };
 }

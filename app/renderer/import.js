@@ -2,7 +2,9 @@
 'use strict';
 // Import tab: pick a character save → see what it holds → Apply fills the active profile.
 // The app reads a temporary copy of the save; the game's file is never changed.
-const ui = { saves: null, chosen: null, preview: null, done: null, error: '' };
+const ui = { saves: null, chosen: null, preview: null, done: null, error: '', chars: [], confirmDel: null, busy: '' };
+const PACK = 'enshrouded';
+const baseName = (f) => String(f || '').split(/[\\/]/).pop();
 
 function ago(ms) {
   const m = Math.round((Date.now() - ms) / 60000);
@@ -24,6 +26,28 @@ function render(root, deps) {
     return;
   }
 
+  // Characters (profiles): refreshed each render; re-render only when they changed.
+  if (window.c33.profileSummaries) Promise.resolve(window.c33.profileSummaries(PACK)).then((list) => {
+    if (Array.isArray(list) && JSON.stringify(list) !== JSON.stringify(ui.chars)) { ui.chars = list; rr(); }
+  }).catch(() => {});
+  const linkOf = (save) => ui.chars.find((c) => c.saveFile && c.saveFile === save.path) || null;
+  const applyTo = async (save) => {
+    const r = await window.c33.setup('char-apply', { path: save.path });
+    if (!r || !r.ok) { ui.error = (r && r.error) || 'Import failed. Nothing was changed.'; rr(); return null; }
+    await window.c33.setProgress(PACK, { saveFile: save.path });
+    ui.done = r.summary; ui.preview = null; ui.chosen = save; rr();
+    if (deps.onApplied) deps.onApplied();
+    return r;
+  };
+  const asNew = async (save) => {
+    ui.busy = save.path; rr();
+    const p = await window.c33.addProfile(save.name || baseName(save.file || save.path).replace(/\.ksd$/i, ''));
+    await window.c33.switchProfile(p.id);
+    await applyTo(save);
+    ui.busy = ''; rr();
+  };
+  const switchUpdate = async (save, c) => { await window.c33.switchProfile(c.id); await applyTo(save); };
+
   const choose = async (save) => {
     ui.chosen = save; ui.preview = null; ui.done = null; ui.error = '';
     const r = await window.c33.setup('char-preview', { path: save.path });
@@ -36,7 +60,13 @@ function render(root, deps) {
     ? h('table', { class: 'saves' }, ui.saves.map((s) => h('tr', { 'data-save': s.path, class: ui.chosen && ui.chosen.path === s.path ? 'sel' : '' },
       h('td', {}, h('b', {}, s.name || s.file)), h('td', {}, s.level ? `Level ${s.level}` : ''),
       h('td', { class: 'dim small' }, `saved ${ago(s.mtimeMs)}`),
-      h('td', {}, s.error ? h('span', { class: 'error small' }, s.error) : h('button', { class: 'preview', onclick: () => choose(s) }, 'Preview')))))
+      h('td', { class: 'small' }, (() => { const c = linkOf(s); return c ? (c.active ? '→ this character' : `→ ${c.name}`) : h('span', { class: 'dim' }, 'not a character here yet'); })()),
+      h('td', { class: 'row' }, s.error ? h('span', { class: 'error small' }, s.error) : (() => {
+        const c = linkOf(s);
+        if (c && !c.active) return h('button', { class: 'switch-update', onclick: () => switchUpdate(s, c) }, `Switch to ${c.name} and update`);
+        return [h('button', { class: 'preview', onclick: () => choose(s) }, c ? 'Update' : 'Preview'),
+          c ? null : h('button', { class: 'as-new', disabled: ui.busy === s.path, onclick: () => asNew(s) }, 'Import as a new character')];
+      })()))))
     : h('p', { class: 'import-empty' }, 'No Enshrouded character saves found in Steam. If your saves are somewhere else, pick the file (characterN.ksd).');
 
   let detail = null;
@@ -62,19 +92,27 @@ function render(root, deps) {
       s.name && deps.profileName !== s.name ? h('label', { class: 'small' }, renameBox, ` Rename this profile ("${deps.profileName}") to "${s.name}"`) : null,
       h('div', { class: 'row' },
         h('button', { class: 'primary apply-import', onclick: async () => {
-          const r = await window.c33.setup('char-apply', { path: ui.chosen.path });
-          if (!r || !r.ok) { ui.error = (r && r.error) || 'Import failed. Nothing was changed.'; rr(); return; }
           if (renameBox.checked && deps.profileId) await window.c33.renameProfile(deps.profileId, s.name);
-          ui.done = r.summary; ui.preview = null; rr();
-          if (deps.onApplied) deps.onApplied();
+          await applyTo(ui.chosen);
         } }, `Apply to profile "${deps.profileName}"`),
         h('button', { onclick: () => { ui.preview = null; ui.chosen = null; rr(); } }, 'Cancel')));
   }
 
+  const characters = h('div', { class: 'card characters' }, h('h3', {}, 'Your characters'),
+    h('p', { class: 'small dim' }, 'Each character keeps its own progress, builds and imported save. Switch here, at the top of the window, or by clicking 👤 on the overlay.'),
+    h('table', { class: 'char-list' }, ui.chars.map((c) => h('tr', { 'data-profile': c.id, class: c.active ? 'sel' : '' },
+      h('td', {}, h('input', { class: 'rename', value: c.name, 'aria-label': 'Character name', onchange: async (e) => { if (e.target.value.trim()) await window.c33.renameProfile(c.id, e.target.value.trim()); } })),
+      h('td', { class: 'small' }, [c.level ? `Level ${c.level}` : 'not imported', c.saveFile ? ` · ${baseName(c.saveFile)}` : '', ` · ${c.builds} build${c.builds === 1 ? '' : 's'}`].join('')),
+      h('td', { class: 'row' }, c.active ? h('span', { class: 'tag' }, 'playing') : h('button', { class: 'switch', onclick: () => window.c33.switchProfile(c.id) }, 'Switch'),
+        ui.chars.length > 1 ? h('button', { class: `delete danger small${ui.confirmDel === c.id ? ' confirm' : ''}`, onclick: async () => {
+          if (ui.confirmDel !== c.id) { ui.confirmDel = c.id; rr(); return; }
+          ui.confirmDel = null; await window.c33.deleteProfile(c.id);
+        } }, ui.confirmDel === c.id ? `Sure? Delete ${c.name} and its progress` : 'Delete') : null)))),
+    h('button', { class: 'add-character', onclick: async () => { const p = await window.c33.addProfile(`Character ${ui.chars.length + 1}`); await window.c33.switchProfile(p.id); } }, '+ New empty character'));
   const serverBox = h('div', {});
   if (globalThis.C33ServerCard) globalThis.C33ServerCard.render(serverBox, deps.onApplied);
-  clear(root).append(h('div', { class: 'card' }, h('h3', {}, 'Import your character'),
-    h('p', {}, 'Reads a copy of your character save (read-only — the game\'s file is never changed) and fills in this profile. Import again any time; the game saves every few minutes.'),
+  clear(root).append(window.c33.profileSummaries ? characters : null, h('div', { class: 'card' }, h('h3', {}, 'Import your character'),
+    h('p', {}, 'Reads a copy of your character save (read-only — the game\'s file is never changed) and fills in the character you are playing, or a new one. Import again any time; the game saves every few minutes.'),
     list,
     h('div', { class: 'row' }, h('button', { class: 'pick-save', onclick: pick }, 'Pick a save file…'),
       h('button', { onclick: () => { ui.saves = null; ui.chosen = null; ui.preview = null; ui.done = null; ui.error = ''; rr(); } }, 'Refresh list'))),

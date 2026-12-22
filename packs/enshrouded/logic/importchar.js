@@ -88,7 +88,7 @@ function planImport(parsed, data, progress, now = new Date(), opts = {}) {
   Object.assign(gameQuests, questSync.quests);
 
   const build = {
-    id: `fromgame-${now.getTime()}`, fromGame: true,
+    id: `fromgame-${now.getTime()}`, fromGame: true, savedAt: now.toISOString(),
     name: `From game (${parsed.name}, ${MONTHS[now.getMonth()]} ${now.getDate()})`,
     nodes: [], gear: [], tree: placed, loadout,
   };
