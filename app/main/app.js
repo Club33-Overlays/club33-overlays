@@ -149,6 +149,9 @@ function registerIpcRest() {
   ipcMain.handle('profiles:list', () => ({ profiles: store.profiles(), active: store.activeProfile() }));
   ipcMain.handle('profiles:switch', (_e, id) => { act('profile', id); return store.activeProfile(); });
   ipcMain.handle('profiles:add', (_e, name) => { const p = store.addProfile(name); refreshTray(); return p; });
+  ipcMain.handle('profiles:summaries', (_e, packId) => store.profileSummaries(String(packId || '')));
+  ipcMain.handle('profiles:delete', (_e, id) => { const wasActive = store.activeProfile().id === id; const ok = store.deleteProfile(id); if (ok) { if (wasActive) hooks.onProfileChange.forEach((f) => f()); refreshTray(); broadcast({ type: 'profile-changed' }); } return ok; });
+  ipcMain.handle('profiles:copy-build', (_e, id, packId, build) => store.copyBuildTo(id, String(packId || ''), build));
   ipcMain.handle('profiles:rename', (_e, id, name) => { store.renameProfile(id, name); refreshTray(); broadcast({ type: 'profile-changed' }); });
   ipcMain.handle('pack:data', (_e, id, name) => packData(id, name));
   ipcMain.handle('pack:list', () => packs.map(({ id, name, version, panels, tools }) => ({ id, name, version, panels, tools })));

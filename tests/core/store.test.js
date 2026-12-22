@@ -79,3 +79,36 @@ describe('store', () => {
     expect(s.progress('enshrouded')).toEqual({});
   });
 });
+
+describe('characters', () => {
+  it('lists each character with level, linked save and number of builds', () => {
+    const s = createStore(dir);
+    s.setProgress('enshrouded', { character: { name: 'Avaline', level: 16 }, saveFile: 'C:\\x\\character1.ksd', builds: [{ id: 'a' }, { id: 'b' }] });
+    const alt = s.addProfile('Alt');
+    expect(s.profileSummaries('enshrouded')).toEqual([
+      { id: s.profiles()[0].id, name: 'Main', level: 16, saveFile: 'C:\\x\\character1.ksd', builds: 2, active: true },
+      { id: alt.id, name: 'Alt', level: null, saveFile: null, builds: 0, active: false }]);
+  });
+  it('deletes a character, switching to another if it was the one in use, but never the last one', () => {
+    const s = createStore(dir);
+    const main = s.activeProfile();
+    const alt = s.addProfile('Alt');
+    s.setActiveProfile(alt.id);
+    expect(s.deleteProfile(alt.id)).toBe(true);
+    expect(s.activeProfile().id).toBe(main.id);
+    expect(s.deleteProfile(main.id)).toBe(false);
+    expect(s.profiles()).toHaveLength(1);
+    expect(createStore(dir).profiles()).toHaveLength(1);   // saved
+  });
+  it('copies a build to another character as a new build there', () => {
+    const s = createStore(dir);
+    const alt = s.addProfile('Alt');
+    expect(s.copyBuildTo(alt.id, 'enshrouded', { id: 'b1', name: 'Battlemage', tree: { x: 1 } })).toBe(true);
+    s.setActiveProfile(alt.id);
+    const b = s.progress('enshrouded').builds;
+    expect(b).toHaveLength(1);
+    expect(b[0].name).toBe('Battlemage');
+    expect(b[0].id).not.toBe('b1');
+    expect(s.copyBuildTo('nope', 'enshrouded', { id: 'x' })).toBe(false);
+  });
+});

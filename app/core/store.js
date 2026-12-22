@@ -85,6 +85,27 @@ function createStore(dir) {
     },
     renameProfile(id, name) { const p = profiles.find((x) => x.id === id); const n = String(name || '').trim(); if (p && n) { p.name = n; save(); } },
     activeProfile: () => { const p = active(); return { id: p.id, name: p.name }; },
+    // Characters for the Import tab: name, level, the save it was imported from, how many builds it holds.
+    profileSummaries: (packId) => profiles.map((p) => {
+      const pr = (p.progress && p.progress[packId]) || {};
+      return { id: p.id, name: p.name, level: pr.character && Number.isFinite(pr.character.level) ? pr.character.level : null,
+        saveFile: typeof pr.saveFile === 'string' ? pr.saveFile : null, builds: Array.isArray(pr.builds) ? pr.builds.length : 0, active: p.id === settings.activeProfileId };
+    }),
+    deleteProfile(id) {
+      if (profiles.length < 2 || !profiles.some((p) => p.id === id)) return false;
+      profiles = profiles.filter((p) => p.id !== id);
+      if (settings.activeProfileId === id) settings.activeProfileId = profiles[0].id;
+      save(); return true;
+    },
+    copyBuildTo(id, packId, build) {
+      const p = profiles.find((x) => x.id === id);
+      if (!p || !build || typeof build !== 'object') return false;
+      const pr = p.progress[packId] || (p.progress[packId] = {});
+      const copy = { ...JSON.parse(JSON.stringify(build)), id: `b-${crypto.randomUUID().slice(0, 8)}`, savedAt: new Date().toISOString() };
+      delete copy.fromGame;
+      pr.builds = [...(Array.isArray(pr.builds) ? pr.builds : []), copy];
+      save(); return true;
+    },
     setActiveProfile(id) { if (profiles.some((p) => p.id === id)) { settings.activeProfileId = id; save(); } },
     progress: (packId) => active().progress[packId] || {},
     setProgress(packId, patch) {

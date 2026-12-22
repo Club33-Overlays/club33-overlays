@@ -420,3 +420,12 @@ button.here.active { border-color: var(--ember); color: var(--ember); }
 .spot-unknown .row { gap: 6px; flex-wrap: wrap; }
 .spot-unknown input.spot-xz { width: 240px; }
 .nav-coords { color: var(--ember2); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.characters .char-list, .build-library table { width: 100%; border-collapse: collapse; }
+.characters .char-list td, .build-library td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.characters tr.sel td, .build-library tr.open td { background: rgba(232, 145, 58, .08); }
+.characters input.rename { width: 100%; max-width: 260px; }
+.characters .row, .build-library .row { gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.build-library select.copy-to { width: auto; }
+.danger.confirm, .del-build:hover { border-color: var(--bad); }
+.characters td.row, .build-library td.row, table.saves td.row { display: table-cell; text-align: right; }
+.characters td.row > *, .build-library td.row > *, table.saves td.row > * { margin-left: 6px; vertical-align: middle; }

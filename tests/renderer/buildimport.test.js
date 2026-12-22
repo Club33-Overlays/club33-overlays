@@ -105,3 +105,60 @@ describe('Builds tab: import from a link', () => {
     window.close();
   });
 });
+
+describe('saved builds', () => {
+  const tk = (ms = 40) => new Promise((r) => setTimeout(r, ms));
+  const B = [{ id: 'b1', name: 'Battlemage', nodes: [], gear: [], tree: {}, from: 'enshrouded.tools', savedAt: '2026-12-20T10:00:00Z' },
+    { id: 'b2', name: 'From game (Avaline, Dec 21)', fromGame: true, nodes: [], gear: [], tree: {} }];
+  it('lists every saved build with where it came from; Open switches between them', async () => {
+    const { document, window, c33 } = await builds({ builds: B, activeBuildId: 'b1' });
+    const lib = document.querySelector('.build-library');
+    const rows = [...lib.querySelectorAll('[data-build]')];
+    expect(rows.map((r) => r.dataset.build)).toEqual(['b1', 'b2']);
+    expect(rows[0].textContent).toMatch(/Battlemage.*enshrouded\.tools/);
+    expect(rows[0].classList.contains('open')).toBe(true);
+    expect(rows[1].textContent).toMatch(/your save/);
+    rows[1].querySelector('button.open-build').click(); await tk();
+    expect((await c33.getProgress('enshrouded')).activeBuildId).toBe('b2');
+    expect(document.querySelector('.build-library [data-build="b2"]').classList.contains('open')).toBe(true);
+    window.close();
+  });
+  it('Duplicate keeps a copy (so the next import from game cannot replace it)', async () => {
+    const { document, window, c33 } = await builds({ builds: B, activeBuildId: 'b1' });
+    document.querySelector('.build-library [data-build="b2"] button.dup-build').click(); await tk();
+    const p = await c33.getProgress('enshrouded');
+    expect(p.builds).toHaveLength(3);
+    const copy = p.builds[2];
+    expect(copy.name).toMatch(/copy/);
+    expect(copy.fromGame).toBeUndefined();
+    expect(p.activeBuildId).toBe(copy.id);
+    window.close();
+  });
+  it('Delete asks once more before removing', async () => {
+    const { document, window, c33 } = await builds({ builds: B, activeBuildId: 'b1' });
+    const del = () => document.querySelector('.build-library [data-build="b1"] button.del-build');
+    del().click(); await tk();
+    expect((await c33.getProgress('enshrouded')).builds).toHaveLength(2);
+    expect(del().textContent).toMatch(/sure/i);
+    del().click(); await tk();
+    expect((await c33.getProgress('enshrouded')).builds.map((b) => b.id)).toEqual(['b2']);
+    window.close();
+  });
+  it('copies a build to another character', async () => {
+    const { document, window, c33 } = await builds({ builds: B, activeBuildId: 'b1' });
+    const alt = c33.store.addProfile('Alt');
+    c33.emit({ type: 'profile-changed' }); await tk();
+    const sel = document.querySelector('.build-library [data-build="b1"] select.copy-to');
+    sel.value = alt.id; sel.dispatchEvent(new window.Event('change', { bubbles: true })); await tk();
+    expect(c33.calls).toContainEqual(['copyBuild', alt.id, expect.objectContaining({ name: 'Battlemage' })]);
+    window.close();
+  });
+  it('new and pasted builds are stamped with where they came from and when', async () => {
+    const { document, window, c33 } = await builds({});
+    [...document.querySelectorAll('button')].find((b) => b.textContent === 'New build').click(); await tk();
+    const b = (await c33.getProgress('enshrouded')).builds[0];
+    expect(b.from).toBe('made here');
+    expect(b.savedAt).toMatch(/^\d{4}-/);
+    window.close();
+  });
+});
