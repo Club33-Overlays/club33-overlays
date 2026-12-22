@@ -3,7 +3,7 @@
 // Overlay panels for Enshrouded.
 // opts: { data, lib, progress, panels, events, server?, openMain(tab, opts), setProgress?(patch), addServerGoal?(g), removeServerGoal?(id), now? }
 // events: { sessionStart: ms|null, screen: 'skilltree'|'crafting'|... |null } — filled by the log follower.
-const state = {
+const state = { navQ: '',
   q: '',
   expandedFarm: new Set(),
   bossSelection: '',
@@ -108,12 +108,31 @@ const PANELS = {
     const n = { ...((o.progress && o.progress.nav) || {}) };
     const live = o.live && Date.now() - o.live.at < 5000 ? o.live : null;
     if (live) n.me = { u: live.u, v: live.v, how: 'live' };
+    const clearBtn = () => (o.setProgress ? h('button', { type: 'button', class: 'btn-mini nav-clear', title: 'Clear the target', onclick: () => setTarget(null) }, '✕') : null);
     const coords = h('div', { class: 'nav-coords small' }, live && N
       ? `📍 ${N.coordsText(live)} · facing ${N.compass(live.heading || 0)}`
       : n.me && N ? `📍 ${N.coordsText(n.me)} (the spot you marked) · turn on Live position for where you are now` : '📍 Coordinates: turn on Live position (World → Map)');
-    const head = [h('div', { class: 'ph' }, '🧭 Navigate'), coords];
-    if (!n.target) return [...head, h('div', { class: 'dim small' }, 'Pick a target on the World map (survivor, quest, boss, place or weapon).')];
-    if (!n.me || !N) return [...head, h('div', { class: 'small' }, n.target.label), h('div', { class: 'dim small' }, "Mark where you are on the World map (I'm here) to get a direction.")];
+    // pick a target right here: places, quests, survivors, bosses, materials (same search as the World map)
+    const mapMod = (globalThis.C33Tools && globalThis.C33Tools.map) || (typeof require === 'function' ? (() => { try { return require('./map.js'); } catch { return null; } })() : null);
+    const results = h('div', { class: 'nav-results small' });
+    const setTarget = (t) => { state.navQ = ''; return o.setProgress && o.setProgress({ nav: { ...((o.progress && o.progress.nav) || {}), target: t } }).then(() => { if (o._rerender) o._rerender(); }); };
+    const pickResult = (r) => {
+      if (r.target) return setTarget({ u: r.target.u, v: r.target.v, label: r.target.label || r.name, ...(r.target.estimated ? { estimated: true } : {}) });
+      const pool = r.spots || (r.regions ? ((o.data.world || {}).places || []).filter((p) => typeof p.u === 'number' && r.regions.some(([reg]) => reg === p.region)).map((p) => ({ u: p.u, v: p.v, label: `${r.name}: chests near ${p.name}` })) : []);
+      if (!pool.length || !N) return null;
+      const t = n.me ? N.nearest(n.me, pool) : pool[0];
+      return setTarget({ u: t.u, v: t.v, label: `${t.label}${n.me ? ' (nearest)' : ''}` });
+    };
+    const fillResults = () => {
+      const list = mapMod && state.navQ.trim().length >= 2 ? mapMod.searchTargets({ data: o.data }, state.navQ).filter((r) => r.target || r.spots || r.regions).slice(0, 6) : [];
+      results.replaceChildren(...list.map((r) => h('div', { class: 'nav-result' }, h('span', { class: 'dim' }, r.kind), ' ', h('span', {}, r.name), ' ',
+        h('button', { type: 'button', class: 'btn-mini', onclick: () => pickResult(r) }, r.spots ? 'Nearest' : 'Go'))));
+    };
+    const box = h('input', { type: 'search', class: 'nav-q', placeholder: 'Go to… place, quest, survivor, boss, ore', value: state.navQ || '', oninput: (e) => { state.navQ = e.target.value; fillResults(); } });
+    fillResults();
+    const head = [h('div', { class: 'ph' }, '🧭 Navigate'), coords, box, results];
+    if (!n.target) return [...head, h('div', { class: 'dim small' }, 'Pick a target on the World map, or type above.')];
+    if (!n.me || !N) return [...head, h('div', { class: 'small' }, n.target.label, ' ', clearBtn()), h('div', { class: 'dim small' }, "Mark where you are on the World map (I'm here) to get a direction.")];
     const deg = N.bearing(n.me, n.target);
     const arrow = h('div', { class: 'nav-arrow', title: live ? 'Points where to go from where your camera looks' : 'North is up: line it up with the compass at the top of your screen' }, '⬆');
     // with live position the arrow turns with your camera; without it, north is up
@@ -121,7 +140,7 @@ const PANELS = {
     arrow.style.transform = `rotate(${Math.round(turn)}deg)`;
     return [...head, h('div', { class: 'nav-row' }, arrow,
       h('div', {}, h('div', { class: 'nav-dist' }, `${N.compass(deg)} · ${Math.round(N.distance(n.me, n.target)).toLocaleString('en-US')} m`),
-        h('div', { class: 'small' }, n.target.label), h('div', { class: 'dim small' }, n.me.how === 'live' ? 'from your live position' : 'from the spot you marked')))];
+        h('div', { class: 'small' }, n.target.label, ' ', clearBtn()), h('div', { class: 'dim small' }, n.me.how === 'live' ? 'from your live position' : 'from the spot you marked')))];
   },
 
   chasing(o) {
@@ -138,6 +157,13 @@ const PANELS = {
     const { h } = globalThis.C33;
     const nq = nextQuest(o.data, o.progress, o.server);
     if (!nq) return [h('div', { class: 'ph' }, '📜 Next quest'), h('div', { class: 'dim small' }, 'All tracked quests done.')];
+    const questNavBtn = () => {
+      const N = (globalThis.C33E && globalThis.C33E.navmap) || (typeof require === 'function' ? require('../logic/navmap.js') : null);
+      if (!N || !o.setProgress || !o.data.world) return null;
+      const at = nq.qp.steps.findIndex((x) => !x);
+      const t = N.questTarget(N.indexPlaces(o.data.world), nq.q, at < 0 ? 0 : at);
+      return t ? h('button', { type: 'button', class: 'btn-mini quest-nav', title: 'Point the arrow at this step', onclick: () => o.setProgress({ nav: { ...((o.progress && o.progress.nav) || {}), target: { u: t.u, v: t.v, label: t.label } } }) }, '🧭') : null;
+    };
     const markStepDone = () => {
       if (!o.setProgress) return;
       const steps = [...nq.qp.steps];
@@ -155,7 +181,7 @@ const PANELS = {
         nq.step
           ? h('div', { class: 'small quest-step-row' },
             o.setProgress ? h('button', { type: 'button', class: 'btn-mini quest-step-done', title: 'Mark this step done', onclick: markStepDone }, '✓') : null,
-            h('span', {}, '▸ ', nq.step))
+            h('span', {}, '▸ ', nq.step), questNavBtn())
           : (o.setProgress ? h('div', { class: 'small quest-step-row' }, h('button', { type: 'button', class: 'btn-mini quest-step-done', title: 'Mark quest done', onclick: markStepDone }, '✓ Mark done')) : null)),
     ];
   },

@@ -306,3 +306,71 @@ describe('a picture that shows the whole map edge to edge', () => {
     expect(saved.b).toMatchObject({ px: 700, py: 699, u: 1, v: 1 });
   });
 });
+
+describe('navigate to quests and pick targets on the overlay', () => {
+  const N = require('../../packs/enshrouded/logic/navmap.js');
+  const quests = require('../../packs/enshrouded/ui/quests.js');
+  const { PANELS } = require('../../packs/enshrouded/ui/panels.js');
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  const world = { regions: [], places: [
+    { id: 'rookmore', name: 'Rookmore', region: 'Springlands', u: 0.3, v: 0.7, ores: ['Copper Ore'] },
+    { id: 'braelyn-bridge', name: 'Braelyn Bridge', region: 'Springlands', u: 0.32, v: 0.71 },
+    { id: 'far-mine', name: 'Far Mine', region: 'Revelwood', u: 0.6, v: 0.3, ores: ['Copper Ore'] }] };
+  const Q = { id: 'q1', name: 'The Blacksmith', region: 'Springlands', source: ['x'], verified: true, steps: [
+    { title: 'Talk to Oswald' }, { title: 'Find the anvil', at: 'Rookmore' }, { title: 'Cross the bridge', near: [{ m: 100, dir: 'east', of: 'Braelyn Bridge' }] }] };
+  it('questTarget: the first step from the one you are on that has a spot', () => {
+    const idx = N.indexPlaces(world);
+    expect(N.questTarget(idx, Q, 0)).toMatchObject({ u: 0.3, v: 0.7, step: 1 });
+    const t = N.questTarget(idx, Q, 2);
+    expect(t.step).toBe(2); expect(t.u).toBeCloseTo(0.32 + 100 / 10240);
+    expect(t.label).toBe('The Blacksmith: Cross the bridge');
+  });
+  it('Quests tab: Navigate here goes to your next step; each step with a spot has its own button', async () => {
+    let prog = { quests: { q1: { steps: [true, false, false] } } };
+    const c = { data: { quests: [Q], world }, progress: prog, server: null, setProgress: (p) => { prog = { ...prog, ...p }; c.progress = prog; return Promise.resolve(prog); }, openExternal: () => {} };
+    quests.render(root, c);
+    const qs = root.querySelector('input[placeholder="Find a quest…"]'); qs.value = ''; qs.dispatchEvent(new Event('input', { bubbles: true }));
+    if (!root.querySelector('[data-quest="q1"] button.quest-nav')) throw new Error(root.innerHTML.slice(0, 900));
+    root.querySelector('[data-quest="q1"] button.quest-nav').click(); await tick();
+    expect(prog.nav.target).toMatchObject({ u: 0.3, v: 0.7, label: 'The Blacksmith: Find the anvil' });
+    expect(root.querySelectorAll('[data-quest="q1"] button.step-nav')).toHaveLength(2);
+    root.querySelectorAll('[data-quest="q1"] button.step-nav')[1].click(); await tick();
+    expect(prog.nav.target.label).toBe('The Blacksmith: Cross the bridge');
+  });
+  it('overlay Navigate panel: search a place, a quest or a material and go, without opening the app', async () => {
+    let prog = { nav: { me: { u: 0.59, v: 0.31 } } };
+    const o = { data: { world, quests: [Q], survivors: [], gear: { items: [] } }, progress: prog, setProgress: (p) => { prog = { ...prog, ...p }; o.progress = prog; return Promise.resolve(prog); } };
+    const draw = () => { root.innerHTML = ''; root.append(...[].concat(PANELS.nav(o)).filter(Boolean)); };
+    o._rerender = draw; draw();
+    const q = root.querySelector('input.nav-q');
+    q.value = 'copper'; q.dispatchEvent(new Event('input', { bubbles: true }));
+    const r = [...root.querySelectorAll('.nav-result')];
+    expect(r[0].textContent).toMatch(/Copper Ore/);
+    r[0].querySelector('button').click(); await tick();
+    expect(prog.nav.target).toMatchObject({ u: 0.6, v: 0.3 });                   // nearest to you
+    expect(prog.nav.target.label).toMatch(/Far Mine/);
+    draw();
+    const q2 = root.querySelector('input.nav-q');
+    expect(q2.value).toBe('');
+    q2.value = 'blacksmith'; q2.dispatchEvent(new Event('input', { bubbles: true }));
+    root.querySelector('.nav-result button').click(); await tick();
+    expect(prog.nav.target.label).toMatch(/The Blacksmith/);
+    draw();
+    root.querySelector('button.nav-clear').click(); await tick();
+    expect(prog.nav.target).toBeNull();
+  });
+});
+
+describe('overlay Next quest: navigate to it', () => {
+  const { PANELS } = require('../../packs/enshrouded/ui/panels.js');
+  it('has a 🧭 button that points the arrow at the step you are on', async () => {
+    const world = { regions: [], places: [{ id: 'rookmore', name: 'Rookmore', region: 'Springlands', u: 0.3, v: 0.7 }] };
+    const Q = { id: 'q1', name: 'The Blacksmith', region: 'Springlands', main: true, order: 1, steps: [{ title: 'Find the anvil', at: 'Rookmore' }] };
+    let prog = {};
+    const o = { data: { world, quests: [Q] }, progress: prog, setProgress: (p) => { prog = { ...prog, ...p }; return Promise.resolve(prog); }, openMain: () => {} };
+    root.append(...[].concat(PANELS.nextQuest(o)).filter(Boolean));
+    root.querySelector('button.quest-nav').click();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(prog.nav.target).toMatchObject({ u: 0.3, v: 0.7, label: 'The Blacksmith: Find the anvil' });
+  });
+});

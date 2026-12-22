@@ -59,6 +59,10 @@ function render(root, ctx) {
   const { h, badge, clear } = globalThis.C33;
   const quests = ctx.data.quests || [];
   const regions = [...new Set(quests.map((q) => q.region).filter(Boolean))].sort();
+  const N = (globalThis.C33E && globalThis.C33E.navmap) || (typeof require === 'function' ? require('../logic/navmap.js') : null);
+  const idx = N && ctx.data.world ? N.indexPlaces(ctx.data.world) : null;
+  const go = (t) => ctx.setProgress({ nav: { ...((ctx.progress || {}).nav || {}), target: { u: t.u, v: t.v, label: t.label, ...(t.how === 'distance' ? { estimated: true } : {}) } } })
+    .then((np) => { if (np) ctx.progress = np; render(root, ctx); });
   const save = (q, qp) => ctx.setProgress({ quests: { [q.id]: { steps: qp.steps, done: qp.done } } }).then(() => render(root, ctx));
 
   const list = [...quests].sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9)).filter((q) => {
@@ -80,6 +84,8 @@ function render(root, ctx) {
     h('div', { class: 'list' }, list.map((q) => {
       const qp = questProgress(ctx.progress, q, ctx.server);
       const nx = nextStep(q, qp);
+      const at = qp.steps.findIndex((x) => !x);
+      const target = N && idx && !qp.done ? N.questTarget(idx, q, at < 0 ? 0 : at) : null;
       return h('div', { class: `card quest${qp.done ? ' done' : ''}`, 'data-quest': q.id },
         h('div', { class: 'row' },
           h('label', { class: 'title' }, h('input', { type: 'checkbox', class: 'quest-done', checked: qp.done,
@@ -91,12 +97,14 @@ function render(root, ctx) {
           h('span', { class: 'dim' }, [q.region, q.giver && (q.survivor && q.survivor !== q.giver ? `${q.giver} (${q.survivor})` : q.giver)].filter(Boolean).join(' · '))),
         (q.level || q.xp || q.rescues) ? h('div', { class: 'quest-facts small' },
           [q.level ? `Level ${q.level}` : null, q.xp ? `${q.xp} XP` : null, q.rescues ? `Rescues ${q.rescues}` : null].filter(Boolean).join(' · ')) : null,
-        nx ? h('div', { class: 'next' }, '▸ Next: ', nx) : null,
+        nx || target ? h('div', { class: 'next row' }, nx ? h('span', {}, '▸ Next: ', nx) : null,
+          target ? h('button', { class: 'quest-nav small', title: 'Point the overlay arrow and the World map here', onclick: () => go(target) }, '🧭 Navigate here') : null) : null,
         q.steps.length ? h('ol', { class: 'steps' }, q.steps.map((s, i) => h('li', {},
           h('label', {}, h('input', { type: 'checkbox', 'data-step': String(i), checked: qp.steps[i],
             onchange: (e) => { qp.steps[i] = e.target.checked; qp.done = qp.steps.length > 0 && qp.steps.every(Boolean); save(q, qp); } }), ' ',
           typeof s === 'string' ? s : h('span', {}, h('b', {}, s.title), s.at ? h('span', { class: 'step-at' }, ` — at ${s.at}`) : null,
-            (s.near || []).length ? h('span', { class: 'dim' }, ` (${s.near.map((n) => `${n.m} m ${n.dir} of ${n.of}`).join(', ')})`) : null)))))
+            (s.near || []).length ? h('span', { class: 'dim' }, ` (${s.near.map((n) => `${n.m} m ${n.dir} of ${n.of}`).join(', ')})`) : null)),
+          (() => { const sp = N && idx ? N.stepSpot(idx, s) : null; return sp ? h('button', { class: 'step-nav btn-mini', title: 'Navigate to this step', onclick: () => go({ ...sp, label: `${q.name}: ${typeof s === 'string' ? s : s.title}` }) }, '🧭') : null; })())))
           : h('div', { class: 'dim small' }, 'No step-by-step notes for this quest yet.'),
         q.reward ? h('div', { class: 'small' }, 'Reward: ', q.reward) : null,
         q.url ? h('a', { class: 'small link', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal && ctx.openExternal(q.url); } }, /enshrouded\.tools/.test(q.url) ? 'Open on enshrouded.tools ↗' : 'Open guide page ↗') : null);

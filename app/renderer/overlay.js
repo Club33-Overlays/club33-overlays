@@ -15,8 +15,16 @@ function clampOpacity(v) {
 
 async function loadData() {
   const out = {};
-  for (const n of ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'itemstats', 'tree', 'gear']) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
+  for (const n of ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'itemstats', 'tree', 'gear', 'world']) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
+  rawWorld = out.world;
   data = out;
+  await loadSpots();
+}
+// places players shared spots for (so "Go to…" on the Navigate panel finds them too)
+let rawWorld = null;
+async function loadSpots() {
+  if (!data || !window.c33.spots || !window.C33E || !window.C33E.navmap) return;
+  try { const v = await window.c33.spots.get(); data.world = window.C33E.navmap.withSpots(rawWorld, v.spots || {}); } catch { /* keep */ }
 }
 
 function activePanels(ov) {
@@ -143,6 +151,7 @@ window.c33.onOverlayState((s) => {
 window.c33.onEvent((ev) => {
   if (ev.type === 'pad-mode') { setPad(ev.on); return; }
   if (ev.type === 'pad') { pad.press(ev.button); return; }
+  if (ev.type === 'spots-changed') { loadSpots().then(render); return; }
   if (ev.type === 'live-pos') { live = ev; if (Date.now() - liveDrawn > 400) { liveDrawn = Date.now(); render(); } return; }
   if (ev.type === 'game' && ev.packId === PACK) { game = Object.assign(game, ev.state); render(); }
   else if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { update = window.C33.applyUpdateEvent(update, ev); renderUpdate(); }
