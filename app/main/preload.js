@@ -26,5 +26,6 @@ contextBridge.exposeInMainWorld('c33', {
   icons: (items) => ipcRenderer.invoke('icons:get', items),
   readPage: (url) => ipcRenderer.invoke('web:read-page', url),
   openExternal: (url) => ipcRenderer.send('open-external', url),
+  spots: { get: () => ipcRenderer.invoke('spots:get'), save: (s) => ipcRenderer.invoke('spots:save', s) },
   livePosition: { calibrateNorth: () => ipcRenderer.invoke('livepos:calibrate'), status: () => ipcRenderer.invoke('livepos:status') },
 });

@@ -142,3 +142,28 @@ describe('About tab', () => {
     window.close();
   });
 });
+
+describe('shared place spots in the app', () => {
+  const { makeBridge, openPage } = require('./fakeBridge');
+  it('a spot players shared fills in a place with no published position, and Save spot reaches the app', async () => {
+    const world = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../packs/enshrouded/data/world.json'), 'utf8'));
+    const unknown = world.places.find((p) => typeof p.u !== 'number');
+    const other = world.places.filter((p) => typeof p.u !== 'number')[1];
+    const c33 = makeBridge({ spots: { [unknown.id]: { name: unknown.name, u: 0.4, v: 0.6, by: 'Zac', at: 't' } } });
+    const { document, window } = await openPage('main.html', c33, '?tab=world');
+    await new Promise((r) => setTimeout(r, 50));
+    document.querySelector('button.view-places').click();
+    const q = document.querySelector('input.place-q');
+    q.value = unknown.name; q.dispatchEvent(new window.Event('input', { bubbles: true }));
+    const card = document.querySelector(`[data-place="${unknown.id}"]`);
+    expect(card.querySelector('button.nav-go')).not.toBeNull();
+    expect(card.textContent).toMatch(/added by Zac/);
+    q.value = other.name; q.dispatchEvent(new window.Event('input', { bubbles: true }));
+    const c2 = document.querySelector(`[data-place="${other.id}"]`);
+    c2.querySelector('input.spot-xz').value = '1000, 2000';
+    c2.querySelector('button.spot-save').click();
+    await new Promise((r) => setTimeout(r, 20));
+    expect(c33.calls.find((c) => c[0] === 'saveSpot')[1]).toMatchObject({ id: other.id, u: 1000 / 10240 });
+    window.close();
+  });
+});

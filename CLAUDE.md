@@ -28,3 +28,4 @@ Electron app (plain JS, no bundler) with one game pack so far: Enshrouded. Lives
 
 ## Shared server progress
 Host's app uploads to public **Club33-Overlays/club33-shared** (`enshrouded/<worldId>.json` every 5 min when changed, `.research.json` hourly). Quest decoding from the research snapshots is open work.
+Place spots players save (World → Regions & places → Save spot, for places enshrouded.tools has no position for) go to `enshrouded/spots.json` in the same repo, uploaded with the same key; without the key they stay on that PC (`data/spots-mine.json`) until someone with it opens the app. Everyone reads them; the UI marks them "added by X · not checked".

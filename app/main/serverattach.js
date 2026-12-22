@@ -54,6 +54,7 @@ function attach(ctx) {
   // ---- host: upload
   let host = null;
   const readKey = () => { try { return safeStorage.decryptString(fs.readFileSync(keyFile)); } catch { return ''; } };
+  ctx.readUploadKey = readKey;
   const locate = () => {
     const h = ctx.store.get().server.host;
     if (h.folder) return { saveDir: h.folder, name: path.basename(path.dirname(h.folder)) === 'EnshroudedServer' ? readName(path.dirname(h.folder)) : 'Enshrouded server' };

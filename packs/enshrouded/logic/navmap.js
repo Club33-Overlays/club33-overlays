@@ -24,6 +24,24 @@ function indexPlaces(world) {
   }
   return idx;
 }
+// Typed coordinates, as the overlay shows them ("X 5,120 · Z 2,560") or as two numbers ("5120, 2560") → { u, v }.
+function parseCoords(text) {
+  const t = String(text || '');
+  const num = (x) => +String(x).replace(/,(?=\d{3}(?!\d))/g, '');
+  let m = /X\s*:?\s*(-?[\d,.]+).*?Z\s*:?\s*(-?[\d,.]+)/i.exec(t);
+  if (!m) m = /^\s*(-?[\d,]*\d(?:\.\d+)?)\s*(?:[,;]\s*|\s+)(-?[\d,]*\d(?:\.\d+)?)\s*$/.exec(t.replace(/,(?=\d{3}(?!\d))/g, ''));
+  if (!m) return null;
+  const x = num(m[1]), z = num(m[2]);
+  if (!Number.isFinite(x) || !Number.isFinite(z) || x < 0 || z < 0 || x > WORLD || z > WORLD) return null;
+  return toMap({ x, z });
+}
+const coordsText = (p) => { const w = toWorld(p); return `X ${Math.round(w.x).toLocaleString('en-US')} · Z ${Math.round(w.z).toLocaleString('en-US')} · ${gridRef(p)}`; };
+// Places with no published position get the spot players shared (marked shared: { by, at }); the data itself is not changed.
+function withSpots(world, spots) {
+  if (!world || !spots || !Object.keys(spots).length) return world;
+  return { ...world, places: (world.places || []).map((p) => (typeof p.u === 'number' || !spots[p.id] ? p
+    : { ...p, u: spots[p.id].u, v: spots[p.id].v, shared: { by: spots[p.id].by || '', at: spots[p.id].at || '' } })) };
+}
 function placeAt(idx, name) { return idx.get(key(name)) || null; }
 
 function move(p, m, dir) {
@@ -88,7 +106,7 @@ const distance = (a, b) => Math.hypot(b.u - a.u, b.v - a.v) * WORLD;
 const compass = (deg) => COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
 const nearest = (me, spots) => spots.reduce((best, s) => (!best || distance(me, s) < distance(me, best) ? s : best), null);
 
-const api = { WORLD, toWorld, toMap, gridRef, indexPlaces, placeAt, offsetFrom, stepSpot, questStart, survivorTarget, bossTargets, bearing, distance, compass, nearest };
+const api = { WORLD, toWorld, toMap, gridRef, indexPlaces, placeAt, offsetFrom, stepSpot, questStart, survivorTarget, bossTargets, bearing, distance, compass, nearest, parseCoords, coordsText, withSpots };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else Object.assign((globalThis.C33E = globalThis.C33E || {}), { navmap: api });
 })();

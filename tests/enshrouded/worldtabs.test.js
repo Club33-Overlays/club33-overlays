@@ -193,3 +193,67 @@ describe('materials on the map', () => {
     expect(root.querySelectorAll('svg .pin-spot').length).toBe(2);
   });
 });
+
+describe('places: navigate, or share the spot once you get there', () => {
+  const { PANELS } = require('../../packs/enshrouded/ui/panels.js');
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  const places = [
+    { id: 'rookmore', name: 'Rookmore', region: 'Springlands', type: 'Village', u: 0.5, v: 0.4 },
+    { id: 'hidden-hall', name: 'Hidden Hall', region: 'Springlands', type: 'Hollow Halls' },
+    { id: 'zac-cave', name: 'Zac Cave', region: 'Springlands', type: 'Cave', u: 0.2, v: 0.2, shared: { by: 'Zac', at: '2026-12-21T00:00:00Z' } }];
+  const W2 = { regions: [{ ...W.regions[0], places: [] }], places };
+  const mk = (over = {}) => {
+    const c = { data: { world: W2, enemies }, progress: {}, opened: null, saved: null,
+      setProgress: (p) => { c.progress = { ...c.progress, ...p }; return Promise.resolve(c.progress); },
+      openTool: (t) => { c.opened = t; }, saveSpot: (s) => { c.saved = s; return Promise.resolve({ ok: true, shared: true }); }, openExternal: () => {}, ...over };
+    return c;
+  };
+  const open = (c) => {
+    world.render(root, c); const b = root.querySelector('button.view-places'); if (!b.classList.contains('active')) b.click();
+    const q = root.querySelector('input.place-q'); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  it('a place with a known spot has Navigate there: it sets the arrow and opens the map', async () => {
+    const c = mk(); open(c);
+    root.querySelector('[data-place="rookmore"] button.nav-go').click(); await tick();
+    expect(c.progress.nav.target).toMatchObject({ u: 0.5, v: 0.4, label: 'Rookmore' });
+    expect(root.querySelector('.world-map')).not.toBeNull();
+  });
+  it('a place nobody has located says so, and takes typed coordinates', async () => {
+    const c = mk(); open(c);
+    const card = root.querySelector('[data-place="hidden-hall"]');
+    expect(card.querySelector('button.nav-go')).toBeNull();
+    expect(card.textContent).toMatch(/Location not known yet/);
+    card.querySelector('input.spot-xz').value = 'X 5,120 · Z 2,560';
+    card.querySelector('button.spot-save').click(); await tick();
+    expect(c.saved).toEqual({ id: 'hidden-hall', name: 'Hidden Hall', u: 0.5, v: 0.75 });
+  });
+  it('bad coordinates are refused with a hint', async () => {
+    const c = mk(); open(c);
+    const card = root.querySelector('[data-place="hidden-hall"]');
+    card.querySelector('input.spot-xz').value = 'over there';
+    card.querySelector('button.spot-save').click(); await tick();
+    expect(c.saved).toBeNull();
+    expect(root.querySelector('[data-place="hidden-hall"]').textContent).toMatch(/X and Z/);
+  });
+  it('with Live position on, one press saves where you stand', async () => {
+    const c = mk({ live: { u: 0.31, v: 0.62, heading: 0, at: Date.now() } }); open(c);
+    root.querySelector('[data-place="hidden-hall"] button.spot-here').click(); await tick();
+    expect(c.saved).toEqual({ id: 'hidden-hall', name: 'Hidden Hall', u: 0.31, v: 0.62 });
+  });
+  it('a spot a player shared can be navigated to and says who added it, not checked', () => {
+    const c = mk(); open(c);
+    const card = root.querySelector('[data-place="zac-cave"]');
+    expect(card.querySelector('button.nav-go')).not.toBeNull();
+    expect(card.textContent).toMatch(/Spot added by Zac.*not checked/);
+  });
+  it('the overlay always shows your coordinates', () => {
+    let out = PANELS.nav({ data: {}, progress: {}, live: { u: 0.5, v: 0.75, heading: 45, at: Date.now() } });
+    root.append(...[].concat(out).filter(Boolean));
+    expect(root.querySelector('.nav-coords').textContent).toContain('X 5,120 · Z 2,560 · F8');
+    expect(root.querySelector('.nav-coords').textContent).toContain('facing NE');
+    root.innerHTML = '';
+    out = PANELS.nav({ data: {}, progress: { nav: { target: { u: 0.5, v: 0.4, label: 'R' } } } });
+    root.append(...[].concat(out).filter(Boolean));
+    expect(root.querySelector('.nav-coords').textContent).toMatch(/Live position/);
+  });
+});
