@@ -92,6 +92,16 @@ function questStart(idx, quest) {
   return null;
 }
 
+// Where to go for a quest from the step you're on: the first step from `from` on that has a spot, else the quest start.
+function questTarget(idx, quest, from = 0) {
+  const steps = quest.steps || [];
+  for (let i = Math.max(0, from); i < steps.length; i++) {
+    const spot = stepSpot(idx, steps[i]);
+    if (spot) return { ...spot, step: i, label: `${quest.name}: ${typeof steps[i] === 'string' ? steps[i] : steps[i].title}` };
+  }
+  return questStart(idx, quest);
+}
+
 function survivorTarget(idx, survivor, quests) {
   const q = (quests || []).find((x) => String(x.name).toLowerCase() === String(survivor.rescueQuest || '').toLowerCase());
   const s = q && questStart(idx, q);
@@ -117,7 +127,7 @@ const distance = (a, b) => Math.hypot(b.u - a.u, b.v - a.v) * WORLD;
 const compass = (deg) => COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
 const nearest = (me, spots) => spots.reduce((best, s) => (!best || distance(me, s) < distance(me, best) ? s : best), null);
 
-const api = { WORLD, toWorld, toMap, gridRef, indexPlaces, placeAt, offsetFrom, stepSpot, questStart, survivorTarget, bossTargets, bearing, distance, compass, nearest, parseCoords, coordsText, withSpots, pictureFrame };
+const api = { WORLD, toWorld, toMap, gridRef, indexPlaces, placeAt, offsetFrom, stepSpot, questStart, survivorTarget, bossTargets, bearing, distance, compass, nearest, parseCoords, coordsText, withSpots, pictureFrame, questTarget };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else Object.assign((globalThis.C33E = globalThis.C33E || {}), { navmap: api });
 })();
