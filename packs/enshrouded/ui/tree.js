@@ -1,11 +1,13 @@
 (function () {
 'use strict';
 // Skill tree view for the Builds tab: the full tree from enshrouded.tools (its own layout and link data), drawn as SVG.
-// Click = take a point, right-click = give one back, drag = move, wheel = zoom. Hover shows the node.
+// Click a skill = its card pops out (take / give back points there); click an attribute = take a point; right-click = give one
+// back; drag = move, wheel = zoom. Hover shows the node.
 const SVGNS = 'http://www.w3.org/2000/svg';
 const R = { active: 70, passive: 42, attribute: 24, root: 30 };
 const lib = () => (typeof require === 'function' ? require('../logic/tree.js') : globalThis.C33E.tree);
 const view = { x: 0, y: 0, k: 1, ready: false };
+const pop = { id: null };   // the node whose card is open; kept across re-renders so the card stays while you take points
 
 function svgEl(tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; }
 
@@ -22,13 +24,45 @@ function render(el, ctx, build, save) {
   const attrs = T.attributeTotals(tree, alloc);
   const commit = (next, extra = {}) => save({ tree: next, treeEstimated: [...estimated].filter((id) => next[id]), ...extra });
 
-  const info = h('div', { class: 'tree-info small' }, 'Hover a node to see it. Click to take a point, right-click to give one back.');
+  const info = h('div', { class: 'tree-info small' }, 'Hover a node to see it. Click a skill to open its card; click an attribute to take a point, right-click to give one back.');
   const show = (n) => {
     clear(info).append(...[h('b', {}, n.name), ` — ${n.kind}, ${alloc[n.id] || 0} / ${n.maxRank}`, n.cost > 1 ? `, ${n.cost} points per rank` : '',
       n.group ? h('span', { class: 'dim' }, ` · ${n.group}`) : null, estimated.has(n.id) ? h('span', { class: 'unverified' }, ' · position estimated') : null,
       h('div', { class: 'tree-text' }, n.text || ''), n.perLevel ? h('div', { class: 'dim' }, n.perLevel) : null,
       h('div', { class: 'dim' }, 'links to: ', (T.graph(tree).get(n.id) || []).map((m) => byId.get(m).name).join(', ')),
       n.textSource && n.textSource !== 'enshrouded.tools' ? h('div', { class: 'unverified small' }, `Text from ${n.textSource}`) : null].filter(Boolean));
+  };
+
+  // Pop-out card for a skill: slides in over the tree, slides out when closed.
+  const wrap = h('div', { class: 'tree-wrap' });
+  const closePop = () => {
+    pop.id = null;
+    const c = wrap.querySelector('.tree-pop');
+    if (!c) return;
+    c.classList.remove('in'); c.classList.add('out');
+    setTimeout(() => c.remove(), 220);
+  };
+  const openPop = (n, animate = true) => {
+    pop.id = n.id;
+    const old = wrap.querySelector('.tree-pop'); if (old) old.remove();
+    const r = alloc[n.id] || 0;
+    const links = (T.graph(tree).get(n.id) || []).map((m) => byId.get(m)).filter(Boolean);
+    const card = h('div', { class: `tree-pop ${n.kind}${animate ? '' : ' in'}`, role: 'dialog', 'aria-label': n.name },
+      h('button', { class: 'pop-close', 'aria-label': 'Close', onclick: closePop }, '✕'),
+      h('div', { class: 'pop-kind small' }, [n.kind === 'active' ? 'Active skill' : n.kind === 'passive' ? 'Passive skill' : n.kind, n.group && n.group !== 'Neutral' ? n.group : null].filter(Boolean).join(' · ')),
+      h('h3', { class: 'pop-name' }, n.name),
+      h('div', { class: 'pop-rank' }, h('b', {}, `${r} / ${n.maxRank}`), h('span', { class: 'dim small' }, n.cost > 1 ? ` · ${n.cost} points per rank` : ' · 1 point per rank')),
+      h('p', { class: 'pop-text' }, n.text || ''),
+      n.perLevel ? h('div', { class: 'pop-per small' }, n.perLevel) : null,
+      estimated.has(n.id) ? h('div', { class: 'unverified small' }, 'Position estimated') : null,
+      links.length ? h('div', { class: 'small dim' }, 'Links to: ', links.map((m) => m.name).join(', ')) : null,
+      n.textSource && n.textSource !== 'enshrouded.tools' ? h('div', { class: 'unverified small' }, `Text from ${n.textSource}`) : null,
+      h('div', { class: 'row pop-actions' },
+        h('button', { class: 'pop-take', disabled: !T.canAdd(tree, alloc, n.id), title: T.canAdd(tree, alloc, n.id) ? '' : r >= n.maxRank ? 'Maxed' : 'Connect it to a Spark or a taken node first',
+          onclick: () => { if (T.canAdd(tree, alloc, n.id)) commit(T.add(tree, alloc, n.id)); } }, '+ Take a point'),
+        h('button', { class: 'pop-give', disabled: !T.canRemove(tree, alloc, n.id), onclick: () => { if (T.canRemove(tree, alloc, n.id)) commit(T.remove(tree, alloc, n.id)); } }, '− Give one back')));
+    wrap.append(card);
+    if (animate) requestAnimationFrame(() => card.classList.add('in'));
   };
 
   const xs = tree.nodes.map((n) => n.x), ys = tree.nodes.map((n) => n.y);
@@ -49,7 +83,12 @@ function render(el, ctx, build, save) {
     if (n.maxRank > 1 || r) { const t = svgEl('text', { y: R[n.kind] + 34, 'text-anchor': 'middle' }); t.textContent = `${r}/${n.maxRank}`; g.append(t); }
     const title = svgEl('title'); title.textContent = n.name; g.append(title);
     g.addEventListener('mouseover', () => show(n));
-    g.addEventListener('click', (ev) => { ev.preventDefault(); if (T.canAdd(tree, alloc, n.id)) commit(T.add(tree, alloc, n.id)); });
+    // skills open their card; attributes and Sparks take a point straight away
+    g.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      if (n.kind === 'active' || n.kind === 'passive') { openPop(n); return; }
+      if (T.canAdd(tree, alloc, n.id)) commit(T.add(tree, alloc, n.id));
+    });
     g.addEventListener('contextmenu', (ev) => { ev.preventDefault(); if (T.canRemove(tree, alloc, n.id)) commit(T.remove(tree, alloc, n.id)); });
     gN.append(g);
   }
@@ -98,12 +137,14 @@ function render(el, ctx, build, save) {
     !build.treeFrom && build.importNotes && estimated.size ? h('div', { class: 'unverified small' },
       `${estimated.size} node${estimated.size > 1 ? 's' : ''} estimated (≈): placed by area or along the cheapest path when reading the ${build.importNotes.from}. Check them against the original.`) : null,
     stale ? h('div', { class: 'tree-stale unverified small' }, `${stale} point${stale > 1 ? 's' : ''} in this build no longer match a node (the tree was corrected in 0.3.7).${ch && (ch.skills || []).length ? ' Press "From my character" to place your points again exactly.' : ' Import your character (Import tab), then press "From my character" to place them again exactly.'}`) : null,
-    h('div', { class: 'tree-wrap' }, svg),
+    (wrap.prepend(svg), wrap),
     info,
     h('div', { class: 'tree-attrs small' }, 'Attributes: ', Object.keys(attrs).length ? Object.entries(attrs).map(([k, v]) => `${k} +${v}`).join(' · ') : 'none yet'),
     taken.length ? h('details', { class: 'tree-taken small' }, h('summary', {}, `Skills taken (${taken.length})`),
       h('ul', {}, taken.map((n) => h('li', {}, h('b', {}, n.name), ` ${alloc[n.id]}/${n.maxRank} — ${n.text}`)))) : null,
     h('div', { class: 'small dim' }, `Tree layout, links and effects from enshrouded.tools${tree.fetchedAt ? ` (taken ${tree.fetchedAt.slice(0, 10)})` : ''}. The 12 Sparks on the inner ring are where every path starts.`)].filter(Boolean));
+  if (pop.id && byId.get(pop.id)) openPop(byId.get(pop.id), false);
+  if (!render.keyBound) { render.keyBound = true; document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const c = document.querySelector('.tree-pop .pop-close'); if (c) c.click(); } }); }
 }
 
 const api = { render };

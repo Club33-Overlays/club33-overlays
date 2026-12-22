@@ -44,6 +44,53 @@ describe('character screen (Gear tab)', () => {
     expect(errors).toEqual([]);
     window.close();
   });
+  it('looks like the game: item pictures in their slots, the key number beside each, and an armor and vitals panel', async () => {
+    const c33 = makeBridge();
+    c33.store.setProgress('enshrouded', { character: { name: 'Avaline', level: 16, xp: 715, equipped: EQUIPPED } });
+    const { document, window } = await openPage('main.html', c33, '?tab=gear');
+    await tick();
+    const scr = document.querySelector('.char-screen');
+    const boots = scr.querySelector('[data-slot="boots"]');
+    expect(boots.querySelector('.item-icon')).not.toBeNull();
+    expect(boots.querySelector('.slot-stat').textContent).toMatch(/Physical armor \d+/);
+    const panel = scr.querySelector('.equip-stats').textContent;
+    for (const x of ['Physical Armor', 'Magical Armor', 'Health', 'Mana', 'Stamina']) expect(panel).toContain(x);
+    window.close();
+  });
+  it('click a piece, press Replace: only items that fit that slot are offered; picking one changes the sheet and can be undone', async () => {
+    const c33 = makeBridge();
+    c33.store.setProgress('enshrouded', { character: { name: 'Avaline', level: 16, xp: 715, equipped: EQUIPPED } });
+    const { document, window } = await openPage('main.html', c33, '?tab=gear');
+    await tick();
+    const phys = () => +document.querySelector('[data-section="sheet"] [data-stat="armor-physical"] .v').textContent;
+    const before = phys();
+    document.querySelector('.char-screen [data-slot="boots"] .slot-pic').click(); await tick();
+    document.querySelector('.item-card-wrap button.ic-replace').click(); await tick();
+    const picker = document.querySelector('.equip-picker');
+    expect(picker).not.toBeNull();
+    const names = [...picker.querySelectorAll('.ep-item')].map((r) => r.dataset.type);
+    expect(names.length).toBeGreaterThan(50);
+    expect(new Set(names)).toEqual(new Set(['Feet']));
+    const q = picker.querySelector('input.ep-q'); q.value = 'radiant paladin'; q.dispatchEvent(new window.Event('input', { bubbles: true })); await tick();
+    document.querySelector('.equip-picker .ep-item').click(); await tick(80);
+    expect(document.querySelector('.char-screen [data-slot="boots"]').textContent).toMatch(/Radiant Paladin/);
+    expect(document.querySelector('.char-screen [data-slot="boots"]').classList.contains('planned')).toBe(true);
+    expect(phys()).toBeGreaterThan(before);
+    expect((await c33.getProgress('enshrouded')).gearPlan.boots.name).toMatch(/Radiant Paladin/);
+    document.querySelector('.char-screen button.plan-reset').click(); await tick(80);
+    expect(document.querySelector('.char-screen [data-slot="boots"]').textContent).toContain('Hawk Boots');
+    expect(phys()).toBe(before);
+    window.close();
+  });
+  it('an empty slot opens the list straight away', async () => {
+    const c33 = makeBridge();
+    c33.store.setProgress('enshrouded', { character: { name: 'Avaline', level: 16, xp: 715, equipped: EQUIPPED } });
+    const { document, window } = await openPage('main.html', c33, '?tab=gear');
+    await tick();
+    document.querySelector('.char-screen [data-slot="chest"] .slot-pic').click(); await tick();
+    expect(new Set([...document.querySelectorAll('.equip-picker .ep-item')].map((r) => r.dataset.type))).toEqual(new Set(['Chest']));
+    window.close();
+  });
   it('without an import it explains how to fill it', async () => {
     const { document, window } = await openPage('main.html', makeBridge(), '?tab=gear');
     await tick();

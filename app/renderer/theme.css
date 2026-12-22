@@ -358,3 +358,60 @@ button.here.active { border-color: var(--ember); color: var(--ember); }
 .world-map .pin-spot { fill: rgba(232, 145, 58, .35); stroke: var(--ember); stroke-width: 1.5; }
 .ic-where { display: block; color: var(--ember2); margin-bottom: 3px; font-family: var(--serif); }
 .ic-map { margin-top: 6px; }
+
+/* Skill card that pops out of the tree */
+.tree-wrap { position: relative; overflow: hidden; }
+.tree-pop { position: absolute; top: 12px; right: 12px; width: min(340px, 80%); max-height: calc(100% - 24px); overflow: auto; z-index: 5;
+  padding: 14px 16px 12px; border: 1px solid var(--line2); border-radius: var(--radius);
+  background: var(--grain), linear-gradient(180deg, #2e251c, #1f1914); box-shadow: 0 12px 34px rgba(0, 0, 0, .55), 0 0 0 1px rgba(232, 145, 58, .12);
+  transform: translateX(calc(100% + 24px)); opacity: 0; transition: transform .22s ease, opacity .22s ease; }
+.tree-pop.in { transform: none; opacity: 1; }
+.tree-pop.out { transform: translateX(calc(100% + 24px)); opacity: 0; }
+.tree-pop.active { border-color: var(--ember); }
+.tree-pop .pop-close { position: absolute; top: 8px; right: 8px; padding: 2px 8px; }
+.tree-pop .pop-kind { color: var(--ember2); }
+.tree-pop .pop-name { margin: 2px 0 4px; font-family: var(--serif); font-size: 20px; color: #ffe2b8; }
+.tree-pop .pop-text { white-space: pre-line; line-height: 1.5; margin: 8px 0; }
+.tree-pop .pop-per { color: var(--ember2); }
+.tree-pop .pop-actions { margin-top: 10px; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .tree-pop { transition: none; } }
+
+/* Character screen, game layout: picture squares with the key number beside them */
+.char-screen.equip { grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, 1.25fr); }
+.char-screen.equip .left { grid-template-columns: 1fr; }
+.char-screen.equip .slot-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.char-screen.equip .slot { display: flex; gap: 10px; align-items: center; padding: 6px 8px; min-height: 76px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rc) 14%, var(--inset)), var(--panel) 70%); }
+.char-screen.equip .slot-pic { flex: 0 0 62px; height: 62px; display: grid; place-items: center; border: 1px solid var(--rc);
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--rc) 35%, #1a140f), #120e0a 75%); border-radius: var(--radius); }
+.char-screen.equip .slot-pic .item-icon { width: 54px; height: 54px; flex-basis: 54px; margin: 0; background: none; border: 0; }
+.char-screen.equip .slot-pic .item-icon svg { width: 34px; height: 34px; }
+.char-screen.equip .slot-pic .item-icon img { width: 54px; height: 54px; object-fit: contain; }
+.char-screen.equip .slot-plus { font-size: 26px; color: var(--faint); }
+.char-screen.equip .slot-side { min-width: 0; }
+.char-screen.equip .slot-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-stat { font-family: var(--serif); font-size: 15px; color: var(--ember2); }
+.slot.planned { box-shadow: 0 0 0 1px var(--ember) inset; }
+.slot.planned .tag { margin-left: 4px; color: var(--ember); }
+.char-screen.equip .slot.empty { cursor: pointer; opacity: .7; }
+.char-screen.equip .middle { padding-top: 46px; }
+.char-screen.equip .crest { width: 120px; height: 120px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line2); background: radial-gradient(circle, rgba(232, 145, 58, .25), transparent 70%); }
+.equip-stats { border: 1px solid var(--line); background: var(--inset); padding: 8px 10px; border-radius: var(--radius); }
+.equip-stats .es-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.equip-stats .es-row b { font-family: var(--serif); font-size: 16px; color: #f3e6cc; }
+.equip-stats .es-sep { height: 1px; background: var(--line); margin: 5px 0; }
+.equip-picker-wrap { position: fixed; inset: 0; background: rgba(8, 6, 4, .6); display: grid; place-items: center; z-index: 60; }
+.equip-picker { position: relative; width: min(620px, 92vw); max-height: 82vh; display: flex; flex-direction: column; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line2); padding: 14px; border-radius: var(--radius); }
+.equip-picker .ep-list { overflow: auto; display: grid; gap: 4px; min-height: 120px; }
+.ep-item { --rc: var(--line); display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: center; text-align: left;
+  border-left: 3px solid var(--rc); }
+.ep-item .item-icon { width: 36px; height: 36px; flex-basis: 36px; }
+.ep-item .item-icon img { width: 36px; height: 36px; object-fit: contain; }
+.ep-item.rarity-common { --rc: var(--r-common); } .ep-item.rarity-uncommon { --rc: var(--r-uncommon); } .ep-item.rarity-rare { --rc: var(--r-rare); }
+.ep-item.rarity-epic { --rc: var(--r-epic); } .ep-item.rarity-legendary { --rc: var(--r-legendary); }
+.ep-stat { color: var(--ember2); white-space: nowrap; }
+.ep-stat .ok { color: var(--good); } .ep-stat .error { color: var(--bad); }
+.ic-replace { margin-top: 8px; width: 100%; }
+@media (max-width: 1100px) { .char-screen.equip { grid-template-columns: 1fr 1fr; } .char-screen.equip .middle { grid-column: 1 / -1; order: -1; padding-top: 0; } }

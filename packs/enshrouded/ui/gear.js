@@ -272,7 +272,7 @@ function render(root, ctx) {
   const cs = globalThis.C33Tools && globalThis.C33Tools.charscreen;
   const gs = typeof require === 'function' ? require('./gearswap.js') : globalThis.C33Tools.gearSwap;
   clear(root).append(
-    cs ? cs.render(ctx) : null,
+    cs ? cs.render(ctx, rr) : null,
     (globalThis.C33Tools || {}).charSheet ? globalThis.C33Tools.charSheet.render(ctx, { rr }) : null,
     gs ? gs.renderSwap(ctx, rr) : null,
     renderRecommendations(ctx, rr),

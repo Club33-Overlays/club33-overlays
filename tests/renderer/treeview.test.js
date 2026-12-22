@@ -43,6 +43,31 @@ describe('Builds tab: the skill tree', () => {
     expect(document.querySelector('.tree-points').textContent).toContain('0 / 212');
     window.close();
   });
+  it('clicking a passive skill pops out its card (text, ranks, links); take a point from the card; ✕ closes it', async () => {
+    const { document, window } = await builds();
+    const ma = byName('Mage Apprentice');
+    fire(node(document, ma.id), 'click'); await tick();
+    const card = document.querySelector('.tree-pop');
+    expect(card).not.toBeNull();
+    expect(card.textContent).toContain('Mage Apprentice');
+    expect(card.textContent).toContain(ma.text.slice(0, 30));
+    expect(card.textContent).toContain('0 / 3');
+    expect(card.querySelector('button.pop-take').disabled).toBe(true);   // not reachable from the Sparks yet
+    expect(document.querySelector('.tree-points').textContent).toContain('0 / 212');   // a click on a skill doesn't spend a point
+    card.querySelector('button.pop-close').click(); await new Promise((r) => setTimeout(r, 300));
+    expect(document.querySelector('.tree-pop')).toBeNull();
+    window.close();
+  });
+  it('the card stays open after taking a point, showing the new rank', async () => {
+    const { document, window } = await builds();
+    const skill = tree.nodes.find((n) => n.kind !== 'attribute' && tree.edges.some(([a, b]) => (a === n.id && tree.roots.includes(b)) || (b === n.id && tree.roots.includes(a))));
+    if (!skill) { window.close(); return; }
+    fire(node(document, skill.id), 'click'); await tick();
+    document.querySelector('.tree-pop button.pop-take').click(); await tick(); await tick();
+    expect(document.querySelector('.tree-pop').textContent).toContain(`1 / ${skill.maxRank}`);
+    expect(document.querySelector('.tree-points').textContent).toContain(`${skill.cost} / 212`);
+    window.close();
+  });
   it('hovering a node shows its name, rank and effect', async () => {
     const { document, window } = await builds();
     const ma = byName('Mage Apprentice');
