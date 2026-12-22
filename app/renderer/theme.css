@@ -441,3 +441,6 @@ select.tree-load { width: auto; }
 .world-map.has-picture .map-region:not(.region-hl) { fill-opacity: 0; stroke-opacity: 0; }
 .quest .next.row { gap: 8px; align-items: center; }
 .quest .steps .step-nav { margin-left: 6px; }
+.gear-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 10px; }
+.gear-filters select { width: auto; max-width: 260px; }
+.gear-filters .effect-chip { display: inline-flex; gap: 4px; align-items: center; }
