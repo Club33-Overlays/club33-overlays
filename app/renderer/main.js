@@ -18,7 +18,14 @@ async function loadData() {
   const names = ['quests', 'recipes', 'unlocks', 'flames', 'altars', 'locations', 'survivors', 'bosses', 'builds', 'meta', 'blocks', 'itemstats', 'tree', 'gear', 'damage', 'enemies', 'names', 'linkcodes', 'consumables', 'world'];
   const out = {};
   for (const n of names) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
-  data = out; return pack;
+  rawWorld = out.world;
+  data = out; await loadSpots(); return pack;
+}
+// Spots players shared fill in places with no published position (marked shared, not checked).
+let rawWorld = null;
+async function loadSpots() {
+  if (!data || !window.c33.spots || !window.C33E || !window.C33E.navmap) return;
+  try { const v = await window.c33.spots.get(); data.world = window.C33E.navmap.withSpots(rawWorld, v.spots || {}); } catch { /* keep what we have */ }
 }
 
 function ctx() {
@@ -29,6 +36,7 @@ function ctx() {
     openExternal: (url) => window.c33.openExternal(url),
     live, liveStatus, settings: (state && state.settings) || {},
     setSettings: (patch) => window.c33.setSettings(patch),
+    saveSpot: window.c33.spots ? (sp) => window.c33.spots.save(sp) : null,
   };
 }
 
@@ -131,6 +139,7 @@ window.c33.onEvent((ev) => {
   if (ev.type === 'pad-mode') { setPad(ev.on); return; }
   if (ev.type === 'pad') { if (ev.button === 'RB') stepTab(1); else if (ev.button === 'LB') stepTab(-1); else pad.press(ev.button); return; }
   if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { update = window.C33.applyUpdateEvent(update, ev); renderUpdate(); return; }
+  if (ev.type === 'spots-changed') { loadSpots().then(() => { if (current === 'world') render(); }); return; }
   if (ev.type === 'live-pos') { live = ev; if (current === 'world' && Date.now() - liveDrawn > 1000) { liveDrawn = Date.now(); render(); } return; }
   if (ev.type === 'live-status') { const ch = !liveStatus || liveStatus.state !== ev.state; liveStatus = ev; if (ch && current === 'world') render(); return; }
   if (ev.type === 'open-tab') { current = ev.tab; toolOpts = ev.opts || null; render(); }

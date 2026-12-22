@@ -59,3 +59,25 @@ describe('navmap: map coordinates', () => {
     expect(nav.nearest(me, [{ u: 0.9, v: 0.9, label: 'far' }, { u: 0.31, v: 0.8, label: 'near' }]).label).toBe('near');
   });
 });
+
+describe('typed coordinates and shared spots', () => {
+  const N = require('../../packs/enshrouded/logic/navmap.js');
+  it('reads coordinates the way the overlay shows them, or two plain numbers', () => {
+    expect(N.parseCoords('X 5,120 · Z 2,560')).toEqual({ u: 0.5, v: 0.75 });
+    expect(N.parseCoords('5120, 2560')).toEqual({ u: 0.5, v: 0.75 });
+    expect(N.parseCoords('5120 2560')).toEqual({ u: 0.5, v: 0.75 });
+    expect(N.parseCoords('5,120, 2,560')).toEqual({ u: 0.5, v: 0.75 });
+    expect(N.parseCoords('hello')).toBeNull();
+    expect(N.parseCoords('99999, 10')).toBeNull();
+  });
+  it('shows a position as X and Z in metres with its grid square', () => {
+    expect(N.coordsText({ u: 0.5, v: 0.75 })).toBe('X 5,120 · Z 2,560 · F8');
+  });
+  it('gives places with no known spot the one players shared, marked as theirs', () => {
+    const w = { regions: [], places: [{ id: 'a', name: 'A', u: 0.1, v: 0.1 }, { id: 'b', name: 'B' }] };
+    const out = N.withSpots(w, { a: { u: 0.9, v: 0.9, by: 'Zac' }, b: { u: 0.3, v: 0.4, by: 'Zac', at: 't' } });
+    expect(out.places[0]).toEqual(w.places[0]);              // known spots are not replaced
+    expect(out.places[1]).toMatchObject({ u: 0.3, v: 0.4, shared: { by: 'Zac', at: 't' } });
+    expect(w.places[1].u).toBeUndefined();                   // the data itself is not changed
+  });
+});

@@ -108,15 +108,18 @@ const PANELS = {
     const n = { ...((o.progress && o.progress.nav) || {}) };
     const live = o.live && Date.now() - o.live.at < 5000 ? o.live : null;
     if (live) n.me = { u: live.u, v: live.v, how: 'live' };
-    const head = h('div', { class: 'ph' }, '🧭 Navigate');
-    if (!n.target) return [head, h('div', { class: 'dim small' }, 'Pick a target on the World map (survivor, quest, boss, place or weapon).')];
-    if (!n.me || !N) return [head, h('div', { class: 'small' }, n.target.label), h('div', { class: 'dim small' }, "Mark where you are on the World map (I'm here) to get a direction.")];
+    const coords = h('div', { class: 'nav-coords small' }, live && N
+      ? `📍 ${N.coordsText(live)} · facing ${N.compass(live.heading || 0)}`
+      : n.me && N ? `📍 ${N.coordsText(n.me)} (the spot you marked) · turn on Live position for where you are now` : '📍 Coordinates: turn on Live position (World → Map)');
+    const head = [h('div', { class: 'ph' }, '🧭 Navigate'), coords];
+    if (!n.target) return [...head, h('div', { class: 'dim small' }, 'Pick a target on the World map (survivor, quest, boss, place or weapon).')];
+    if (!n.me || !N) return [...head, h('div', { class: 'small' }, n.target.label), h('div', { class: 'dim small' }, "Mark where you are on the World map (I'm here) to get a direction.")];
     const deg = N.bearing(n.me, n.target);
     const arrow = h('div', { class: 'nav-arrow', title: live ? 'Points where to go from where your camera looks' : 'North is up: line it up with the compass at the top of your screen' }, '⬆');
     // with live position the arrow turns with your camera; without it, north is up
     const turn = live ? (((deg - live.heading) % 360) + 360) % 360 : deg;
     arrow.style.transform = `rotate(${Math.round(turn)}deg)`;
-    return [head, h('div', { class: 'nav-row' }, arrow,
+    return [...head, h('div', { class: 'nav-row' }, arrow,
       h('div', {}, h('div', { class: 'nav-dist' }, `${N.compass(deg)} · ${Math.round(N.distance(n.me, n.target)).toLocaleString('en-US')} m`),
         h('div', { class: 'small' }, n.target.label), h('div', { class: 'dim small' }, n.me.how === 'live' ? 'from your live position' : 'from the spot you marked')))];
   },

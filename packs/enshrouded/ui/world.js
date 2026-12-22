@@ -2,7 +2,7 @@
 'use strict';
 // World tab: each region (Flame level, enemy and quest levels, bosses, survivors, what it holds) and its places
 // (chests, shrines, quests, ores, plants, what is near). Data: world.json from enshrouded.tools.
-const state = { region: '', q: '', type: '', limit: 60, view: 'map' };
+const state = { region: '', q: '', type: '', limit: 60, view: 'map', spotMsg: {} };
 const PAGE = 60;
 
 function regionCard(r) {
@@ -20,7 +20,49 @@ function regionCard(r) {
       r.survivors.map((s) => `${s.name} (${s.role}, ${s.where})`).join(' · ')) : null);
 }
 
-function placeCard(p, ctx) {
+const N = () => (globalThis.C33E && globalThis.C33E.navmap) || (typeof require === 'function' ? require('../logic/navmap.js') : null);
+const freshLive = (ctx) => (ctx.live && Date.now() - ctx.live.at < 5000 ? ctx.live : null);
+
+// Navigate there (known spot), or: not known yet → save the spot from Live position or typed X/Z, shared with everyone.
+function spotRow(p, ctx, rr) {
+  const { h } = globalThis.C33;
+  const go = () => {
+    const mapMod = globalThis.C33Tools && globalThis.C33Tools.map;
+    if (mapMod && mapMod.focus) mapMod.focus({ spots: [{ u: p.u, v: p.v, label: p.name }] });
+    return ctx.setProgress({ nav: { ...((ctx.progress || {}).nav || {}), target: { u: p.u, v: p.v, label: p.name } } }).then((np) => {
+      if (np) ctx.progress = np; state.view = 'map'; rr(); });
+  };
+  if (typeof p.u === 'number') {
+    return h('div', { class: 'row small spot-row' },
+      h('button', { class: 'nav-go', onclick: go }, '🧭 Navigate there'),
+      h('span', { class: 'dim' }, N() ? N().coordsText(p) : ''),
+      p.shared ? h('span', { class: 'unverified' }, `Spot added by ${p.shared.by || 'a player'} · not checked`) : null,
+      p.estimated ? h('span', { class: 'unverified' }, 'Spot worked out from what is near · not exact') : null);
+  }
+  const save = (pos) => {
+    if (!ctx.saveSpot) { state.spotMsg[p.id] = 'Saving spots needs the app.'; rr(); return null; }
+    state.spotMsg[p.id] = 'Saving…'; rr();
+    return Promise.resolve(ctx.saveSpot({ id: p.id, name: p.name, u: pos.u, v: pos.v })).then((r) => {
+      state.spotMsg[p.id] = r && r.error ? r.error : r && r.shared ? 'Saved and shared with everyone.' : 'Saved on this PC. It is shared once someone with the server upload key opens the app.';
+      rr();
+    });
+  };
+  const live = freshLive(ctx);
+  const box = h('input', { class: 'spot-xz', placeholder: 'X 5,120 · Z 2,560 (from the overlay)' });
+  return h('div', { class: 'spot-row spot-unknown small' },
+    h('div', {}, h('span', { class: 'unverified' }, 'Location not known yet.'), ' Been there? Save the spot for everyone:'),
+    h('div', { class: 'row' },
+      live ? h('button', { class: 'spot-here', onclick: () => save(live) }, "📍 I'm here: save where I stand") : null,
+      box,
+      h('button', { class: 'spot-save', onclick: () => {
+        const pos = N() && N().parseCoords(box.value);
+        if (!pos) { state.spotMsg[p.id] = 'Type the X and Z the overlay shows, like "X 5,120 · Z 2,560".'; rr(); return; }
+        save(pos);
+      } }, 'Save spot')),
+    state.spotMsg[p.id] ? h('div', { class: 'dim spot-msg' }, state.spotMsg[p.id]) : null);
+}
+
+function placeCard(p, ctx, rr) {
   const { h, badge } = globalThis.C33;
   const c = p.chests;
   return h('div', { class: 'card place', 'data-place': p.id },
@@ -31,6 +73,7 @@ function placeCard(p, ctx) {
     (p.plants || []).length ? h('div', { class: 'small dim' }, `Plants and pickups within 300 m: ${p.plants.join(', ')}`) : null,
     (p.creatures || []).length ? h('div', { class: 'small dim' }, `Creatures: ${p.creatures.join(', ')}`) : null,
     (p.nearby || []).length ? h('div', { class: 'small dim' }, `Near: ${p.nearby.slice(0, 4).map((n) => `${n.name} (${n.dist})`).join(', ')}`) : null,
+    spotRow(p, ctx, rr),
     p.url ? h('a', { class: 'small link', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal && ctx.openExternal(p.url); } }, 'Open on enshrouded.tools (map) ↗') : null);
 }
 
@@ -61,7 +104,7 @@ function render(root, ctx) {
       h('input', { type: 'search', class: 'place-q', placeholder: 'Find a place, ore, plant, creature or quest (searches every region)…', value: state.q, oninput: (e) => { state.q = e.target.value; state.limit = PAGE; rr(); } }),
       h('select', { onchange: (e) => { state.type = e.target.value; rr(); } }, h('option', { value: '' }, 'All kinds of place'), types.map((t) => h('option', { value: t, selected: t === state.type }, t))),
       h('span', { class: 'dim' }, q ? `${list.length} places in Embervale` : `${list.length} places in ${region.name}`)),
-    h('div', { class: 'list places' }, list.slice(0, state.limit).map((p) => placeCard(p, ctx))),
+    h('div', { class: 'list places' }, list.slice(0, state.limit).map((p) => placeCard(p, ctx, rr))),
     list.length > state.limit ? h('button', { class: 'more', onclick: () => { state.limit += PAGE; rr(); } }, `Show more (${list.length - state.limit} left)`) : null);
 }
 
