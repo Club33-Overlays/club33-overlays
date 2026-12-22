@@ -78,9 +78,34 @@ describe('item card', () => {
     const q = document.querySelector('[data-section="gear-db"] input.search');
     q.value = 'adventurer chest'; q.dispatchEvent(new window.Event('input', { bubbles: true })); await tick();
     document.querySelector('[data-gear="adventurer-chest-crafted"]').click(); await tick();
-    expect(card(document).textContent).toMatch(/Crafted at Blacksmith/);
+    expect(card(document).textContent).toMatch(/Where to get it/);
+    expect(card(document).textContent).toMatch(/Crafted at the Blacksmith/);
     card(document).querySelector('a.ic-src').click(); await tick();
     expect(c33.calls).toContainEqual(['openExternal', 'https://www.enshrouded.tools/items/adventurer-chest-crafted']);
+    window.close();
+  });
+});
+
+describe('item card: where to get it', () => {
+  it('Abysswalker lists its chests by region and Show on map opens the World map with those regions lit', async () => {
+    const { document, window } = await tab('gear');
+    const q = document.querySelector('[data-section="gear-db"] input.search');
+    q.value = 'abysswalker'; q.dispatchEvent(new window.Event('input', { bubbles: true })); await tick();
+    document.querySelector('[data-gear="abysswalker"]').click(); await tick();
+    expect(card(document).textContent).toMatch(/18 chests can roll it \(12 gold, 6 silver\): Springlands 4, Revelwood 4/);
+    card(document).querySelector('button.ic-map').click(); await tick(120);
+    expect(card(document)).toBeNull();
+    expect(document.querySelector('svg.world-map .region-hl[data-region="Springlands"]')).not.toBeNull();
+    window.close();
+  });
+  it('a ring placed in the world: Navigate there sets the target to its spot', async () => {
+    const { document, window, c33 } = await tab('gear');
+    const q = document.querySelector('[data-section="gear-db"] input.search');
+    q.value = 'ancestral star'; q.dispatchEvent(new window.Event('input', { bubbles: true })); await tick();
+    document.querySelector('[data-gear="ancestral-star"]').click(); await tick();
+    expect(card(document).textContent).toMatch(/One placed in the world/);
+    card(document).querySelector('button.ic-map').click(); await tick(120);
+    expect((await c33.getProgress('enshrouded')).nav.target.label).toMatch(/Ancestral Star: At Hidden Tomb Entry/);
     window.close();
   });
 });

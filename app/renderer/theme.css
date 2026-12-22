@@ -355,3 +355,6 @@ button.here.active { border-color: var(--ember); color: var(--ember); }
 .lo-row { gap: 6px; flex-wrap: nowrap; }
 .lo-row .lo-slot { width: 92px; flex: 0 0 auto; }
 .lo-row input { flex: 1; min-width: 0; }
+.world-map .pin-spot { fill: rgba(232, 145, 58, .35); stroke: var(--ember); stroke-width: 1.5; }
+.ic-where { display: block; color: var(--ember2); margin-bottom: 3px; font-family: var(--serif); }
+.ic-map { margin-top: 6px; }

@@ -57,6 +57,16 @@ function searchTargets(ctx, q) {
   for (const p of (d.world && d.world.places) || []) if (p.name.toLowerCase().includes(s) && typeof p.u === 'number') {
     out.push({ kind: p.type || 'Place', name: `${p.name}${p.region ? ` (${p.region})` : ''}`, target: { u: p.u, v: p.v, label: p.name, estimated: !!p.estimated } });
   }
+  // materials: ores and plants found within 300 m of a place
+  const mats = new Map();
+  for (const p of (d.world && d.world.places) || []) {
+    if (typeof p.u !== 'number') continue;
+    for (const m of [...(p.ores || []), ...(p.plants || [])]) if (String(m).toLowerCase().includes(s)) (mats.get(m) || mats.set(m, []).get(m)).push(p);
+  }
+  for (const [m, ps] of [...mats.entries()].sort((a, b) => (a[0].toLowerCase() === s ? -1 : 0) - (b[0].toLowerCase() === s ? -1 : 0) || b[1].length - a[1].length).slice(0, 4)) {
+    out.unshift({ kind: 'Material', name: m, note: `${ps.length} place${ps.length > 1 ? 's' : ''}: ${[...new Set(ps.map((p) => p.region))].join(', ')}`,
+      material: m, spots: ps.map((p) => ({ u: p.u, v: p.v, label: `${m}: ${p.name}${p.level ? ` (Lv ${p.level})` : ''}` })) });
+  }
   for (const g of (d.gear && d.gear.items) || []) if (g.name.toLowerCase().includes(s) && g.chests && g.chests.regions) {
     const regs = Object.entries(g.chests.regions).sort((a, b) => b[1] - a[1]);
     out.push({ kind: 'Gear', name: g.name, regions: regs, note: `${g.chests.total} chests: ${regs.map(([r, n]) => `${r} ${n}`).join(', ')}` });
@@ -102,7 +112,15 @@ function render(root, ctx) {
   const idx = N.indexPlaces(world);
   const z = state.zoom;
 
+  const live = liveMe(ctx);
   const goTo = (r) => {
+    if (r.spots) {
+      state.spots = r.spots; state.regionsHl = null; state.q = '';
+      const me = navState.me || live;
+      const t = me ? N.nearest(me, r.spots) : r.spots[0];
+      rr();
+      return setNav({ target: { u: t.u, v: t.v, label: `${t.label}${me ? ' (nearest)' : ''}` } });
+    }
     if (r.regions) {
       state.regionsHl = Object.fromEntries(r.regions);
       state.q = '';
@@ -149,7 +167,8 @@ function render(root, ctx) {
     const t = N.survivorTarget(idx, sv, ctx.data.quests);
     if (t) map.append(svg('circle', { cx: t.u * 1000, cy: t.v * 1000, r: pinR * 1.2, class: 'pin pin-survivor' }, svg('title', {}, t.label)));
   }
-  const live = liveMe(ctx);
+
+  for (const sp of state.spots || []) map.append(svg('circle', { cx: sp.u * 1000, cy: sp.v * 1000, r: pinR * 2, class: 'pin pin-spot' }, svg('title', {}, sp.label)));
   const me = live || navState.me, target = navState.target;
   if (me && target) map.append(svg('line', { x1: me.u * 1000, y1: me.v * 1000, x2: target.u * 1000, y2: target.v * 1000, class: 'map-route' }));
   if (target) map.append(svg('circle', { cx: target.u * 1000, cy: target.v * 1000, r: pinR * 2.2, class: 'map-target' }, svg('title', {}, target.label)));
@@ -182,10 +201,10 @@ function render(root, ctx) {
       h('button', { class: `here${state.hereMode ? ' active' : ''}`, title: 'Then click the map where you stand', onclick: () => { state.hereMode = !state.hereMode; rr(); } }, state.hereMode ? 'Click the map where you are…' : "📍 I'm here"),
       h('button', { class: 'zoom-out', onclick: () => { state.zoom = { x: 0, y: 0, w: 1000 }; rr(); } }, 'Whole map'),
       ['places', 'bosses', 'survivors'].map((k) => h('label', { class: 'small' }, h('input', { type: 'checkbox', checked: state.layers[k], onchange: (e) => { state.layers[k] = e.target.checked; rr(); } }), ` ${k[0].toUpperCase()}${k.slice(1)}`)),
-      target ? h('button', { class: 'clear-target', onclick: () => { state.regionsHl = null; setNav({ target: null }); } }, 'Clear target') : null),
+      target ? h('button', { class: 'clear-target', onclick: () => { state.regionsHl = null; state.spots = null; setNav({ target: null }); } }, 'Clear target') : null),
     results.length ? h('div', { class: 'map-results' }, results.map((r) => h('div', { class: 'map-result row' },
       h('span', { class: 'tag' }, r.kind), h('span', {}, r.name), r.note ? h('span', { class: 'dim small' }, r.note) : null,
-      (r.target || r.regions) ? h('button', { class: 'go', onclick: () => goTo(r) }, r.regions ? 'Show where' : 'Navigate here') : null))) : null,
+      (r.target || r.regions || r.spots) ? h('button', { class: 'go', onclick: () => goTo(r) }, r.regions ? 'Show where' : r.spots ? 'Show all, go to nearest' : 'Navigate here') : null))) : null,
     h('div', { class: 'nav-readout card small' }, readout(me, target), live ? h('span', { class: 'dim' }, ' · from your live position') : null),
     liveCard(ctx, live, rr),
     h('div', { class: 'map-wrap' }, map,
@@ -196,7 +215,10 @@ function render(root, ctx) {
     h('div', { class: 'small dim' }, 'Scroll to zoom. Grid squares are 1 km. Pins: places (dots), bosses (diamonds), survivor rescue starts (gold). Positions from enshrouded.tools; hollow pins are estimated from nearby places.'));
 }
 
-const api = { render, searchTargets, regionShapes, hull };
+// Other tabs (item card, farming) point the map at something: regions to light up and/or pins to show.
+function focus({ regions = null, spots = null, q = '' } = {}) { state.regionsHl = regions && regions.length ? Object.fromEntries(regions) : null; state.spots = spots || null; state.q = q; state.zoom = { x: 0, y: 0, w: 1000 }; }
+
+const api = { render, searchTargets, regionShapes, hull, focus };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else (globalThis.C33Tools = globalThis.C33Tools || {}).map = api;
 })();

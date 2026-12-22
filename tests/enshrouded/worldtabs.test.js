@@ -172,3 +172,24 @@ describe('Live position on the map and in the overlay', () => {
     expect(root.textContent).toContain('Mark where you are');
   });
 });
+
+describe('materials on the map', () => {
+  const map = require('../../packs/enshrouded/ui/map.js');
+  const world = { regions: [], places: [
+    { id: 'a', name: 'Rookmore', region: 'Springlands', level: 3, u: 0.3, v: 0.8, ores: ['Salt', 'Flintstone'] },
+    { id: 'b', name: 'Big Mine', region: 'Revelwood', level: 15, u: 0.5, v: 0.5, ores: ['Salt'] },
+    { id: 'c', name: 'Pond', region: 'Springlands', level: 2, u: 0.2, v: 0.9, plants: ['Penny Bun'] }] };
+  it('search a material: every place it is found lights up, and Navigate goes to the nearest one to you', () => {
+    let progress = { nav: { me: { u: 0.52, v: 0.5 } } }; const patches = [];
+    const c = () => ({ data: { world, quests: [], survivors: [] }, progress, setProgress: (p) => { patches.push(p); progress = { ...progress, ...p }; return Promise.resolve(progress); } });
+    map.render(root, c());
+    const box = root.querySelector('input.map-q'); box.value = 'salt'; box.dispatchEvent(new window.Event('input'));
+    const row = [...root.querySelectorAll('.map-result')].find((r) => r.textContent.includes('Material'));
+    expect(row.textContent).toContain('Salt'); expect(row.textContent).toContain('2 places');
+    row.querySelector('button.go').click();
+    expect(patches.at(-1).nav.target).toMatchObject({ u: 0.5, v: 0.5 });
+    expect(patches.at(-1).nav.target.label).toContain('Big Mine');
+    map.render(root, c());
+    expect(root.querySelectorAll('svg .pin-spot').length).toBe(2);
+  });
+});

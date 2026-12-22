@@ -214,6 +214,19 @@ describe('farming tab', () => {
   });
 });
 
+describe('farming tab: navigate to a material', () => {
+  it('each place it is found has Navigate, and Show all puts every spot on the map', () => {
+    const world = { regions: [], places: [{ id: 'a', name: 'Rookmore', region: 'Springlands', level: 3, u: 0.3, v: 0.8, ores: ['Salt'] }] };
+    let opened = null;
+    farming.render(root, { ...ctx(), data: { ...data, world }, openTool: (t) => { opened = t; } }, { material: 'Salt' });
+    root.querySelector('.farm-results button.nav-go').click();
+    expect(calls.at(-1).nav.target).toMatchObject({ u: 0.3, v: 0.8 });
+    expect(calls.at(-1).nav.target.label).toContain('Salt');
+    root.querySelector('button.farm-map').click();
+    expect(opened).toBe('world');
+  });
+});
+
 describe('review fixes: tools', () => {
   it('ticking every step marks the quest done', () => {
     progress = { quests: { q1: { steps: [true, false] } } };

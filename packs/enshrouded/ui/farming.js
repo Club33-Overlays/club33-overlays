@@ -35,6 +35,14 @@ function render(root, ctx, opts) {
   const rr = () => render(root, ctx);
   const needs = ctx.lib.allNeeds(ctx.data, ctx.progress).filter((n) => n.missing > 0);
   const hits = sourcesFor(ctx.data, state.material);
+  const placeHits = hits.filter((x) => x.kind === 'Found at' && x.x && typeof x.x.u === 'number');
+  const spotOf = (p) => ({ u: p.u, v: p.v, label: `${state.material}: ${p.name}${p.level ? ` (Lv ${p.level})` : ''}` });
+  const navTo = (p) => ctx.setProgress({ nav: { ...((ctx.progress || {}).nav || {}), target: spotOf(p) } });
+  const showAll = () => {
+    const mapMod = globalThis.C33Tools && globalThis.C33Tools.map;
+    if (mapMod) mapMod.focus({ spots: placeHits.map((x) => spotOf(x.x)) });
+    if (ctx.openTool) ctx.openTool('world');
+  };
   clear(root).append(
     h('div', { class: 'toolbar' },
       h('input', { type: 'search', class: 'material', placeholder: 'Material or item (e.g. Resin)…', value: state.material, oninput: (e) => { state.material = e.target.value; rr(); } }),
@@ -42,7 +50,10 @@ function render(root, ctx, opts) {
     h('div', { class: 'farm-results list' },
       !state.material ? h('div', { class: 'dim' }, 'Type a material, or click one you are missing.')
         : !hits.length ? h('div', { class: 'dim' }, `Nothing in the data mentions "${state.material}" yet.`)
-          : hits.map((x) => h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', { class: 'tag' }, x.kind), h('b', {}, x.title), badge(x.x)), x.text ? h('div', { class: 'small' }, x.text) : null))));
+          : [placeHits.length ? h('button', { class: 'farm-map', onclick: showAll }, `🗺 Show all ${placeHits.length} places on the map`) : null,
+            ...hits.map((x) => h('div', { class: 'card' }, h('div', { class: 'row' }, h('span', { class: 'tag' }, x.kind), h('b', {}, x.title), badge(x.x),
+              x.kind === 'Found at' && x.x && typeof x.x.u === 'number' ? h('button', { class: 'small nav-go', onclick: () => navTo(x.x) }, '🧭 Navigate') : null),
+            x.text ? h('div', { class: 'small' }, x.text) : null))]));
 }
 
 const api = { render, sourcesFor };
