@@ -12,11 +12,26 @@ const pop = { id: null };   // the node whose card is open; kept across re-rende
 function svgEl(tag, attrs) { const e = document.createElementNS(SVGNS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; }
 
 // el: container; tree: tree.json; build: the active build; save(tree) stores the new allocation.
-function render(el, ctx, build, save) {
+function render(el, ctx, build, saveRaw) {
   const { h, clear } = globalThis.C33;
   const T = lib();
   const tree = ctx.data.tree;
   if (!tree) { clear(el).append(h('div', { class: 'dim' }, 'Skill tree data is missing.')); return; }
+  // Every change to the points keeps the build's first points as its original (never changed again) and the last
+  // 30 states for Undo, so a Clear or a mistake can always be taken back.
+  const snap = () => ({ tree: { ...(build.tree || {}) }, treeEstimated: [...(build.treeEstimated || [])], treeFrom: build.treeFrom || null });
+  const ptsOf = (t) => T.pointsUsed(tree, t || {});
+  const save = (patch) => {
+    if (!('tree' in patch) || JSON.stringify(patch.tree || {}) === JSON.stringify(build.tree || {})) return saveRaw(patch);
+    const before = snap();
+    const original = build.original || (!ptsOf(before.tree) && build.treeBackup && ptsOf(build.treeBackup.tree) ? build.treeBackup : before);
+    return saveRaw({ ...patch, original, treeHistory: [...(build.treeHistory || []), before].slice(-30) });
+  };
+  const undo = () => {
+    const hist = build.treeHistory || [];
+    const last = hist[hist.length - 1];
+    if (last) saveRaw({ tree: { ...last.tree }, treeEstimated: last.treeEstimated || [], treeFrom: last.treeFrom || null, treeHistory: hist.slice(0, -1) });
+  };
   const alloc = { ...(build.tree || {}) };
   const estimated = new Set(build.treeEstimated || []);
   const byId = new Map(tree.nodes.map((n) => [n.id, n]));
@@ -128,12 +143,15 @@ function render(el, ctx, build, save) {
     const pts = (t) => T.pointsUsed(tree, t || {});
     const plural = (n) => `${n} point${n === 1 ? '' : 's'}`;
     const opts = [];
-    if (build.treeBackup && pts(build.treeBackup.tree)) opts.push(['undo', `Before you cleared it (${plural(pts(build.treeBackup.tree))})`]);
+    const same = (t) => JSON.stringify(t || {}) === JSON.stringify(build.tree || {});
+    if (build.original && pts(build.original.tree) && !same(build.original.tree)) opts.push(['orig', `Original (${plural(pts(build.original.tree))})`]);
+    if (build.treeBackup && pts(build.treeBackup.tree) && !same(build.treeBackup.tree)) opts.push(['undo', `Before you cleared it (${plural(pts(build.treeBackup.tree))})`]);
     for (const b of (ctx.progress.builds || [])) if (b.id !== build.id && pts(b.tree)) opts.push([`b:${b.id}`, `${b.name} (${plural(pts(b.tree))})`]);
     if (!opts.length) return null;
     return h('select', { class: 'tree-load small', 'aria-label': 'Load points from', onchange: (e) => {
       const v = e.target.value; if (!v) return;
       const keep = used ? { tree: alloc, treeEstimated: [...estimated], treeFrom: build.treeFrom || null } : null;
+      if (v === 'orig') { const b = build.original; save({ tree: { ...b.tree }, treeEstimated: b.treeEstimated || [], treeFrom: b.treeFrom || null, treeBackup: keep || build.treeBackup || null }); return; }
       if (v === 'undo') { const b = build.treeBackup; save({ tree: { ...b.tree }, treeEstimated: b.treeEstimated || [], treeFrom: b.treeFrom || null, treeBackup: keep }); return; }
       const src = (ctx.progress.builds || []).find((b) => `b:${b.id}` === v);
       if (src) save({ tree: { ...src.tree }, treeEstimated: [...(src.treeEstimated || [])], treeFrom: null, treeBackup: keep || build.treeBackup || null });
@@ -152,6 +170,7 @@ function render(el, ctx, build, save) {
     h('div', { class: 'toolbar' },
       h('span', { class: 'tree-points' }, `Points: ${used} / ${tree.totalPoints}`),
       loadList(),
+      (build.treeHistory || []).length ? h('button', { class: 'small tree-undo', title: 'Take back the last change to the points', onclick: undo }, `↶ Undo (${build.treeHistory.length})`) : null,
       ch && (ch.skills || []).length ? h('button', { onclick: fromChar }, `From my character (${ch.name || 'imported'}${ch.level ? `, level ${ch.level}` : ''})`) : null,
       h('button', { onclick: () => { view.ready = false; render(el, ctx, build, save); } }, 'Fit'),
       h('button', { class: 'danger small', onclick: () => {
