@@ -94,3 +94,14 @@ describe('gear: where it drops from chests, and no copied write-ups', () => {
   });
   it('keeps no site write-up', () => { expect(item.about).toBeUndefined(); });
 });
+
+describe('gear: fixed places in the world', () => {
+  const tree = require('../../packs/enshrouded/data/tree.json');
+  const lines = ['Items', '/', 'Rings', '/', 'Ancestral Star', 'Ancestral Star', 'Rare', 'Ring', 'Where to find it', 'One in Embervale', 'At Hidden Tomb Entry',
+    'In a cave, 79 m under the rock. The nearest opening to the sky is about 63 m north-east, 20 m higher.', 'Show the opening',
+    'About 80 m east of Gardens Of Earthly Delights', 'In a buried room, 28 m below the surface.', 'Perks'];
+  const item = parsePage({ url: 'https://www.enshrouded.tools/items/ancestral-star', lines }, tree);
+  it('keeps the count and each spot (a place, or a distance from one), with a short depth note', () => {
+    expect(item.found).toEqual({ count: 1, spots: [{ where: 'At Hidden Tomb Entry', note: 'in a cave, 79 m under the rock' }, { where: 'About 80 m east of Gardens Of Earthly Delights', note: 'in a buried room, 28 m below the surface' }] });
+  });
+});

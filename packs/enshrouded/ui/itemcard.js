@@ -55,9 +55,15 @@ function render() {
   for (const [k, v] of Object.entries(item.base || {})) row(pctName(k), /%$/.test(k) ? `${v}%` : String(v));
 
   const perks = (item.perksByRarity || []).map((p) => h('div', { class: `ic-perk${RAR.indexOf(p.rarity) > RAR.indexOf(rarity) ? ' off' : ''}`, title: `${p.rarity} bonus` }, perkText(p)));
-  const src = [];
-  if (item.droppedBy && item.droppedBy.length) src.push(`Dropped by ${item.droppedBy.map((d) => `${d.name}${d.kind ? ` (${d.kind})` : ''}`).join(', ')}`);
-  if (item.craft) src.push(`Crafted at ${item.craft.at}${item.craft.needs ? ` (needs ${item.craft.needs})` : ''}${item.craft.materials.length ? `: ${item.craft.materials.map(([n, c]) => `${n} x${c}`).join(', ')}` : ''}`);
+  const gsrc = lib().gearsource && !item.missing ? lib().gearsource.whereToGet(item, ctx.data) : null;
+  const showOnMap = () => {
+    const N = lib().navmap, me = (ctx.live && Date.now() - ctx.live.at < 5000 ? ctx.live : null) || ((ctx.progress || {}).nav || {}).me;
+    const t = gsrc.targets.length ? (me ? N.nearest(me, gsrc.targets) : gsrc.targets[0]) : null;
+    const mapMod = globalThis.C33Tools && globalThis.C33Tools.map;
+    if (mapMod) mapMod.focus({ regions: gsrc.regions, spots: gsrc.targets });
+    const go = () => { close(); ctx.openTool('world'); };
+    if (t) ctx.setProgress({ nav: { ...((ctx.progress || {}).nav || {}), target: { u: t.u, v: t.v, label: t.label } } }).then(go); else go();
+  };
   const rarColor = `rar-${rarity.toLowerCase()}`;
   const body = h('div', { class: `item-card ${rarColor}`, role: 'dialog', 'aria-label': item.name },
     h('button', { class: 'ic-close', 'aria-label': 'Close', onclick: close }, '✕'),
@@ -72,7 +78,8 @@ function render() {
     item.missing ? h('p', { class: 'ic-missing unverified' }, `${item.name} is not in the item lists for 1.0 (enshrouded.tools, wikily.gg), so its stats aren't published. It may have been renamed or removed since your save was made. The name, rarity and level shown come from your save.`) : null,
     perks.length ? h('div', { class: 'ic-perks' }, perks) : null,
     item.inGameText ? h('p', { class: 'ic-flavor' }, item.inGameText) : null,
-    src.length ? h('div', { class: 'ic-source small' }, src.map((t) => h('div', {}, t))) : null,
+    gsrc ? h('div', { class: 'ic-source small' }, h('b', { class: 'ic-where' }, 'Where to get it'), gsrc.lines.map((t) => h('div', {}, t)),
+      (gsrc.targets.length || gsrc.regions.length) ? h('button', { class: 'ic-map', onclick: showOnMap }, gsrc.targets.length ? '🧭 Navigate there' : '🗺 Show the regions on the map') : null) : null,
     h('div', { class: 'ic-foot small dim' },
       item.url ? h('a', { class: 'ic-src', href: '#', onclick: (e) => { e.preventDefault(); ctx.openExternal(item.url); } }, 'Open on enshrouded.tools') : null,
       item.weapon ? ' · damage per level: wikily.gg' : ''));

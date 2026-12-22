@@ -78,5 +78,5 @@ describe('pad navigation on the real pages', () => {
     expect(active()).toBe('About');
     expect(errors).toEqual([]);
     window.close();
-  });
+  }, 30000);   // steps through every tab (ten now), each a full page render
 });

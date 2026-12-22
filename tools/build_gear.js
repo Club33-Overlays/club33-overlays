@@ -90,6 +90,20 @@ function parsePage(page, tree) {
   else if (at('Perks') >= 0) item.perksByRarity = readPerks(L, at('Perks') + 1, item.rarity, skillNames);
   else item.perksByRarity = [];
   if (at('In-game text') >= 0) item.inGameText = L[at('In-game text') + 1];
+  // Fixed spots in the world: "One in Embervale" / "3 in Embervale", then "At X" or "About 80 m east of X", each with a depth note.
+  if (at('Where to find it') >= 0) {
+    const i0 = at('Where to find it');
+    const cm = /^(One|\d+) in Embervale$/.exec(L[i0 + 1] || '');
+    const found = { count: cm ? (cm[1] === 'One' ? 1 : num(cm[1])) : 0, spots: [] };
+    for (let j = i0 + 1; j < L.length && !STOP.has(L[j]) && !['Perks', 'How to craft', 'Bonus per rarity', 'Found in chests', 'Dropped by', 'Caught while fishing'].includes(L[j]); j++) {
+      if (/^(At |About \d)/.test(L[j])) {
+        const next = L[j + 1] || '';
+        const note = /^(In a|Inside|On|Under)/.test(next) ? next.split('.')[0].replace(/^./, (c) => c.toLowerCase()) : null;
+        found.spots.push(note ? { where: L[j], note } : { where: L[j] });
+      }
+    }
+    if (found.count || found.spots.length) item.found = found;
+  }
   // Where it can drop: "347 chests can roll it" then "120 gold, 227 silver; 195 in the Veilwater Basin, …; 13 inside the Hollow Halls."
   if (at('Found in chests') >= 0) {
     const n = /^(\d[\d,]*) chests? can roll it$/.exec(L[at('Found in chests') + 1] || '');
