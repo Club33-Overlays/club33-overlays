@@ -36,6 +36,17 @@ function parseCoords(text) {
   return toMap({ x, z });
 }
 const coordsText = (p) => { const w = toWorld(p); return `X ${Math.round(w.x).toLocaleString('en-US')} · Z ${Math.round(w.z).toLocaleString('en-US')} · ${gridRef(p)}`; };
+// A picture of the game's own map, lined up by two places clicked on it (a, b: { px, py } picture pixels → { u, v }).
+// Returns where the picture sits in map units (0–1000), or null when the two points can't fix it.
+function pictureFrame(align, w, h) {
+  if (!align || !align.a || !align.b || !w || !h) return null;
+  const { a, b } = align;
+  if (Math.abs(b.px - a.px) < 5 || Math.abs(b.py - a.py) < 5) return null;
+  const sx = ((b.u - a.u) * 1000) / (b.px - a.px), sy = ((b.v - a.v) * 1000) / (b.py - a.py);
+  if (!(sx > 0) || !(sy > 0)) return null;
+  const r = (n) => Math.round(n * 100) / 100 + 0;
+  return { x: r(a.u * 1000 - a.px * sx), y: r(a.v * 1000 - a.py * sy), width: r(w * sx), height: r(h * sy) };
+}
 // Places with no published position get the spot players shared (marked shared: { by, at }); the data itself is not changed.
 function withSpots(world, spots) {
   if (!world || !spots || !Object.keys(spots).length) return world;
@@ -106,7 +117,7 @@ const distance = (a, b) => Math.hypot(b.u - a.u, b.v - a.v) * WORLD;
 const compass = (deg) => COMPASS[Math.round(((deg % 360) + 360) % 360 / 45) % 8];
 const nearest = (me, spots) => spots.reduce((best, s) => (!best || distance(me, s) < distance(me, best) ? s : best), null);
 
-const api = { WORLD, toWorld, toMap, gridRef, indexPlaces, placeAt, offsetFrom, stepSpot, questStart, survivorTarget, bossTargets, bearing, distance, compass, nearest, parseCoords, coordsText, withSpots };
+const api = { WORLD, toWorld, toMap, gridRef, indexPlaces, placeAt, offsetFrom, stepSpot, questStart, survivorTarget, bossTargets, bearing, distance, compass, nearest, parseCoords, coordsText, withSpots, pictureFrame };
 if (typeof module === 'object' && module.exports) module.exports = api;
 else Object.assign((globalThis.C33E = globalThis.C33E || {}), { navmap: api });
 })();

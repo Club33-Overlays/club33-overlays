@@ -19,7 +19,16 @@ async function loadData() {
   const out = {};
   for (const n of names) { try { out[n] = await window.c33.packData(PACK, n); } catch { out[n] = null; } }
   rawWorld = out.world;
-  data = out; await loadSpots(); return pack;
+  data = out; await loadSpots(); loadMapPicture().then(() => { if (current === 'world') render(); }); return pack;
+}
+// The player's own picture of the game map (World → Map), with its size so it can be lined up.
+let mapPicture = null, mapPictureError = '';
+async function loadMapPicture() {
+  if (!window.c33.mapPicture) return;
+  let p = null; try { p = await window.c33.mapPicture.get(); } catch { p = null; }
+  if (!p || !p.url) { mapPicture = null; return; }
+  const size = await new Promise((res) => { const im = new Image(); im.onload = () => res({ w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => res(null); im.src = p.url; });
+  mapPicture = size && size.w ? { ...p, ...size } : null;
 }
 // Spots players shared fill in places with no published position (marked shared, not checked).
 let rawWorld = null;
@@ -38,6 +47,10 @@ function ctx() {
     setSettings: (patch) => window.c33.setSettings(patch),
     profiles: (state && state.profiles) || [], profile: (state && state.profile) || null,
     copyBuild: window.c33.copyBuild ? (id, b) => window.c33.copyBuild(id, PACK, b) : null,
+    mapPicture, mapPictureError,
+    pickMapPicture: window.c33.mapPicture ? () => window.c33.mapPicture.pick().then((r) => { mapPictureError = r && !r.ok && r.error ? r.error : ''; render(); }) : null,
+    setMapAlign: window.c33.mapPicture ? (a) => window.c33.mapPicture.align(a) : null,
+    removeMapPicture: window.c33.mapPicture ? () => window.c33.mapPicture.remove() : null,
     saveSpot: window.c33.spots ? (sp) => window.c33.spots.save(sp) : null,
   };
 }
@@ -141,6 +154,7 @@ window.c33.onEvent((ev) => {
   if (ev.type === 'pad-mode') { setPad(ev.on); return; }
   if (ev.type === 'pad') { if (ev.button === 'RB') stepTab(1); else if (ev.button === 'LB') stepTab(-1); else pad.press(ev.button); return; }
   if (ev.type === 'update' && window.C33.UPDATE_STATES.includes(ev.status)) { update = window.C33.applyUpdateEvent(update, ev); renderUpdate(); return; }
+  if (ev.type === 'map-picture-changed') { loadMapPicture().then(() => { if (current === 'world') render(); }); return; }
   if (ev.type === 'spots-changed') { loadSpots().then(() => { if (current === 'world') render(); }); return; }
   if (ev.type === 'live-pos') { live = ev; if (current === 'world' && Date.now() - liveDrawn > 1000) { liveDrawn = Date.now(); render(); } return; }
   if (ev.type === 'live-status') { const ch = !liveStatus || liveStatus.state !== ev.state; liveStatus = ev; if (ch && current === 'world') render(); return; }

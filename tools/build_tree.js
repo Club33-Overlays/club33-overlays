@@ -93,6 +93,7 @@ function buildTreeFromSite({ site }) {
   const edges = site.links.map(([a, b]) => [idOf.get(String(a)), idOf.get(String(b))]);
   return {
     source: 'https://www.enshrouded.tools/skill-tree',
+    archetypes: archetypeSpots(),
     fetchedAt: site.fetchedAt,
     levelCap: site.levelCap,
     verified: true,
@@ -105,6 +106,21 @@ function buildTreeFromSite({ site }) {
   };
 }
 
+// Where the game writes each archetype's name on the tree: the site's layout data gives an angle (0 = east,
+// clockwise, screen y down) and a distance from the centre of the Spark ring (4000, 4000 in node coordinates).
+// Read from enshrouded.tools/skill-tree on 2026-12-21.
+const ARCHETYPES = [
+  ['Survivor', 'Ranger', 225, 1800], ['Beastmaster', 'Ranger', 255, 1700], ['Ranger', 'Ranger', 285, 1850], ['Assassin', 'Ranger', 315, 1900],
+  ['Trickster', 'Mage', 345, 1650], ['Wizard', 'Mage', 15, 1900], ['Healer', 'Mage', 45, 1600], ['Battlemage', 'Mage', 75, 1500],
+  ['Guardian', 'Warrior', 105, 1750], ['Warrior', 'Warrior', 135, 1850], ['Barbarian', 'Warrior', 165, 2100], ['Athlete', 'Warrior', 195, 1800],
+].map(([name, group, degrees, distance]) => ({ name, group, degrees, distance }));
+const CENTRE = { x: 4000, y: 4000 };
+function archetypeSpots() {
+  return ARCHETYPES.map((a) => ({ name: a.name, group: a.group,
+    x: Math.round((CENTRE.x + a.distance * Math.cos(a.degrees * Math.PI / 180)) * 10) / 10,
+    y: Math.round((CENTRE.y + a.distance * Math.sin(a.degrees * Math.PI / 180)) * 10) / 10 }));
+}
+
 if (require.main === module) {
   const IN = path.join(__dirname, 'input');
   const load = (f) => JSON.parse(fs.readFileSync(path.join(IN, f), 'utf8'));
@@ -112,4 +128,4 @@ if (require.main === module) {
   fs.writeFileSync(path.join(__dirname, '..', 'packs', 'enshrouded', 'data', 'tree.json'), JSON.stringify(tree));
   console.log(`tree.json: ${tree.nodes.length} nodes, ${tree.edges.length} links, ${tree.roots.length} roots`);
 }
-module.exports = { buildTreeFromSite, fillDesc, fillPerLevel };
+module.exports = { buildTreeFromSite, fillDesc, fillPerLevel, ARCHETYPES, archetypeSpots };
