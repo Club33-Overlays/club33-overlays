@@ -166,3 +166,38 @@ describe('skill tree: archetype names and bringing points back', () => {
     window.close();
   });
 });
+
+describe('a build always keeps its original points', () => {
+  const ORIG = { [ENTRY]: 1 };
+  it('the first change keeps the points it had as the original; Load points from… brings them back after a Clear', async () => {
+    const { document, window, c33 } = await builds({ builds: [{ id: 'b1', name: 'Test build', nodes: [], gear: [], tree: ORIG }] });
+    [...document.querySelectorAll('.tree-view button')].find((b) => /Clear tree/.test(b.textContent)).click(); await tick();
+    let b = (await c33.getProgress('enshrouded')).builds[0];
+    expect(b.original.tree).toEqual(ORIG);
+    // clear again with nothing left: the original stays
+    [...document.querySelectorAll('.tree-view button')].find((b2) => /Clear tree/.test(b2.textContent)).click(); await tick();
+    b = (await c33.getProgress('enshrouded')).builds[0];
+    expect(b.original.tree).toEqual(ORIG);
+    const sel = document.querySelector('select.tree-load');
+    const opt = [...sel.options].find((o) => /Original \(1 point\)/.test(o.textContent));
+    sel.value = opt.value; sel.dispatchEvent(new window.Event('change', { bubbles: true })); await tick();
+    expect((await c33.getProgress('enshrouded')).builds[0].tree).toEqual(ORIG);
+    window.close();
+  });
+  it('Undo steps back one change at a time', async () => {
+    const { document, window, c33 } = await builds({ builds: [{ id: 'b1', name: 'Test build', nodes: [], gear: [], tree: ORIG }] });
+    [...document.querySelectorAll('.tree-view button')].find((b) => /Clear tree/.test(b.textContent)).click(); await tick();
+    expect(document.querySelector('.tree-points').textContent).toContain('0 / 212');
+    document.querySelector('.tree-view button.tree-undo').click(); await tick();
+    expect(document.querySelector('.tree-points').textContent).toContain('1 / 212');
+    expect(document.querySelector('.tree-view button.tree-undo')).toBeNull();
+    window.close();
+  });
+  it('new, pasted and duplicated builds keep their points as the original from the start', async () => {
+    const { document, window, c33 } = await builds({ builds: [{ id: 'b1', name: 'Test build', nodes: [], gear: [], tree: ORIG, original: { tree: ORIG } }] });
+    document.querySelector('.build-library [data-build="b1"] button.dup-build').click(); await tick();
+    const p = await c33.getProgress('enshrouded');
+    expect(p.builds[1].original.tree).toEqual(ORIG);
+    window.close();
+  });
+});

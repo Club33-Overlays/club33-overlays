@@ -85,6 +85,8 @@ function library(ctx, list, active, rr) {
         active && b.id === active.id ? h('span', { class: 'tag' }, 'open') : h('button', { class: 'open-build small', onclick: () => set({ activeBuildId: b.id }) }, 'Open'),
         h('button', { class: 'dup-build small', title: 'Keep a copy you can change; importing from your save again never replaces it', onclick: () => {
           const copy = { ...JSON.parse(JSON.stringify(b)), id: uid(), name: `${b.name} (copy)`, from: fromText(b), savedAt: new Date().toISOString() };
+          if (!copy.original) copy.original = { tree: { ...(b.tree || {}) }, treeEstimated: [...(b.treeEstimated || [])] };
+          delete copy.treeHistory;
           delete copy.fromGame;
           set({ builds: [...list, copy], activeBuildId: copy.id });
         } }, 'Duplicate'),
@@ -137,7 +139,8 @@ function render(root, ctx) {
       h('button', { onclick: () => { const b = { id: uid(), name: `Build ${list.length + 1}`, nodes: [], gear: [], from: 'made here', savedAt: new Date().toISOString() }; ctx.setProgress({ builds: [...list, b], activeBuildId: b.id }).then(rr); } }, 'New build')),
     library(ctx, list, active, rr),
     (globalThis.C33Tools || {}).buildImport ? globalThis.C33Tools.buildImport.renderImportCard(ctx, { rr, onAdd: (r) => {
-      const nb = { ...globalThis.C33Tools.buildImport.toBuild(r, uid()), savedAt: new Date().toISOString() };
+      const nb0 = globalThis.C33Tools.buildImport.toBuild(r, uid());
+      const nb = { ...nb0, savedAt: new Date().toISOString(), original: { tree: { ...(nb0.tree || {}) }, treeEstimated: [...(nb0.treeEstimated || [])] } };
       ctx.setProgress({ builds: [...list, nb], activeBuildId: nb.id }).then((p) => { if (p) ctx.progress = p; rr(); });
     } }) : null,
     body,
@@ -147,7 +150,7 @@ function render(root, ctx) {
         state.error = '';
         try {
           const b = sanitizeBuild(ctx.lib.decodeBuild(root.querySelector('textarea.paste').value));
-          const nb = { id: uid(), ...b, from: 'a build code', savedAt: new Date().toISOString() };
+          const nb = { id: uid(), ...b, from: 'a build code', savedAt: new Date().toISOString(), original: { tree: { ...(b.tree || {}) }, treeEstimated: [...(b.treeEstimated || [])] } };
           ctx.setProgress({ builds: [...list, nb], activeBuildId: nb.id }).then(rr);
         } catch (e) { state.error = e.message; root.querySelector('.paste-error').textContent = state.error; }
       } }, 'Import'),
